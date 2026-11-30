@@ -6,8 +6,10 @@ Errors: ``{"error": {"message": "...", "code": "..."}}`` with a 4xx/5xx status.
 from __future__ import annotations
 
 import functools
+import hmac
 import json
 import logging
+import os
 import uuid
 from collections import Counter
 from pathlib import Path
@@ -15,7 +17,7 @@ from pathlib import Path
 from django.core.exceptions import RequestDataTooBig
 from django.db import transaction
 from django.db.models import Q, Sum
-from django.http import HttpResponse, JsonResponse
+from django.http import HttpResponse, JsonResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
@@ -203,6 +205,60 @@ def sources(request):
     s = Source.objects.create(name=name[:200], kind=kind, description=data.get("description") or "", config=plain,
                               secrets=crypto.encrypt(secrets), status="draft", created_by=request.user)
     return ok({"source": services.source_dict(s, detail=True)}, status=201)
+
+
+SERVICE_TOKEN_ENV = "CONNECT_STUDIO_SERVICE_TOKEN"
+ROWS_BATCH = 5000
+
+
+def service_token_ok(request) -> bool:
+    """A pipeline's ``Authorization: Bearer <CONNECT_STUDIO_SERVICE_TOKEN>`` (at least 32 characters; unset = off)."""
+    expected = os.getenv(SERVICE_TOKEN_ENV, "").strip()
+    header = request.headers.get("Authorization") or ""
+    given = header[7:].strip() if header[:7].lower() == "bearer " else ""
+    return len(expected) >= 32 and hmac.compare_digest(given.encode(), expected.encode())
+
+
+def source_rows(request, pk):
+    """Every row of one source table as NDJSON, for pipelines (the from_json_mappings DAG reads Connect Studio
+    sources through this). GET ?table=<table>[&columns=a,b]. A superuser session or the service token.
+
+    The stream ends with {"__end__": true, "rows": n}; a failure part-way ends it with {"__error__": "..."} instead,
+    so a reader can tell a complete table from a cut-off one (the status is already 200 by then)."""
+    if request.method != "GET":
+        return JsonResponse({"error": {"message": f"{request.method} not allowed", "code": "method"}}, status=405)
+    if not service_token_ok(request):
+        if not request.user.is_authenticated:
+            return JsonResponse({"error": {"message": "Sign in first.", "code": "auth"}}, status=401)
+        if not request.user.is_superuser:
+            return JsonResponse({"error": {"message": "Connect Studio is for administrators.", "code": "forbidden"}},
+                                status=403)
+    source = get_object_or_404(Source, pk=pk)
+    table = (request.GET.get("table") or "").strip()
+    if not table:
+        return JsonResponse({"error": {"message": "Pass ?table=<source table>.", "code": "invalid"}}, status=400)
+    columns = [c.strip() for c in (request.GET.get("columns") or "").split(",") if c.strip()] or None
+
+    def line(obj) -> str:
+        return json.dumps(obj, default=_default, ensure_ascii=False) + "\n"
+
+    def stream():
+        sent = 0
+        try:
+            with services.opened(source, f"rows-{uuid.uuid4().hex[:6]}") as conn:
+                for batch in conn.read(table, columns=columns, batch_size=ROWS_BATCH):
+                    sent += len(batch)
+                    yield "".join(line(r) for r in batch).encode("utf-8")
+        except Exception as e:  # noqa: BLE001 — reported in-band: the 200 status has already been sent
+            logger.warning("connect-studio rows %s/%s failed after %d rows: %s", pk, table, sent, e)
+            yield line({"__error__": f"{type(e).__name__}: {str(getattr(e, 'orig', None) or e)[:500]}"}).encode()
+            return
+        yield line({"__end__": True, "rows": sent}).encode()
+
+    resp = StreamingHttpResponse(stream(), content_type="application/x-ndjson")
+    resp["Cache-Control"] = "no-store"
+    resp["X-Accel-Buffering"] = "no"
+    return resp
 
 
 @endpoint("GET", "PATCH", "DELETE")

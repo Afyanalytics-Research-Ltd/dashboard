@@ -120,6 +120,24 @@ def _connection(conn_id: str):
         return None
 
 
+def v3_connection_ids(facility: str) -> list[str]:
+    """Connection ids that may hold a facility's V3 account, in order: afya_v3_<facility>, then
+    afya_v3_<facility>_prod (most prod accounts are named that way, e.g. afya_v3_chacawest_prod)."""
+    ids = [f"afya_v3_{facility}"]
+    if not facility.endswith("_prod"):
+        ids.append(f"afya_v3_{facility}_prod")
+    return ids
+
+
+def _v3_connection(facility: str):
+    """(connection, conn_id) for the facility's V3 account — the first id of v3_connection_ids that exists."""
+    for conn_id in v3_connection_ids(facility):
+        conn = _connection(conn_id)
+        if conn is not None:
+            return conn, conn_id
+    return None, v3_connection_ids(facility)[0]
+
+
 def _set_if_missing(key: str, value, source: str, filled: list[str]) -> None:
     if value and not (os.environ.get(key) or "").strip():
         os.environ[key] = str(value)
@@ -176,39 +194,36 @@ def load_airflow_config(facilities=()) -> None:
                 _set_if_missing(f"FACILITY_{up}_DB", v2conn.schema or (v2conn.extra_dejson or {}).get("db"),
                                 f"conn {facility}", filled)
         # V3 destination account: AFYA_<F>_* — Variable, else Connection afya_v3_<facility>
+        # or afya_v3_<facility>_prod (v3_connection_ids), looked up once
         for suffix in ("USERNAME", "PASSWORD"):
             _set_if_missing(f"AFYA_{up}_{suffix}", _variable(f"AFYA_{up}_{suffix}"), "variable", filled)
-        if not os.environ.get(f"AFYA_{up}_USERNAME"):
-            conn = _connection(f"afya_v3_{facility}")
-            if conn is not None:
-                _set_if_missing(f"AFYA_{up}_USERNAME", conn.login, f"conn afya_v3_{facility}", filled)
-                _set_if_missing(f"AFYA_{up}_PASSWORD", conn.password, f"conn afya_v3_{facility}", filled)
+        conn, conn_id = _v3_connection(facility)
+        src = f"conn {conn_id}"
+        if not os.environ.get(f"AFYA_{up}_USERNAME") and conn is not None:
+            _set_if_missing(f"AFYA_{up}_USERNAME", conn.login, src, filled)
+            _set_if_missing(f"AFYA_{up}_PASSWORD", conn.password, src, filled)
+        extra = (conn.extra_dejson or {}) if conn is not None else {}
         # V3 org / facility ids: Variable, else the Connection's Extra
         # {"organization_id": 4, "facility_id": 4} — overrides FACILITY_V3_CONFIG
-        conn = None
         for key in ("ORGANIZATION_ID", "FACILITY_ID"):
             _set_if_missing(f"AFYA_{up}_{key}", _variable(f"AFYA_{up}_{key}"), "variable", filled)
             if not os.environ.get(f"AFYA_{up}_{key}"):
-                conn = conn or _connection(f"afya_v3_{facility}")
-                extra = (conn.extra_dejson or {}) if conn is not None else {}
-                _set_if_missing(f"AFYA_{up}_{key}", extra.get(key.lower()), f"conn afya_v3_{facility}", filled)
+                _set_if_missing(f"AFYA_{up}_{key}", extra.get(key.lower()), src, filled)
         # V3 URLs: Extra "url_template" ("https://{service}.afyaanalytics.ai/api/")
         # and/or "urls" {"core": "https://…/api/", …} — see v2v3._apply_v3_urls
-        conn = conn or _connection(f"afya_v3_{facility}")
-        extra = (conn.extra_dejson or {}) if conn is not None else {}
-        _set_if_missing(f"AFYA_{up}_URL_TEMPLATE", extra.get("url_template"), f"conn afya_v3_{facility}", filled)
+        _set_if_missing(f"AFYA_{up}_URL_TEMPLATE", extra.get("url_template"), src, filled)
         for svc, url in (extra.get("urls") or {}).items():
-            _set_if_missing(f"AFYA_{up}_{str(svc).upper()}_URL", url, f"conn afya_v3_{facility}", filled)
+            _set_if_missing(f"AFYA_{up}_{str(svc).upper()}_URL", url, src, filled)
         # theatre / dialysis gateways: X-Migration-Key of that instance (Extra "migration_key")
-        _set_if_missing(f"AFYA_{up}_MIGRATION_KEY", extra.get("migration_key"), f"conn afya_v3_{facility}", filled)
+        _set_if_missing(f"AFYA_{up}_MIGRATION_KEY", extra.get("migration_key"), src, filled)
         # a platform account (e.g. "analyst") acting for organization_id / facility_id: Extra {"platform": true}
         if extra.get("platform") in (True, "true", "1", 1):
-            _set_if_missing(f"AFYA_{up}_PLATFORM", "1", f"conn afya_v3_{facility}", filled)
+            _set_if_missing(f"AFYA_{up}_PLATFORM", "1", src, filled)
         # source branch → V3 facility (eagle_to_v3): Extra "branch_facilities", "001:15,002:16" or {"001": 15, …}
         branches = extra.get("branch_facilities")
         if isinstance(branches, dict):
             branches = ",".join(f"{b}:{f}" for b, f in branches.items())
-        _set_if_missing(f"AFYA_{up}_BRANCH_FACILITIES", branches, f"conn afya_v3_{facility}", filled)
+        _set_if_missing(f"AFYA_{up}_BRANCH_FACILITIES", branches, src, filled)
 
     if filled:
         import logging

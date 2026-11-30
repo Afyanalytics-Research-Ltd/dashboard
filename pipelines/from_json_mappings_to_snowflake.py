@@ -227,6 +227,11 @@ class V3Model:
             if target == "id":
                 continue                      # the source id stays the record's id
             rule = _rule(f)
+            if f.get("kind") == "constant" and not column and "column" not in rule:
+                # Connect Studio "constant": {"value": …} for every record (null = left to V3 to fill)
+                if out.get(target) is None:
+                    out[target] = rule.get("value")
+                continue
             column = rule.get("column") or column
             if ((rule.keys() & {"lookup", "map", "part"}) and target != column
                     and row.get(column) is None and row.get(target) is not None):
@@ -322,6 +327,41 @@ def _check_shape(doc, label: str) -> None:
             raise MappingsError(f'{label}: fields[{i}] needs "table", "field" and "v3_table" or "model"')
 
 
+GENERIC_FORMAT = "mappings/1"
+
+
+def from_generic(doc):
+    """Connect Studio's generic export ("format": "mappings/1" — "target table" / "target model" / "target schema",
+    fields with "target_table") → the keys this loader reads ("v3 model" / "v3 table" / "v3 service", fields with
+    "v3_table" + "model"). Anything else is returned unchanged."""
+    if not isinstance(doc, dict) or not isinstance(doc.get("tables"), list):
+        return doc
+    generic = doc.get("format") == GENERIC_FORMAT or any(
+        isinstance(t, dict) and "target table" in t and "v3 model" not in t for t in doc["tables"])
+    if not generic:
+        return doc
+    tables, models = [], {}
+    for t in doc["tables"]:
+        if not isinstance(t, dict) or "v3 model" in t:
+            tables.append(t)
+            continue
+        target = str(t.get("target table") or "").strip()
+        model = str(t.get("target model") or target).strip()
+        models[target] = model
+        entry = {k: v for k, v in t.items() if k not in ("target table", "target model", "target schema", "found by")}
+        entry.update({"v3 model": model, "v3 table": target, "v3 service": t.get("target schema") or "",
+                      "v3 table found by": t.get("found by") or ""})
+        tables.append(entry)
+    fields = []
+    for f in doc.get("fields") or []:
+        if isinstance(f, dict) and f.get("target_table") and not (f.get("v3_table") or f.get("model")):
+            target = f["target_table"]
+            f = {**{k: v for k, v in f.items() if k != "target_table"}, "v3_table": target,
+                 "model": models.get(target, target)}
+        fields.append(f)
+    return {**doc, "tables": tables, "fields": fields}
+
+
 def read_mappings(source) -> tuple[dict, str]:
     """The mappings document and a label for messages, from any of:
       a file path (Path or str)     silverwood_data_mappings.json, /abs/path.json
@@ -361,6 +401,7 @@ def read_mappings(source) -> tuple[dict, str]:
         doc, label = parse_json_text(text, f"Mappings file {path.name}"), path.name
     else:
         raise MappingsError(f"Mappings must be a file path, JSON text or a dict, not {type(source).__name__}")
+    doc = from_generic(doc)
     _check_shape(doc, label)
     return doc, label
 
@@ -371,6 +412,10 @@ class Mappings:
     exported_name: str
     models: list[V3Model]
     label: str = ""                                    # file name, or INLINE_LABEL — for messages
+    # A Connect Studio export of a source that isn't an Afya Extraction connection (SQL dump, files, a
+    # database …): its rows are read through Connect Studio (ConnectStudioClient), not the extraction API.
+    studio_source_id: int | None = None
+    studio_source_kind: str = ""
 
     @classmethod
     def load(cls, source) -> "Mappings":
@@ -398,7 +443,16 @@ class Mappings:
                 log.warning("%s → %s: %s all map to %r — the first with a value is used",
                             mdl.source_table, mdl.table, ", ".join(cols), target)
         conn = doc["connection"]
-        return cls(int(conn["id"]), str(conn.get("name") or ""), models, label)
+        src = conn.get("source") if isinstance(conn.get("source"), dict) else {}
+        studio = "connect studio" in str(conn.get("generated_by") or "").lower()
+        studio_id = None
+        if studio and src.get("id") is not None and str(src.get("kind") or "") != "afya_extraction":
+            try:
+                studio_id = int(src["id"])
+            except (TypeError, ValueError):
+                raise MappingsError(f'{label}: connection.source "id" must be a number, got {src["id"]!r}') from None
+        return cls(int(conn["id"]), str(conn.get("name") or src.get("name") or ""), models, label,
+                   studio_id, str(src.get("kind") or "") if studio_id is not None else "")
 
     @property
     def source_tables(self) -> list[str]:
@@ -497,6 +551,80 @@ class ExtractionClient:
                 if len(page_rows) < page_size:
                     return rows
             page += len(window)
+
+
+class _Retryable(RuntimeError):
+    pass
+
+
+class ConnectStudioClient:
+    """Rows of a Connect Studio source (SQL dump, files, a database, an API …) through the dashboard:
+    GET {CONNECT_STUDIO_URL}/connect/api/sources/<id>/rows/?table=<t> — NDJSON that ends with an
+    {"__end__": true, "rows": n} line, or {"__error__": "…"} when the read failed part-way.
+
+    ENV  CONNECT_STUDIO_URL (default http://web:8000 — the web container on dashboard-net)
+         CONNECT_STUDIO_SERVICE_TOKEN (the same value as the dashboard's)"""
+
+    def __init__(self, source_id: int, *, name: str = "", timeout: int = 1800, max_retries: int = 3):
+        self.base = (os.getenv("CONNECT_STUDIO_URL") or "http://web:8000").rstrip("/")
+        self.token = (os.getenv("CONNECT_STUDIO_SERVICE_TOKEN") or "").strip()
+        if not self.token:
+            raise RuntimeError("This mappings file reads a Connect Studio source: set CONNECT_STUDIO_SERVICE_TOKEN "
+                               "(the dashboard's value) in the pipelines .env")
+        self.source_id, self.name = int(source_id), name
+        self.timeout, self.max_retries = timeout, max_retries
+        self._session = requests.Session()
+
+    def connection(self) -> dict:
+        return {"name": self.name}
+
+    def _read(self, source_table: str) -> list[dict]:
+        url = f"{self.base}/connect/api/sources/{self.source_id}/rows/"
+        # the first byte can take a while: a SQL dump is restored (or fetched from its S3 cache) before rows flow
+        with self._session.get(url, params={"table": source_table}, stream=True, timeout=(30, self.timeout),
+                               headers={"Authorization": f"Bearer {self.token}", "Accept": "application/x-ndjson"}) as r:
+            if r.status_code >= 500 or r.status_code == 429:
+                raise _Retryable(f"HTTP {r.status_code}")
+            if not r.ok:
+                raise RuntimeError(f"Connect Studio source {self.source_id}, table {source_table}: "
+                                   f"HTTP {r.status_code} {r.text[:300]}")
+            rows: list[dict] = []
+            for raw in r.iter_lines():
+                if not raw:
+                    continue
+                rec = json.loads(raw)
+                if isinstance(rec, dict) and rec.get("__end__") is True:
+                    if int(rec.get("rows", len(rows))) != len(rows):
+                        raise _Retryable(f"stream said {rec.get('rows')} rows, received {len(rows)}")
+                    return rows
+                if isinstance(rec, dict) and "__error__" in rec:
+                    raise RuntimeError(f"Connect Studio source {self.source_id}, table {source_table}: "
+                                       f"{rec['__error__']}")
+                rows.append(rec)
+        raise _Retryable("the stream ended without its end marker (cut off)")
+
+    def fetch_all(self, source_table: str) -> list[dict]:
+        wait = 10
+        for attempt in range(1, self.max_retries + 1):
+            try:
+                return self._read(source_table)
+            except (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError,
+                    _Retryable) as e:
+                if attempt == self.max_retries:
+                    raise RuntimeError(f"Connect Studio source {self.source_id}, table {source_table}: {e}") from None
+                log.warning("  %s: %s — retry in %ss", source_table, e, wait)
+                time.sleep(wait)
+                wait = min(wait * 2, 120)
+        return []
+
+
+def client_for(spec: "Mappings", *, per_page: int = 500, page_workers: int = 4):
+    """Where the rows come from: Connect Studio for a Connect Studio export of a non-extraction source,
+    else the Afya Extraction API connection in the mappings."""
+    if spec.studio_source_id is not None:
+        log.info("rows from Connect Studio source %s (%s)", spec.studio_source_id, spec.studio_source_kind)
+        return ConnectStudioClient(spec.studio_source_id, name=spec.exported_name)
+    return ExtractionClient(spec.connection_id, per_page=per_page, page_workers=page_workers)
 
 
 # ─── SNOWFLAKE ───────────────────────────────────────────────────────────
@@ -656,7 +784,7 @@ def run(mappings: Path | str | dict = DEFAULT_MAPPINGS, *, tables: list[str] | N
     if unknown:
         raise SystemExit(f"Not in {spec.label}: {unknown}")
     selected = [t for t in spec.source_tables if not tables or t in tables]
-    client = ExtractionClient(spec.connection_id, per_page=per_page, page_workers=page_workers)
+    client = client_for(spec, per_page=per_page, page_workers=page_workers)
     wh = Warehouse(name or resolve_name(spec, client))
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     log.info("connection %s → %s / %s · %d source tables → %d V3 tables · run %s%s",

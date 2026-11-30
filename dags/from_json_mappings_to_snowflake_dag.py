@@ -23,8 +23,16 @@ Trigger form options:
   tables    only these source tables (one per line). Empty = all in the file.
   dry_run   extract and map, write nothing
 
-Credentials: Variables AFYA_EXTRACTION_USERNAME / _PASSWORD (/ _BASE_URL),
-else Connection afya_extraction (host = API base URL, login, password).
+Where rows come from:
+  * an Afya Extraction connection (the mappings' connection id) — Variables
+    AFYA_EXTRACTION_USERNAME / _PASSWORD (/ _BASE_URL), else Connection afya_extraction
+    (host = API base URL, login, password);
+  * a Connect Studio source (an export "generated_by" Connect Studio whose
+    connection.source is a SQL dump, files, a database …) — read through the dashboard's
+    /connect/api/sources/<id>/rows/; needs CONNECT_STUDIO_SERVICE_TOKEN (same value as the
+    dashboard's) and optionally CONNECT_STUDIO_URL (default http://web:8000).
+Both Connect Studio export flavors work: "Afya V3 loader" and the generic "mappings/1".
+The warehouse follows the run's warehouse_backend (Snowflake or Databend).
 Snowflake / AWS as for the other DAGs. Page workers per table: env
 EXTRACTION_PAGE_WORKERS (default 4).
 """
@@ -135,7 +143,7 @@ def from_json_mappings_to_snowflake():
         tables = [t for t in spec.source_tables if not wanted or t in wanted]
 
         # An explicit name (API callers such as LAP pass their airflow_key) skips the lookup.
-        name = (p.get("name") or "").strip() or fj.resolve_name(spec, fj.ExtractionClient(spec.connection_id))
+        name = (p.get("name") or "").strip() or fj.resolve_name(spec, fj.client_for(spec))
         if not fj.slug(name):
             raise AirflowFailException(
                 f"Schema name {name!r} produces an empty slug — set a valid 'name' param (letters, digits, underscores)")
@@ -155,7 +163,7 @@ def from_json_mappings_to_snowflake():
         import from_json_mappings_to_snowflake as fj
 
         spec = fj.Mappings.load(Path(item["mappings"]))
-        client = fj.ExtractionClient(spec.connection_id, page_workers=int_env("EXTRACTION_PAGE_WORKERS", 4))
+        client = fj.client_for(spec, page_workers=int_env("EXTRACTION_PAGE_WORKERS", 4))
         result = fj.process_table(spec, fj.Warehouse(item["name"]), client, item["source_table"],
                                   run_id=item["run_id"], dry_run=item["dry_run"])
         return asdict(result)

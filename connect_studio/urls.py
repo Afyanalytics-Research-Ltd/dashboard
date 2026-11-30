@@ -21,6 +21,7 @@ api_patterns = [
     path("api/uploads/<uuid:uid>/chunks/<int:index>/", api.upload_chunk, name="api_upload_chunk"),
     path("api/uploads/<uuid:uid>/", api.upload_finish, name="api_upload_finish"),
     path("api/sources/<int:pk>/test/", api.source_test, name="api_source_test"),
+    path("api/sources/<int:pk>/rows/", api.source_rows, name="api_source_rows"),
     path("api/sources/<int:pk>/extract/", api.source_extract, name="api_source_extract"),
     path("api/sources/<int:pk>/snapshots/", api.source_snapshots, name="api_source_snapshots"),
     path("api/snapshots/<int:pk>/", api.snapshot_detail, name="api_snapshot"),

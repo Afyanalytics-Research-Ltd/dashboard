@@ -37,7 +37,8 @@ log = logging.getLogger(__name__)
 
 # source instance → (its platform Connection, its state namespace). Each source keeps its own
 # id maps: two clones reuse the same new ids for different records.
-SOURCES = {"test": ("afya_v3_platform_source", ""), "beta": ("afya_v3_platform_beta", "beta_")}
+SOURCES = {"test": ("afya_v3_platform_source", ""), "beta": ("afya_v3_platform_beta", "beta_"),
+           "migrate": ("afya_v3_platform_migrate", "migrate_")}
 
 
 def _platform_env(source: str = "test") -> None:
@@ -75,9 +76,10 @@ def _platform_env(source: str = "test") -> None:
         "identity_links": Param(["inventory/"], type="array", items={"type": "string"}, title="Identity links"),
         "redo": Param(False, type="boolean", title="Re-check finished orgs",
                       description="By default a migrate skips orgs a previous run (same `since`) finished."),
-        "source": Param("test", type="string", enum=["test", "beta"], title="Source instance",
+        "source": Param("test", type="string", enum=["test", "beta", "migrate"], title="Source instance",
                         description="test: test*.afyaanalytics.ai (Connection afya_v3_platform_source). beta: "
-                                    "*.beta.afyaanalytics.ai (Connection afya_v3_platform_beta). Separate state each."),
+                                    "*.beta.afyaanalytics.ai (Connection afya_v3_platform_beta). migrate: "
+                                    "*migrate.afyaanalytics.ai (Connection afya_v3_platform_migrate). Separate state each."),
         "rate_per_minute": Param(55, type="integer", minimum=10, maximum=5000, title="Calls a minute per instance",
                                  description="The platform account's grant (V3 default 60/min). Raise when V3 raises it."),
         "read_mode": Param("filter", type="string", enum=["filter", "tail"], title="Reads",

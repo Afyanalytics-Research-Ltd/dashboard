@@ -236,14 +236,16 @@ def snowflake_flatten_clean():
         dedup_ok = {r["facility"] for r in (deduped or []) if r}
         failed += [f"{i['facility']} · dedup" for i in (dedup_items or []) if i["facility"] not in dedup_ok]
         history = set(old_system_history_tables())
-        return {
-            "failed": failed,
-            "flattened": len(done),
-            "v3_conf": {
-                "facilities": sorted({r["facility"] for r in done}),
-                "tables": sorted({r["table"].lower() for r in done} - history),
-            },
+        v3_conf = {
+            "facilities": sorted({r["facility"] for r in done}),
+            "tables": sorted({r["table"].lower() for r in done} - history),
         }
+        # The migration must read the warehouse this run flattened into: without this it fell back to the platform
+        # default (Snowflake on prod) and failed on a Databend-only schema (prod 2026-11-30, CHACAWEST_RAW).
+        backend = (get_current_context()["params"].get("warehouse_backend") or "").strip()
+        if backend:
+            v3_conf["warehouse_backend"] = backend
+        return {"failed": failed, "flattened": len(done), "v3_conf": v3_conf}
 
     @task.short_circuit
     def should_trigger_v3(summary: dict) -> bool:

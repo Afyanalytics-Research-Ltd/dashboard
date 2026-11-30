@@ -633,6 +633,18 @@ def _sq(value) -> str:
     return str(value).replace("\\", "\\\\").replace("'", "''")
 
 
+# On Databend the gzipped records go to this INTERNAL stage (Databend's own storage) instead of S3: no AWS key
+# needed, one network hop less, and the file is removed right after the COPY.
+DATABEND_STAGE = "json_mappings_stage"
+
+
+def _databend(sf) -> object | None:
+    """The afya_warehouse Databend connection behind a SnowflakeClient, or None on Snowflake."""
+    conn = getattr(sf, "_conn", None)
+    t = getattr(conn, "_t", None)
+    return conn if t is not None and hasattr(t, "upload_to_stage") and hasattr(conn, "_ensure_stage") else None
+
+
 class Warehouse:
     """<NAME>_RAW.EVENTS_RAW (V2→V3 pipeline layout) + <NAME>_CLEAN + run log."""
 
@@ -663,14 +675,28 @@ class Warehouse:
         with gzip.GzipFile(fileobj=buf, mode="wb") as gz:
             for rec in records:
                 gz.write(_dumps_bytes(rec) + b"\n")
-        _s3_client().put_object(Bucket=S3_BUCKET, Key=key, Body=buf.getvalue())
-        sf.execute(f"""
-            COPY INTO {self.events} (facility_id, ingested_at, module_source, source_table, namespace, payload)
-            FROM (SELECT '{_sq(self.name)}', '{now.isoformat()}'::TIMESTAMP_TZ, '{_sq(model.module)}',
-                         '{_sq(model.table)}', '{_sq(model.namespace)}', PARSE_JSON($1)
-                  FROM @{SF_STAGE})
-            FILES = ('{_sq(key)}') FILE_FORMAT = (FORMAT_NAME = {SF_FILE_FORMAT}) ON_ERROR = 'ABORT_STATEMENT'
-        """, label=f"copy:{model.table}")
+        db = _databend(sf)
+        if db is not None:
+            stage, key = DATABEND_STAGE, key.replace("/", "__")
+            db._ensure_stage(stage)
+            db._t.upload_to_stage(stage, key, key, BytesIO(buf.getvalue()))
+        else:
+            stage = SF_STAGE
+            _s3_client().put_object(Bucket=S3_BUCKET, Key=key, Body=buf.getvalue())
+        try:
+            sf.execute(f"""
+                COPY INTO {self.events} (facility_id, ingested_at, module_source, source_table, namespace, payload)
+                FROM (SELECT '{_sq(self.name)}', '{now.isoformat()}'::TIMESTAMP_TZ, '{_sq(model.module)}',
+                             '{_sq(model.table)}', '{_sq(model.namespace)}', PARSE_JSON($1)
+                      FROM @{stage})
+                FILES = ('{_sq(key)}') FILE_FORMAT = (FORMAT_NAME = {SF_FILE_FORMAT}) ON_ERROR = 'ABORT_STATEMENT'
+            """, label=f"copy:{model.table}")
+        finally:
+            if db is not None:
+                try:
+                    db._t.run(f"REMOVE @{stage}/{key}")
+                except Exception as e:  # noqa: BLE001 — a leftover file only costs space
+                    log.warning("couldn't remove @%s/%s: %s", stage, key, e)
         sf.execute(f"""DELETE FROM {self.events}
             WHERE facility_id = '{_sq(self.name)}' AND source_table = '{_sq(model.table)}'
               AND ingested_at < '{now.isoformat()}'::TIMESTAMP_TZ""", label=f"replace:{model.table}")

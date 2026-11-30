@@ -80,7 +80,7 @@ def test_icd11_queries_count_this_year_to_date():
     assert b["queries"]["icd11_by_facility"] == {
         "service": "evaluation", "model": "visit_icd11_diagnoses", "where": [window],
         "group_by": ["facility_id", "icd11_variation_id"], "distinct": "patient_id", "order": "count_desc",
-        "limit": 1000, "labels": True}
+        "limit": 50000, "labels": True}
     assert b["queries"]["patients_seen"] == {
         "service": "evaluation", "model": "visit_icd11_diagnoses", "where": [window],
         "group_by": ["facility_id"], "distinct": "patient_id", "labels": True, "limit": 1000}

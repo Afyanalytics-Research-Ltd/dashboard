@@ -1,0 +1,600 @@
+{
+ "source": "Dental services Chaca.xlsx",
+ "sheet": "Dental",
+ "rows": [
+  {
+   "row": 2,
+   "name": "Atraumatic Restorative Treatment (ART) with GIC",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 3500.0,
+   "insurance": 3500.0,
+   "insurance_sheet": "3500"
+  },
+  {
+   "row": 3,
+   "name": "Dry Socket Debridement",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2000.0,
+   "insurance_sheet": "2000"
+  },
+  {
+   "row": 4,
+   "name": "Gingivitis and Periodontitis by Scaling and Polishing",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 3000.0,
+   "insurance": 3000.0,
+   "insurance_sheet": "3000"
+  },
+  {
+   "row": 5,
+   "name": "Dental Consultation",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1500.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 6,
+   "name": "Dental Extractions Permanent",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 7,
+   "name": "Dental Extraction Deciduous",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1000.0,
+   "insurance": 0.0,
+   "insurance_sheet": "Not Covered"
+  },
+  {
+   "row": 8,
+   "name": "Complex Extraction Open disimpaction",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 7500.0,
+   "insurance": 0.0,
+   "insurance_sheet": "Not Covered"
+  },
+  {
+   "row": 9,
+   "name": "Complex Extraction Closed disimpaction",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 5000.0,
+   "insurance": 8500.0,
+   "insurance_sheet": "8500"
+  },
+  {
+   "row": 10,
+   "name": "Complex Extraction Retained roots",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2000.0,
+   "insurance_sheet": "2000"
+  },
+  {
+   "row": 11,
+   "name": "Oral Radiographs Periapical IOPA",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 12,
+   "name": "Oral Radiographs Bite wings BBW",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 13,
+   "name": "Orthopantomogram OPG",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 0.0,
+   "insurance_sheet": "Not covered"
+  },
+  {
+   "row": 14,
+   "name": "Periodontal splinting",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 4000.0,
+   "insurance": 4000.0,
+   "insurance_sheet": "4000"
+  },
+  {
+   "row": 15,
+   "name": "Periodontics Operculectomy",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2000.0,
+   "insurance_sheet": "2000"
+  },
+  {
+   "row": 16,
+   "name": "Temporary filling",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 17,
+   "name": "Fillings 1-surface Amalgam",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 3000.0,
+   "insurance": 3000.0,
+   "insurance_sheet": "3000"
+  },
+  {
+   "row": 18,
+   "name": "Fillings 2-surfaces Amalgam",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 3000.0,
+   "insurance": 3000.0,
+   "insurance_sheet": "3000"
+  },
+  {
+   "row": 19,
+   "name": "Fillings 3-surfaces Amalgam",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 3000.0,
+   "insurance": 3000.0,
+   "insurance_sheet": "3000"
+  },
+  {
+   "row": 20,
+   "name": "Filling G.I.C filling",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 3000.0,
+   "insurance": 3000.0,
+   "insurance_sheet": "3000"
+  },
+  {
+   "row": 21,
+   "name": "Filling Tooth coloured 1 (Composite)- surface",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 4000.0,
+   "insurance": 4000.0,
+   "insurance_sheet": "4000"
+  },
+  {
+   "row": 22,
+   "name": "Filling Tooth coloured 2 (composite) \u2013 surface",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 4000.0,
+   "insurance": 4000.0,
+   "insurance_sheet": "4000"
+  },
+  {
+   "row": 23,
+   "name": "Filling Tooth coloured 3 (composite)- surfaces",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 4000.0,
+   "insurance": 4000.0,
+   "insurance_sheet": "4000"
+  },
+  {
+   "row": 24,
+   "name": "Filling Tooth coloured composite build\u2013up",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 4000.0,
+   "insurance": 4000.0,
+   "insurance_sheet": "4000"
+  },
+  {
+   "row": 25,
+   "name": "Filling Tooth coloured masking",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 3000.0,
+   "insurance": 3000.0,
+   "insurance_sheet": "3000"
+  },
+  {
+   "row": 26,
+   "name": "Endodontics Pulpotomy",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 7000.0,
+   "insurance": 7000.0,
+   "insurance_sheet": "7000"
+  },
+  {
+   "row": 27,
+   "name": "Endodontics Pulpectomy",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 7000.0,
+   "insurance": 7000.0,
+   "insurance_sheet": "7000"
+  },
+  {
+   "row": 28,
+   "name": "Endodontics Root Canal Treatment - anterior",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 8000.0,
+   "insurance": 8000.0,
+   "insurance_sheet": "8000"
+  },
+  {
+   "row": 29,
+   "name": "Endodontics Root Canal Treatment - premolar",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 10000.0,
+   "insurance": 10000.0,
+   "insurance_sheet": "10000"
+  },
+  {
+   "row": 30,
+   "name": "Endodontics Root Canal Treatment - molar (last molar)",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 12000.0,
+   "insurance": 12000.0,
+   "insurance_sheet": "12000"
+  },
+  {
+   "row": 31,
+   "name": "Endodontics Re-do RCT Add",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 12000.0,
+   "insurance": 12000.0,
+   "insurance_sheet": "12000"
+  },
+  {
+   "row": 32,
+   "name": "Endodontics Apicectomy",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 8000.0,
+   "insurance": 8000.0,
+   "insurance_sheet": "8000"
+  },
+  {
+   "row": 33,
+   "name": "Oral Surgery Intermaxillary fixation",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 20000.0,
+   "insurance": 20000.0,
+   "insurance_sheet": "20000"
+  },
+  {
+   "row": 34,
+   "name": "Oral Surgery Removal of splinting",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 35,
+   "name": "Oral Surgery TMJ reduction/disorders",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2000.0,
+   "insurance_sheet": "2000"
+  },
+  {
+   "row": 36,
+   "name": "Prosthetic: Acrylic Crowns Per Unit",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 10000.0,
+   "insurance": 10000.0,
+   "insurance_sheet": "10000"
+  },
+  {
+   "row": 37,
+   "name": "Prosthetic: Porcelain Fused Metal PFM Per Unit",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 15000.0,
+   "insurance": 0.0,
+   "insurance_sheet": "Not Covered"
+  },
+  {
+   "row": 38,
+   "name": "Prosthetic: Inlays/Onlays",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 15000.0,
+   "insurance": 15000.0,
+   "insurance_sheet": "15000"
+  },
+  {
+   "row": 39,
+   "name": "Orthodontics Braces",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 30000.0,
+   "insurance": 30000.0,
+   "insurance_sheet": "30000"
+  },
+  {
+   "row": 40,
+   "name": "Orthodontics Retainers",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 15000.0,
+   "insurance": 15000.0,
+   "insurance_sheet": "15000"
+  },
+  {
+   "row": 41,
+   "name": "Prosthetic: Composite Crowns",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 15000.0,
+   "insurance": 15000.0,
+   "insurance_sheet": "15000"
+  },
+  {
+   "row": 42,
+   "name": "Oral surgery Removal of sutures and reviews(from other clinics)",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 44,
+   "name": "Oral surgery bleeding socket treatment(from other clinics)",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 45,
+   "name": "Oral surgery bleeding socket treatment",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 47,
+   "name": "Restorative Dentistry Pit/fissure sealants per tooth",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2000.0,
+   "insurance_sheet": "2000"
+  },
+  {
+   "row": 48,
+   "name": "Normal Extractions",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "insurance_sheet": "1000"
+  },
+  {
+   "row": 49,
+   "name": "Difficult Extractions",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2000.0,
+   "insurance_sheet": "2000"
+  },
+  {
+   "row": 50,
+   "name": "Suturing(LA) procedure",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2000.0,
+   "insurance_sheet": "2000"
+  },
+  {
+   "row": 55,
+   "name": "Ultrasound (Dopplers)",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 4000.0,
+   "insurance": 5000.0,
+   "insurance_sheet": "5000"
+  },
+  {
+   "row": 58,
+   "name": "Ostetric Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 1500.0,
+   "insurance": 2500.0,
+   "insurance_sheet": "2500"
+  },
+  {
+   "row": 59,
+   "name": "Pelvic Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2500.0,
+   "insurance_sheet": "2500"
+  },
+  {
+   "row": 60,
+   "name": "Abdominal Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2500.0,
+   "insurance_sheet": "2500"
+  },
+  {
+   "row": 61,
+   "name": "Breast Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2500.0,
+   "insurance_sheet": "2500"
+  },
+  {
+   "row": 62,
+   "name": "Thyroid Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2500.0,
+   "insurance_sheet": "2500"
+  },
+  {
+   "row": 63,
+   "name": "Fast Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 3000.0,
+   "insurance": 5000.0,
+   "insurance_sheet": "5000"
+  },
+  {
+   "row": 64,
+   "name": "Prostate Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2500.0,
+   "insurance_sheet": "2500"
+  },
+  {
+   "row": 65,
+   "name": "Transvaginal & Transrectal Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 4000.0,
+   "insurance_sheet": "4000"
+  },
+  {
+   "row": 66,
+   "name": "Musculoskeletal (MSK) Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2500.0,
+   "insurance_sheet": "2500"
+  },
+  {
+   "row": 67,
+   "name": "Echocardiogram",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 2000.0,
+   "insurance": 2500.0,
+   "insurance_sheet": "2500"
+  },
+  {
+   "row": 68,
+   "name": "Procedural / Interventional Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "",
+   "cash": 3000.0,
+   "insurance": 0.0,
+   "insurance_sheet": "Not covered"
+  }
+ ],
+ "not_loaded": [
+  "row 56 Ultrasound (Dopplers): Ultrasound (Dopplers) 2000/2500 \u2014 which Doppler? (client)",
+  "row 57 Ultrasound (Dopplers): Ultrasound (Dopplers) 4000/no insurance \u2014 which Doppler? (client)"
+ ]
+}

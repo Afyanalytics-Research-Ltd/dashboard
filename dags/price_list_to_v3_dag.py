@@ -32,7 +32,7 @@ from pipelines_common import use_pipelines_dir
 
 log = logging.getLogger(__name__)
 
-TARGETS = ["transmarigold_prod", "fairview_prod"]
+TARGETS = ["transmarigold_prod", "fairview_prod", "chacawest_prod"]
 
 
 @dag(

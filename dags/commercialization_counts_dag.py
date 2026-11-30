@@ -1,6 +1,6 @@
 # dags/commercialization_counts_dag.py
 """
-Commercialization counts → Databend database COMMERCIALIZATION (snapshot every 15 minutes).
+Commercialization counts → Databend database COMMERCIALIZATION (snapshot every 4 hours, at :20).
 
 One call to the V3 core count gateway (POST {core}/v1/gateway/counts, tenants:"all", labels) with the
 commercialization team's three queries — patients per county & facility, distinct patients per facility &
@@ -38,7 +38,7 @@ DEFAULT_KEY = "prod"
 @dag(
     dag_id=DAG_ID,
     description="V3 counts for commercialization (patients by county, diseases, doctor notes) → Databend COMMERCIALIZATION",
-    schedule="*/15 * * * *",
+    schedule="20 */4 * * *",  # every 4 hours (user, 2026-11-30); :20 so it does not start with patient counts
     start_date=datetime(2026, 11, 1),
     catchup=False,
     max_active_runs=1,

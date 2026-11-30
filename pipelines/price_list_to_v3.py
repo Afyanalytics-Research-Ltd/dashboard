@@ -74,6 +74,17 @@ TARGETS = {
                        "skip_rows": {56: "Ultrasound (Dopplers) 2000/2500 — which Doppler? (client)",
                                      57: "Ultrasound (Dopplers) 4000/no insurance — which Doppler? (client)"},
                        "department_category": {"dental": "Dental", "ultrasound": "UltraSound"}},
+    # Inaya Afia Nursing and Maternity Home, production org 374 / facility 385 (connection afya_v3_inaya_prod) —
+    # "Inaya_Afia_Services_and_Procedures_2025.xlsx" (2 letterhead rows; header row 4: Item | Type | Cost per Unit
+    # (printed) | Insurance (handwritten) | Notes), 2026-11-30. Prices are text: a label before "KSH" names a variant
+    # ("Insertion KSH 1000" → "Catheterization – Insertion"), "Day KSH 100 / Night KSH 200" → two services, a range
+    # ("KSH 1200-1500") → the lower number (the range kept in the description). Rows without a cash price (Dental,
+    # Accommodation Fee: handwritten insurance only) are listed, not loaded. Type → category (org's own, else Others).
+    "inaya_prod": {"code_prefix": "INA", "label": "Inaya Afia services & procedures 2025 (loaded 2026-11-30)",
+                   "format": "variants",
+                   "columns": {"name": "item", "type": "type", "cash": "cost per unit printed",
+                               "insurance": "insurance handwritten", "note": "notes"},
+                   "rename": {"removal": "Removal of Foreign Object", "enquiry": "Enquiry (Customer Care)"}},
 }
 # sheet department → org category name, used only when no matched row of that department shows the org's own choice
 DEPARTMENT_CATEGORY = {
@@ -112,8 +123,82 @@ def data_path(target: str) -> Path:
 
 
 # ── convert ──────────────────────────────────────────────────────────────────
+_VARIANT = re.compile(r"(?P<label>[A-Za-z][A-Za-z .&/-]*?)?\s*(?:KSH|KES|Ksh|Kshs)\.?\s*(?P<a>\d[\d,]*)(?:\s*-\s*(?P<b>\d[\d,]*))?",
+                      re.I)
+
+
+def price_variants(text) -> list[tuple[str, float, str]]:
+    """'Insertion KSH 1000' → [('Insertion', 1000, '')]; 'Day KSH 100 / Night KSH 200' → two;
+    'KSH 1200-1500' → [('', 1200, 'range 1200-1500')]; a plain number → [('', n, '')]; no price → []."""
+    if text is None or str(text).strip() == "":
+        return []
+    if isinstance(text, (int, float)):
+        return [("", float(text), "")]
+    s = str(text)
+    out = []
+    for m in _VARIANT.finditer(s):
+        a = float(m.group("a").replace(",", ""))
+        rng = f"range {m.group('a')}-{m.group('b')}" if m.group("b") else ""
+        out.append(((m.group("label") or "").strip(" -/"), a, rng))
+    if not out:
+        m = re.search(r"\d[\d,]*(?:\.\d+)?", s)
+        if m:
+            out.append(("", float(m.group(0).replace(",", "")), ""))
+    return out
+
+
+def convert_variants(xlsx: str, target: str) -> Path:
+    """Header row found by column name below a letterhead; each price variant is its own row (see the inaya_prod
+    target). Row keys are <sheet row> * 10 + <variant no.>, stable across runs."""
+    import openpyxl
+    cfg = TARGETS[target]
+    cols = cfg["columns"]
+    ws = openpyxl.load_workbook(xlsx, data_only=True).worksheets[0]
+    rows_in = list(ws.iter_rows(values_only=True))
+    head_at = next((i for i, r in enumerate(rows_in[:40]) if cols["name"] in {key(v) for v in r}), None)
+    if head_at is None:
+        raise SystemExit(f"{xlsx}: no header row with a {cols['name']!r} column")
+    head = [key(v) for v in rows_in[head_at]]
+    col = {k: head.index(v) for k, v in cols.items() if v in head}
+    rows, skipped, seen = [], [], {}
+    for n, r in enumerate(rows_in[head_at + 1:], start=head_at + 2):
+        r = list(r) + [None] * len(head)
+        item = clean(r[col["name"]])
+        if not item:
+            continue
+        typ = clean(r[col["type"]]) if "type" in col else ""
+        base = cfg.get("rename", {}).get(key(item), item)
+        variants = price_variants(r[col["cash"]])
+        ins_all = price_variants(r[col["insurance"]]) if "insurance" in col else []
+        ins = ins_all[0][1] if ins_all else None
+        if not variants:
+            skipped.append(f"row {n} {item}: no cash price (sheet insurance {clean(r[col['insurance']])!r})")
+            continue
+        for v, (label, cash, rng) in enumerate(variants, start=1):
+            name = f"{base} – {label}" if label and key(label) not in key(base) else base
+            k = key(name)
+            if k in seen:
+                skipped.append(f"row {n} {name}: same name as row {seen[k]} — loaded once")
+                continue
+            seen[k] = n
+            note = "; ".join(x for x in (rng, clean(r[col["note"]]) if "note" in col else "",
+                                         f"sheet: {clean(r[col['cash']])}") if x)
+            rows.append({"row": n * 10 + v, "name": name, "department": typ or "Others", "bill_term": "",
+                         "income_category": "", "cash": cash, "insurance": ins, "note": note})
+    for s in skipped:
+        log.warning("not loaded: %s", s)
+    out = DATA_DIRS[0] / f"{target}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"source": Path(xlsx).name, "sheet": ws.title, "rows": rows, "not_loaded": skipped},
+                              indent=1), encoding="utf-8")
+    log.info("%d services → %s (%d not loaded)", len(rows), out, len(skipped))
+    return out
+
+
 def convert(xlsx: str, target: str, sheet: str = "MASTER") -> Path:
     import openpyxl
+    if TARGETS[target].get("format") == "variants":
+        return convert_variants(xlsx, target)
     sheet = TARGETS[target].get("sheet", sheet)
     ws = openpyxl.load_workbook(xlsx, data_only=True, read_only=True)[sheet]
     it = ws.iter_rows(values_only=True)

@@ -62,6 +62,18 @@ TARGETS = {
                           "laboratory": "Lab", "maternity": "MATERNITY", "nursing procedures": "Nursing",
                           "outpatient department": "OPD", "radiology": "Radiology", "theatre": "Theatre",
                           "ultra sound": "UltraSound", "x ray services": "X-RAY"}},
+    # Chacawest Healthcare, production org 131 / facility 129 — "Dental services Chaca.xlsx" (sheet Dental: Intervention
+    # Name, Cash, Insuarance, note), 2026-11-30. Rows 2-50 dental, 55-68 ultrasound. "Not Covered" insurance → 0, as the
+    # team had already entered rows 2-9 by hand (2026-11-28). The same name twice with the same prices = one procedure.
+    # "Ultrasound (Dopplers)" is on 3 rows at different prices: only row 55 (note "Both Unilateral and bilateral") is
+    # loaded; rows 56 / 57 wait for the client to say which Doppler they are.
+    "chacawest_prod": {"code_prefix": "CHW", "label": "Chacawest dental & ultrasound services (2026-11-30)",
+                       "format": "simple", "sheet": "Dental",
+                       "columns": {"name": "intervention name", "cash": "cash", "insurance": "insuarance", "note": ""},
+                       "departments": [(2, 50, "Dental"), (55, 68, "Ultrasound")],
+                       "skip_rows": {56: "Ultrasound (Dopplers) 2000/2500 — which Doppler? (client)",
+                                     57: "Ultrasound (Dopplers) 4000/no insurance — which Doppler? (client)"},
+                       "department_category": {"dental": "Dental", "ultrasound": "UltraSound"}},
 }
 # sheet department → org category name, used only when no matched row of that department shows the org's own choice
 DEPARTMENT_CATEGORY = {
@@ -106,6 +118,8 @@ def convert(xlsx: str, target: str, sheet: str = "MASTER") -> Path:
     ws = openpyxl.load_workbook(xlsx, data_only=True, read_only=True)[sheet]
     it = ws.iter_rows(values_only=True)
     head = [key(h) for h in next(it)]
+    if TARGETS[target].get("format") == "simple":
+        return convert_simple(xlsx, target, sheet, head, it)
     if TARGETS[target].get("format") == "services":
         return convert_services(xlsx, target, sheet, head, it)
     col = {k: head.index(k) for k in ("other service", "department", "bill term", "income category", "cash", "insurance")}
@@ -121,6 +135,45 @@ def convert(xlsx: str, target: str, sheet: str = "MASTER") -> Path:
     out = DATA_DIRS[0] / f"{target}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"source": Path(xlsx).name, "sheet": sheet, "rows": rows}, indent=1), encoding="utf-8")
+    log.info("%d rows → %s", len(rows), out)
+    return out
+
+
+def convert_simple(xlsx: str, target: str, sheet: str, head: list[str], it) -> Path:
+    """name / cash / insurance columns, department by spreadsheet row block (Chacawest); the spreadsheet row number is
+    the row key. "Not covered" (any text) → 0. A name repeated with the same prices is loaded once; with other prices
+    the run stops (the target must skip one)."""
+    cfg = TARGETS[target]
+    cols = cfg["columns"]
+    col = {k: head.index(v) for k, v in cols.items() if v}
+    rows, seen, skipped = [], {}, []
+    for n, r in enumerate(it, start=2):
+        name = clean(r[col["name"]]) if r and len(r) > col["name"] else ""
+        if not name:
+            continue
+        if n in cfg.get("skip_rows", {}):
+            skipped.append(f"row {n} {name}: {cfg['skip_rows'][n]}")
+            continue
+        dep = next((d for a, b, d in cfg["departments"] if a <= n <= b), None)
+        if not dep:
+            raise SystemExit(f"{xlsx} row {n} {name!r}: outside every department block")
+        cash, ins = money(r[col["cash"]]), money(r[col["insurance"]])
+        k = key(name)
+        if k in seen:
+            if (seen[k]["cash"], seen[k]["insurance"]) != (cash, ins):
+                raise SystemExit(f"{xlsx} row {n} {name!r}: same name as row {seen[k]['row']} with other prices")
+            log.info("row %s %r: same as row %s — loaded once", n, name, seen[k]["row"])
+            continue
+        row = {"row": n, "name": name, "department": dep, "bill_term": "", "income_category": "",
+               "cash": cash, "insurance": ins, "insurance_sheet": clean(r[col["insurance"]])}
+        seen[k] = row
+        rows.append(row)
+    for s in skipped:
+        log.warning("not loaded: %s", s)
+    out = DATA_DIRS[0] / f"{target}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"source": Path(xlsx).name, "sheet": sheet, "rows": rows, "not_loaded": skipped},
+                              indent=1), encoding="utf-8")
     log.info("%d rows → %s", len(rows), out)
     return out
 

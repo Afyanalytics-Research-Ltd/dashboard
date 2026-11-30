@@ -976,3 +976,70 @@ def test_window_read_that_changed_nothing_does_not_rewrite_its_state_row():
     r = run(client, sink, now=NOW + timedelta(hours=2))
     assert (r.updated, r.state_saved) == (1, True) and sink.state_writes == writes + 1
     assert sink.get_watermark(6, PATIENT.name) == datetime(2026, 10, 29, 12, 30)
+
+
+# ── storage: chunked staging, compaction ──────────────────────────────────
+
+def test_stage_writes_in_chunks(monkeypatch):
+    import afya_backends.warehouse as W
+    sizes = []
+    monkeypatch.setattr(W, "write_pandas", lambda conn, df, *a, **k: (sizes.append(len(df)), (True, 1, len(df), None))[1])
+    sink = S.SnowflakeSink(RecordingConn())
+    stage = sink._stage("T_SEEN", ("_SKEY",), ((str(i),) for i in range(25)), chunk_rows=10)
+    assert stage == "HOSPITALS.V3_SYNC._STG_T_SEEN"
+    assert sizes == [10, 10, 5]
+
+
+def test_stage_with_no_rows_only_truncates(monkeypatch):
+    import afya_backends.warehouse as W
+    monkeypatch.setattr(W, "write_pandas", lambda *a, **k: pytest.fail("nothing to write"))
+    conn = RecordingConn()
+    S.SnowflakeSink(conn)._stage("T", ("_SKEY",), iter(()))
+    assert [s.split()[0] for s, _ in conn.sql] == ["CREATE", "TRUNCATE"]
+
+
+def test_tables_to_compact_only_changed_plus_state():
+    rows = [{"table": "A", "inserted": 3}, {"table": "B", "inserted": 0, "updated": 0, "deleted": 0},
+            {"table": "C", "deleted": 1}, {"table": "D", "restored": 2}, {"table": None, "inserted": 1}]
+    assert S.tables_to_compact(rows, ["E"]) == ["A", "C", "D", "E", S.STATE_TABLE]
+    assert S.tables_to_compact([]) == [S.STATE_TABLE]
+
+
+class _Transport:
+    def __init__(self, fail_on=None):
+        self.sql, self.fail_on = [], fail_on
+
+    def run(self, sql):
+        self.sql.append(sql)
+        if self.fail_on and self.fail_on in sql:
+            raise RuntimeError("table is locked")
+
+
+class _BendConn(RecordingConn):
+    backend = "databend"
+
+    def __init__(self, transport):
+        super().__init__()
+        self._t = transport
+
+
+def test_compact_runs_compact_then_zero_retention_purge_on_databend():
+    t = _Transport()
+    out = S.SnowflakeSink(_BendConn(t), "HOSPITALS", "V3_SYNC").compact(["A", "A", "_SYNC_STATE"])
+    assert out == {"A": "ok", "_SYNC_STATE": "ok"}
+    assert t.sql == ['OPTIMIZE TABLE "V3_SYNC"."A" COMPACT',
+                     'SETTINGS (data_retention_time_in_days = 0) OPTIMIZE TABLE "V3_SYNC"."A" PURGE',
+                     'OPTIMIZE TABLE "V3_SYNC"."_SYNC_STATE" COMPACT',
+                     'SETTINGS (data_retention_time_in_days = 0) OPTIMIZE TABLE "V3_SYNC"."_SYNC_STATE" PURGE']
+
+
+def test_compact_reports_failures_and_carries_on():
+    t = _Transport(fail_on='"A"')
+    out = S.SnowflakeSink(_BendConn(t), "HOSPITALS", "V3_SYNC").compact(["A", "B"])
+    assert out["A"].startswith("failed: table is locked") and out["B"] == "ok"
+
+
+def test_compact_is_a_no_op_on_snowflake():
+    conn = RecordingConn()
+    assert S.SnowflakeSink(conn).compact(["A"]) == {}
+    assert conn.sql == []

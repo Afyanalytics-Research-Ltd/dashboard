@@ -59,8 +59,8 @@ from pipelines_common import (clean_list, facility_keys, int_env,
 
 log = logging.getLogger(__name__)
 
-DAG_ID = "v2_facility_to_snowflake"
-FLATTEN_DAG_ID = "snowflake_flatten_clean"
+DAG_ID = "v2_facility_to_warehouse"
+FLATTEN_DAG_ID = "warehouse_flatten_clean"
 FULL_REFRESH_SINCE = "1970-01-01T00:00:00Z"
 FACILITIES = facility_keys()
 

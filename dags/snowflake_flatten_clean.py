@@ -61,8 +61,8 @@ from pipelines_common import (clean_list, clean_schema, facility_keys, int_env,
 
 log = logging.getLogger(__name__)
 
-DAG_ID = "snowflake_flatten_clean"
-V3_DAG_ID = "snowflake_to_v3_migration"
+DAG_ID = "warehouse_flatten_clean"
+V3_DAG_ID = "warehouse_to_v3_migration"
 FACILITIES = facility_keys()
 
 

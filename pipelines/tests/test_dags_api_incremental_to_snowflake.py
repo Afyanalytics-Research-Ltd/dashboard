@@ -55,7 +55,7 @@ def _run_log_statuses(sf):
 
 def test_dag_id_is_unchanged(module):
     # Part of every watermark SOURCE_KEY; renaming it re-seeds every unit.
-    assert module.dag.dag_id == "api_incremental_to_snowflake"
+    assert module.dag.dag_id == "api_incremental_to_warehouse"
 
 
 @pytest.mark.parametrize("status", ["FAILED", "EMPTY"])

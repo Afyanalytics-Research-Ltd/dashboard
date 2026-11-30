@@ -83,7 +83,7 @@ from airflow.utils.trigger_rule import TriggerRule
 
 log = logging.getLogger(__name__)
 
-DAG_ID = "v3_snowflake_writeback"
+DAG_ID = "v3_warehouse_writeback"
 
 # ─── CONFIG ───────────────────────────────────────────────────────────────────
 

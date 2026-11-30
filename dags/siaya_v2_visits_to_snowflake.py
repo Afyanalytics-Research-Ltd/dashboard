@@ -77,7 +77,7 @@ from airflow.operators.python import PythonOperator
 load_dotenv(Path(__file__).parent.parent.parent.parent / ".env")
 log = logging.getLogger(__name__)
 
-DAG_ID = "siaya_v2_visits_to_snowflake"
+DAG_ID = "siaya_v2_visits_to_warehouse"
 
 V2_CONN_ID = "siaya_v2_api"
 DEFAULT_SINCE = "2026-06-25"

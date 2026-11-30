@@ -232,7 +232,11 @@ class V3Model:
         for f in self.fields:
             target, column = f["field"], f["column"]
             if target == "id":
-                continue                      # the source id stays the record's id
+                # the source id stays the record's id; a source without an "id" column (a spreadsheet: "No." → id)
+                # takes the mapped column, or every record had id None and the CLEAN dedup collapsed them into one
+                if out["id"] is None and column and row.get(column) is not None:
+                    out["id"] = row.get(column)
+                continue
             rule = _rule(f)
             if f.get("kind") == "constant" and not column and "column" not in rule:
                 # Connect Studio "constant": {"value": …} for every record (null = left to V3 to fill)

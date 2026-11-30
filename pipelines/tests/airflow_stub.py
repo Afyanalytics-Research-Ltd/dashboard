@@ -527,6 +527,7 @@ def install() -> dict[str, types.ModuleType]:
     sdk_mod.task = _task_deco
     sdk_mod.Param = _Param
     sdk_mod.get_current_context = _get_current_context
+    sdk_mod.Variable = Variable
 
     sdk_exceptions_mod = types.ModuleType("airflow.sdk.exceptions")
     sdk_exceptions_mod.AirflowFailException = RuntimeError

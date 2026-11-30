@@ -139,6 +139,55 @@ def test_server_errors_retry_then_fail(client):
         client.fetch_all("t")
 
 
+class _FakeTransport:
+    def __init__(self):
+        self.uploads, self.ran = [], []
+
+    def upload_to_stage(self, stage, path, filename, data):
+        self.uploads.append((stage, filename, len(data.getvalue())))
+
+    def run(self, sql):
+        self.ran.append(sql)
+
+
+class _FakeDatabend:
+    def __init__(self):
+        self._t, self.stages = _FakeTransport(), []
+
+    def _ensure_stage(self, name):
+        self.stages.append(name)
+
+
+class _FakeSF:
+    def __init__(self, conn):
+        self._conn, self.sql = conn, []
+
+    def execute(self, sql, label=None):
+        self.sql.append(sql)
+        return {}
+
+
+def test_databend_load_uses_internal_stage_not_s3(monkeypatch):
+    monkeypatch.setattr(fj, "_s3_client", lambda: (_ for _ in ()).throw(AssertionError("S3 must not be used")))
+    db = _FakeDatabend()
+    sf = _FakeSF(db)
+    m = fj.V3Model("src", "App\\Models\\Procedure", "core__procedures", "core")
+    fj.Warehouse("chaca").replace_table(sf, m, [{"id": 1}, {"id": 2}], "r1")
+    (stage, filename, size), = db._t.uploads
+    assert stage == db.stages[0] == fj.DATABEND_STAGE and "/" not in filename and size > 0
+    copy = sf.sql[0]
+    assert f"FROM @{fj.DATABEND_STAGE})" in copy and f"FILES = ('{filename}')" in copy
+    assert db._t.ran == [f"REMOVE @{fj.DATABEND_STAGE}/{filename}"]     # file removed after the COPY
+
+
+def test_snowflake_load_still_uses_s3(monkeypatch):
+    puts = []
+    monkeypatch.setattr(fj, "_s3_client", lambda: type("S3", (), {"put_object": lambda self, **kw: puts.append(kw)})())
+    sf = _FakeSF(object())                                                 # a Snowflake connection: no _t
+    fj.Warehouse("chaca").replace_table(sf, fj.V3Model("src", "App\\Models\\Procedure", "core__procedures"), [{"id": 1}], "r1")
+    assert len(puts) == 1 and f"FROM @{fj.SF_STAGE})" in sf.sql[0]
+
+
 def test_client_errors_fail_fast(client):
     client._session = _Session(_Resp([], 401))
     with pytest.raises(RuntimeError, match="HTTP 401"):

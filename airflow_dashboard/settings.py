@@ -199,7 +199,12 @@ else:
             'PASSWORD': os.environ.get('POSTGRES_PASSWORD', '').strip(),
             'HOST': os.environ.get('POSTGRES_HOST', 'localhost').strip(),
             'PORT': os.environ.get('POSTGRES_PORT', '5432').strip(),
-            'CONN_MAX_AGE': 60,
+            # 0 = close the connection at the end of each request. The server runs one thread per request
+            # (runserver / ASGI thread pool), so persistent connections were never reused: each thread left its
+            # own idle connection behind until Postgres hit max_connections=100 and every request 500'd
+            # ("too many clients", prod 2026-11-30). Override with DB_CONN_MAX_AGE only behind a real pooler.
+            'CONN_MAX_AGE': int(os.environ.get('DB_CONN_MAX_AGE', '0')),
+            'CONN_HEALTH_CHECKS': True,
             'OPTIONS': {
                 'connect_timeout': 10,
             },

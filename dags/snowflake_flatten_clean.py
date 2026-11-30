@@ -256,11 +256,17 @@ def snowflake_flatten_clean():
             raise AirflowFailException(f"{len(summary['failed'])} step(s) failed: {summary['failed']}")
         log.info("All %d views rebuilt", summary["flattened"])
 
+    # One migration run per flatten run, under a stable id: on a slow server the trigger call can time out after the
+    # run was created, and the retry then hit "Dag Run already exists" and failed the whole flatten run (prod
+    # 2026-11-30, CHACAWEST) although everything was flattened and the migration run existed. Now a retry finds its
+    # own run and succeeds.
     trigger_v3 = TriggerDagRunOperator(
         task_id="trigger_v3_migration",
         trigger_dag_id=V3_DAG_ID,
+        trigger_run_id="{{ run_id }}__v3",
         conf="{{ ti.xcom_pull(task_ids='summarize')['v3_conf'] }}",
         wait_for_completion=False,
+        skip_when_already_exists=True,
     )
 
     items = plan()

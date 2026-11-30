@@ -1,4 +1,5 @@
-"""Snowflake storage: HOSPITALS.ANALYTICS.AFYA_WEEKLY_METRICS, AFYA_PATIENT_COUNTS and AFYA_PATIENT_RECORD_RECEIPTS."""
+"""Warehouse storage (see WAREHOUSE): HOSPITALS.ANALYTICS.AFYA_WEEKLY_METRICS, AFYA_PATIENT_COUNTS and
+AFYA_PATIENT_RECORD_RECEIPTS."""
 
 import os
 import sys
@@ -15,6 +16,8 @@ RC_FQN = f"{SF_DATABASE}.{SF_SCHEMA}.AFYA_PATIENT_RECORD_RECEIPTS"
 # Posted by the HMIS (one row per facility per run); read-only here. See hmis.py.
 HM_FQN = f"{SF_DATABASE}.{SF_SCHEMA}.AFYA_HMIS_PATIENT_COUNTS"
 SF_TTL = int(os.environ.get("AFYA_METRICS_TTL", "600"))
+# "databend" (default), "snowflake" or "platform" (System Settings), via the hybrid connector.
+WAREHOUSE = os.environ.get("AFYA_METRICS_WAREHOUSE", "databend").strip().lower()
 
 DASH_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -66,11 +69,30 @@ def next_week_ending(rows):
     return rows[-1]["WEEK_ENDING"] + timedelta(days=7) if rows else date.today()
 
 
+def _warehouse():
+    from contextlib import nullcontext
+    from afya_backends import toggles
+    choice = toggles.normalize(toggles.WAREHOUSE, WAREHOUSE)
+    return toggles.override(toggles.WAREHOUSE, choice) if choice else nullcontext()
+
+
 def _client():
     if DASH_DIR not in sys.path:
         sys.path.insert(0, DASH_DIR)
-    from snowflake_service.snowflake_client import SnowflakeClient
-    return SnowflakeClient()
+    from snowflake_service.snowflake_client import SnowflakeClient   # also puts afya_backends on sys.path
+    with _warehouse():
+        return SnowflakeClient(schema_=SF_SCHEMA)   # on Databend the connector USEs (or creates) this schema
+
+
+def _reconnect(client):
+    with _warehouse():
+        client.conn = client._connect()
+
+
+def _query_error(exc):
+    """Not worth reconnecting for. Databend errors subclass Snowflake's."""
+    from snowflake.connector.errors import ProgrammingError
+    return isinstance(exc, ProgrammingError) and getattr(exc, "errno", None) != 390114
 
 
 @st.cache_resource(show_spinner=False)
@@ -99,13 +121,13 @@ def _fetch(sql):
             raise ConnectionError("closed")
         return _run(client.conn, sql)
     except Exception as exc:    # closed, or idle long enough for the session to expire: reconnect once and retry
-        if type(exc).__name__ == "ProgrammingError" and getattr(exc, "errno", None) != 390114:
+        if _query_error(exc):
             raise               # a problem with the query itself: reconnecting would not help
         try:
             client.conn.close()
         except Exception:
             pass
-        client.conn = client._connect()
+        _reconnect(client)
         return _run(client.conn, sql)
 
 

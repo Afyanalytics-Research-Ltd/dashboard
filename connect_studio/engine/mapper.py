@@ -257,7 +257,7 @@ def match_tables(source: dict, target: dict, candidates: dict, *, use_ai: bool, 
         except Exception as e:
             progress(msg=f"AI table matching failed for this batch — keeping rule-based matches ({str(e)[:140]})", level="warning")
             continue
-        for m in data.get("matches") or []:
+        for m in _ai_items(data, "matches"):
             tkey = m.get("target")
             if tkey not in results:
                 continue
@@ -274,6 +274,35 @@ def match_tables(source: dict, target: dict, candidates: dict, *, use_ai: bool, 
             results[tkey].update({"source": skey, "confidence": _conf(m.get("confidence")), "reason": str(m.get("reason") or "")[:300],
                                   "made_by": "ai", "where": where})
     return list(results.values())
+
+
+def _ai_items(data: Any, key: str, *, bare_list: bool = True) -> list[dict]:
+    """The list under `key` in an AI JSON answer, tolerating the shapes models actually return:
+    {"matches": [...]}, a bare [...] (prod job #200 crashed on "'list' object has no attribute 'get'"), or a
+    one-key object under another name. Non-object entries are dropped."""
+    if isinstance(data, list):
+        items = data if bare_list else []
+    elif isinstance(data, dict):
+        items = data.get(key)
+        if items is None and len(data) == 1 and isinstance(next(iter(data.values())), list):
+            items = next(iter(data.values())) if bare_list else []
+    else:
+        items = []
+    return [x for x in (items if isinstance(items, list) else []) if isinstance(x, dict)]
+
+
+def _norm_col(name: Any) -> str:
+    """Column-name key that ignores non-breaking / repeated spaces and case: '\\xa0Intervention Name' and
+    'intervention  name' are the same column."""
+    return " ".join(str(name or "").replace("\xa0", " ").split()).casefold()
+
+
+def _resolve_column(name: Any, columns: list[str]) -> Any:
+    """The source table's real column for an AI-suggested name (exact first, then _norm_col); unchanged if none."""
+    if not name or name in columns:
+        return name
+    want = _norm_col(name)
+    return next((c for c in columns if _norm_col(c) == want), name)
 
 
 def _conf(v: Any, default: float = 0.6) -> float:
@@ -349,11 +378,13 @@ def map_fields(source: dict, target: dict, pair: dict, *, use_ai: bool, usage: l
             data = {}
             notes.append(f"AI field mapping failed — rule-based matches only ({str(e)[:160]})")
         tcols = {c["name"] for c in tgt["columns"]}
-        for f in data.get("fields") or []:
+        scols = [c["name"] for c in src["columns"]]
+        for f in _ai_items(data, "fields"):
             tname = f.get("target")
             if tname not in tcols:
                 continue
-            cand = rules.normalize({"target": tname, "source": f.get("source"), "kind": f.get("kind") or "copied",
+            cand = rules.normalize({"target": tname, "source": _resolve_column(f.get("source"), scols),
+                                    "kind": f.get("kind") or "copied",
                                     "rule": f.get("rule"), "transform": f.get("transform"),
                                     "confidence": _conf(f.get("confidence")), "why": str(f.get("why") or "")[:300],
                                     "made_by": "ai", "source_table": src["key"]})
@@ -370,7 +401,7 @@ def map_fields(source: dict, target: dict, pair: dict, *, use_ai: bool, usage: l
             else:
                 cand.pop("source_table", None)
                 fields[tname] = cand
-        for u in data.get("unmapped") or []:
+        for u in _ai_items(data, "unmapped", bare_list=False):
             if u.get("target") in tcols and u["target"] not in fields:
                 unmapped[u["target"]] = str(u.get("reason") or "no matching source column")[:300]
     for c in tgt["columns"]:

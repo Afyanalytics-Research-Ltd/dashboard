@@ -112,7 +112,14 @@ def _rule(f: dict) -> dict:
     return rule
 
 
-_STEPS = {"lowercase": lambda s: s.lower(), "uppercase": lambda s: s.upper(), "trim": lambda s: s.strip(),
+def _first_number(s: str):
+    """'15 per tab' → '15', 'KES 1,300.50' → '1300.50', no number → None (same as Connect Studio's "number")."""
+    m = re.search(r"-?\d[\d,]*(?:\.\d+)?", s or "")
+    return m.group(0).replace(",", "") if m else None
+
+
+_STEPS = {"number": _first_number,
+          "lowercase": lambda s: s.lower(), "uppercase": lambda s: s.upper(), "trim": lambda s: s.strip(),
           "slug": lambda s: slug(s),
           # "Stephen Ombaka Murono" → first_word "Stephen" · rest_words "Ombaka Murono"
           "first_word": lambda s: (s.split() or [""])[0], "rest_words": lambda s: " ".join(s.split()[1:]),

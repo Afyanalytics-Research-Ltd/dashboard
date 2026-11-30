@@ -66,7 +66,10 @@ a:hover { color: var(--afya-cool-blue); }
    -------------------------------------------------------------------------- */
 .afya-sidebar {
   width: var(--afya-sidebar-width);
-  min-height: 100vh;
+  /* exactly the viewport: with min-height the fixed sidebar grew past the screen bottom and the menu was cut off
+     instead of scrolling (.sidebar-nav scrolls between the brand and the footer) */
+  height: 100vh;
+  height: 100dvh;
   background: linear-gradient(180deg, var(--afya-cool-blue) 0%, var(--afya-cool-blue-dark) 100%);
   display: flex;
   flex-direction: column;
@@ -126,9 +129,13 @@ a:hover { color: var(--afya-cool-blue); }
 /* Sidebar nav scroll area */
 .sidebar-nav {
   flex: 1;
+  min-height: 0;              /* lets the flex child shrink so overflow-y can scroll */
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
   padding: 12px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.25) transparent;
 }
 
 .sidebar-nav::-webkit-scrollbar { width: 4px; }

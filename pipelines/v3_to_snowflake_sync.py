@@ -237,6 +237,7 @@ class StagedRow:
 
 # staging names start with "_" so they can't meet a V3 column (column_name strips leading underscores)
 STAGE_COLUMNS = ("_SKEY", "_SUPDATED", "_SHASH", "_SDATA")
+STAGE_CHUNK_ROWS = 200_000             # rows per write_pandas call when staging (bounds memory on full reads)
 
 
 # ── V3 columns → Snowflake columns ────────────────────────────────────────
@@ -563,19 +564,23 @@ class SnowflakeSink:
                     "noupd": no_updated_at})
 
     # loading -------------------------------------------------------------------
-    def _stage(self, name: str, columns: tuple[str, ...], rows: list[tuple]) -> str:
-        """(Re)fill a session temp table with rows; returns its name."""
+    def _stage(self, name: str, columns: tuple[str, ...], rows: Iterable[tuple],
+               chunk_rows: int = STAGE_CHUNK_ROWS) -> str:
+        """(Re)fill a session temp table with rows; returns its name. Rows are written chunk_rows at a time,
+        so staging a full read's keys (eagle evaluation:activity_log: 4.3M) never builds them all into one
+        DataFrame - memory stays at one chunk on top of the caller's list."""
         from afya_backends.warehouse import write_pandas
         import pandas as pd
         stage = f"{self.fq}._STG_{name}"
         cols = ", ".join(f"{c} STRING" for c in columns)
         self._exec(f"CREATE TEMPORARY TABLE IF NOT EXISTS {stage} ({cols})")
         self._exec(f"TRUNCATE TABLE {stage}")
-        if rows:
-            ok, _, n, _ = write_pandas(self.conn, pd.DataFrame(rows, columns=list(columns)), f"_STG_{name}",
+        it = iter(rows)
+        while part := list(itertools.islice(it, max(1, chunk_rows))):
+            ok, _, n, _ = write_pandas(self.conn, pd.DataFrame(part, columns=list(columns)), f"_STG_{name}",
                                        database=self.database, schema=self.schema, quote_identifiers=False)
-            if not ok or n != len(rows):
-                raise RuntimeError(f"staging {name}: wrote {n} of {len(rows)} rows")
+            if not ok or n != len(part):
+                raise RuntimeError(f"staging {name}: wrote {n} of {len(part)} rows")
         return stage
 
     def merge(self, table: str, tenant_id: int, source: str, rows: list[StagedRow]) -> tuple[int, int]:
@@ -616,7 +621,7 @@ class SnowflakeSink:
                      max_fraction: float) -> tuple[int, int, str | None]:
         """Flag this tenant's rows whose key wasn't read as deleted, and un-flag ones that came back.
         Returns (flagged, restored, reason-if-skipped)."""
-        stage = self._stage(f"{table}_SEEN", ("_SKEY",), [(k,) for k in seen_keys])
+        stage = self._stage(f"{table}_SEEN", ("_SKEY",), ((k,) for k in seen_keys))
         missing = f"""
             FROM {self.fq}.{table} t
             WHERE t._TENANT_ID = %(t)s AND NOT t._IS_DELETED
@@ -641,6 +646,30 @@ class SnowflakeSink:
               AND EXISTS (SELECT 1 FROM {stage} s WHERE s._SKEY = t._KEY)""", {"t": tenant_id})
         return flagged, int(restored[0][0]) if restored else 0, skipped
 
+
+    # storage -------------------------------------------------------------------
+    def compact(self, tables: Iterable[str]) -> dict[str, str]:
+        """Databend only: keep each table at its live data. Every MERGE / UPDATE writes new blocks and a new
+        snapshot, and open-source Databend keeps the old ones on disk until they are purged (V3_SYNC had grown
+        to ~20x its live size). COMPACT merges the many small blocks a run's batches leave; PURGE with zero
+        retention then drops every snapshot but the current one. Returns {table: "ok" | "failed: ..."}; a
+        failure is reported, never raised (the data itself is already in)."""
+        if not self.is_databend:
+            return {}
+        from afya_backends.warehouse.sql_translate import default_primary_database, map_database
+        db = map_database(self.database, self.schema, default_primary_database())
+        run = self.conn._t.run                       # native Databend SQL (OPTIMIZE / SETTINGS aren't Snowflake)
+        out: dict[str, str] = {}
+        for table in dict.fromkeys(tables):
+            fq = f'"{db}"."{table}"'
+            try:
+                run(f"OPTIMIZE TABLE {fq} COMPACT")
+                run(f"SETTINGS (data_retention_time_in_days = 0) OPTIMIZE TABLE {fq} PURGE")
+                out[table] = "ok"
+            except Exception as e:  # noqa: BLE001 - one table must not stop the rest
+                out[table] = f"failed: {str(e)[:200]}"
+                log.warning("compact %s failed: %s", fq, str(e)[:300])
+        return out
 
     # duplicates ---------------------------------------------------------------
     def sync_tables(self) -> list[str]:
@@ -668,6 +697,14 @@ class SnowflakeSink:
                 QUALIFY ROW_NUMBER() OVER (PARTITION BY _TENANT_ID, _KEY
                                            ORDER BY _LAST_LOADED_AT DESC NULLS LAST, _IS_DELETED, _ROW_HASH) = 1""")
         return before
+
+
+def tables_to_compact(results: Iterable[dict], repaired: Iterable[str] = ()) -> list[str]:
+    """Tables a run wrote to - rows inserted, updated, flagged or restored, or a duplicate repair - plus the
+    state table, which every run updates. Untouched tables have no new snapshots to purge."""
+    changed = {r["table"] for r in results
+               if r.get("table") and any(r.get(k) for k in ("inserted", "updated", "deleted", "restored"))}
+    return sorted(changed | set(repaired)) + [STATE_TABLE]
 
 
 def check_duplicates(sink, tables: Iterable[str] | None = None, *, repair: bool = True) -> dict[str, int]:

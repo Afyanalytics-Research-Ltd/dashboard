@@ -9,12 +9,16 @@ Renamed from v3_to_snowflake_sync on 2026-11-24 (its run history stays under the
 
 Every run, for each source (a V3 tenant login, AFYA_<KEY>_* in the server's .env) and each gateway model:
 read the rows changed since the model's watermark (the gateway's updated_since — read_mode=auto), MERGE them
-into HOSPITALS.V3_SYNC.<SERVICE>__<ALIAS>, then move the watermark. Once a day per model (full_read_hours) —
+into HOSPITALS.V3_SYNC.<SERVICE>__<ALIAS>, then move the watermark. Once a week per model (full_read_hours) —
 and on a first sync, a full refresh, or for models with rows lacking updated_at — every row is read instead,
 which is also when rows V3 no longer returns are flagged _IS_DELETED. Watermarks, the last full read and the
-last run's counts / errors per model: HOSPITALS.V3_SYNC._SYNC_STATE.
+last run's counts / errors per model: HOSPITALS.V3_SYNC._SYNC_STATE. Runs daily (18:00 UTC).
 
-    resolve ──► plan ──► sync_service (one mapped task per source × service) ──► check_duplicates ──► summary
+    resolve ──► plan ──► sync_service (one mapped task per source × service) ──► check_duplicates
+            ──► compact_storage ──► summary
+
+compact_storage: open-source Databend never frees the blocks a MERGE replaces, so after each run the tables it
+changed are compacted and purged (zero retention) — V3_SYNC on disk stays at its live size.
 
 A model that fails doesn't stop the others; its service task fails at the end, its watermark stays put,
 and the next run re-sends the same window (the MERGE is idempotent). No Airflow retries for that reason.
@@ -136,15 +140,17 @@ def group_by_service(source: str, models, tenant_id: int | None = None) -> list[
 
 @dag(
     dag_id=DAG_ID,
-    description="V3 gateway → warehouse HOSPITALS.V3_SYNC — changed rows only (updated_since), daily full read for deletes",
-    # hourly: a run reads only the rows changed since the watermark (minutes). The run that does a model's daily
-    # full read is long (eagle evaluation:activity_log: 4.3M rows, ~5 h); max_active_runs=1 just delays the next.
-    # (Every 3-6 h full reads on Snowflake ran COMPUTE_WH out of quota, 2026-11-18 and 2026-11-23.)
-    schedule="15 * * * *",
+    description="V3 gateway → warehouse HOSPITALS.V3_SYNC — daily, changed rows only (updated_since), weekly full read for deletes",
+    # daily at 18:00 UTC (21:00 EAT, after clinic hours; done before the 22:00 UTC platform backup on a normal
+    # day): a run reads only the rows changed since the watermark. Each model is read in full once a week
+    # (full_read_hours=168), which is when deletes are noticed - that run is long (eagle evaluation:activity_log:
+    # 4.3M rows, ~5 h). Hourly runs (until 2026-11-30) kept the CPU-starved t2.large busy all day and every
+    # MERGE left old blocks behind; compact_storage now keeps Databend at its live size after each run.
+    schedule="0 18 * * *",
     start_date=datetime(2026, 10, 1),
     catchup=False,
     max_active_runs=1,          # never two runs MERGEing the same (tenant, model)
-    max_active_tasks=6,         # each task reads 4 models × 4 pages at once — keep prod V3 and this box breathing
+    max_active_tasks=3,         # each task reads 2 models × 2 pages at once — memory-conservative on the 7.7 GB box
     tags=["v3", "warehouse", "databend", "incremental"],
     default_args={"owner": "data-eng", "retries": 0},
     params={
@@ -166,15 +172,19 @@ def group_by_service(source: str, models, tenant_id: int | None = None) -> list[
         "read_mode": Param("auto", type="string", enum=["auto", "full"], title="Read mode",
                            description="auto: only rows changed since the watermark (gateway updated_since), "
                                        "plus a full read per model every full_read_hours; full: every row, every run."),
-        "full_read_hours": Param(24, type="number", minimum=0, title="Full read every (hours)",
-                                 description="Deletes are only noticed on a full read. 0 = always read in full."),
+        "full_read_hours": Param(168, type="number", minimum=0, title="Full read every (hours)",
+                                 description="Deletes are only noticed on a full read (weekly by default). "
+                                             "0 = always read in full."),
         "lookback_minutes": Param(60, type="integer", minimum=0, title="Watermark overlap (minutes)"),
         "detect_deletes": Param(True, type="boolean", title="Flag rows V3 no longer returns as deleted"),
         "max_delete_fraction": Param(0.2, type="number", minimum=0, maximum=1, title="Delete guard",
                                      description="Skip flagging when more than this share of live rows "
                                                  "would be flagged in one run."),
-        "workers": Param(4, type="integer", minimum=1, maximum=16, title="Models at once per service"),
-        "page_workers": Param(4, type="integer", minimum=1, maximum=16, title="Pages read ahead per model"),
+        "workers": Param(2, type="integer", minimum=1, maximum=16, title="Models at once per service"),
+        "page_workers": Param(2, type="integer", minimum=1, maximum=16, title="Pages read ahead per model"),
+        "compact": Param(True, type="boolean", title="Compact storage after the run",
+                         description="Databend: COMPACT + PURGE every table the run changed, so only live "
+                                     "data stays on disk."),
         "batch_size": Param(5000, type="integer", minimum=100, maximum=100_000, title="Rows per MERGE"),
         "limit": Param(0, type="integer", minimum=0, title="At most N rows per model (0 = all; 3 = canary)"),
         "dry_run": Param(False, type="boolean", title="Dry run", description="Read and count only."),
@@ -287,8 +297,28 @@ def v3_to_warehouse_sync():
         log.info("duplicate check: %s", found or "every table has one row per (_TENANT_ID, _KEY)")
         return found
 
+    @task(trigger_rule="all_done", execution_timeout=timedelta(hours=3))
+    def compact_storage(done, duplicates) -> dict:
+        """Databend keeps every old block a MERGE replaces until it is purged: COMPACT + zero-retention PURGE
+        the tables this run changed, so V3_SYNC on disk is its live data. Failures are logged, not raised."""
+        p = get_current_context()["params"]
+        if p["dry_run"] or not p.get("compact", True):
+            return {}
+        use_pipelines_dir()
+        refresh_env_from_file()
+        import v3_to_snowflake_sync as S
+        rows = [r for d in (done or []) if d for r in d["results"]]
+        tables = S.tables_to_compact(rows, (duplicates or {}).keys())
+        database, schema = target(p)
+        with S._sink(database, schema) as sink:
+            result = sink.compact(tables)
+        bad = {t: r for t, r in result.items() if r != "ok"}
+        log.info("compacted %d of %d table(s)%s", len(result) - len(bad), len(tables),
+                 f"; failed: {bad}" if bad else "")
+        return bad
+
     @task(trigger_rule="all_done")
-    def summary(planned: dict, done, duplicates) -> None:
+    def summary(planned: dict, done, duplicates, compact_failed=None) -> None:
         # Airflow 3 tasks can't query task states; a failed mapped task has no return XCom, so it's simply
         # absent from `done` — compare against the plan to name it.
         if planned is None:
@@ -313,6 +343,8 @@ def v3_to_warehouse_sync():
             log.warning("V3 refuses to read %d model(s) — skipped, not failures: %s", len(refused), refused)
         if duplicates:
             log.warning("duplicate rows were found and removed: %s", duplicates)
+        if compact_failed:
+            log.warning("storage compaction failed for (data is in; the next run retries): %s", compact_failed)
         errors = []
         if problems:
             errors.append(f"sources not synced: {problems}")
@@ -323,7 +355,8 @@ def v3_to_warehouse_sync():
 
     resolved = resolve()
     synced = sync_service.expand(job=plan(resolved))
-    summary(resolved, synced, check_duplicates(synced))
+    duplicates = check_duplicates(synced)
+    summary(resolved, synced, duplicates, compact_storage(synced, duplicates))
 
 
 v3_to_warehouse_sync()

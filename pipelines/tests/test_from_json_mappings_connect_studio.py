@@ -52,6 +52,15 @@ def test_generic_rows_map_including_codes_and_constant():
         "id": 7, "patient": 3, "visit_type": "outpatient", "source": "dump"}
 
 
+def test_id_from_mapped_column_when_source_has_no_id():
+    doc = generic_export()
+    doc["fields"][0] = {"table": "visit_details", "column": "No.", "target_table": "visits", "field": "id",
+                        "kind": "copied", "rule": "", "transform": "", "status": "approved"}
+    (m,) = fj.Mappings.load(doc).models
+    assert m.to_v3({"No.": 7, "patient_id": 3})["id"] == 7                 # spreadsheet: no "id" column
+    assert m.to_v3({"id": 99, "No.": 7, "patient_id": 3})["id"] == 99      # a real source id still wins
+
+
 def test_afya_flavor_and_old_exports_unchanged():
     doc = {"connection": {"id": 35, "name": "x"},
            "tables": [{"source table": "person", "v3 model": "App\\Models\\Reception\\Patient"}],

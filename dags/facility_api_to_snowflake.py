@@ -44,7 +44,7 @@ def _get_inflect():
         _inflect_engine = inflect.engine()
     return _inflect_engine
 
-DAG_ID = "facility_api_to_snowflake"
+DAG_ID = "facility_api_to_warehouse"
 
 # facility -> api params
 FACILITIES = {

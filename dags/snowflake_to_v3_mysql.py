@@ -38,7 +38,7 @@ def sf_type_to_mysql(sf_type: str) -> str:
 
 
 with DAG(
-    dag_id="snowflake_to_v3_mysql",
+    dag_id="warehouse_to_v3_mysql",
     schedule=None,
     catchup=False,
     default_args=default_args,

@@ -137,7 +137,7 @@ def map_mysql_to_snowflake(mysql_type):
 # DAG
 # =========================
 with DAG(
-    dag_id="gsheet_mysql_to_snowflake_dynamic",
+    dag_id="gsheet_mysql_to_warehouse_dynamic",
     schedule=None,
     catchup=False,
     default_args=default_args,

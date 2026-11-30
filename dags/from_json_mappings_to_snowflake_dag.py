@@ -56,7 +56,7 @@ from pipelines_common import PIPELINES_DIR, clean_list, int_env, use_pipelines_d
 
 log = logging.getLogger(__name__)
 
-DAG_ID = "from_json_mappings_to_snowflake"
+DAG_ID = "from_json_mappings_to_warehouse"
 
 
 INLINE_DIR = Path("output") / "inline_mappings"     # under PIPELINES_DIR, shared by every worker

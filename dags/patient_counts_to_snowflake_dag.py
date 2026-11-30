@@ -52,7 +52,7 @@ from v3_platform_account import apply_platform_account, environment_label  # noq
 
 log = logging.getLogger(__name__)
 
-DAG_ID = "patient_counts_to_snowflake"
+DAG_ID = "patient_counts_to_warehouse"
 DEFAULT_KEY = "prod"          # PROD V3 (Connection afya_v3_prod) since 2026-11-12; "platform" = MIGRATE
 # kept importable from here (older callers); the loader lives in v3_platform_account
 _environment_label = environment_label

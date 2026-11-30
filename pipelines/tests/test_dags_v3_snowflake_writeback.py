@@ -61,7 +61,7 @@ def _resp(status_code=200, json_data=None, text="", content=b"1", json_raises=Fa
 class TestDagStructure:
     def test_dag_id_schedule_catchup_tags(self, module):
         dag = module.dag
-        assert dag.dag_id == "v3_snowflake_writeback"
+        assert dag.dag_id == "v3_warehouse_writeback"
         assert dag.schedule == "@hourly"
         assert dag.catchup is False
         assert dag.tags == ["v3", "writeback", "snowflake", "api"]

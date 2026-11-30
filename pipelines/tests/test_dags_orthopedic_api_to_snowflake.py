@@ -54,7 +54,7 @@ class FakeResponse:
 class TestDagShape:
     def test_dag_id_schedule_tags(self, module):
         dag = module.dag
-        assert dag.dag_id == "orthopedic_api_to_snowflake"
+        assert dag.dag_id == "orthopedic_api_to_warehouse"
         assert dag.schedule == "@daily"
         assert dag.catchup is False
         assert set(dag.tags) == {"orthopedic", "v1", "api", "snowflake", "ingest"}

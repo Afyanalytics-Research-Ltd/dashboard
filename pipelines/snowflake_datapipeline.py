@@ -23,7 +23,7 @@ import uuid
 log = logging.getLogger(__name__)
 p = inflect.engine()
 
-DAG_ID = "facility_api_to_snowflake"
+DAG_ID = "facility_api_to_warehouse"
 
 # facility -> api params
 FACILITIES = {

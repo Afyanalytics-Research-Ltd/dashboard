@@ -225,7 +225,7 @@ def load_to_snowflake(**context):
 # DAG DEFINITION
 # ----------------------------
 with DAG(
-    dag_id="gsheet_to_snowflake",
+    dag_id="gsheet_to_warehouse",
     start_date=datetime(2024, 1, 1),
     schedule="@daily",
     catchup=False,

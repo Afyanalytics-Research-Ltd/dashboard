@@ -73,7 +73,7 @@ from airflow.utils.trigger_rule import TriggerRule
 load_dotenv(Path(__file__).parent.parent.parent.parent / ".env")
 log = logging.getLogger(__name__)
 
-DAG_ID = "api_incremental_to_snowflake"
+DAG_ID = "api_incremental_to_warehouse"
 
 FACILITIES: dict[str, dict] = {
     "collabmed": {

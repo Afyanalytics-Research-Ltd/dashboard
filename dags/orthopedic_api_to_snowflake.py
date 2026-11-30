@@ -78,7 +78,7 @@ from airflow.utils.trigger_rule import TriggerRule
 load_dotenv(Path(__file__).parent.parent.parent.parent / ".env")
 log = logging.getLogger(__name__)
 
-DAG_ID = "orthopedic_api_to_snowflake"
+DAG_ID = "orthopedic_api_to_warehouse"
 TENANT = "orthopedic"
 
 AFYA_CONN_ID = "orthopedic_api_auth"

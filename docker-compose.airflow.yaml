@@ -291,6 +291,9 @@ services:
       # Required to handle warm shutdown of the celery workers properly
       # See https://airflow.apache.org/docs/docker-stack/entrypoint.html#signal-propagation
       DUMB_INIT_SETSID: "0"
+      # 4 task slots, not Celery's default 16: the servers have 2 vCPUs, and 16 pool processes held
+      # ~4 GB (mostly swapped) on prod with load ~14 (2026-11-30). Raise via env if a box gets bigger.
+      AIRFLOW__CELERY__WORKER_CONCURRENCY: ${AIRFLOW_WORKER_CONCURRENCY:-4}
     # dashboard-net so tasks reach the Databend warehouse container
     # ("databend"). Safe for the same reason as the api-server: this stack
     # addresses its own postgres/redis as airflow-postgres/airflow-redis.

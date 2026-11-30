@@ -28,7 +28,19 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+_NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
+
+
+def first_number(s: str) -> str | None:
+    """The first number in a text price / quantity: '15 per tab' → '15', 'KES 1,300.50' → '1300.50',
+    '120 - Buyer / 150 - Treated' → '120' (split on '/' with "one column divided" first for the second one).
+    None when there is no number ('Not Covered')."""
+    m = _NUMBER.search(s or "")
+    return m.group(0).replace(",", "") if m else None
+
+
 STEPS = {
+    "number": first_number,
     "lowercase": lambda s: s.lower(),
     "uppercase": lambda s: s.upper(),
     "trim": lambda s: s.strip(),

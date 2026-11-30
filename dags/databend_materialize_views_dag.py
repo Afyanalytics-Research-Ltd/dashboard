@@ -29,7 +29,7 @@ DAG_ID = "databend_materialize_views"
 
 @dag(
     dag_id=DAG_ID,
-    schedule="45 * * * *",
+    schedule="45 */6 * * *",  # every 6 hours (user, 2026-11-30): a refresh takes 40-50 min on the 2-vCPU box
     start_date=datetime(2026, 11, 27),
     catchup=False,
     max_active_runs=1,

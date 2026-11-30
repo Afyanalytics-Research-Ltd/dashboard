@@ -20,8 +20,30 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, "/opt/airflow/dags")
 os.environ.setdefault("AFYA_WAREHOUSE_BACKEND", "databend")
 
+import pipelines_common  # noqa: E402
 from pipelines_common import use_pipelines_dir  # noqa: E402
 
+
+def _cli_connection(conn_id: str):
+    """Airflow 3 serves BaseHook.get_connection only inside a task; this script runs outside one, so read the
+    Connection through the CLI (as the DAG's connection_keys() lists them)."""
+    import subprocess
+    from types import SimpleNamespace
+    out = subprocess.run(["airflow", "connections", "get", conn_id, "-o", "json"], capture_output=True, text=True,
+                         timeout=120).stdout
+    start = out.find("[")
+    try:
+        c = json.loads(out[start:])[0] if start >= 0 else None
+    except (ValueError, IndexError):
+        c = None
+    if not c:
+        return None
+    extra = c.get("extra_dejson") or c.get("extra") or {}     # never print `c`: its get_uri embeds the password
+    return SimpleNamespace(login=c.get("login"), password=c.get("password"), host=c.get("host"),
+                           schema=c.get("schema"), extra_dejson=json.loads(extra) if isinstance(extra, str) else extra)
+
+
+pipelines_common._connection = _cli_connection
 use_pipelines_dir()
 import v3_to_warehouse_sync_dag as D  # noqa: E402  (its helpers: .env re-read, Airflow Connection logins)
 

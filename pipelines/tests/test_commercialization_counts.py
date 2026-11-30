@@ -51,6 +51,11 @@ OK = {"success": True, "data": {"results": {
          "count": 5}]}},
     "notes": {"success": True, "data": {"total": 9, "groups": [
         {"key": {"facility_id": 12}, "label": {"facility_id": "KSH Main"}, "count": 9}]}},
+    "icd11_by_facility": {"success": True, "data": {"total": 3, "groups": [
+        {"key": {"facility_id": 12, "icd11_variation_id": 77},
+         "label": {"facility_id": "KSH Main", "icd11_variation_id": "1A40 Gastroenteritis"}, "count": 3}]}},
+    "patients_seen": {"success": True, "data": {"total": 8, "groups": [
+        {"key": {"facility_id": 12}, "label": {"facility_id": "KSH Main"}, "count": 8}]}},
 }}}
 
 
@@ -65,6 +70,36 @@ def test_request_body_is_the_teams_query():
     # + limit 1000: without it the gateway returns only its default 100 groups (prod has 283 facilities with notes)
     assert b["queries"]["notes"] == {"service": "evaluation", "model": "doctor_notes", "group_by": ["facility_id"],
                                      "distinct": "patient_id", "limit": 1000}
+
+
+def test_icd11_queries_count_this_year_to_date():
+    from datetime import date
+    b = C.request_body(date(2026, 11, 30))
+    window = {"field": "visit_date", "op": "between", "value": ["2026-01-01", "2026-11-30"]}
+    # Mbatia's queries (2026-11-30), with the end date following the run instead of fixed
+    assert b["queries"]["icd11_by_facility"] == {
+        "service": "evaluation", "model": "visit_icd11_diagnoses", "where": [window],
+        "group_by": ["facility_id", "icd11_variation_id"], "distinct": "patient_id", "order": "count_desc",
+        "limit": 1000, "labels": True}
+    assert b["queries"]["patients_seen"] == {
+        "service": "evaluation", "model": "visit_icd11_diagnoses", "where": [window],
+        "group_by": ["facility_id"], "distinct": "patient_id", "labels": True, "limit": 1000}
+    assert C.request_body(date(2027, 2, 3))["queries"]["patients_seen"]["where"][0]["value"] == ["2027-01-01", "2027-02-03"]
+    assert "where" not in b["queries"]["diseases"]  # the existing queries still count all time
+    assert C.QUERIES["icd11_by_facility"]["spec"].get("where") is None  # resolving doesn't mutate the template
+
+
+def test_icd11_rows_carry_the_period():
+    from datetime import date
+    rows = C.rows_for("icd11_by_facility", OK["data"]["results"]["icd11_by_facility"], date(2026, 11, 30))
+    assert rows == [{"PERIOD_START": date(2026, 1, 1), "PERIOD_END": date(2026, 11, 30), "FACILITY_ID": 12,
+                     "FACILITY_NAME": "KSH Main", "ICD11_VARIATION_ID": 77, "ICD11_NAME": "1A40 Gastroenteritis",
+                     "DISTINCT_PATIENTS": 3,
+                     "LABELS": json.dumps({"facility_id": "KSH Main", "icd11_variation_id": "1A40 Gastroenteritis"},
+                                          sort_keys=True)}]
+    assert [c for c, _ in C.table_columns("patients_seen")] == [
+        "RUN_ID", "CAPTURED_AT", "ENVIRONMENT", "PERIOD_START", "PERIOD_END", "FACILITY_ID", "FACILITY_NAME",
+        "DISTINCT_PATIENTS", "LABELS"]
 
 
 def test_rows_carry_keys_labels_and_counts():
@@ -87,9 +122,10 @@ def test_missing_platform_statistics_access_is_a_clear_error():
 
 def test_header_and_body_sent_to_core():
     client = Client(Resp(200, OK))
-    C.fetch(client)
+    from datetime import date
+    C.fetch(client, date(2026, 11, 30))
     url, body = client._session.calls[0]
-    assert url == "https://core.example/api/v1/gateway/counts" and body == C.request_body()
+    assert url == "https://core.example/api/v1/gateway/counts" and body == C.request_body(date(2026, 11, 30))
 
 
 class Cur:
@@ -130,12 +166,16 @@ def _run(monkeypatch, resp, direct=None):
 def test_run_writes_snapshot_and_latest_tables(monkeypatch, caplog):
     summary, conn = _run(monkeypatch, Resp(200, OK))
     assert summary["failed"] == [] and summary["written"] == {
-        "PATIENTS_BY_COUNTY": 2, "DISEASES_BY_FACILITY": 1, "DOCTOR_NOTES_BY_FACILITY": 1}
+        "PATIENTS_BY_COUNTY": 2, "DISEASES_BY_FACILITY": 1, "DOCTOR_NOTES_BY_FACILITY": 1,
+        "ICD11_DISEASES_BY_FACILITY": 1, "PATIENTS_SEEN_BY_FACILITY": 1}
     sqls = [s for s, _ in conn.log]
     assert "CREATE SCHEMA IF NOT EXISTS HOSPITALS.COMMERCIALIZATION" in sqls
     assert any(s.startswith("INSERT INTO HOSPITALS.COMMERCIALIZATION.DISEASES_BY_FACILITY ") for s in sqls)
     assert any(s.startswith("DELETE FROM HOSPITALS.COMMERCIALIZATION.LATEST_DISEASES_BY_FACILITY") for s in sqls)
     assert any(s.startswith("INSERT INTO HOSPITALS.COMMERCIALIZATION.LATEST_DISEASES_BY_FACILITY ") for s in sqls)
+    assert any(s.startswith("CREATE TABLE IF NOT EXISTS HOSPITALS.COMMERCIALIZATION.LATEST_PATIENTS_SEEN_BY_FACILITY "
+                            "(RUN_ID STRING, CAPTURED_AT TIMESTAMP_NTZ, ENVIRONMENT STRING, PERIOD_START DATE, "
+                            "PERIOD_END DATE, FACILITY_ID NUMBER") for s in sqls)
     assert conn.committed and conn.closed
     assert summary["queries"]["diseases"]["truncated"] is True
     assert "diseases was truncated by the gateway (1 of 1500 groups returned, limit 1000)" in caplog.text
@@ -146,7 +186,8 @@ def test_one_failed_query_doesnt_stop_the_others(monkeypatch):
     body["data"]["results"]["notes"] = {"success": False, "status": 422, "message": "Model [doctor_notes] is not registered."}
     summary, conn = _run(monkeypatch, Resp(200, body))
     assert summary["failed"] == ["notes"] and "not registered" in summary["queries"]["notes"]["error"]
-    assert set(summary["written"]) == {"PATIENTS_BY_COUNTY", "DISEASES_BY_FACILITY"}
+    assert set(summary["written"]) == {"PATIENTS_BY_COUNTY", "DISEASES_BY_FACILITY", "ICD11_DISEASES_BY_FACILITY",
+                                       "PATIENTS_SEEN_BY_FACILITY"}
 
 
 def test_failed_query_retried_on_the_services_own_gateway(monkeypatch):

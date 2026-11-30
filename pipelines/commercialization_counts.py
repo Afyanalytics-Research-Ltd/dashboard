@@ -11,7 +11,13 @@ commercialization team asked for (Mercy, 2026-11-27):
           "diseases":           evaluation/visit_icd10_diagnoses
                                                          group_by [facility_id, icd10_variation_id]
                                                          distinct patient_id
-          "notes":              evaluation/doctor_notes   group_by [facility_id], distinct patient_id } }
+          "notes":              evaluation/doctor_notes   group_by [facility_id], distinct patient_id
+          "icd11_by_facility":  evaluation/visit_icd11_diagnoses, visit_date this year to date
+                                                         group_by [facility_id, icd11_variation_id]
+                                                         distinct patient_id, order count_desc
+          "patients_seen":      evaluation/visit_icd11_diagnoses, visit_date this year to date
+                                                         group_by [facility_id], distinct patient_id } }
+  (the ICD-11 pair: Mbatia's queries, 2026-11-30)
 
 No rows and no PII leave the gateway — only counts per group, with the names
 the gateway labels them with.
@@ -20,6 +26,10 @@ OUTPUT  (HOSPITALS.COMMERCIALIZATION → Databend database COMMERCIALIZATION)
   PATIENTS_BY_COUNTY        COUNTY, FACILITY_ID, FACILITY_NAME, PATIENT_COUNT
   DISEASES_BY_FACILITY      FACILITY_ID, FACILITY_NAME, ICD10_VARIATION_ID, ICD10_NAME, DISTINCT_PATIENTS
   DOCTOR_NOTES_BY_FACILITY  FACILITY_ID, FACILITY_NAME, DISTINCT_PATIENTS
+  ICD11_DISEASES_BY_FACILITY  PERIOD_START, PERIOD_END, FACILITY_ID, FACILITY_NAME, ICD11_VARIATION_ID,
+                            ICD11_NAME, DISTINCT_PATIENTS
+  PATIENTS_SEEN_BY_FACILITY PERIOD_START, PERIOD_END, FACILITY_ID, FACILITY_NAME, DISTINCT_PATIENTS
+    (PERIOD_*: the visit_date window counted - 1 January of the run's year to the run's date, UTC)
   each also: RUN_ID, CAPTURED_AT (UTC), ENVIRONMENT, LABELS (every label the gateway returned, JSON)
   - the plain tables are append-only snapshots (one per run): history / trends
   - LATEST_<table> holds only the newest run (rewritten each run) - a TABLE, not a view, so
@@ -43,7 +53,7 @@ import logging
 import os
 import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -78,14 +88,30 @@ QUERIES: dict[str, dict] = {
                  "limit": LIMIT},
         "table": "DOCTOR_NOTES_BY_FACILITY", "count_column": "DISTINCT_PATIENTS",
     },
+    # Mbatia's ICD-11 queries (2026-11-30). "window": "ytd" adds a visit_date filter from 1 January of the
+    # run's year to the run's date (see spec_for), so the counts keep moving instead of freezing at a fixed end.
+    "icd11_by_facility": {
+        "spec": {"service": "evaluation", "model": "visit_icd11_diagnoses",
+                 "group_by": ["facility_id", "icd11_variation_id"], "distinct": "patient_id", "order": "count_desc",
+                 "labels": True, "limit": LIMIT},
+        "window": "ytd", "table": "ICD11_DISEASES_BY_FACILITY", "count_column": "DISTINCT_PATIENTS",
+    },
+    "patients_seen": {
+        "spec": {"service": "evaluation", "model": "visit_icd11_diagnoses",
+                 "group_by": ["facility_id"], "distinct": "patient_id", "labels": True, "limit": LIMIT},
+        "window": "ytd", "table": "PATIENTS_SEEN_BY_FACILITY", "count_column": "DISTINCT_PATIENTS",
+    },
 }
+WINDOW_FIELD = "visit_date"
 
 # table columns per group-by field: (value column, value type, label column or None)
 FIELD_COLUMNS = {
     "county": ("COUNTY", "STRING", None),
     "facility_id": ("FACILITY_ID", "NUMBER", "FACILITY_NAME"),
     "icd10_variation_id": ("ICD10_VARIATION_ID", "NUMBER", "ICD10_NAME"),
+    "icd11_variation_id": ("ICD11_VARIATION_ID", "NUMBER", "ICD11_NAME"),
 }
+WINDOW_COLUMNS = [("PERIOD_START", "DATE"), ("PERIOD_END", "DATE")]
 COMMON_COLUMNS = [("RUN_ID", "STRING"), ("CAPTURED_AT", "TIMESTAMP_NTZ"), ("ENVIRONMENT", "STRING")]
 
 
@@ -93,13 +119,33 @@ class CountAccessError(RuntimeError):
     """The account can't count across organisations (no platform statistics access)."""
 
 
-def request_body() -> dict:
-    return {"tenants": "all", "labels": True, "queries": {q: dict(d["spec"]) for q, d in QUERIES.items()}}
+def window_for(query: str, today: date | None = None) -> tuple[date, date] | None:
+    """(start, end) of the query's visit_date window, or None when it counts all time."""
+    if QUERIES[query].get("window") != "ytd":
+        return None
+    today = today or datetime.now(timezone.utc).date()
+    return date(today.year, 1, 1), today
+
+
+def spec_for(query: str, today: date | None = None) -> dict:
+    """The gateway spec for one query, with its date window (if any) resolved to a where clause."""
+    spec = dict(QUERIES[query]["spec"])
+    w = window_for(query, today)
+    if w:
+        spec["where"] = list(spec.get("where") or []) + [
+            {"field": WINDOW_FIELD, "op": "between", "value": [w[0].isoformat(), w[1].isoformat()]}]
+    return spec
+
+
+def request_body(today: date | None = None) -> dict:
+    return {"tenants": "all", "labels": True, "queries": {q: spec_for(q, today) for q in QUERIES}}
 
 
 def table_columns(query: str) -> list[tuple[str, str]]:
     d = QUERIES[query]
     cols = list(COMMON_COLUMNS)
+    if d.get("window"):
+        cols += WINDOW_COLUMNS
     for f in d["spec"]["group_by"]:
         col, typ, label = FIELD_COLUMNS.get(f, (_ident(f), "STRING", None))
         cols.append((col, typ))
@@ -126,13 +172,16 @@ def _as_number(v):
         return None
 
 
-def rows_for(query: str, result: dict) -> list[dict]:
+def rows_for(query: str, result: dict, today: date | None = None) -> list[dict]:
     """Rows for one successful query result ({data: {groups: [{key, label, count}]}})."""
     d = QUERIES[query]
+    w = window_for(query, today)
     out = []
     for g in (result.get("data") or {}).get("groups", []):
         key, label = g.get("key") or {}, g.get("label") or {}
         row = {d["count_column"]: _count_of(g), "LABELS": json.dumps(label, sort_keys=True, default=str) if label else None}
+        if w:
+            row["PERIOD_START"], row["PERIOD_END"] = w
         for f in d["spec"]["group_by"]:
             col, typ, label_col = FIELD_COLUMNS.get(f, (_ident(f), "STRING", None))
             v = key.get(f)
@@ -144,14 +193,14 @@ def rows_for(query: str, result: dict) -> list[dict]:
     return out
 
 
-def fetch(client: V3Client) -> dict[str, dict]:
+def fetch(client: V3Client, today: date | None = None) -> dict[str, dict]:
     """{query: result} from one /gateway/counts call. Raises CountAccessError when the account may not count
     across organisations, GatewayError for any other refusal of the whole call."""
     url = f"{client.urls['core'].rstrip('/')}/v1/gateway/counts"
     headers = client._headers("core")
     if client.organization_id is not None:          # the Model Gateway collection sends it on every call
         headers["X-Tenant-Id"] = str(client.organization_id)
-    r = client._session.post(url, headers=headers, data=json.dumps(request_body()).encode(), timeout=300)
+    r = client._session.post(url, headers=headers, data=json.dumps(request_body(today)).encode(), timeout=300)
     try:
         j = r.json()
     except ValueError:
@@ -171,7 +220,7 @@ def fetch(client: V3Client) -> dict[str, dict]:
     for q, d in QUERIES.items():
         res = results.get(q) or {}
         if not res.get("success"):
-            direct = _direct_count(client, headers, {**d["spec"], "labels": True})
+            direct = _direct_count(client, headers, {**spec_for(q, today), "labels": True})
             if direct.get("success"):
                 log.warning("%s: core gateway failed (%s) - counted on %s's own gateway", q,
                             json.dumps(res)[:200], d["spec"]["service"])
@@ -218,9 +267,10 @@ def run(*, platform_key: str = "prod", dry_run: bool = False) -> dict:
     load_dotenv(Path(__file__).resolve().parent / ".env", override=False)
     run_id = uuid.uuid4().hex[:16]
     captured_at = datetime.now(timezone.utc).replace(tzinfo=None)
+    today = captured_at.date()
     client = V3Client(platform_key)
     client.login()
-    results = fetch(client)
+    results = fetch(client, today)
 
     per_query: dict[str, dict] = {}
     rows_by_query: dict[str, list[dict]] = {}
@@ -231,7 +281,7 @@ def run(*, platform_key: str = "prod", dry_run: bool = False) -> dict:
             log.error("%s failed: %s", q, per_query[q]["error"])
             continue
         data = res.get("data") or {}
-        rows_by_query[q] = rows_for(q, res)
+        rows_by_query[q] = rows_for(q, res, today)
         per_query[q] = {"ok": True, "groups": len(rows_by_query[q]), "total": data.get("total"),
                         "truncated": bool(data.get("truncated"))}
         if data.get("truncated"):

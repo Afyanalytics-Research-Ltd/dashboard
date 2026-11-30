@@ -1053,8 +1053,93 @@ class StagedConnector(Connector):
                 break
 
 
+def _clean_header(values) -> list[str]:
+    """Column names from a header row: non-breaking / repeated spaces collapsed, blanks named column_<n>,
+    duplicates numbered (Price, Price_2)."""
+    out, seen = [], {}
+    for i, v in enumerate(values, start=1):
+        name = "" if v is None or (isinstance(v, float) and v != v) else str(v)
+        name = " ".join(name.replace("\xa0", " ").split())
+        if isinstance(v, float) and v.is_integer():
+            name = str(int(v))
+        name = name or f"column_{i}"
+        n = seen.get(name, 0) + 1
+        seen[name] = n
+        out.append(name if n == 1 else f"{name}_{n}")
+    return out
+
+
+def _detect_header_row(raw, scan: int = 40) -> int:
+    """Index of the header row in a sheet read without a header: skips letterhead / title / blank rows above the
+    table. The header is the first row that is about as wide as the table, made of text (not numbers), and
+    followed by a row with data. 0 when nothing better is found."""
+    import pandas as pd
+
+    rows = raw.head(scan)
+    filled = [int(r.notna().sum() - (r.astype(str).str.strip() == "").sum()) for _, r in rows.iterrows()]
+    width = max(filled or [0])
+    if width < 2:
+        return 0
+    need = max(2, -(-width * 6 // 10))          # ceil(60 % of the widest row)
+    for i, (_, r) in enumerate(rows.iterrows()):
+        if filled[i] < need:
+            continue
+        vals = [v for v in r.tolist() if v is not None and not (isinstance(v, float) and pd.isna(v)) and str(v).strip()]
+        texty = sum(isinstance(v, str) and not _looks_numeric(v) for v in vals)
+        if texty < max(2, len(vals) * 0.7):
+            continue
+        if i + 1 < len(filled) and filled[i + 1] >= 2:
+            return i
+    return 0
+
+
+def _looks_numeric(s: str) -> bool:
+    try:
+        float(str(s).replace(",", "").strip())
+        return True
+    except ValueError:
+        return False
+
+
+def _csv_shape(path, encoding: str, sep: str | None) -> tuple[str, int]:
+    """(delimiter, widest line in fields) from the first 256 KB — the delimiter sniffed when not given."""
+    import csv
+
+    with open(path, encoding=encoding, errors="replace", newline="") as fh:
+        sample = fh.read(256 * 1024)
+    if not sep:
+        try:
+            sep = csv.Sniffer().sniff(sample, delimiters=",;\t|").delimiter
+        except csv.Error:
+            sep = ","
+    lines = sample.splitlines()
+    if len(sample) == 256 * 1024 and lines:
+        lines = lines[:-1]                       # the last line may be cut in half
+    width = max((len(r) for r in csv.reader(lines, delimiter=sep)), default=1)
+    return sep, max(width, 1)
+
+
+def _tabular(raw, header_row: int | None = None):
+    """A sheet / CSV read with header=None → a clean table: header row detected (or given, 1-based), rows above
+    it dropped, column names cleaned, fully empty rows and empty unnamed columns dropped."""
+    import pandas as pd
+
+    if raw.empty:
+        return raw
+    h = (header_row - 1) if header_row and header_row > 0 else _detect_header_row(raw)
+    h = min(h, len(raw) - 1)
+    cols = _clean_header(raw.iloc[h].tolist())
+    df = raw.iloc[h + 1:].copy()
+    df.columns = cols
+    df = df.replace(r"^\s*$", pd.NA, regex=True).dropna(how="all")
+    unnamed_empty = [c for c in df.columns if c.startswith("column_") and df[c].isna().all()]
+    df = df.drop(columns=unnamed_empty)
+    return df.reset_index(drop=True)
+
+
 class FilesConnector(StagedConnector):
-    """CSV · TSV · Excel (every sheet) · JSON · NDJSON · Parquet — one table per file/sheet."""
+    """CSV · TSV · Excel (every sheet) · JSON · NDJSON · Parquet — one table per file/sheet. Spreadsheets with a
+    letterhead / title block above the table are handled: the header row is detected (or set with header_row)."""
 
     @staticmethod
     def _slug(name: str) -> str:
@@ -1115,15 +1200,28 @@ class FilesConnector(StagedConnector):
         path, sheet = self._tables()[stream]
         ext = path.suffix.lower()
         delim = self.cfg("delimiter") or None
+        try:
+            header_row = int(self.cfg("header_row") or 0)
+        except (TypeError, ValueError):
+            header_row = 0
+        # rows read before cutting to `limit`: the header may sit below a letterhead
+        head_room = None if limit is None else limit + 60
         if ext in (".csv", ".tsv", ".txt"):
             enc = self.cfg("encoding") or "utf-8"
             if enc.lower().replace("_", "-") in ("utf-8", "utf8"):
                 enc = "utf-8-sig"  # Excel writes a BOM; it must not end up in the first column name
-            df = pd.read_csv(path, sep="\t" if ext == ".tsv" else (delim or None), engine="python", nrows=limit,
-                             encoding=enc, encoding_errors="replace", dtype=str, keep_default_na=False, na_values=[""])
-            return _infer_text_types(df)
+            sep, width = _csv_shape(path, enc, "\t" if ext == ".tsv" else delim)
+            # names= the widest line: without it pandas sizes the table from line 1 (a one-cell letterhead) and
+            # drops every wider data line
+            raw = pd.read_csv(path, sep=sep, engine="python", nrows=head_room, names=list(range(width)),
+                              encoding=enc, encoding_errors="replace", dtype=str, keep_default_na=False,
+                              na_values=[""], header=None, skip_blank_lines=False, on_bad_lines="skip")
+            df = _tabular(raw, header_row)
+            return _infer_text_types(df.head(limit) if limit is not None else df)
         if ext in (".xlsx", ".xlsm", ".xls"):
-            return pd.read_excel(path, sheet_name=sheet, nrows=limit)
+            df = _tabular(pd.read_excel(path, sheet_name=sheet, nrows=head_room, header=None), header_row)
+            df = df.head(limit) if limit is not None else df
+            return df.infer_objects()
         if ext == ".parquet":
             df = pd.read_parquet(path)
             return df.head(limit) if limit else df
@@ -1913,6 +2011,9 @@ register(ConnectorSpec(
     "CSV, TSV, Excel (every sheet), JSON, NDJSON or Parquet — each file or sheet becomes a table.",
     [FieldSpec("delimiter", "CSV delimiter", placeholder="auto", advanced=True, group="Parsing"),
      FieldSpec("encoding", "Encoding", default="utf-8", advanced=True, group="Parsing"),
+     FieldSpec("header_row", "Header row", type="number", placeholder="auto", advanced=True, group="Parsing",
+               help="Row number of the column headers in Excel / CSV files. Blank = detect it (skips a letterhead or "
+                    "title block above the table)."),
      FieldSpec("records_path", "JSON records path", placeholder="data.items", advanced=True, group="Parsing",
                help="Where the list of records sits inside a .json file. Blank = auto-detect.")],
     roles=("source", "target"), uploads=(".csv", ".tsv", ".txt", ".xlsx", ".xlsm", ".xls", ".json", ".ndjson", ".jsonl", ".parquet"),

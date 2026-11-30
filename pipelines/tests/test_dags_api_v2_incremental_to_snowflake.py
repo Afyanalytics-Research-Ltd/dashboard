@@ -80,7 +80,7 @@ def _uploaded_lines(s3):
 # ─────────────────────────────────────────────────────────────────────────
 def test_dag_shape(module):
     d = module.dag
-    assert d.dag_id == "api_v2_incremental_to_snowflake"
+    assert d.dag_id == "api_v2_incremental_to_warehouse"
     assert "v2" in d.tags
     assert d.task_dict["report_failures"].trigger_rule == TriggerRule.ALL_DONE
 
@@ -197,7 +197,7 @@ def test_report_filters_on_dag_id(module, sf):
     module.report_failures(run_id="scheduled__x")
     for c in sf.execute.call_args_list:
         assert "DAG_ID = %(dag)s" in c.args[0]
-        assert c.kwargs["params"]["dag"] == "api_v2_incremental_to_snowflake"
+        assert c.kwargs["params"]["dag"] == "api_v2_incremental_to_warehouse"
 
 
 def test_report_fails_when_every_namespace_404s(module, sf):

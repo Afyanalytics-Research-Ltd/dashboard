@@ -88,7 +88,7 @@ load_dotenv(Path(__file__).parent.parent.parent.parent / ".env")
 log = logging.getLogger(__name__)
 
 # Part of every watermark SOURCE_KEY -- renaming it re-seeds every unit.
-DAG_ID = "api_v2_incremental_to_snowflake"
+DAG_ID = "api_v2_incremental_to_warehouse"
 
 # Same facilities, hosts and dbs as facility_api_to_snowflake.py.
 FACILITIES: dict[str, dict] = {

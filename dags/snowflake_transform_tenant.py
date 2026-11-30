@@ -17,7 +17,7 @@ default_args = {"owner": "airflow", "start_date": datetime(2024, 1, 1)}
 
 
 with DAG(
-    dag_id="snowflake_transform_tenant",
+    dag_id="warehouse_transform_tenant",
     schedule=None,
     catchup=False,
     default_args=default_args,

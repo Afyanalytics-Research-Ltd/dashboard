@@ -79,7 +79,7 @@ from pipelines_common import (clean_list, facility_keys, int_env, lap_callback,
 
 log = logging.getLogger(__name__)
 
-DAG_ID = "snowflake_to_v3_migration"
+DAG_ID = "warehouse_to_v3_migration"
 FACILITIES = facility_keys()
 # v2_to_v3_api_migration._namespace_tier: 1 + len(_TIER_BOUNDARIES)
 TIERS = range(1, 7)

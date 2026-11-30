@@ -85,7 +85,7 @@ def export_and_zip_combined_logs(
 if __name__ == "__main__":
 
     BASE_DIR = "logs"
-    DAG_ID = "facility_api_to_snowflake"
+    DAG_ID = "facility_api_to_warehouse"
     # RUN_ID = "manual__2026-03-03T06:37:45.749778+00:00"
     RUN_ID = "manual__2026-03-03T10:08:59.139751+00:00"
     TASK_ID = "extract_to_s3"

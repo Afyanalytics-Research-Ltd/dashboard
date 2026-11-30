@@ -72,7 +72,7 @@ def test_dag_id_distinct_from_v1(module):
     v1 = load_dag_module("orthopedic_api_to_snowflake")
     assert module.dag.dag_id != v1.dag.dag_id
     assert module.dag.dag_id == "orthopedic_v2_raw_pipeline"
-    assert v1.dag.dag_id == "orthopedic_api_to_snowflake"
+    assert v1.dag.dag_id == "orthopedic_api_to_warehouse"
 
 
 def test_task_chain_and_v2_naming(module):

@@ -56,7 +56,7 @@ from airflow.utils.trigger_rule import TriggerRule
 load_dotenv(Path(__file__).parent.parent.parent.parent / ".env")
 log = logging.getLogger(__name__)
 
-DAG_ID = "v3_api_to_snowflake_raw"
+DAG_ID = "v3_api_to_warehouse_raw"
 
 FACILITIES: dict[str, dict] = {
     # "afya_api_auth": {"base_url": "https://staging.afyanalytics.ai",  "db": "staging_db",  "tenant_id": "afya"},

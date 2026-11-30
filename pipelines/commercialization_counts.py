@@ -68,6 +68,8 @@ DATABASE = os.getenv("COMMERCIALIZATION_DATABASE", "HOSPITALS")
 SCHEMA = os.getenv("COMMERCIALIZATION_SCHEMA", "COMMERCIALIZATION")
 ENVIRONMENT = os.getenv("UPD_RAW_ENVIRONMENT", "prod")
 LIMIT = 1000
+# facility x ICD-11 variation: 14,269 groups on prod for 2026 to 30 Nov (the 1000 limit kept only the top 7%)
+ICD11_LIMIT = 50000
 
 # query name -> (gateway spec, table, count column)
 QUERIES: dict[str, dict] = {
@@ -93,7 +95,7 @@ QUERIES: dict[str, dict] = {
     "icd11_by_facility": {
         "spec": {"service": "evaluation", "model": "visit_icd11_diagnoses",
                  "group_by": ["facility_id", "icd11_variation_id"], "distinct": "patient_id", "order": "count_desc",
-                 "labels": True, "limit": LIMIT},
+                 "labels": True, "limit": ICD11_LIMIT},
         "window": "ytd", "table": "ICD11_DISEASES_BY_FACILITY", "count_column": "DISTINCT_PATIENTS",
     },
     "patients_seen": {

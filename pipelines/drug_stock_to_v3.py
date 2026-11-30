@@ -87,6 +87,26 @@ TARGETS = {
         # batch-number matches that are a different product (same number, other manufacturer)
         "reject_batch_match": [17, 19, 109],
     },
+    # Inaya Afia Nursing and Maternity Home, production org 374 / facility 385 (login inaya, Airflow connection
+    # afya_v3_inaya_prod) — "Inaya_Afia_Drug_Stock_2025.xlsx", a drug PRICE LIST (3 letterhead rows, header row 5:
+    # No. | Item | Cost per Unit | Insurance, 188 drugs, no quantities), 2026-11-30. User decisions: cash price = the
+    # "Treated" price where a row has "120 - Buyer / 150 - Treated" (else the one number); the number of a text price
+    # ("15 per tab") is the unit price, the text is kept in the product description; blank insurance → none set; match
+    # existing products by name (rename + prices), create the rest. Products step only (steps=["products"]).
+    "inaya_prod": {
+        "label": "Inaya Afia drug price list 2025 (loaded 2026-11-30)",
+        "file": "Inaya_Afia_Drug_Stock_2025.xlsx",
+        "format": "price_list",
+        "columns": {"no": "no.", "name": "item", "price": "cost per unit", "insurance": "insurance"},
+        "prefer_price": "treated",
+        "count_date": "2026-11-30",
+        "prefix": "INA-PL",
+        "code_prefix": "INA",
+        "facility": 385,
+        "unit": "PCS",
+        "drug_category": "Drugs",
+        "other_category": "Medical Supplies",
+    },
 }
 
 MONTHS_OK = range(1, 13)
@@ -167,9 +187,72 @@ def parse_expiry(v) -> tuple[str | None, str | None]:
 
 
 # ── convert ──────────────────────────────────────────────────────────────────
+_PRICE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def price_text(v, prefer: str | None = None) -> float | None:
+    """A price written as text → number: '15 per tab' → 15, '1,300' → 1300. With several prices
+    ('120 - Buyer / 150 - Treated'), the one labelled `prefer` (e.g. 'treated') wins, else the first."""
+    if v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v)
+    if prefer:
+        m = re.search(rf"({_PRICE.pattern})\s*[-–:]?\s*{re.escape(prefer)}", s, re.I)
+        if m:
+            return float(m.group(1).replace(",", ""))
+    m = _PRICE.search(s)
+    return float(m.group(0).replace(",", "")) if m else None
+
+
+def convert_price_list(xlsx: str, target: str) -> Path:
+    """A drug PRICE LIST (no quantities): a letterhead, then a header row with name / price / insurance columns.
+    Each row → one item with selling (cfg prefer_price, e.g. the 'Treated' price) and insurance prices; the original
+    price text is kept in `notes` when it says more than the number ('15 per tab')."""
+    import openpyxl
+    cfg = TARGETS[target]
+    cols = cfg["columns"]
+    ws = openpyxl.load_workbook(xlsx, data_only=True).worksheets[0]
+    rows = list(ws.iter_rows(values_only=True))
+    norm = lambda v: " ".join(str(v or "").replace("\xa0", " ").split()).lower()
+    head_at = next((i for i, r in enumerate(rows[:40]) if cols["name"] in {norm(v) for v in r}), None)
+    if head_at is None:
+        raise SystemExit(f"no header row with a {cols['name']!r} column in the first 40 rows")
+    head = [norm(v) for v in rows[head_at]]
+    idx = {k: head.index(v) for k, v in cols.items() if v and v in head}
+    items = []
+    for n, r in enumerate(rows[head_at + 1:], start=head_at + 2):
+        r = list(r) + [None] * len(head)
+        name = clean(r[idx["name"]])
+        if not name:
+            continue
+        raw_price = r[idx["price"]] if "price" in idx else None
+        raw_ins = r[idx["insurance"]] if "insurance" in idx else None
+        sell = price_text(raw_price, cfg.get("prefer_price"))
+        ins = price_text(raw_ins)
+        notes = [f"{label}: {clean(v)}" for label, v in (("Price", raw_price), ("Insurance", raw_ins))
+                 if v not in (None, "") and not isinstance(v, (int, float)) and not re.fullmatch(r"\s*[\d,.]+\s*", str(v))]
+        items.append({"row": n, "no": clean(r[idx["no"]]) if "no" in idx else None, "sheet_name": name, "name": name,
+                      "strength": None, "cost": None, "sell": sell, "ins": ins, "qty": None,
+                      "notes": "; ".join(notes) or None, "batches": []})
+    # never invent a price: a row without one is listed for the client, not loaded at 0
+    unpriced = [{"row": i["row"], "name": i["name"]} for i in items if i["sell"] is None]
+    items = [i for i in items if i["sell"] is not None]
+    out = {"count_date": cfg["count_date"], "file": Path(xlsx).name, "items": items, "not_loaded_no_price": unpriced}
+    path = DATA_DIRS[0] / f"{target}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    log.info("%s: %d price-list items (%d left out without a price: %s; %d without insurance) → %s", Path(xlsx).name,
+             len(items), len(unpriced), [u["name"] for u in unpriced], sum(i["ins"] is None for i in items), path)
+    return path
+
+
 def convert(xlsx: str, target: str) -> Path:
     import openpyxl
     cfg = TARGETS[target]
+    if cfg.get("format") == "price_list":
+        return convert_price_list(xlsx, target)
     ws = openpyxl.load_workbook(xlsx, data_only=True).worksheets[0]
     items, cur = [], None
     for n, r in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
@@ -244,7 +327,9 @@ class Run:
         self.groups = defaultdict(list)
         for it in self.items:
             self.groups[key(it["name"])].append(it)
-        self.store = self.cfg["store_id"]
+        self.store = self.cfg.get("store_id")          # None for a price list (products step only)
+        if self.store is None and set(self.steps) - {"products"}:
+            raise SystemExit(f"{target} is a price list (no store / quantities): run with steps=['products']")
         self.when = f"{self.data['count_date']} 12:00:00"
         self.report: dict = {"target": target, "org": self.org, "facility": self.fac, "dry_run": dry_run,
                              "steps": self.steps, "plan": {}, "result": {}, "failures": [], "detail": {}}
@@ -393,6 +478,9 @@ class Run:
         # new products
         taken = {str(p.get("code")).strip().upper() for p in self.products if p.get("code")}
         drug_cat, other_cat = self.cats.get(cfg["drug_category"]), self.cats.get(cfg["other_category"])
+        if not drug_cat:
+            raise SystemExit(f"category {cfg['drug_category']!r} not in org {self.org} (facility {self.fac}); "
+                             f"available: {sorted(self.cats)[:40]}")
         self.new_products, self.product_updates = [], []
         for k, its in self.groups.items():
             it = its[0]
@@ -410,7 +498,8 @@ class Run:
                     "selling_price": sell or 0, "insurance_price": ins or sell or 0, "cost_price": cost or 0,
                     "trade_price": cost, "is_active": 1, "track_batch": 1, "track_expiry": 1 if (drug or has_exp) else 0,
                     "category_id": drug_cat if drug else (other_cat or drug_cat),
-                    "description": f"Added from {self.data['file']} row {it['row']} ({cfg['label']})"})
+                    "description": f"Added from {self.data['file']} row {it['row']} ({cfg['label']})"
+                                   + (f" — {it['notes']}" if it.get("notes") else "")})
                 continue
             p, upd = self.product_of[k], {}
             if p.get("generic_name") != it["name"][:255]:

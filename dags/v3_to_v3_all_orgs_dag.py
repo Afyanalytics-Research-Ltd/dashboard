@@ -70,7 +70,7 @@ def _platform_env(source: str = "test") -> None:
         "orgs": Param(["auto"], type="array", items={"type": ["string", "integer"]}, title="Orgs",
                       description="Org ids, or auto: every org with patients / visits / invoices created since `since`."),
         "exclude_orgs": Param([], type="array", items={"type": "integer"}, title="Exclude orgs"),
-        "parallel_orgs": Param(2, type="integer", minimum=1, maximum=6, title="Orgs at once"),
+        "parallel_orgs": Param(2, type="integer", minimum=1, maximum=16, title="Orgs at once"),
         "workers": Param(6, type="integer", minimum=1, maximum=32, title="Parallel POSTs per model"),
         "read_workers": Param(4, type="integer", minimum=1, maximum=16, title="Parallel page reads per table"),
         "identity_links": Param(["inventory/"], type="array", items={"type": "string"}, title="Identity links"),

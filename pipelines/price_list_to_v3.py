@@ -85,6 +85,14 @@ TARGETS = {
                    "columns": {"name": "item", "type": "type", "cash": "cost per unit printed",
                                "insurance": "insurance handwritten", "note": "notes"},
                    "rename": {"removal": "Removal of Foreign Object", "enquiry": "Enquiry (Customer Care)"}},
+    # Alpha Hill Medical Centre, production org 165 / facility 163 (connection afya_v3_alphahill_prod) —
+    # "ALPHA HILL MEDICAL CENTRE PROCEDURES - SHIF.xlsx" (sheet Tariffs: Service Name, Department/Category, Price (KES),
+    # Notes; the SHA contract 2024-2026 annex tariffs), 2026-12-01. User: the one price = SHA company price AND the
+    # facility cash and insurance price. A row without a price ("Chemotherapy") and the source line are not loaded.
+    "alphahill_prod": {"code_prefix": "AHM", "label": "Alpha Hill SHIF procedures tariff (2026-12-01)",
+                       "format": "tariff", "sheet": "Tariffs", "sha_company": r"\bsha\b|social health",
+                       "columns": {"name": "service name", "department": "department category", "price": "price kes",
+                                   "note": "notes"}},
 }
 # sheet department → org category name, used only when no matched row of that department shows the org's own choice
 DEPARTMENT_CATEGORY = {
@@ -207,7 +215,9 @@ def convert(xlsx: str, target: str, sheet: str = "MASTER") -> Path:
         return convert_simple(xlsx, target, sheet, head, it)
     if TARGETS[target].get("format") == "services":
         return convert_services(xlsx, target, sheet, head, it)
-    col = {k: head.index(k) for k in ("other service", "department", "bill term", "income category", "cash", "insurance")}
+    if TARGETS[target].get("format") == "tariff":
+        return convert_tariff(xlsx, target, sheet, head, it)
+    col ={k: head.index(k) for k in ("other service", "department", "bill term", "income category", "cash", "insurance")}
     rows = []
     for n, r in enumerate(it, start=2):
         name = clean(r[col["other service"]])
@@ -260,6 +270,34 @@ def convert_simple(xlsx: str, target: str, sheet: str, head: list[str], it) -> P
     out.write_text(json.dumps({"source": Path(xlsx).name, "sheet": sheet, "rows": rows, "not_loaded": skipped},
                               indent=1), encoding="utf-8")
     log.info("%d rows → %s", len(rows), out)
+    return out
+
+
+def convert_tariff(xlsx: str, target: str, sheet: str, head: list[str], it) -> Path:
+    """name / department / one price / notes (Alpha Hill SHIF tariff): the price is cash, insurance and SHA price
+    alike; the spreadsheet row number is the row key. Rows without a numeric price are listed, not loaded."""
+    cols = TARGETS[target]["columns"]
+    col = {k: head.index(v) for k, v in cols.items()}
+    rows, skipped = [], []
+    for n, r in enumerate(it, start=2):
+        name = clean(r[col["name"]]) if r else ""
+        if not name:
+            continue
+        price = r[col["price"]]
+        if not isinstance(price, (int, float)):
+            skipped.append(f"row {n} {name[:80]}: no price")
+            continue
+        note = clean(r[col["note"]])
+        rows.append({"row": n, "name": name, "department": clean(r[col["department"]]) or "Others",
+                     "bill_term": note[:120], "income_category": "SHIF tariff", "cash": money(price),
+                     "insurance": money(price), "sha": money(price)})
+    for s in skipped:
+        log.warning("not loaded: %s", s)
+    out = DATA_DIRS[0] / f"{target}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"source": Path(xlsx).name, "sheet": sheet, "rows": rows, "not_loaded": skipped},
+                              indent=1), encoding="utf-8")
+    log.info("%d rows → %s (%d not loaded)", len(rows), out, len(skipped))
     return out
 
 

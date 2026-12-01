@@ -1,0 +1,5590 @@
+{
+ "source": "alpha_procedures_shif.xlsx",
+ "sheet": "Tariffs",
+ "rows": [
+  {
+   "row": 2,
+   "name": "Chemo administration",
+   "department": "Hematology & Oncology",
+   "bill_term": "Limit of KES 400,000 per National Cancer Control Program (NCCP) Adult & Child Cancers Differentiated Care Model",
+   "income_category": "SHIF tariff",
+   "cash": 5500.0,
+   "insurance": 5500.0,
+   "sha": 5500.0
+  },
+  {
+   "row": 3,
+   "name": "Chemo port insertion",
+   "department": "Hematology & Oncology",
+   "bill_term": "",
+   "income_category": "SHIF tariff",
+   "cash": 15000.0,
+   "insurance": 15000.0,
+   "sha": 15000.0
+  },
+  {
+   "row": 4,
+   "name": "Routine Lab: Full Blood Count",
+   "department": "Hematology & Oncology",
+   "bill_term": "Routine lab investigations",
+   "income_category": "SHIF tariff",
+   "cash": 500.0,
+   "insurance": 500.0,
+   "sha": 500.0
+  },
+  {
+   "row": 5,
+   "name": "Routine Lab: Urea/Electrolytes/Creatinine",
+   "department": "Hematology & Oncology",
+   "bill_term": "Routine lab investigations",
+   "income_category": "SHIF tariff",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "sha": 1000.0
+  },
+  {
+   "row": 6,
+   "name": "Routine Lab: Liver Function Tests",
+   "department": "Hematology & Oncology",
+   "bill_term": "Routine lab investigations",
+   "income_category": "SHIF tariff",
+   "cash": 1000.0,
+   "insurance": 1000.0,
+   "sha": 1000.0
+  },
+  {
+   "row": 7,
+   "name": "Histology - Small Specimen",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test",
+   "income_category": "SHIF tariff",
+   "cash": 2500.0,
+   "insurance": 2500.0,
+   "sha": 2500.0
+  },
+  {
+   "row": 8,
+   "name": "Histology - Medium Specimen",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test",
+   "income_category": "SHIF tariff",
+   "cash": 3500.0,
+   "insurance": 3500.0,
+   "sha": 3500.0
+  },
+  {
+   "row": 9,
+   "name": "Histology - Large Specimen",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test",
+   "income_category": "SHIF tariff",
+   "cash": 5000.0,
+   "insurance": 5000.0,
+   "sha": 5000.0
+  },
+  {
+   "row": 10,
+   "name": "Immunoperoxidase studies (Immunohistochemistry)",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test; per marker",
+   "income_category": "SHIF tariff",
+   "cash": 3500.0,
+   "insurance": 3500.0,
+   "sha": 3500.0
+  },
+  {
+   "row": 11,
+   "name": "Cytology - Gynae (vaginal or cervical smears)",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test; each",
+   "income_category": "SHIF tariff",
+   "cash": 1500.0,
+   "insurance": 1500.0,
+   "sha": 1500.0
+  },
+  {
+   "row": 12,
+   "name": "Cytology - Sputum, all body fluids and tumour aspirates",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test; first unit",
+   "income_category": "SHIF tariff",
+   "cash": 1500.0,
+   "insurance": 1500.0,
+   "sha": 1500.0
+  },
+  {
+   "row": 13,
+   "name": "Cytology - Performance of FNA procedure",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test",
+   "income_category": "SHIF tariff",
+   "cash": 1500.0,
+   "insurance": 1500.0,
+   "sha": 1500.0
+  },
+  {
+   "row": 14,
+   "name": "Flow cytometry (for diagnosis of leukaemia patients)",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test; per marker",
+   "income_category": "SHIF tariff",
+   "cash": 2500.0,
+   "insurance": 2500.0,
+   "sha": 2500.0
+  },
+  {
+   "row": 15,
+   "name": "Bone marrow aspiration cytological examination",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test (bone marrow tests)",
+   "income_category": "SHIF tariff",
+   "cash": 2200.0,
+   "insurance": 2200.0,
+   "sha": 2200.0
+  },
+  {
+   "row": 16,
+   "name": "Bone marrow trephine biopsy",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test (bone marrow tests)",
+   "income_category": "SHIF tariff",
+   "cash": 3500.0,
+   "insurance": 3500.0,
+   "sha": 3500.0
+  },
+  {
+   "row": 17,
+   "name": "Bone marrow aspiration procedure",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test (bone marrow tests)",
+   "income_category": "SHIF tariff",
+   "cash": 1500.0,
+   "insurance": 1500.0,
+   "sha": 1500.0
+  },
+  {
+   "row": 18,
+   "name": "Bone marrow trephine procedure",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test (bone marrow tests)",
+   "income_category": "SHIF tariff",
+   "cash": 1500.0,
+   "insurance": 1500.0,
+   "sha": 1500.0
+  },
+  {
+   "row": 19,
+   "name": "PCR analysis (gene detection for cancer)",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test; per marker profile",
+   "income_category": "SHIF tariff",
+   "cash": 8000.0,
+   "insurance": 8000.0,
+   "sha": 8000.0
+  },
+  {
+   "row": 20,
+   "name": "Tumour markers (e.g. CA125, CA19-9, CA15-3, PSA)",
+   "department": "Hematology & Oncology",
+   "bill_term": "Specialized lab test; immunoassay / individual antibody test",
+   "income_category": "SHIF tariff",
+   "cash": 1500.0,
+   "insurance": 1500.0,
+   "sha": 1500.0
+  },
+  {
+   "row": 21,
+   "name": "Positron Emission Tomography (PET) scan",
+   "department": "Hematology & Oncology",
+   "bill_term": "",
+   "income_category": "SHIF tariff",
+   "cash": 53500.0,
+   "insurance": 53500.0,
+   "sha": 53500.0
+  },
+  {
+   "row": 22,
+   "name": "Prostate-Specific Membrane Antigen (PSMA) PET scan",
+   "department": "Hematology & Oncology",
+   "bill_term": "",
+   "income_category": "SHIF tariff",
+   "cash": 64200.0,
+   "insurance": 64200.0,
+   "sha": 64200.0
+  },
+  {
+   "row": 23,
+   "name": "Computed Tomography (CT) scan",
+   "department": "Hematology & Oncology",
+   "bill_term": "",
+   "income_category": "SHIF tariff",
+   "cash": 6900.0,
+   "insurance": 6900.0,
+   "sha": 6900.0
+  },
+  {
+   "row": 24,
+   "name": "Magnetic Resonance Imaging (MRI)",
+   "department": "Hematology & Oncology",
+   "bill_term": "",
+   "income_category": "SHIF tariff",
+   "cash": 11000.0,
+   "insurance": 11000.0,
+   "sha": 11000.0
+  },
+  {
+   "row": 25,
+   "name": "Bone scan",
+   "department": "Hematology & Oncology",
+   "bill_term": "Marked * in contract",
+   "income_category": "SHIF tariff",
+   "cash": 15000.0,
+   "insurance": 15000.0,
+   "sha": 15000.0
+  },
+  {
+   "row": 26,
+   "name": "Radio nucleoid scan",
+   "department": "Hematology & Oncology",
+   "bill_term": "Marked * in contract",
+   "income_category": "SHIF tariff",
+   "cash": 11000.0,
+   "insurance": 11000.0,
+   "sha": 11000.0
+  },
+  {
+   "row": 27,
+   "name": "Radiotherapy",
+   "department": "Hematology & Oncology",
+   "bill_term": "Per session",
+   "income_category": "SHIF tariff",
+   "cash": 3600.0,
+   "insurance": 3600.0,
+   "sha": 3600.0
+  },
+  {
+   "row": 29,
+   "name": "Brachytherapy",
+   "department": "Hematology & Oncology",
+   "bill_term": "Up to",
+   "income_category": "SHIF tariff",
+   "cash": 40000.0,
+   "insurance": 40000.0,
+   "sha": 40000.0
+  },
+  {
+   "row": 30,
+   "name": "Stereotactic Body Radiotherapy (SBRT) / Stereotactic Radiosurgery (SRS*)",
+   "department": "Hematology & Oncology",
+   "bill_term": "Up to",
+   "income_category": "SHIF tariff",
+   "cash": 70000.0,
+   "insurance": 70000.0,
+   "sha": 70000.0
+  },
+  {
+   "row": 31,
+   "name": "Aphaeretic platelets",
+   "department": "Hematology & Oncology",
+   "bill_term": "",
+   "income_category": "SHIF tariff",
+   "cash": 20000.0,
+   "insurance": 20000.0,
+   "sha": 20000.0
+  },
+  {
+   "row": 32,
+   "name": "Red cell exchange",
+   "department": "Hematology & Oncology",
+   "bill_term": "",
+   "income_category": "SHIF tariff",
+   "cash": 70000.0,
+   "insurance": 70000.0,
+   "sha": 70000.0
+  },
+  {
+   "row": 33,
+   "name": "Aortic Valvuloplasty",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 448000.0,
+   "insurance": 448000.0,
+   "sha": 448000.0
+  },
+  {
+   "row": 34,
+   "name": "Atrial Septal Defect (ASD) percutaneous device closure",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 414400.0,
+   "insurance": 414400.0,
+   "sha": 414400.0
+  },
+  {
+   "row": 35,
+   "name": "Atrial Septostomy",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 36,
+   "name": "Cardiac Resynchronization Therapy Defibrillator (CRT-D) device",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 1120000.0,
+   "insurance": 1120000.0,
+   "sha": 1120000.0
+  },
+  {
+   "row": 37,
+   "name": "Cardiac Resynchronization Therapy Pacemaker (CRT-P)",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 537600.0,
+   "insurance": 537600.0,
+   "sha": 537600.0
+  },
+  {
+   "row": 38,
+   "name": "Coronary angiography (diagnostic)",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 39,
+   "name": "Coronary Angioplasty (with single or Multiple Stents)",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 537600.0,
+   "insurance": 537600.0,
+   "sha": 537600.0
+  },
+  {
+   "row": 40,
+   "name": "Diagnostic catheterization",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 41,
+   "name": "Dual Chamber pacemaker insertion (permanent)",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 42,
+   "name": "Implantable Converter Defibrillator (ICD) Dual chamber insertion",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 952000.0,
+   "insurance": 952000.0,
+   "sha": 952000.0
+  },
+  {
+   "row": 43,
+   "name": "Implantable Converter Defibrillator (ICD) Single chamber insertion",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 649600.0,
+   "insurance": 649600.0,
+   "sha": 649600.0
+  },
+  {
+   "row": 44,
+   "name": "Intra- Aortic Balloon Pump",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 45,
+   "name": "IVC Filter insertion",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 46,
+   "name": "Loop recorder - reveal link",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 537600.0,
+   "insurance": 537600.0,
+   "sha": 537600.0
+  },
+  {
+   "row": 47,
+   "name": "Loop recorder-reveal XT",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 358400.0,
+   "insurance": 358400.0,
+   "sha": 358400.0
+  },
+  {
+   "row": 48,
+   "name": "Mitral Valvuloplasty",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 392000.0,
+   "insurance": 392000.0,
+   "sha": 392000.0
+  },
+  {
+   "row": 49,
+   "name": "Patent Ductus Arteriosus (PDA) percutaneous device closure",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 414400.0,
+   "insurance": 414400.0,
+   "sha": 414400.0
+  },
+  {
+   "row": 50,
+   "name": "Peripheral Angiography",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 51,
+   "name": "Peripheral Angioplasty",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 52,
+   "name": "Pulmonary artery catheterization",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 53,
+   "name": "Pulmonary Valvuloplasty",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 448000.0,
+   "insurance": 448000.0,
+   "sha": 448000.0
+  },
+  {
+   "row": 54,
+   "name": "Renal artery stenting",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 55,
+   "name": "Retrieval of Foreign bodies",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 56,
+   "name": "Right and Left Catheterization",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 57,
+   "name": "Single Chamber pacemaker insertion (permanent)",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 58,
+   "name": "Single pacemaker insertion (temporary)",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 59,
+   "name": "Thoracic endovascular aortic repair (TEVAR)",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 1120000.0,
+   "insurance": 1120000.0,
+   "sha": 1120000.0
+  },
+  {
+   "row": 60,
+   "name": "Ventricular Septal Defect (VSD) percutaneous device closure",
+   "department": "Cardiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 414400.0,
+   "insurance": 414400.0,
+   "sha": 414400.0
+  },
+  {
+   "row": 61,
+   "name": "Achalasia cardia/Diverticulum",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 62,
+   "name": "Aneurysm repair with cardiopulmonary bypass/Bentall\u2019s procedure",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 1008000.0,
+   "insurance": 1008000.0,
+   "sha": 1008000.0
+  },
+  {
+   "row": 63,
+   "name": "Aneurysm repair without bypass",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 392000.0,
+   "insurance": 392000.0,
+   "sha": 392000.0
+  },
+  {
+   "row": 64,
+   "name": "Aorto-femoral and other Arterial bypass",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 392000.0,
+   "insurance": 392000.0,
+   "sha": 392000.0
+  },
+  {
+   "row": 65,
+   "name": "Arteriovenous fistula take-down",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 66,
+   "name": "Bronchoscopy and removal of foreign body",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 67,
+   "name": "Carotid arteriotomy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 68,
+   "name": "Closed valvotomy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 69,
+   "name": "Coarctation of Aorta repair with graft",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 70,
+   "name": "Coarctation of Aorta repair without graft",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 71,
+   "name": "Congenital arteriovenous (AV) fistula malformation resection",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 72,
+   "name": "Cox Maze IV Procedure",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 448000.0,
+   "insurance": 448000.0,
+   "sha": 448000.0
+  },
+  {
+   "row": 73,
+   "name": "Creation of Arteriovenous (AV) fistula",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 74,
+   "name": "Creation of Arteriovenous (AV) fistula with graft",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 75,
+   "name": "Decortication",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 76,
+   "name": "Excision of Carotid body tumour",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 246400.0,
+   "insurance": 246400.0,
+   "sha": 246400.0
+  },
+  {
+   "row": 77,
+   "name": "Excision of Mediastinal Tumour",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 78,
+   "name": "Feeding gastrostomy / jejunostomy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 79,
+   "name": "Insertion of MB tube",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 80,
+   "name": "Mediastinoscopy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 81,
+   "name": "Mitral Valvotomy / Balloon",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 82,
+   "name": "Myocardial Biopsy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 83,
+   "name": "Open Heart Surgery",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 952000.0,
+   "insurance": 952000.0,
+   "sha": 952000.0
+  },
+  {
+   "row": 84,
+   "name": "Open patent ductus arteriosus (PDA) ligation",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 85,
+   "name": "Pacemaker Change of battery",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 86,
+   "name": "Pericardiectomy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 246400.0,
+   "insurance": 246400.0,
+   "sha": 246400.0
+  },
+  {
+   "row": 87,
+   "name": "Pericardial Catheterization",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 88,
+   "name": "Pericardial Window",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 89,
+   "name": "Pericardiocentesis",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 90,
+   "name": "Pneumonectomy / Lobectomy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 91,
+   "name": "Primary Open Pacemaker Implantation",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 92,
+   "name": "Repair of Ruptured Diaphragm",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 93,
+   "name": "Repair of traumatic arterial transection",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 94,
+   "name": "Rib resection",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 95,
+   "name": "Rib resection for Thoracic outlet syndrome",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 96,
+   "name": "Simple Thoracotomy-Retained Haemothrax/Duct ligation/pleurodesis/FB removal",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 97,
+   "name": "Simple tracheal/Bronchial fistula repairs",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 98,
+   "name": "Splenorenal shunt",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 99,
+   "name": "Subfascial Deep Venous Thrombosis (DVT) ligation + skin graft",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 100,
+   "name": "Thoracoscopy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 101,
+   "name": "Thoracoscopy/Mediastinoscopy with biopsy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 102,
+   "name": "Thoracotomy -Diaphragmatic Hernia with a mesh",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 103,
+   "name": "Thromboembolectomy",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 104,
+   "name": "Tracheal/Bronchial Reconstruction",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 358400.0,
+   "insurance": 358400.0,
+   "sha": 358400.0
+  },
+  {
+   "row": 105,
+   "name": "Vessel bypass Surgery",
+   "department": "Cardiothoracic and Vascular",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 246400.0,
+   "insurance": 246400.0,
+   "sha": 246400.0
+  },
+  {
+   "row": 106,
+   "name": "Adenoidectomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 72240.0,
+   "insurance": 72240.0,
+   "sha": 72240.0
+  },
+  {
+   "row": 107,
+   "name": "Adenotonsillectomy (Ts 7 As)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 77840.0,
+   "insurance": 77840.0,
+   "sha": 77840.0
+  },
+  {
+   "row": 108,
+   "name": "Chondroplasty",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 109,
+   "name": "Cochlear Implant",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 358400.0,
+   "insurance": 358400.0,
+   "sha": 358400.0
+  },
+  {
+   "row": 110,
+   "name": "Cricotracheal reconstruction",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 111,
+   "name": "Direct laryngoscopy and biopsy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 50400.0,
+   "insurance": 50400.0,
+   "sha": 50400.0
+  },
+  {
+   "row": 112,
+   "name": "Examination under anaesthesia and biopsy of nasopharynx, ears, and nose",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 28000.0,
+   "insurance": 28000.0,
+   "sha": 28000.0
+  },
+  {
+   "row": 113,
+   "name": "Excision and reconstruction of head and neck tumours",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 257600.0,
+   "insurance": 257600.0,
+   "sha": 257600.0
+  },
+  {
+   "row": 114,
+   "name": "Excision of a deep neck space mass",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 115,
+   "name": "Excision of pharyngeal diverticulum",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 116,
+   "name": "Excision of submandibular gland",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 117,
+   "name": "Facial nerve decompression/reanimation",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 358400.0,
+   "insurance": 358400.0,
+   "sha": 358400.0
+  },
+  {
+   "row": 118,
+   "name": "Frontal sinus trephination",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 119,
+   "name": "Functional endoscopic sinus surgery (FESS)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 123200.0,
+   "insurance": 123200.0,
+   "sha": 123200.0
+  },
+  {
+   "row": 120,
+   "name": "Intranasal ethmoidectomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 121,
+   "name": "Laryngectomy (Partial)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 122,
+   "name": "Laryngectomy (Total)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 123,
+   "name": "Laryngectomy with radical neck dissection",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 124,
+   "name": "Lateral Rhinotomy (due to tumour, scars or congenital)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 125,
+   "name": "Maxillary Artery Ligation",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 126,
+   "name": "Maxillectomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 127,
+   "name": "Middle ear tumour excision",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 128,
+   "name": "Manipulation under Anaesthesia of nose",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 129,
+   "name": "Microlaryngeal Surgery",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 130,
+   "name": "Myringoplasty",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 131,
+   "name": "Myringotomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 132,
+   "name": "Nasal polypectomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 133,
+   "name": "Partial glossectomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 134,
+   "name": "Removal of foreign body in ear, nose or oesophagus (paediatrics under general anesthesia)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 40600.0,
+   "insurance": 40600.0,
+   "sha": 40600.0
+  },
+  {
+   "row": 135,
+   "name": "Rhinoplasty: Soft and bony tissue (Tumors, congenital, trauma)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 136,
+   "name": "Selective neck Dissection",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 137,
+   "name": "Septoplasty (Tumors, congenital, trauma)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 138,
+   "name": "Simple mastoidectomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 139,
+   "name": "Submucous resection of nasal septum",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 140,
+   "name": "Superficial Parotidectomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 141,
+   "name": "Total Inferior Turbinectomy and Intranasal Antrostomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 100800.0,
+   "insurance": 100800.0,
+   "sha": 100800.0
+  },
+  {
+   "row": 142,
+   "name": "Total Inferior Turbinectomy and Turbinoplasty",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 100800.0,
+   "insurance": 100800.0,
+   "sha": 100800.0
+  },
+  {
+   "row": 143,
+   "name": "Tonsillectomy (adult)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 144,
+   "name": "Tonsillectomy (paediatric)",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 145,
+   "name": "Total/ Radical parotidectomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 146,
+   "name": "Tympanomastoidectomy",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 147,
+   "name": "Tympanoplasty",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 148,
+   "name": "Uvulopalatopharyngoplasty",
+   "department": "Ear Nose & Throat",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 149,
+   "name": "Abdominoperineal resection (APR-tumor)",
+   "department": "General",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 150,
+   "name": "Anterior Resection of Rectum",
+   "department": "General",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 123200.0,
+   "insurance": 123200.0,
+   "sha": 123200.0
+  },
+  {
+   "row": 151,
+   "name": "Appendicectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 152,
+   "name": "Bilateral Adrenalectomy",
+   "department": "General",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 153,
+   "name": "Bilateral gynaecomastia correction",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 154,
+   "name": "Bilateral Herniotomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 155,
+   "name": "Bilateral Herniotomy + orchidopexy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 156,
+   "name": "Bilateral inguinal herniorrhaphy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 157,
+   "name": "Bilateral Orchidopexy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 158,
+   "name": "Bilateral sympathectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 159,
+   "name": "Bowel resection and anastomosis",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 160,
+   "name": "Cholecystectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 161,
+   "name": "Closure of Colostomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 162,
+   "name": "Colostomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 163,
+   "name": "Diagnostic Laparoscopy + biopsy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 164,
+   "name": "Examination under anaesthesia and anorectal stretch",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 28000.0,
+   "insurance": 28000.0,
+   "sha": 28000.0
+  },
+  {
+   "row": 165,
+   "name": "Excision of lipoma / lump (> 8cm)",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 166,
+   "name": "Excision of lipoma (Over 3.5 x 3.5 cm)",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 167,
+   "name": "Excision of Liver hydatid cyst",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 168,
+   "name": "Excision of pilonidal sinus",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 169,
+   "name": "Excision of sternomastoid tumour",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 170,
+   "name": "Excision of Thyroglossal cyst",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 171,
+   "name": "Exploration of retroperitoneal mass",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 172,
+   "name": "Exploratory Laparotomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 173,
+   "name": "Exteriorization of caecum",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 174,
+   "name": "Fistulectomy for fistulae in Ano (peer review)",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 175,
+   "name": "Gastrojejunostomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 176,
+   "name": "Haemorrhoidectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 177,
+   "name": "Hemicolectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 178,
+   "name": "Incision & Drainage (Peri anal Abscess)",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 14000.0,
+   "insurance": 14000.0,
+   "sha": 14000.0
+  },
+  {
+   "row": 179,
+   "name": "Intestinal resection + anastomosis",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 180,
+   "name": "Laparoscopic Niessens fundoplication",
+   "department": "General",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 212800.0,
+   "insurance": 212800.0,
+   "sha": 212800.0
+  },
+  {
+   "row": 181,
+   "name": "Laparotomy for Pyloric stenosis",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 182,
+   "name": "Lateral Sphincterotomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 183,
+   "name": "Needle biopsy: liver",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 16800.0,
+   "insurance": 16800.0,
+   "sha": 16800.0
+  },
+  {
+   "row": 184,
+   "name": "Nerve release and decompression",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 185,
+   "name": "Oesophagoscopy and removal of foreign body",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 186,
+   "name": "Orchidectomy",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 187,
+   "name": "Paediatric (below 6 years) Circumcision only under general anaesthesia (phimosis)",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 188,
+   "name": "Partial Gastrectomy",
+   "department": "General",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 123200.0,
+   "insurance": 123200.0,
+   "sha": 123200.0
+  },
+  {
+   "row": 189,
+   "name": "Permanent dialysis catheter",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 50000.0,
+   "insurance": 50000.0,
+   "sha": 50000.0
+  },
+  {
+   "row": 190,
+   "name": "Primary repair of incisional hernia laparoscopic",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 191,
+   "name": "Radical Mastectomy (to include lymph nodes clearance)",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 192,
+   "name": "Release of contractures of major joints",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 193,
+   "name": "Repair of burst abdomen",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 194,
+   "name": "Repair of epigastric hernia",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 195,
+   "name": "Repair of hiatus hernia",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 196,
+   "name": "Repair of hydrocele",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 197,
+   "name": "Repair of incisional hernia (with mesh)",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 198,
+   "name": "Repair of perforated duodenal ulcer",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 199,
+   "name": "Repair of previous incision in abdominal wall",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 200,
+   "name": "Repair of strangulated hernias",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 201,
+   "name": "Repair of umbilical hernia (with mesh)",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 202,
+   "name": "Segmental resection of breast under general anesthesia for oncology cases",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 203,
+   "name": "Simple Mastectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 204,
+   "name": "Skin graft > 10% total body surface area",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 205,
+   "name": "Splenectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 206,
+   "name": "Stripping of bilateral varicose veins",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 207,
+   "name": "Stripping of unilateral varicose veins",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 208,
+   "name": "Subdural haematoma Evacuation",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 209,
+   "name": "Surgical Debridement/Escharotomy: (Minor, Medium & Major), traumatic, pressure sores, diabetic and burns (Under general anaesthesia)",
+   "department": "General",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 210,
+   "name": "Tendon Repair: Achilles tendon",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 211,
+   "name": "Tendon Repair: Multiple",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 212,
+   "name": "Tendon Repair: Single",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 213,
+   "name": "Tendon transfer",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 214,
+   "name": "Thyroidectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 215,
+   "name": "Total Gastrectomy",
+   "department": "General",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 216,
+   "name": "Total Oesophagectomy",
+   "department": "General",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 504000.0,
+   "insurance": 504000.0,
+   "sha": 504000.0
+  },
+  {
+   "row": 217,
+   "name": "Tracheostomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 218,
+   "name": "Transverse Colectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 219,
+   "name": "Unilateral Adrenalectomy",
+   "department": "General",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 220,
+   "name": "Unilateral femoral herniorrhaphy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 221,
+   "name": "Unilateral gynaecomastia correction",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 222,
+   "name": "Unilateral Herniotomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 223,
+   "name": "Unilateral Herniotomy + orchidopexy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 224,
+   "name": "Unilateral Orchidopexy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 225,
+   "name": "Unilateral sympathectomy",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 226,
+   "name": "Vagotomy + drainage",
+   "department": "General",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 227,
+   "name": "Whipples Procedure",
+   "department": "General",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 228,
+   "name": "4-vessel cereral Angiography / Carotid Angiography (unilateral or bilateral) vertebral angiogram",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 61600.0,
+   "insurance": 61600.0,
+   "sha": 61600.0
+  },
+  {
+   "row": 229,
+   "name": "Ballon Angioplasty",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 230,
+   "name": "Bilateral nephrostomy tube insertion",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 72800.0,
+   "insurance": 72800.0,
+   "sha": 72800.0
+  },
+  {
+   "row": 231,
+   "name": "Biliary stenting",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 232,
+   "name": "Biliary stenting (no stent available)",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 233,
+   "name": "Flush Aortogram/Renal Artery/Hepatic (with embolization material and microcatheter",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 246400.0,
+   "insurance": 246400.0,
+   "sha": 246400.0
+  },
+  {
+   "row": 234,
+   "name": "Internalization of biliary tube",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 50400.0,
+   "insurance": 50400.0,
+   "sha": 50400.0
+  },
+  {
+   "row": 235,
+   "name": "Percutaneous Transhepatic cholangiography (PTC) /Biliary drainage",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 236,
+   "name": "Percutaneous Transhepatic cholangiography (PTC) /Biliary drainage (tubes not available)",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 237,
+   "name": "Percutaneous Transhepatic cholangiography (PTC) /Biliary drainage and stenting (stent available)",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 190400.0,
+   "insurance": 190400.0,
+   "sha": 190400.0
+  },
+  {
+   "row": 238,
+   "name": "Percutaneous Transhepatic cholangiography (PTC) /Biliary drainage and stenting (stent not available)",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 239,
+   "name": "Ultrasound-guided breast/prostate biopsies",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 16800.0,
+   "insurance": 16800.0,
+   "sha": 16800.0
+  },
+  {
+   "row": 240,
+   "name": "Ultrasound-guided abdominal and peripheral biopsies",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 241,
+   "name": "Ultrasound-guided ascites drainage/abscess drainage",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 242,
+   "name": "Ultrasound-guided bilateral pleural effusion drainage",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 243,
+   "name": "Ultrasound-guided unilateral pleural effusion drainage",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 244,
+   "name": "Unilateral nephrostomy tube insertion",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 47040.0,
+   "insurance": 47040.0,
+   "sha": 47040.0
+  },
+  {
+   "row": 245,
+   "name": "Unilateral nephrostomy tube insertion (no drainage tube available)",
+   "department": "Interventional Radiology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 246,
+   "name": "Bilateral Open Joint Arthroplasty with condylar add-on",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 392000.0,
+   "insurance": 392000.0,
+   "sha": 392000.0
+  },
+  {
+   "row": 247,
+   "name": "Bilateral Open Joint Arthroplasty with costochondral graft+/- Temporalis fascia",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 248,
+   "name": "Cheiloplasty without Flap closure",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 249,
+   "name": "Closed reduction # Mandible/ Maxilla/MMF",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 250,
+   "name": "Closed Rhinoplasty",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 251,
+   "name": "Closure Cleft Oronasal Fistula + Bone graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 252,
+   "name": "Closure Cleft Oronasal Fistula with no Bone graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 253,
+   "name": "Closure Oro- Antral fistula without flap",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 254,
+   "name": "Complex nerve exploration + microsurgical repair",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 255,
+   "name": "Complex Salivary gland Sialoadenectomy/Tumours excision+/- RMND",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 256,
+   "name": "Complex Facial STR+Viin/Parotid Duct Repair",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 257,
+   "name": "Costochondral graft to Mandible post Tumour resection and implant",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 258,
+   "name": "Elevation Zygoma: Open reduction and internal fixation (ORIF)",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 259,
+   "name": "Elevation Zygoma: Closed",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 260,
+   "name": "Enucleation Mandibular/ Maxillary cyst",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 261,
+   "name": "EUA Diagnostic for Oro-facial / Biopsy",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 28000.0,
+   "insurance": 28000.0,
+   "sha": 28000.0
+  },
+  {
+   "row": 262,
+   "name": "Excision of Complex facial Haemangioma/Lymphangioma",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 263,
+   "name": "Excision Of Oral / Facial Odontogenic tumors",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 264,
+   "name": "Excision of Oral/ Facial Basal cell carcinoma (BCC)+ Local Flap Reconstruction",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 265,
+   "name": "Excision of Scalp lesion +/- Wolfe graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 266,
+   "name": "Excision of Simple facial Haemangioma/Lymphangioma",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 267,
+   "name": "Excision/ Revision Facial scar",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 268,
+   "name": "Exploration of Submandibular/ Parotid Gland duct with stent",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 269,
+   "name": "Exploration/ removal Cranio- Facial Foreign bodies",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 270,
+   "name": "Exploration/ removal Cranio- Facial Foreign bodies (minor)",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 271,
+   "name": "Exploration/Graft orbital fracture",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 272,
+   "name": "Facial Soft tissue Repair",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 273,
+   "name": "Fractures of Upper face and cranioplasty",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 274,
+   "name": "Full thickness skin graft to oral defect",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 275,
+   "name": "Functional Orthognathic surgeries of the Maxilla/Mandible",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 308000.0,
+   "insurance": 308000.0,
+   "sha": 308000.0
+  },
+  {
+   "row": 276,
+   "name": "Lip shave and mucosal advancement flap",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 277,
+   "name": "Mandibular fractures Open reduction and internal fixation (ORIF)",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 278,
+   "name": "Mandibular/Maxillary Autogenous bone graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 279,
+   "name": "Mandibulectomy plus Reconstruction/Plating",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 280,
+   "name": "Mandibulectomy/Maxillectomy plus Microvascular Bone graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 281,
+   "name": "Maxillectomy + Obturator Prosthesis",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 179200.0,
+   "insurance": 179200.0,
+   "sha": 179200.0
+  },
+  {
+   "row": 282,
+   "name": "Mid face fracture Repair",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 283,
+   "name": "Oral/ facial/ Cartilage Onlay graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 284,
+   "name": "Pan facial fracture repair (Open Reduction and Internal Rigid Fixation)",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 392000.0,
+   "insurance": 392000.0,
+   "sha": 392000.0
+  },
+  {
+   "row": 285,
+   "name": "Post condylar cartilage bilateral graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 286,
+   "name": "Reduction of Alveolar fracture closed",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 287,
+   "name": "Reduction of Alveolar fracture Open",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 288,
+   "name": "Removal of bone plates",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 289,
+   "name": "Removal of branchial cyst/sinus/Ranula",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 290,
+   "name": "Revision Cleft Lip/ Nose",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 291,
+   "name": "Revision Palatoplasty - MicroVascular and Donor site graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 292,
+   "name": "Revision Palatoplasty-Rotational Flap",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 293,
+   "name": "Revision Vestibuloplasty + Skin graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 294,
+   "name": "RMND+ Mandibulectomy/Maxillectomy with Microvascular Free Flap",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 358400.0,
+   "insurance": 358400.0,
+   "sha": 358400.0
+  },
+  {
+   "row": 295,
+   "name": "RMND+Pedicled Flap Mandibulectomy/Maxillectomy +/- Implant",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 296,
+   "name": "Salivary Duct Redirection (Wilkie procedure)",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 297,
+   "name": "Secondary Craniofacial Reconstruction",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 392000.0,
+   "insurance": 392000.0,
+   "sha": 392000.0
+  },
+  {
+   "row": 298,
+   "name": "Segmental Osteotomy Mandible/Maxilla",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 299,
+   "name": "Sequestrectomy/ Decortication Mandible Maxilla",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 300,
+   "name": "Simple Nerve exploration + repair",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 301,
+   "name": "Simple Salivary Gland Sialoadenectomy /Sialolithectomy",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 100800.0,
+   "insurance": 100800.0,
+   "sha": 100800.0
+  },
+  {
+   "row": 302,
+   "name": "Simple Vestibuloplasty + Skin graft",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 303,
+   "name": "Superficial Parotidectomy",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 304,
+   "name": "Temporalis/ Masseter Myotomy",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 305,
+   "name": "Temporomandibular Joint (TMJ) Arthroscopy",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 306,
+   "name": "Torticollis / Fibromatosis Colli Correction",
+   "department": "Maxillofacial",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 307,
+   "name": "Acrylic Cranioplasty",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 308,
+   "name": "Anterior cervical fusion - AO plating/ posterior decompression",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 448000.0,
+   "insurance": 448000.0,
+   "sha": 448000.0
+  },
+  {
+   "row": 309,
+   "name": "Application of skull callipers",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 310,
+   "name": "Burr hole(s): subdural hematoma, brain abscess",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 268800.0,
+   "insurance": 268800.0,
+   "sha": 268800.0
+  },
+  {
+   "row": 311,
+   "name": "Brain Biopsy procedure",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 312,
+   "name": "Clipping of cerebral artery",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 448000.0,
+   "insurance": 448000.0,
+   "sha": 448000.0
+  },
+  {
+   "row": 313,
+   "name": "Craniotomy for Aneurysm",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 504000.0,
+   "insurance": 504000.0,
+   "sha": 504000.0
+  },
+  {
+   "row": 314,
+   "name": "Craniotomy for Arteriovenous (AV) malformation",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 315,
+   "name": "Craniotomy for Intracerebral haematoma",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 316,
+   "name": "Craniotomy for Brain Tumour",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 504000.0,
+   "insurance": 504000.0,
+   "sha": 504000.0
+  },
+  {
+   "row": 317,
+   "name": "Elevation of depressed skull fracture",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 318,
+   "name": "External Ventricular Drains (EVD) Insertion/ Intracranial Pressure (ICP) Monitoring",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 319,
+   "name": "Excision of intracranial nerve lesions",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 320,
+   "name": "Excision of spinal tumours",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 321,
+   "name": "Extradural haematoma",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 322,
+   "name": "Laminectomy for cervical / thoracic / or lumbar spine",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 323,
+   "name": "Microdiscectomy",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 324,
+   "name": "Microsurgical nerve graft/ Nerve repair/ exploration/ microsurgical anastomosis",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 325,
+   "name": "Posterior fossa surgery",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 504000.0,
+   "insurance": 504000.0,
+   "sha": 504000.0
+  },
+  {
+   "row": 326,
+   "name": "Repair of Dura for non-trauma/non cancer related",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 327,
+   "name": "Spina Bifida Surgery/Encephalocele",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 328,
+   "name": "Spinal fusions with implants II level",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 329,
+   "name": "Spinal fusions with implants III level",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 313600.0,
+   "insurance": 313600.0,
+   "sha": 313600.0
+  },
+  {
+   "row": 330,
+   "name": "Spinal fusions with implants IV level",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 313600.0,
+   "insurance": 313600.0,
+   "sha": 313600.0
+  },
+  {
+   "row": 331,
+   "name": "Surgical Toilet and repair of major scalp wounds under general anaesthesia",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 332,
+   "name": "Surgical Toilet for scalp tumour under general anaesthesia",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 333,
+   "name": "Ventriculoperitoneal (VP) shunting",
+   "department": "Neurosurgery",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 100800.0,
+   "insurance": 100800.0,
+   "sha": 100800.0
+  },
+  {
+   "row": 334,
+   "name": "Anterior and Posterior (AP) colpoperineorrhaphy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 335,
+   "name": "Cerclage",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 336,
+   "name": "Diagnostic / Dye Laparoscopy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 337,
+   "name": "Laparotomy: Endometriosis Surgery",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 338,
+   "name": "Laparotomy: Exploratory / Adhesiolysis",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 339,
+   "name": "Laparotomy: Hysterectomy (Abdominal)",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 340,
+   "name": "Laparotomy: Metroplasty / Uteroplasty",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 341,
+   "name": "Laparotomy: Myomectomy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 342,
+   "name": "Laparotomy: Ovarian cystectomy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 343,
+   "name": "Laparotomy: Pelvic Abscess",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 344,
+   "name": "Laparotomy: Ruptured ectopic pregnancy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 345,
+   "name": "Laparotomy: Salpingo \u2013 Oopherectomy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 346,
+   "name": "Laparotomy: Tuboplasty",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 347,
+   "name": "Laparotomy: Vaginal Hysterectomy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 348,
+   "name": "Manchester Repair",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 349,
+   "name": "Marsupialisation of Bartholin\u2019s Cyst / Abscess",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 16800.0,
+   "insurance": 16800.0,
+   "sha": 16800.0
+  },
+  {
+   "row": 350,
+   "name": "Operative Hysteroscopy: Avulsion of Endometrial Polyps",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 351,
+   "name": "Operative Hysteroscopy: Biopsy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 352,
+   "name": "Operative Hysteroscopy: Endometrial Ablation",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 353,
+   "name": "Operative Hysteroscopy: Resection of Submucous Fibroid",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 354,
+   "name": "Operative Hysteroscopy: Retrieval of lost/fragmented IUCD",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 8960.0,
+   "insurance": 8960.0,
+   "sha": 8960.0
+  },
+  {
+   "row": 355,
+   "name": "Operative Hysteroscopy: Synechiolysis / Septolysis",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 356,
+   "name": "Operative Laparoscopy: Adhesiolysis",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 357,
+   "name": "Operative Laparoscopy: Ectopic Pregnancy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 358,
+   "name": "Operative Laparoscopy: Endometriosis Surgery",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 359,
+   "name": "Operative Laparoscopy: Hysterectomy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 360,
+   "name": "Operative Laparoscopy: Myomectomy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 361,
+   "name": "Operative Laparoscopy: Ovarian Cystectomy / Drilling",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 362,
+   "name": "Operative Laparoscopy: Tuboplasty",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 363,
+   "name": "Ovarian cancer resection (Pelvic clearance)",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 246400.0,
+   "insurance": 246400.0,
+   "sha": 246400.0
+  },
+  {
+   "row": 364,
+   "name": "Radical Vulvectomy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 365,
+   "name": "Repair of rectovaginal fistula",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 366,
+   "name": "Repair of ruptured uterus/Caesarean Hysterectomy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 367,
+   "name": "Repair of vesicovaginal",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 368,
+   "name": "Resuturing of burst abdomen",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 369,
+   "name": "Simple Vulvectomy",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 370,
+   "name": "Wertheim\u2019s Hysterectomy (Oncology only)",
+   "department": "Obstetrics and gynaecology",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 246400.0,
+   "insurance": 246400.0,
+   "sha": 246400.0
+  },
+  {
+   "row": 371,
+   "name": "Amniotic Membrane grafting (Large)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 28000.0,
+   "insurance": 28000.0,
+   "sha": 28000.0
+  },
+  {
+   "row": 372,
+   "name": "Anterior Chamber Tap",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 8960.0,
+   "insurance": 8960.0,
+   "sha": 8960.0
+  },
+  {
+   "row": 373,
+   "name": "Anterior Chamber Washout",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 16800.0,
+   "insurance": 16800.0,
+   "sha": 16800.0
+  },
+  {
+   "row": 374,
+   "name": "Anterior Stromal Puncture with Bandage Contact Lens",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 14560.0,
+   "insurance": 14560.0,
+   "sha": 14560.0
+  },
+  {
+   "row": 375,
+   "name": "Anterior Vitrectomy + Lensectomy",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 376,
+   "name": "Bleb revision",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 16800.0,
+   "insurance": 16800.0,
+   "sha": 16800.0
+  },
+  {
+   "row": 377,
+   "name": "Blepharoplasty/Blepharotomy",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 84000.0,
+   "insurance": 84000.0,
+   "sha": 84000.0
+  },
+  {
+   "row": 378,
+   "name": "Canthus Procedures (Cantholysis, Canthoplasty, Canthotomy)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 28000.0,
+   "insurance": 28000.0,
+   "sha": 28000.0
+  },
+  {
+   "row": 379,
+   "name": "Cataract extraction small incision cataract surgery (SICS)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 380,
+   "name": "Cataract extraction with implant (phacoemulsification)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 381,
+   "name": "Conjunctival dacryocystorhinostomy (DCR) plus tube",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 382,
+   "name": "Conjunctival Excision + Major Reconstruction",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 383,
+   "name": "Conjunctival Incision biopsy (including histopathology)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 384,
+   "name": "Corneal cross-linking",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 385,
+   "name": "Corneal transplant + Cataract Extraction + Intraocular lens implant",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 386,
+   "name": "Corneal/Scleral Perforation repair",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 387,
+   "name": "Cyclocryotherapy",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 16800.0,
+   "insurance": 16800.0,
+   "sha": 16800.0
+  },
+  {
+   "row": 388,
+   "name": "Cyclophotocoagulation",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 16800.0,
+   "insurance": 16800.0,
+   "sha": 16800.0
+  },
+  {
+   "row": 389,
+   "name": "Dacryocystorhinostomy (DCR) revision",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 390,
+   "name": "Dacryocystorhinostomy (DCR)/Fistulectomy",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 391,
+   "name": "Ectropion repair minor and major",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 39200.0,
+   "insurance": 39200.0,
+   "sha": 39200.0
+  },
+  {
+   "row": 392,
+   "name": "Entropion repair minor and major",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 39200.0,
+   "insurance": 39200.0,
+   "sha": 39200.0
+  },
+  {
+   "row": 393,
+   "name": "Epiblepharon repair",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 39200.0,
+   "insurance": 39200.0,
+   "sha": 39200.0
+  },
+  {
+   "row": 394,
+   "name": "Evisceration + implant",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 395,
+   "name": "Intraocular lens exchange",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 396,
+   "name": "Intraocular lens redialling",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 11200.0,
+   "insurance": 11200.0,
+   "sha": 11200.0
+  },
+  {
+   "row": 397,
+   "name": "Intravitreal Antibiotics/Steroid",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 7840.0,
+   "insurance": 7840.0,
+   "sha": 7840.0
+  },
+  {
+   "row": 398,
+   "name": "Intravitreal Antifungal Injection",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 11200.0,
+   "insurance": 11200.0,
+   "sha": 11200.0
+  },
+  {
+   "row": 399,
+   "name": "Intravitreal Bevazicumab",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 11200.0,
+   "insurance": 11200.0,
+   "sha": 11200.0
+  },
+  {
+   "row": 400,
+   "name": "Intravitreal Triamcinolone",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 7840.0,
+   "insurance": 7840.0,
+   "sha": 7840.0
+  },
+  {
+   "row": 401,
+   "name": "Lacrimal Probing and Syringing (adults)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 16800.0,
+   "insurance": 16800.0,
+   "sha": 16800.0
+  },
+  {
+   "row": 402,
+   "name": "Lacrimal Probing and Syringing (pediatrics)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 403,
+   "name": "Lash electrolysis",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 11200.0,
+   "insurance": 11200.0,
+   "sha": 11200.0
+  },
+  {
+   "row": 404,
+   "name": "Lid splitting +cryotherapy",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 405,
+   "name": "Lid tumour Excision + major reconstruction",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 406,
+   "name": "Lid tumour Excision biopsy",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 51520.0,
+   "insurance": 51520.0,
+   "sha": 51520.0
+  },
+  {
+   "row": 407,
+   "name": "Lid tumour Incision biopsy",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 51520.0,
+   "insurance": 51520.0,
+   "sha": 51520.0
+  },
+  {
+   "row": 408,
+   "name": "Macula Hole Surgery",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 409,
+   "name": "Ocular prosthesis",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 11200.0,
+   "insurance": 11200.0,
+   "sha": 11200.0
+  },
+  {
+   "row": 410,
+   "name": "Orbital implant removal",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 411,
+   "name": "Orbitotomy (lateral/anterior)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 412,
+   "name": "Penetrating Keratoplasty (PKP)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 257600.0,
+   "insurance": 257600.0,
+   "sha": 257600.0
+  },
+  {
+   "row": 413,
+   "name": "Posterior Vitrectomy - Foreign Body",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 414,
+   "name": "Posterior Vitrectomy - Sunk Nucleus",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 415,
+   "name": "Posterior Vitrectomy",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 416,
+   "name": "Posterior Vitrectomy + band/buckle",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 209000.0,
+   "insurance": 209000.0,
+   "sha": 209000.0
+  },
+  {
+   "row": 417,
+   "name": "Posterior Vitrectomy + band/buckle + Cataract surgery",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 229600.0,
+   "insurance": 229600.0,
+   "sha": 229600.0
+  },
+  {
+   "row": 418,
+   "name": "Posterior Vitrectomy + Cataract surgery",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 173600.0,
+   "insurance": 173600.0,
+   "sha": 173600.0
+  },
+  {
+   "row": 419,
+   "name": "Posterior Vitrectomy + Delamination + Oil",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 206000.0,
+   "insurance": 206000.0,
+   "sha": 206000.0
+  },
+  {
+   "row": 420,
+   "name": "Pre-Descemet\u2019s Endothelial Keratoplasty (DALK, DSAEK, DMEK)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 313600.0,
+   "insurance": 313600.0,
+   "sha": 313600.0
+  },
+  {
+   "row": 421,
+   "name": "Pterygium excision with conjunctival autograft",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 422,
+   "name": "Ptosis repair/revision",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 423,
+   "name": "Ptosis Surgery: Anterior levator repair/resection, frontalis sling suspension",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 78400.0,
+   "insurance": 78400.0,
+   "sha": 78400.0
+  },
+  {
+   "row": 424,
+   "name": "Punctoplasty/canaliculoplasty",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 425,
+   "name": "Pupilloplasty",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 426,
+   "name": "Retinopexy (Silicon Oil/Gas Insertion)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 427,
+   "name": "Retinopexy (Silicon Oil/Gas Removal)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 428,
+   "name": "Scleral buckle + Cryotherapy or Laser",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 100800.0,
+   "insurance": 100800.0,
+   "sha": 100800.0
+  },
+  {
+   "row": 429,
+   "name": "Scleral buckle removal",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 430,
+   "name": "Socket reconstruction minor",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 61600.0,
+   "insurance": 61600.0,
+   "sha": 61600.0
+  },
+  {
+   "row": 431,
+   "name": "Squint Surgeries (all)",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 432,
+   "name": "Tarsorrhaphy temporary",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 16800.0,
+   "insurance": 16800.0,
+   "sha": 16800.0
+  },
+  {
+   "row": 433,
+   "name": "Trabeculectomy + Phacoemulsification cataract surgery",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 434,
+   "name": "Trabeculectomy + Small Incision Cataract surgery",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 435,
+   "name": "Trabeculectomy with Mitomycin C",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 436,
+   "name": "Trabeculotomy/Goniotomy",
+   "department": "Ophthalmic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 437,
+   "name": "Above elbow Amputation",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 438,
+   "name": "Above knees Amputation",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 439,
+   "name": "Anterior Cruciate Ligament (ACL)/ Posterior Cruciate Ligament (PCL) repair",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 440,
+   "name": "Angle plating fracture neck of femur",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 441,
+   "name": "Arthrodesis Hip, Knee, Ankle or Elbow with implants",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 442,
+   "name": "Arthrodesis vertebral joints",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 443,
+   "name": "Arthroscopic Synovectomy",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 444,
+   "name": "Arthrotomy",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 445,
+   "name": "Bankart repair",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 446,
+   "name": "Below elbow Amputation",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 447,
+   "name": "Below knees Amputation",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 448,
+   "name": "Bone grafting",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 449,
+   "name": "Carpal tunnel decompression",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 450,
+   "name": "Cervical rib resection",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 451,
+   "name": "Chondroplasty",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 452,
+   "name": "Contracture release without flaps",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 453,
+   "name": "Excision head of fibula",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 454,
+   "name": "Excision head of radius",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 455,
+   "name": "Excision of intervertebral disc",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 456,
+   "name": "Exploration of Osteomyelitis / sequestrectomy",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 457,
+   "name": "External clamp application and Debridement",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 458,
+   "name": "External Fixation with pins, plates and screws",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 459,
+   "name": "Extra articular repair of joint ligament and implants",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 460,
+   "name": "Fasciectomy",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 461,
+   "name": "Femoral epiphysis reduction / fixation Slipped Upper Femoral Epiphysis (SUFE)with implants",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 462,
+   "name": "Illizarov procedure",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 463,
+   "name": "Insertion of Steinmann pin",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 464,
+   "name": "Intra articular Surgery (medium joints)",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 465,
+   "name": "Intra articular Surgery (small joints)",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 466,
+   "name": "Intra articular Surgery (large joints)",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 467,
+   "name": "Meniscus repair",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 468,
+   "name": "Meniscectomy",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 469,
+   "name": "Mild club foot correction",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 470,
+   "name": "Moderate / severe club foot correction",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 471,
+   "name": "Open bone biopsy",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 472,
+   "name": "Open reduction and internal fixation: Patella",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 473,
+   "name": "Open reduction and internal fixation: Tibia/fibula",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 474,
+   "name": "Open reduction and internal fixation: Humerus",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 475,
+   "name": "Open reduction and internal fixation: Radius / Ulna",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 476,
+   "name": "Open reduction and internal fixation: Clavicle",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 477,
+   "name": "Open reduction and internal fixation: Femur",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 478,
+   "name": "Open reduction and internal fixation: Pelvis",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 479,
+   "name": "Open Synovectomy",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 480,
+   "name": "Operative Arthroscopy with implants",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 80640.0,
+   "insurance": 80640.0,
+   "sha": 80640.0
+  },
+  {
+   "row": 481,
+   "name": "Osteotomy and implants",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 482,
+   "name": "Putti Platt procedure for shoulder dislocation / Weber Osteotomy",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 483,
+   "name": "Removal of hardware (plates & nails)",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 484,
+   "name": "Removal of hardware (wires)",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 485,
+   "name": "Removal of Steinmann pin",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 22400.0,
+   "insurance": 22400.0,
+   "sha": 22400.0
+  },
+  {
+   "row": 486,
+   "name": "Revision of Total Hip or Knee (Including implants, MUST have a peer review of three doctors, only for paediatrics)",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 487,
+   "name": "Rotator cuff repair",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 488,
+   "name": "Scoliosis correction",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 291200.0,
+   "insurance": 291200.0,
+   "sha": 291200.0
+  },
+  {
+   "row": 489,
+   "name": "Subacromial decompression",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 490,
+   "name": "Syndactyly / polydactyly correction",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 491,
+   "name": "Synovectomy: Small joints",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 492,
+   "name": "Tendon repair (others)",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 493,
+   "name": "Tendon repair: Achilles tendon/Patella tendons/Quadriceps",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 494,
+   "name": "Tendon transfer",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 495,
+   "name": "Toes and fingers Disarticulation",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 496,
+   "name": "Total hip replacement (THR) (Including implants, MUST have a peer review of three doctors)",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 497,
+   "name": "Total knee replacement (TKR) (Including implants, MUST have a peer review of three doctors)",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 498,
+   "name": "Wedge tarsectomy",
+   "department": "Orthopaedic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 499,
+   "name": "Biliary atresia (Kasai Kimura procedures, Porto \u2013 enterostomy)",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 500,
+   "name": "Bladder neck reconstruction",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 501,
+   "name": "Exstrophy of bladder (repair)",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 502,
+   "name": "Hirschsprung's disease procedure - Laparotomy, biopsy, colostomy",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 503,
+   "name": "Hirschsprung's disease procedure - Abdominoperineal pull through (Soave, Swenson)",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 504,
+   "name": "Hirschsprung's disease procedure - Closure of Colostomy",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 505,
+   "name": "Insertion of Continuous Ambulatory Peritoneal Dialysis (CAPD) catheter",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 506,
+   "name": "Insertion of underwater seal drainage (Paediatric under general anesthesia)",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 507,
+   "name": "Laparotomy: Intestinal resection + anastomosis",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 508,
+   "name": "Laparotomy: Intussusception",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 509,
+   "name": "Laparotomy: Malrotation & Plication",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 510,
+   "name": "Laparotomy: Tumours",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 511,
+   "name": "Laparotomy: Volvulus",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 512,
+   "name": "Omphalocele/Gastroschisis",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 513,
+   "name": "Posterior Sagittal Anorectalplasty (PSARP) for anorectal malformation (High ARM)",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 514,
+   "name": "Rectosigmoidectomy",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 515,
+   "name": "Resection of posterior / anterior urethral valves",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 516,
+   "name": "Urethroplasty for hypospadias and epispadias",
+   "department": "Paediatric",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 517,
+   "name": "Advancement flaps (CANCERS/TRAUMA)",
+   "department": "Plastic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 518,
+   "name": "Cleft lip and palate repair (Unilateral/Bilateral)",
+   "department": "Plastic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 519,
+   "name": "Cleft lip repair (Unilateral/Bilateral)",
+   "department": "Plastic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 520,
+   "name": "Cleft palate repair",
+   "department": "Plastic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 521,
+   "name": "Insertion of tissue expander",
+   "department": "Plastic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 522,
+   "name": "Lip reconstruction (ONLY for RTA and Tumors)",
+   "department": "Plastic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 523,
+   "name": "Posterior Sagittal Anorectalplasty (PSARP) for anorectal malformation (Low ARM)",
+   "department": "Plastic",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 524,
+   "name": "Reduction Mammoplasty (bilateral)",
+   "department": "Plastic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 525,
+   "name": "Removal of tissue expander",
+   "department": "Plastic",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 526,
+   "name": "Rotation flaps",
+   "department": "Plastic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 112000.0,
+   "insurance": 112000.0,
+   "sha": 112000.0
+  },
+  {
+   "row": 527,
+   "name": "Skin graft <10 % total body surface area (TBSA)",
+   "department": "Plastic",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 528,
+   "name": "Bilateral orchidectomy",
+   "department": "Urological",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 529,
+   "name": "Bilateral re-implantation of ureter into bladder",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 530,
+   "name": "Bilateral re-implantation of ureter into bowel",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 224000.0,
+   "insurance": 224000.0,
+   "sha": 224000.0
+  },
+  {
+   "row": 531,
+   "name": "Combined abdominal and vaginal operations on bladder",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 532,
+   "name": "Construction of ileal conduit",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 268800.0,
+   "insurance": 268800.0,
+   "sha": 268800.0
+  },
+  {
+   "row": 533,
+   "name": "Cystoscopy flexible uretero, nephroscopy, laser lithotripsy",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 143360.0,
+   "insurance": 143360.0,
+   "sha": 143360.0
+  },
+  {
+   "row": 534,
+   "name": "Cystoscopy rigid uretero, nephroscopy, laser lithotripsy",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 143360.0,
+   "insurance": 143360.0,
+   "sha": 143360.0
+  },
+  {
+   "row": 535,
+   "name": "Dilatation for bladder outlet obstruction",
+   "department": "Urological",
+   "bill_term": "Complexity: Minor",
+   "income_category": "SHIF tariff",
+   "cash": 33600.0,
+   "insurance": 33600.0,
+   "sha": 33600.0
+  },
+  {
+   "row": 536,
+   "name": "Direct Visual Internal Urethrotomy (DVIU)",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 537,
+   "name": "Emergency laparotomy",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 67200.0,
+   "insurance": 67200.0,
+   "sha": 67200.0
+  },
+  {
+   "row": 538,
+   "name": "Endoscopic extraction of bladder / or lower ureter calculus",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 539,
+   "name": "Endoscopic extraction of higher ureteric or /Kidney calculus",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 540,
+   "name": "Endoscopic insertion of JJ Stent",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 541,
+   "name": "Excision of segment of ureter",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  },
+  {
+   "row": 542,
+   "name": "Excision of Unilateral lower ureter and re-implantation",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 201600.0,
+   "insurance": 201600.0,
+   "sha": 201600.0
+  },
+  {
+   "row": 543,
+   "name": "Ileal or colonic replacement of ureter",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 544,
+   "name": "Meatoplasty",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 545,
+   "name": "Nephro-ureterectomy",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 546,
+   "name": "Open Prostatectomy",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 89600.0,
+   "insurance": 89600.0,
+   "sha": 89600.0
+  },
+  {
+   "row": 547,
+   "name": "Open pyeloplasty",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 145600.0,
+   "insurance": 145600.0,
+   "sha": 145600.0
+  },
+  {
+   "row": 548,
+   "name": "Open removal of calculus from kidney",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 549,
+   "name": "Operation on varicocele laparoscopic",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 550,
+   "name": "Operations for disorders of sexual development (DSD)",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 551,
+   "name": "Orchidectomy & excision of spermatic cord",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 552,
+   "name": "Orchidopexy bilateral",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 44800.0,
+   "insurance": 44800.0,
+   "sha": 44800.0
+  },
+  {
+   "row": 553,
+   "name": "Pan endoscopy laser urethrotomy",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 554,
+   "name": "Penectomy",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 555,
+   "name": "Percutaneous Nephro-lithotomy (PCNL)",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 336000.0,
+   "insurance": 336000.0,
+   "sha": 336000.0
+  },
+  {
+   "row": 556,
+   "name": "Percutaneous Nephrostomy",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 143360.0,
+   "insurance": 143360.0,
+   "sha": 143360.0
+  },
+  {
+   "row": 557,
+   "name": "Primary Repair of incisional hernia",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 56000.0,
+   "insurance": 56000.0,
+   "sha": 56000.0
+  },
+  {
+   "row": 558,
+   "name": "Pyelolithotomy",
+   "department": "Urological",
+   "bill_term": "Complexity: Major",
+   "income_category": "SHIF tariff",
+   "cash": 168000.0,
+   "insurance": 168000.0,
+   "sha": 168000.0
+  },
+  {
+   "row": 559,
+   "name": "Radical nephrectomy for Tumours",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 280000.0,
+   "insurance": 280000.0,
+   "sha": 280000.0
+  },
+  {
+   "row": 560,
+   "name": "Radical Orchidectomy (Testicular cancers)",
+   "department": "Urological",
+   "bill_term": "Complexity: Specialized",
+   "income_category": "SHIF tariff",
+   "cash": 134400.0,
+   "insurance": 134400.0,
+   "sha": 134400.0
+  }
+ ],
+ "not_loaded": [
+  "row 28 Chemotherapy: no price",
+  "row 562 Source: SHA HCP Contract - Faith Based and Private Facility Contract 2024-2026, : no price"
+ ]
+}

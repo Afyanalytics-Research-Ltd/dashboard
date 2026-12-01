@@ -172,6 +172,31 @@ TARGETS = {
                  "deactivate_template_products": True},
         "base_row_stores": [333],                    # uncounted sheet items still listed in Pharmacy
     },
+    # Alpha Hill Medical Centre, production org 165 / facility 163 (the org's only facility; connection
+    # afya_v3_alphahill_prod) — "Alpha hill medical centre Inventory_Items.xlsx" (sheet Items: Item Name, Unit, Buying
+    # Price, Selling Price, Quantity, Standard / Limit Price (ref), Notes; OCR of the old system's Product Info grid),
+    # 2026-12-01. Same shape and user choices as Fairview: every row → a product in Pharmacy 426 (drugs, lab tests and
+    # charges alike, as the sheet lists them), Selling Price = cash, insurance = 2 × cash, no unit / cost on the sheet,
+    # the 27,209-item template catalogue off, the 4 rows with a quantity → placeholder batch AHM-ST-20261201-<row>,
+    # no expiry. A name twice on the sheet = one product (first row).
+    "alphahill_prod": {
+        "label": "Alpha Hill Medical Centre inventory items 2026-12-01",
+        "count_date": "2026-12-01",
+        "prefix": "AHM-ST",
+        "facility": 163,
+        "unit": "PCS",
+        "format": "items_xlsx",
+        "sheets": {"pharmacy": {"file": "alpha_inventory_items.xlsx", "store_id": 426, "code": "PHARM"}},
+        "drug_category": "Pharmaceuticals",
+        "fallback_category": {"pharmacy": "Medical Supplies"},
+        "sheet_prices": True,
+        "insurance_factor": 2,
+        "single_facility_org": True,
+        "never_recount": True,
+        "tidy": {"renames": [], "create": [], "deactivate_stores": [], "keep_stores": ["Main", "Pharmacy"],
+                 "deactivate_template_products": True},
+        "base_row_stores": [426],
+    },
 }
 
 
@@ -274,13 +299,36 @@ def convert_stock_list(path: Path) -> list[dict]:
     return rows
 
 
+def convert_items_xlsx(path: Path) -> list[dict]:
+    """An item list .xlsx (Alpha Hill): header Item Name / Unit / Buying Price / Selling Price / Quantity / … / Notes.
+    Blank quantity (non-stocked services, lab tests) = 0; the spreadsheet row number is the row key."""
+    import openpyxl
+    ws = openpyxl.load_workbook(path, data_only=True).worksheets[0]
+    it = ws.iter_rows(values_only=True)
+    head = [clean(h).lower() for h in next(it)]
+    col = {k: head.index(k) for k in ("item name", "buying price", "selling price", "quantity", "notes")}
+    rows = []
+    for n, v in enumerate(it, start=2):
+        name = clean(v[col["item name"]])
+        if not name:
+            continue
+        qty = v[col["quantity"]] or 0
+        if qty != int(qty) or qty < 0:
+            raise SystemExit(f"{path.name} row {n} {name}: quantity {qty} is not a whole count")
+        cost = v[col["buying price"]]
+        rows.append({"row": n, "code": "", "name": name, "batch_no": None, "expiry": None, "qty": int(qty),
+                     "notes": clean(v[col["notes"]]) or None, "cost": num(cost),   # no cost on the sheet → 0
+                     "price": num(v[col["selling price"]]), "reorder": 0})
+    return rows
+
+
 def convert(folder: str, target: str, prices_folder: str | None = None) -> Path:
     import openpyxl
     cfg, folder = TARGETS[target], Path(folder)
     out = {"count_date": cfg["count_date"], "sheets": {}}
-    if cfg.get("format") == "stock_list":
+    if cfg.get("format") in ("stock_list", "items_xlsx"):
         for name, sc in cfg["sheets"].items():
-            rows = convert_stock_list(folder / sc["file"])
+            rows = (convert_items_xlsx if cfg["format"] == "items_xlsx" else convert_stock_list)(folder / sc["file"])
             out["sheets"][name] = {"file": sc["file"], "rows": rows}
             dup = [n for n, k in Counter(key(r["name"]) for r in rows).items() if k > 1]
             log.info("%s: %d rows, %d counted > 0, %d units; names twice: %s", sc["file"], len(rows),

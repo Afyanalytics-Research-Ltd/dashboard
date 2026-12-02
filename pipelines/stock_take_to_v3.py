@@ -192,7 +192,10 @@ TARGETS = {
         "sheet_prices": True,
         "insurance_factor": 2,
         "single_facility_org": True,
-        "never_recount": True,
+        # client 2026-12-02: a uniform opening stock of 50 per product (every product, the 4 counted ones too) →
+        # each item's batch AHM-ST-20261201-<row> is set to 50 (recount on, so the 4 counted batches go to 50)
+        "uniform_qty": 50,
+        "never_recount": False,
         "tidy": {"renames": [], "create": [], "deactivate_stores": [], "keep_stores": ["Main", "Pharmacy"],
                  "deactivate_template_products": True},
         "base_row_stores": [426],
@@ -322,6 +325,23 @@ def convert_items_xlsx(path: Path) -> list[dict]:
     return rows
 
 
+def apply_uniform_qty(rows: list[dict], qty: int) -> list[dict]:
+    """every product gets the same opening quantity; a name repeated on the sheet is one product, so only its first
+    row is kept (the product, keyed by name, already exists — a second row would add a second batch)."""
+    out, seen = [], {}
+    for r in rows:
+        k = key(r["name"])
+        if k in seen:
+            log.info("row %s %r: same name as row %s — one product, one batch of %s", r["row"], r["name"], seen[k], qty)
+            continue
+        seen[k] = r["row"]
+        if r["qty"] != qty:
+            r["notes"] = "; ".join(x for x in (r["notes"], f"sheet quantity {r['qty']} → uniform {qty}") if x)
+        r["qty"] = qty
+        out.append(r)
+    return out
+
+
 def convert(folder: str, target: str, prices_folder: str | None = None) -> Path:
     import openpyxl
     cfg, folder = TARGETS[target], Path(folder)
@@ -329,6 +349,8 @@ def convert(folder: str, target: str, prices_folder: str | None = None) -> Path:
     if cfg.get("format") in ("stock_list", "items_xlsx"):
         for name, sc in cfg["sheets"].items():
             rows = (convert_items_xlsx if cfg["format"] == "items_xlsx" else convert_stock_list)(folder / sc["file"])
+            if cfg.get("uniform_qty"):
+                rows = apply_uniform_qty(rows, int(cfg["uniform_qty"]))
             out["sheets"][name] = {"file": sc["file"], "rows": rows}
             dup = [n for n, k in Counter(key(r["name"]) for r in rows).items() if k > 1]
             log.info("%s: %d rows, %d counted > 0, %d units; names twice: %s", sc["file"], len(rows),

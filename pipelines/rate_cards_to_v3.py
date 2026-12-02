@@ -49,7 +49,7 @@ _HERE = Path(__file__).resolve().parent
 DATA_DIRS = (_HERE.parent / "dags" / "jsons" / "rate_cards", Path("/opt/airflow/dags/jsons/rate_cards"))
 NS = uuid.UUID("0c1f6f0e-3b0a-4d55-9a3e-7c2b8e5d4a21")
 STEPS = ["procedures", "schemes", "scheme_pricing", "product_prices", "inpatient_charges", "company_pricing", "verify",
-         "sha_move", "copy_facility_prices", "catalog"]
+         "sha_move", "copy_facility_prices", "catalog", "level3_scope", "deactivate_non_kmc"]
 SHA_COMPANY = 2817
 
 # Company price rules (user / KMC, 2026-11-25, level 3 Town Clinic): pre-negotiated cards for AAR, APA, Jubilee,
@@ -135,7 +135,42 @@ TARGETS["kerugoya_town_prod"] = {**TARGETS["kerugoya_prod"], "data_target": "ker
                                  # KMC team 2026-11-25: the procedures THEY created were priced under level 5 (367)
                                  # only → copy each 367 price the Town Clinic lacks (cash as-is; insurance → SHA)
                                  "copy_prices_from_facility": 367,
+                                 # KMC 2026-12-02: level 3 has NO dialysis, radiology, oncology, theatre or inpatient
+                                 # (patients are referred to level 5) → those prices are switched off at level 3
+                                 "exclude_groups": ["dialysis", "radiology", "oncology", "theatre", "inpatient"],
                                  "label": "Kerugoya Town Clinic prices (mirror of Kerugoya Medical Centre, 2026-11)"}
+TARGETS["kerugoya_town_prod"]["only_steps"] += ["level3_scope", "deactivate_non_kmc"]
+# KMC 2026-12-02: level 5 rates must be the same as level 3's (all fixes since 11-24: split codes, lab cash from SHA,
+# default insurance 0 with SHA under its company, team-entered prices) — and level 5 keeps every service group
+TARGETS["kerugoya_prod"].update({"no_default_insurance": True, "copy_prices_from_facility": 368,
+                                 "copy_overwrite_cash": True})
+
+# service groups a facility may not offer — by the sheet line (category / name) or the V3 category
+GROUP_RULES = {
+    "radiology": {"sheets": {"Radiology Rates"}, "v3_cats": {"Radiology", "X-RAY", "CT-SCAN", "UltraSound", "MRI"}},
+    "dialysis": {"words": ("DIALYSIS",), "cats": {"DIALYSIS"}, "v3_cats": {"Dialysis"}},
+    "oncology": {"words": ("CHEMO", "ONCOLOG"), "v3_cats": {"CANCER CENTRE"}},
+    "theatre": {"cats": {"GENERAL SURGERY", "ORTHOPEDIC SURGERY", "NEUROSURGERY", "OBSGYN SURGERY", "UROLOGY SURGERY",
+                         "ENT SURGERY", "OPTHAMOLOGY SURGERY", "MAXILLOFACIAL SURGERY", "THEATRE CHARGES"},
+                "v3_cats": {"Theatre", "MAIN THEATRE", "EYE THEATRE", "GENERAL SURGERY", "ORTHOPEDIC SURGERY",
+                            "NEUROSURGERY"}},
+    "inpatient": {"sheets": {"Ward Charges"}, "cats": {"ICU SERVICES"}, "words": ("INPATIENT", "IP SPECIALIST", "ICU "),
+                  "v3_cats": {"Inpatient", "ICU", "BED GEN", "Admission"}},
+}
+
+
+def service_groups(item=None, v3_cat=None, name=""):
+    out = set()
+    for g, r in GROUP_RULES.items():
+        if item and (item.get("sheet") in r.get("sheets", ()) or key(item.get("category")).upper() in
+                     {key(c).upper() for c in r.get("cats", ())}):
+            out.add(g)
+        if v3_cat and v3_cat in r.get("v3_cats", ()):
+            out.add(g)
+        nm = (item or {}).get("name") or name or ""
+        if any(w in nm.upper() for w in r.get("words", ())):
+            out.add(g)
+    return out
 
 
 def key(v) -> str:
@@ -467,7 +502,10 @@ class Run:
             if c in code_owner:
                 return by_code.get(c, []) if code_owner[c] == i["code"] else []
             return [] if i.get("match_by_name") else by_code.get(i["code"], [])
-        for kind, find in (("uuid", lambda i: [by_uuid.get(gid(self.target, "procedure", i["code"]))]),
+        # procedures made by any target that shares this data (level 3 and level 5 runs) are the same procedures
+        twins = [t for t, c in TARGETS.items() if c.get("data_target", t) == self.cfg.get("data_target", self.target)]
+        twins = [self.target] + [t for t in twins if t != self.target]
+        for kind, find in (("uuid", lambda i: [by_uuid.get(gid(t, "procedure", i["code"])) for t in twins]),
                            ("code", by_code_for),
                            ("name", lambda i: by_name.get(key(i["name"]), []))):
             for i in self.items:
@@ -508,6 +546,9 @@ class Run:
         for i in self.items:
             rates = i["rates"]
             p = matched.get(i["code"])
+            if p is None and i.get("match_by_name") and taken[key(i["name"])]:
+                split_unmatched.append(f"{i['source_code']} {i['name']} (same name already in V3 — not duplicated)")
+                continue
             if p is None and i.get("match_by_name"):  # a reused code's other service, not in V3 by name: a real
                 split_unmatched.append(f"{i['source_code']} {i['name']}")  # service on the sheet → create it once
                 suffix = {"Lab Rates": "L", "Radiology Rates": "R"}.get(i.get("sheet"), "P")
@@ -545,6 +586,8 @@ class Run:
                 want["insurance_charge"] = 0.0
             elif rates.get(dp) is not None:
                 want["insurance_charge"] = rates[dp]
+            if pr is None and service_groups(i) & set(self.cfg.get("exclude_groups") or []):
+                continue                              # a group this facility doesn't offer: no price here
             if pr is None:
                 fill = rates.get("Cash", rates.get(dp, max(rates.values())))
                 price_new.append({"_key": i["code"], "_procedure_uuid": p["uuid"], "evaluation_procedure_id": p.get("id"),
@@ -887,6 +930,75 @@ class Run:
                    [{"_key": p["id"], "id": p["id"]} for p in pd_ok],
                    lambda u: self.update("inventory", "product", u["id"], {"insurance_price": 0}))
 
+    # ── level 3 doesn't offer some service groups: their prices (and ward charges) off at this facility ──
+    def run_level3_scope(self):
+        groups = set(self.cfg.get("exclude_groups") or [])
+        if not groups:
+            log.info("no exclude_groups for %s", self.target)
+            return
+        self.read_procedures()
+        self.matched = matched = self.match()
+        item_of = {p["id"]: i for i in self.items for p in [matched.get(i["code"])] if p and p.get("id")}
+        cat_name = {c["id"]: c["name"] for c in self.cats}
+        procs = {p["id"]: p for p in self.procs}
+        rows = [p for p in self.c.read_all("evaluation", "procedure_prices", workers=8)
+                if p.get("facility_id") == self.fac and not p.get("deleted_at") and p.get("status") not in (0, False)]
+        off, by_group = [], Counter()
+        for r in rows:
+            pid = r["evaluation_procedure_id"]
+            pr = procs.get(pid, {})
+            g = service_groups(item_of.get(pid), cat_name.get(pr.get("category")), pr.get("name") or "") & groups
+            if g:
+                by_group[sorted(g)[0]] += 1
+                off.append({"_key": pid, "id": r["id"], "name": f"{pr.get('code')} {pr.get('name')}", "group": sorted(g)[0]})
+        charges = [c for c in self.c.read_all("inpatient", "charge") if not c.get("deleted_at")
+                   and c.get("organization_id") == self.org and c.get("facility_id") == self.fac] if "inpatient" in groups else []
+        self.report["plan"].update(level3_prices_off=len(off), level3_prices_off_by_group=dict(by_group),
+                                   level3_inpatient_charges_off=len(charges))
+        self.report["detail"]["level3_prices_off"] = [f"{x['group']}: {x['name']}" for x in off]
+        log.info("level 3 prices switched off: %s", json.dumps([f"{x['group']}: {x['name']}" for x in off]))
+        self._many("level3_prices_off", off, lambda u: self.update("evaluation", "procedure_prices", u["id"], {"status": 0}))
+        stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
+        self._many("level3_inpatient_charges_off", [{"_key": c["id"], "id": c["id"]} for c in charges],
+                   lambda u: self.update("inpatient", "charge", u["id"], {"deleted_at": stamp}))
+        if charges and not self.dry_run:
+            left = [c["id"] for c in self.c.read_all("inpatient", "charge") if not c.get("deleted_at")
+                    and c.get("organization_id") == self.org and c.get("facility_id") == self.fac]
+            if left:
+                self.report["failures"].append({"kind": "level3_scope", "key": "charges",
+                                                "error": f"{len(left)} inpatient charges at {self.fac} could not be removed"})
+
+    # ── services that are not KMC's (another hospital's catalogue, unknown doctors) → inactive ──
+    def run_deactivate_non_kmc(self):
+        """keep: priced at either Kerugoya facility, on KMC's sheets, or with a lab result template; everything
+        else active → active 0 (reversible)."""
+        self.read_procedures()
+        self.matched = matched = self.match()
+        keep = {p["id"] for p in matched.values() if p and p.get("id")}
+        for x in self.c.read_all("evaluation", "procedure_prices", workers=8):
+            if not x.get("deleted_at") and x.get("facility_id") in (367, 368):
+                keep.add(x["evaluation_procedure_id"])
+        templated = set()
+        for alias in ("template_labs", "procedure_templates", "subprocedures"):
+            try:
+                for t in self.c.read_all("evaluation", alias, workers=4):
+                    if t.get("deleted_at"):
+                        continue
+                    for k in ("procedure_id", "procedure", "evaluation_procedure_id", "parent_procedure_id"):
+                        if isinstance(t.get(k), int):
+                            templated.add(t[k])
+            except Exception as e:
+                log.warning("could not read %s: %s", alias, str(e)[:120])
+        keep |= templated
+        cat_name = {c["id"]: c["name"] for c in self.cats}
+        off = [p for p in self.procs if p.get("active", True) and p["id"] not in keep]
+        self.report["plan"].update(non_kmc_services_off=len(off), kept_priced_or_sheet=len(keep - templated),
+                                   kept_lab_template=len(templated), non_kmc_by_category=dict(
+                                       Counter(cat_name.get(p.get("category"), p.get("category")) for p in off).most_common(15)))
+        self.report["detail"]["non_kmc_sample"] = [f"{p.get('code')} {p.get('name')}" for p in off[:200]]
+        self._many("non_kmc_services_off", [{"_key": p["id"], "id": p["id"]} for p in off],
+                   lambda u: self.update("evaluation", "procedures", u["id"], {"active": 0}))
+
     # ── service list = the sheets: code, category, name (Cash card for procedures, SHA card for lab) ──
     def run_catalog(self):
         self.read_procedures()
@@ -940,7 +1052,7 @@ class Run:
                 theirs.setdefault(p["evaluation_procedure_id"], p)
         sha = {r.get("priceable_id") for r in self.live("core", "company_pricing", 1)
                if r.get("company_id") == SHA_COMPANY and r.get("priceable_type") == "procedure" and r.get("status") != "inactive"}
-        new, sha_new, differ, inactive = [], [], [], 0
+        new, sha_new, differ, inactive, overwrite = [], [], [], 0, []
         for pid, s in theirs.items():
             pr = procs.get(pid)
             if not pr:
@@ -952,6 +1064,8 @@ class Run:
                 if num(m.get("cash_charge")) != num(s.get("cash_charge")):
                     differ.append(f"{pr.get('code')} {pr.get('name')}: {src} cash {num(s.get('cash_charge'))} | "
                                   f"{self.fac} cash {num(m.get('cash_charge'))}")
+                    if self.cfg.get("copy_overwrite_cash"):   # rates must be the same at both levels
+                        overwrite.append({"_key": f"ow|{pid}", "id": m["id"], "data": {"cash_charge": num(s.get("cash_charge"))}})
                 continue
             ins = num(s.get("insurance_charge"))
             new.append({"_key": pid, "uuid": gid(uid_t, "copied_price", f"{pid}|{self.fac}"),
@@ -974,7 +1088,10 @@ class Run:
         for x in new[:5]:
             log.info("  copy: %s %s cash %s", x["evaluation_procedure_id"],
                      procs.get(x["evaluation_procedure_id"], {}).get("name"), x["cash_charge"])
+        self.report["plan"]["copy_prices_cash_overwritten"] = len(overwrite)
         self._many("copied_prices", new, lambda r: self.insert("evaluation", "procedure_prices", r))
+        self._many("copied_prices_cash_overwritten", overwrite,
+                   lambda u: self.update("evaluation", "procedure_prices", u["id"], u["data"]))
         self._many("copied_prices_sha", sha_new, lambda r: self.insert("core", "company_pricing", r))
 
     # ── read-only, record by record: facility prices + company prices vs the sheets ──
@@ -1086,6 +1203,10 @@ class Run:
             self.run_copy_facility_prices()
         if "catalog" in self.steps:
             self.run_catalog()
+        if "level3_scope" in self.steps:
+            self.run_level3_scope()
+        if "deactivate_non_kmc" in self.steps:
+            self.run_deactivate_non_kmc()
         if "verify" in self.steps:
             self.run_verify()
         log.info("plan: %s", self.report["plan"])

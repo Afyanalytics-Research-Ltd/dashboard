@@ -78,7 +78,7 @@ def _run(step: str) -> dict:
     catchup=False,
     max_active_runs=1,
     tags=["v3", "migration", "prices"],
-    default_args={"owner": "data-eng", "retries": 0},
+    default_args={"owner": "data-eng", "retries": 1, "retry_delay": timedelta(minutes=2)},
     params={
         "target": Param("kerugoya_prod", type="string", enum=TARGETS, title="Target",
                         description="kerugoya_prod = Kerugoya Medical Centre (org 357 / facility 367); kerugoya_town_prod = Kerugoya Town Clinic (facility 368, mirror)."),
@@ -116,7 +116,7 @@ def rate_cards_to_v3():
         """each insurer's whole card as company prices (Procedures Pricing — <insurer> → Company Price)"""
         return _run("company_pricing")
 
-    @task(execution_timeout=timedelta(hours=1), trigger_rule="all_done")
+    @task(execution_timeout=timedelta(hours=1))  # default rule: a failed step turns the run red (all_done hid one, 2026-12-02)
     def verify() -> dict:
         """read-only, record by record: facility prices + every insurer's company prices vs the sheets"""
         return _run("verify")

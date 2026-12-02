@@ -74,7 +74,8 @@ STEPS = ("patients", "visits", "vitals", "doctor_notes", "discharges", "nurse_no
          "extra_notes", "documents", "stock", "procurement", "destinations", "destinations_reception", "payment_links", "receipts", "admissions", "inpatient_discharges",
          "inpatient_links", "prescription_fix", "close_admissions", "wards", "po_history", "theatre_bookings", "evaluation_payments", "evaluation_payment_details",
          "mch_destinations", "patient_meta", "immunizations", "anc_enrollments", "fp_services", "drug_insurance_prices", "prescription_dose", "insurance_schemes", "procedure_price_facility", "prescription_drug_links", "lab_catalogue_prices", "opening_batches", "pharmacy_store", "consumables", "hide_unused_catalogue", "theatre_booking_money", "invoice_insurers", "activity",
-         "lab_ranges")      # opt-in, gyno159 only: the 2026-11-24 reference-range sheet (gyno_lab_ranges.py)
+         "lab_ranges",      # opt-in, gyno159 only: the 2026-11-24 reference-range sheet (gyno_lab_ranges.py)
+         "lab_templates")   # opt-in, gyno159 only: the 2026-12-02 lab template sheet (gyno_lab_templates.py)
 
 
 # ── pure helpers (tests/test_gyno_to_v3.py) ────────────────────────────────
@@ -921,6 +922,14 @@ class Run:
             raise RuntimeError("lab_ranges is written for production org 159 (its tests are matched by GYN-LAB codes)")
         from gyno_lab_ranges import lab_ranges
         return lab_ranges(self, gid)
+
+    def lab_templates(self) -> dict:
+        """The lab's template sheet (2026-12-02) → template lines, sub-tests and ranges on Gyno prod's tests
+        (gyno_lab_templates.py)."""
+        if TARGET != "gyno159":
+            raise RuntimeError("lab_templates is written for production org 159 (its tests are matched by GYN-LAB codes)")
+        from gyno_lab_templates import lab_templates
+        return lab_templates(self, gid)
 
     def patients(self) -> dict:
         src = self.rows("patients")

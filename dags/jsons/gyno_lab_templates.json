@@ -1,0 +1,5421 @@
+{
+ "source": "gyno.xlsx, sheet 'Lab tests' (Gyno Solutions)",
+ "tests": [
+  {
+   "no": 1,
+   "name": "TOTAL BLOOD COUNT (TBC) – 3-Part Differential",
+   "sample": "Whole blood",
+   "method": "WBC/RBC/PLT – Impedance method; HB – Colorimetry",
+   "params": [
+    {
+     "name": "WBC",
+     "group": null,
+     "unit": "10^3/uL",
+     "range": "4.0 – 10.0",
+     "options": null
+    },
+    {
+     "name": "LYM",
+     "group": null,
+     "unit": "10^3/uL",
+     "range": "0.6 – 4.1",
+     "options": null
+    },
+    {
+     "name": "LYM%",
+     "group": null,
+     "unit": "%",
+     "range": "20 – 50",
+     "options": null
+    },
+    {
+     "name": "MID",
+     "group": null,
+     "unit": "10^3/uL",
+     "range": "0.1 – 0.9",
+     "options": null
+    },
+    {
+     "name": "MID%",
+     "group": null,
+     "unit": "%",
+     "range": "3 – 10",
+     "options": null
+    },
+    {
+     "name": "GRA",
+     "group": null,
+     "unit": "10^3/uL",
+     "range": "2.0 – 7.8",
+     "options": null
+    },
+    {
+     "name": "GRA%",
+     "group": null,
+     "unit": "%",
+     "range": "40 – 70",
+     "options": null
+    },
+    {
+     "name": "HGB",
+     "group": null,
+     "unit": "g/dl",
+     "range": "11.0 – 16.5",
+     "options": null
+    },
+    {
+     "name": "MCH",
+     "group": null,
+     "unit": "pg",
+     "range": "26.5 – 33.5",
+     "options": null
+    },
+    {
+     "name": "MCHC",
+     "group": null,
+     "unit": "g/dl",
+     "range": "32 – 36",
+     "options": null
+    },
+    {
+     "name": "RBC",
+     "group": null,
+     "unit": "10^6/L",
+     "range": "3.8 – 5.8",
+     "options": null
+    },
+    {
+     "name": "MCV",
+     "group": null,
+     "unit": "fl",
+     "range": "80 – 99",
+     "options": null
+    },
+    {
+     "name": "HCT",
+     "group": null,
+     "unit": "%",
+     "range": "35 – 50",
+     "options": null
+    },
+    {
+     "name": "RDW%",
+     "group": null,
+     "unit": "%",
+     "range": "10 – 15",
+     "options": null
+    },
+    {
+     "name": "PLT",
+     "group": null,
+     "unit": "10^9/L",
+     "range": "100 – 450",
+     "options": null
+    },
+    {
+     "name": "MPV",
+     "group": null,
+     "unit": "fl",
+     "range": "7.0 – 11",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 2,
+   "name": "TOTAL BLOOD COUNT (TBC) – 5-Part Differential",
+   "sample": "Whole blood",
+   "method": "WBC/RBC/PLT – Impedance method; HB – Colorimetry",
+   "params": [
+    {
+     "name": "WBC",
+     "group": null,
+     "unit": "10^3/uL",
+     "range": "4.0 – 10.0",
+     "options": null
+    },
+    {
+     "name": "LYMPH",
+     "group": null,
+     "unit": "10^3/uL",
+     "range": "0.6 – 4.1",
+     "options": null
+    },
+    {
+     "name": "LYMPH%",
+     "group": null,
+     "unit": "%",
+     "range": "20 – 50",
+     "options": null
+    },
+    {
+     "name": "MONO",
+     "group": null,
+     "unit": "10^3/uL",
+     "range": "0.1 – 0.9",
+     "options": null
+    },
+    {
+     "name": "MONO%",
+     "group": null,
+     "unit": "%",
+     "range": "3 – 10",
+     "options": null
+    },
+    {
+     "name": "NEUT",
+     "group": null,
+     "unit": "10^3/uL",
+     "range": "2.0 – 7.8",
+     "options": null
+    },
+    {
+     "name": "NEUT%",
+     "group": null,
+     "unit": "%",
+     "range": "40 – 70",
+     "options": null
+    },
+    {
+     "name": "EO",
+     "group": null,
+     "unit": "10^6/uL (as in template)",
+     "range": "0 – 6.0",
+     "options": null
+    },
+    {
+     "name": "EO%",
+     "group": null,
+     "unit": "%",
+     "range": "0 – 4",
+     "options": null
+    },
+    {
+     "name": "BASO",
+     "group": null,
+     "unit": "10^3/uL",
+     "range": "0 – 3",
+     "options": null
+    },
+    {
+     "name": "BASO%",
+     "group": null,
+     "unit": "%",
+     "range": "0.0 – 1.0",
+     "options": null
+    },
+    {
+     "name": "HGB",
+     "group": null,
+     "unit": "g/dl",
+     "range": "11.0 – 16.5",
+     "options": null
+    },
+    {
+     "name": "MCH",
+     "group": null,
+     "unit": "pg",
+     "range": "26.5 – 33.5",
+     "options": null
+    },
+    {
+     "name": "MCHC",
+     "group": null,
+     "unit": "g/dl",
+     "range": "32 – 36",
+     "options": null
+    },
+    {
+     "name": "RBC",
+     "group": null,
+     "unit": "10^6/uL",
+     "range": "3.8 – 5.8",
+     "options": null
+    },
+    {
+     "name": "MCV",
+     "group": null,
+     "unit": "fl",
+     "range": "80 – 99",
+     "options": null
+    },
+    {
+     "name": "HCT",
+     "group": null,
+     "unit": "%",
+     "range": "35 – 50",
+     "options": null
+    },
+    {
+     "name": "RDW%",
+     "group": null,
+     "unit": "%",
+     "range": "10 – 15",
+     "options": null
+    },
+    {
+     "name": "PLT",
+     "group": null,
+     "unit": "10^9/uL",
+     "range": "100 – 450",
+     "options": null
+    },
+    {
+     "name": "MPV",
+     "group": null,
+     "unit": "fl",
+     "range": "7.0 – 11",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 3,
+   "name": "C-REACTIVE PROTEIN TEST (CRP)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "CRP",
+     "group": null,
+     "unit": "mg/l",
+     "range": "0.0 – 10.0: Normal\n10.1 – 15: Possible subclinical/silent infection\n>15: Acute/chronic infection/inflammation",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 4,
+   "name": "ERYTHROCYTE SEDIMENTATION RATE (ESR)",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "ESR",
+     "group": null,
+     "unit": "mm/hr",
+     "range": "Males <50 years: 0 – 15\nMales >50 years: 0 – 20\nFemales <50 years: 0 – 20\nFemales >50 years: 0 – 30",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 5,
+   "name": "ASPERGILLOSIS IgG & IgM",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Aspergillosis IgG",
+     "group": null,
+     "unit": "U/mL",
+     "range": "Negative: < 8\nEquivocal: 8.0 – 12.0\nPositive: > 12",
+     "options": null
+    },
+    {
+     "name": "Aspergillosis IgM",
+     "group": null,
+     "unit": "U/mL",
+     "range": "Negative: < 8\nEquivocal: 8.0 – 12.0\nPositive: > 12",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 6,
+   "name": "COMPREHENSIVE ALLERGY PANEL (Pediatric Allergens)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "D1 – Der. pteronyssinus (House dust mite)",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "D2 – Der. farinae (House dust mite)",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "T3 – Birch pollens",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "GX – Grass pollens",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "E1 – Cat",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "E5 – Dog",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "M6 – Alternaria alternata",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F2 – Milk",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F76 – Alpha-lactoglobulin",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F77 – Beta-lactoglobulin",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F78 – Casein",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F1 – Egg white",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F75 – Egg yolk",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "E101 – Bovine serum albumin",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F14 – Soya bean",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F31 – Carrot",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F35 – Potato",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F4 – Wheat flour",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F17 – Hazelnut",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    },
+    {
+     "name": "F13 – Peanut",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Grade 0 (0.00 – 0.35)",
+     "options": null
+    }
+   ],
+   "note": "Grading: 0 = 0.00–0.35 Not/hardly present; 1 = 0.36–0.7 Low; 2 = 0.71–3.5 Slightly increased; 3 = 3.51–17.59; 4 = 17.5–49.99 High; 5 = 50.1–100.0 Very high; 6 = ≥100.1 Extremely high"
+  },
+  {
+   "no": 7,
+   "name": "ANTI-CYCLIC CITRULLINATED PEPTIDE (Anti-CCP)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Anti-CCP",
+     "group": null,
+     "unit": "U/ml",
+     "range": "< 20: Negative\n≥ 20: Positive",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 8,
+   "name": "URINALYSIS",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "Colour",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Appearance",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "pH",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Specific Gravity",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Proteins",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Leucocytes",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Glucose",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Blood",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Bilirubin",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Urobilinogen",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ketones",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Nitrites",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Pus cells",
+     "group": "Microscopy",
+     "unit": "/HPF",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "RBC",
+     "group": "Microscopy",
+     "unit": "/HPF",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Yeast cells",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Renal epithelial cells",
+     "group": "Microscopy",
+     "unit": "/HPF",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Bacteria",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "S. haematobium",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "T. vaginalis",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Casts",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Crystals",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 9,
+   "name": "C-PEPTIDE",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "C-peptide",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "0.78 – 5.1",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 10,
+   "name": "CLOSTRIDIUM DIFFICILE GDH",
+   "sample": "Stool",
+   "method": "CLIA",
+   "params": [
+    {
+     "name": "Clostridium difficile GDH",
+     "group": null,
+     "unit": "Index",
+     "range": "Negative: ≤ 0.9\nEquivocal: 0.91 – 1.1\nPositive: ≥ 1.1",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 11,
+   "name": "TROPONIN I LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Troponin I",
+     "group": null,
+     "unit": "ng/l",
+     "range": "< 15",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 12,
+   "name": "GONORRHEA TEST PCR",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "Gonorrhea PCR",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": "Negative / Positive"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 13,
+   "name": "UREA AND CREATININE",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Urea",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "1.7 – 8.3",
+     "options": null
+    },
+    {
+     "name": "Creatinine",
+     "group": null,
+     "unit": "umol/L",
+     "range": "42 – 123",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 14,
+   "name": "URINE MICROSCOPY, CULTURE AND SENSITIVITY",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "Colour",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Appearance",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "pH",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Specific Gravity",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Proteins",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Leucocytes",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Glucose",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Blood",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Bilirubin",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Urobilinogen",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ketones",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Nitrites",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Pus cells",
+     "group": "Microscopy",
+     "unit": "/HPF",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "RBC",
+     "group": "Microscopy",
+     "unit": "/HPF",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Yeast cells",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Renal epithelial cells",
+     "group": "Microscopy",
+     "unit": "/HPF",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Bacteria",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "S. haematobium",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "T. vaginalis",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Casts",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Crystals",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Organism isolated",
+     "group": "Culture",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ceftriaxone",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ciprofloxacin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Levofloxacin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Cefuroxime",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Nalidixic acid",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Nitrofurantoin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ofloxacin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 15,
+   "name": "CHLAMYDIA TEST PCR",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "Chlamydia PCR",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 16,
+   "name": "UREA, ELECTROLYTES AND CREATININE (U/E/C)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Urea",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "1.7 – 8.3",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "Creatinine",
+     "group": null,
+     "unit": "umol/L",
+     "range": "42 – 123",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "Potassium",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "3.5 – 5.5",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "Sodium",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "136 – 149",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "Chloride",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "96 – 110",
+     "options": "Normal / Low / High"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 17,
+   "name": "LIVER FUNCTION TESTS (LFTs)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Total protein",
+     "group": null,
+     "unit": "g/dl (as in template)",
+     "range": "60 – 80",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "Albumin",
+     "group": null,
+     "unit": "g/dl (as in template)",
+     "range": "39 – 51",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "AST (SGOT)",
+     "group": null,
+     "unit": "u/l",
+     "range": "0 – 40",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "ALT (SGPT)",
+     "group": null,
+     "unit": "u/l",
+     "range": "0 – 41",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "Alkaline phosphatase (ALP)",
+     "group": null,
+     "unit": "u/l",
+     "range": "50 – 306",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "GGT",
+     "group": null,
+     "unit": "u/l",
+     "range": "0 – 47",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "Total Bilirubin",
+     "group": null,
+     "unit": "umol/l",
+     "range": "Up to 20",
+     "options": "Normal / Low / High"
+    },
+    {
+     "name": "Direct Bilirubin",
+     "group": null,
+     "unit": "umol/l",
+     "range": "0 – 6.8",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 18,
+   "name": "BILIRUBIN",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Total Bilirubin",
+     "group": null,
+     "unit": "umol/l",
+     "range": "1.75 – 20.5",
+     "options": null
+    },
+    {
+     "name": "Direct Bilirubin",
+     "group": null,
+     "unit": "umol/l",
+     "range": "0 – 5.1",
+     "options": null
+    },
+    {
+     "name": "Indirect Bilirubin",
+     "group": null,
+     "unit": "umol/l",
+     "range": "1.75 – 15.4",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 19,
+   "name": "CREATININE",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Creatinine",
+     "group": null,
+     "unit": "umol/L",
+     "range": "42 – 123",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 20,
+   "name": "ANTI-STREPTOLYSIN O TITRE (ASOT)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "ASOT",
+     "group": null,
+     "unit": "IU",
+     "range": "< 150",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 21,
+   "name": "THYROID STIMULATING HORMONE (TSH)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "TSH",
+     "group": null,
+     "unit": "uIU/ml",
+     "range": "0.4 – 4.0",
+     "options": "Normal / Low / High"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 22,
+   "name": "LIPID PROFILE",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Triglycerides",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "Desirable: < 2.0\nMod. high: 2.0 – 2.65\nHigh: > 2.65",
+     "options": null
+    },
+    {
+     "name": "HDL-Cholesterol",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "Desirable: > 1.55\nBorderline low: < 1.04",
+     "options": null
+    },
+    {
+     "name": "TC:HDL ratio",
+     "group": null,
+     "unit": null,
+     "range": "< 2.9",
+     "options": null
+    },
+    {
+     "name": "LDL-Cholesterol",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "Desirable: < 2.59\nMod. high: 2.59 – 4.12\nHigh: > 4.12",
+     "options": null
+    },
+    {
+     "name": "Total Cholesterol",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "Desirable: < 5.2\nMod. high: 5.2 – 6.2\nHigh: > 6.2",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 23,
+   "name": "THYROID FUNCTION TESTS (TFTs)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "TSH",
+     "group": null,
+     "unit": "uIU/ml",
+     "range": "0.27 – 4.2",
+     "options": null
+    },
+    {
+     "name": "FT3",
+     "group": null,
+     "unit": "pmol/L",
+     "range": "2.8 – 7.1",
+     "options": null
+    },
+    {
+     "name": "FT4",
+     "group": null,
+     "unit": "pmol/L",
+     "range": "10.16 – 22.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 24,
+   "name": "ANTI NUCLEAR ANTIBODIES (ANA)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "ANA",
+     "group": null,
+     "unit": "Index",
+     "range": "< 1.0: Negative\n1.0 – 1.2: Borderline positive\n> 1.2: Positive",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 25,
+   "name": "BRUCELLA ANTIBODIES IgG",
+   "sample": "Serum",
+   "method": "EIA",
+   "params": [
+    {
+     "name": "Brucella antibodies IgG",
+     "group": null,
+     "unit": "Index",
+     "range": "Negative: < 0.8\nBorderline: 0.8 – 1.1\nPositive: > 1.1",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 26,
+   "name": "HEPATITIS B VIRUS SURFACE ANTIGEN (HBsAg) – Rapid",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "HBsAg",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 27,
+   "name": "HEPATITIS C VIRUS ANTIBODY (HCV) – Rapid",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "HCV Ab",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 28,
+   "name": "VITAMIN D3",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Vitamin D3 (25-OH)",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "< 10: Deficiency\n10 – 29: Insufficiency\n30 – 100: Sufficiency (preferred)",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 29,
+   "name": "FASTING BLOOD SUGAR (FBS)",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "FBS",
+     "group": null,
+     "unit": "mmol/L",
+     "range": "Normal: < 5.3\nPre-diabetes: 5.4 – 6.9\nDiabetes: > 7.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 30,
+   "name": "RHEUMATOID FACTOR (RF)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "RF",
+     "group": null,
+     "unit": "IU/ml",
+     "range": "0.0 – 20.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 31,
+   "name": "BICARBONATE",
+   "sample": "Serum",
+   "method": "Photometric",
+   "params": [
+    {
+     "name": "Bicarbonate",
+     "group": null,
+     "unit": "mmol/L",
+     "range": "20 – 28",
+     "options": "Normal / Low / High"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 32,
+   "name": "CARBAMAZEPINE (Tegretol)",
+   "sample": "Serum",
+   "method": "Immunoturbidimetry",
+   "params": [
+    {
+     "name": "Carbamazepine",
+     "group": null,
+     "unit": "ug/mL",
+     "range": "Therapeutic range: 4 – 12\nToxic range: > 12",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 33,
+   "name": "H-PYLORI ANTIGEN TEST",
+   "sample": "Stool",
+   "method": null,
+   "params": [
+    {
+     "name": "H-pylori antigen",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": "Negative / Positive"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 34,
+   "name": "STOOL SALMONELLA ANTIGEN TEST (SAT)",
+   "sample": "Stool",
+   "method": null,
+   "params": [
+    {
+     "name": "Salmonella antigen (SAT)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": "Negative / Positive"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 35,
+   "name": "FAECAL OCCULT BLOOD TEST (FOB)",
+   "sample": "Stool",
+   "method": null,
+   "params": [
+    {
+     "name": "Faecal occult blood",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": "Negative / Positive"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 36,
+   "name": "BRUCELLA ANTIGEN (Abortus / Melitensis)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Brucella abortus",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": "Negative / Positive"
+    },
+    {
+     "name": "Brucella melitensis",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": "Negative / Positive"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 37,
+   "name": "CARCINOEMBRYONIC ANTIGEN (CEA)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "CEA",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "Up to 3.4",
+     "options": "Normal / Low / High"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 38,
+   "name": "CA 19-9",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "CA 19-9",
+     "group": null,
+     "unit": "U/ml",
+     "range": "Up to 39",
+     "options": "Normal / Low / High"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 39,
+   "name": "VENEREAL DISEASE RESEARCH LABORATORY TEST (VDRL)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "VDRL",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": "Negative / Positive"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 40,
+   "name": "P24 MARKERS TEST",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "HIV (P24 markers)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": "Negative / Positive"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 41,
+   "name": "CALCIUM LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Calcium",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "2.05 – 2.6",
+     "options": "Normal / Low / High"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 42,
+   "name": "PHOSPHORUS LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Phosphorus",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "0.87 – 1.45",
+     "options": "Normal / Low / High"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 43,
+   "name": "BLOOD SLIDE FOR MALARIA PARASITES (B/S for MPS)",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "B/S for MPS",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 44,
+   "name": "MALARIA RAPID DIAGNOSTIC TEST (MRDT)",
+   "sample": "Not specified",
+   "method": null,
+   "params": [
+    {
+     "name": "MRDT",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": "Negative / Positive"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 45,
+   "name": "IMMUNOGLOBULIN E (IgE) LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "IgE",
+     "group": null,
+     "unit": "kIU/l",
+     "range": "Neonates: < 1.5\n1 – 12 months: 0 – 13\n2 – 5 years: 0 – 60\n6 – 9 years: 0 – 90\n10 – 15 years: 0 – 200\nAdults: 0 – 100",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 46,
+   "name": "IMMUNOGLOBULIN G (IgG) LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "IgG",
+     "group": null,
+     "unit": "mg/dl",
+     "range": "552 – 1637",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 47,
+   "name": "IMMUNOGLOBULIN M (IgM) LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "IgM",
+     "group": null,
+     "unit": "mg/dL",
+     "range": "33 – 293",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 48,
+   "name": "IMMUNOGLOBULIN A (IgA) LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "IgA",
+     "group": null,
+     "unit": "mg/dL",
+     "range": "69 – 517",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 49,
+   "name": "FERRITIN LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Ferritin",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "34 – 310",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 50,
+   "name": "RANDOM BLOOD SUGAR (RBS)",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "RBS",
+     "group": null,
+     "unit": "mmol/L",
+     "range": "Normal: 3.9 – 7.8\nPre-diabetes: 7.9 – 11.1\nDiabetes: > 11.2",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 51,
+   "name": "VITAMIN B12",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Vitamin B12",
+     "group": null,
+     "unit": "pmol/L",
+     "range": "156 – 672",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 52,
+   "name": "MANTOUX TEST",
+   "sample": "Not specified",
+   "method": null,
+   "params": [
+    {
+     "name": "Mantoux (induration)",
+     "group": null,
+     "unit": "mm",
+     "range": "Negative: 0 – 4\nIndeterminate: 5 – 9\nPositive: > 10",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 53,
+   "name": "ZINC",
+   "sample": "Serum",
+   "method": "ICPMS",
+   "params": [
+    {
+     "name": "Zinc",
+     "group": null,
+     "unit": "ug/dl",
+     "range": "54 – 151",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 54,
+   "name": "LEAD",
+   "sample": "EDTA whole blood",
+   "method": "ICPMS",
+   "params": [
+    {
+     "name": "Lead",
+     "group": null,
+     "unit": "ug/dl",
+     "range": "No additional action: 0 – 9\nIdentify and minimise exposure: 10 – 19\nExposure removal if symptomatic: 20 – 39\nImmediate evaluation: 40 – 79\nChelate: ≥ 80",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 55,
+   "name": "MERCURY",
+   "sample": "Serum",
+   "method": "ICPMS",
+   "params": [
+    {
+     "name": "Mercury",
+     "group": null,
+     "unit": "ug/L",
+     "range": "0.21 – 1.3",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 56,
+   "name": "ALUMINIUM",
+   "sample": "Serum",
+   "method": "ICPMS",
+   "params": [
+    {
+     "name": "Aluminium",
+     "group": null,
+     "unit": "µg/L",
+     "range": "1.0 – 3.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 57,
+   "name": "LACTATE",
+   "sample": "Plasma (Fluoride)",
+   "method": null,
+   "params": [
+    {
+     "name": "Lactate",
+     "group": null,
+     "unit": "mmol/L (template shows nmol/L)",
+     "range": "0.5 – 2.2",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 58,
+   "name": "D-DIMER",
+   "sample": "Whole blood (Citrated)",
+   "method": null,
+   "params": [
+    {
+     "name": "D-Dimer",
+     "group": null,
+     "unit": "ug/ml",
+     "range": "< 0.5",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 59,
+   "name": "URINE MICROALBUMIN/CREATININE RATIO (UACR)",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "Microalbumin, random urine",
+     "group": null,
+     "unit": "mg/L",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Creatinine, urine",
+     "group": null,
+     "unit": "mmol/L",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Microalbumin/creatinine ratio",
+     "group": null,
+     "unit": "mg/mmol",
+     "range": "0 – 3.0: Normal\n3.1 – 30: Moderately increased\n> 30: Severely increased",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 60,
+   "name": "SERUM URIC ACID",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Serum uric acid",
+     "group": null,
+     "unit": "umol/l",
+     "range": "Male: 200 – 430\nFemale: 140 – 360",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 61,
+   "name": "GLYCATED HAEMOGLOBIN (HbA1c)",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "HbA1c",
+     "group": null,
+     "unit": "%",
+     "range": "4.5 – 6.0",
+     "options": null
+    },
+    {
+     "name": "IFCC (HbA1c)",
+     "group": null,
+     "unit": "mmol/mol",
+     "range": "26 – 48",
+     "options": null
+    },
+    {
+     "name": "eAG (estimated average glucose)",
+     "group": null,
+     "unit": "mg/dl",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "RBS",
+     "group": null,
+     "unit": "mmol/L",
+     "range": "3.9 – 7.8",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 62,
+   "name": "SERUM AMYLASE",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Serum amylase",
+     "group": null,
+     "unit": "IU/L",
+     "range": "25 – 125",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 63,
+   "name": "SERUM LIPASE",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Serum lipase",
+     "group": null,
+     "unit": "u/l",
+     "range": "13 – 60",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 64,
+   "name": "CKMB",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "CKMB",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "0 – 15",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 65,
+   "name": "URINE LIPOARABINOMANNAN ASSAY (LAM) TEST",
+   "sample": "Random urine",
+   "method": null,
+   "params": [
+    {
+     "name": "LAM",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 66,
+   "name": "IRON LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Iron",
+     "group": null,
+     "unit": "μmol/L",
+     "range": "11.6 – 31.3",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 67,
+   "name": "PT / PTI / INR / APTT",
+   "sample": "Plasma",
+   "method": null,
+   "params": [
+    {
+     "name": "Prothrombin Time (PT)",
+     "group": "Prothrombin Time",
+     "unit": "sec",
+     "range": "11 – 16",
+     "options": null
+    },
+    {
+     "name": "PT Control",
+     "group": "Prothrombin Time",
+     "unit": "sec",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Index (PTI)",
+     "group": "Prothrombin Time",
+     "unit": "%",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "PT (INR)",
+     "group": "Prothrombin Time",
+     "unit": null,
+     "range": "Normal: 0.8 – 1.2\nStandard therapy: 2.0 – 3.0\nHigh dose therapy: 3.0 – 4.5",
+     "options": null
+    },
+    {
+     "name": "APTT",
+     "group": "APTT",
+     "unit": "sec",
+     "range": "30 – 40",
+     "options": null
+    },
+    {
+     "name": "APTT Control",
+     "group": "APTT",
+     "unit": "sec",
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 68,
+   "name": "FOLATE LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Folate",
+     "group": null,
+     "unit": "nmol/L",
+     "range": "Deficient: 0.79 – 7.63\nIntermediate: 7.64 – 12.19\nNormal: > 12.19",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 69,
+   "name": "HIV ELISA",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "HIV antibodies + HIV P24 antigen",
+     "group": null,
+     "unit": "Index",
+     "range": "Non-reactive: < 1.0\nReactive: > 1.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 70,
+   "name": "CORTISOL LEVELS (PM)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Cortisol (PM)",
+     "group": null,
+     "unit": "nmol/l",
+     "range": "171.0 – 536.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 71,
+   "name": "CORTISOL LEVELS (AM)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Cortisol (AM)",
+     "group": null,
+     "unit": "nmol/l",
+     "range": "171.0 – 536.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 72,
+   "name": "HEPATITIS B VIRAL LOAD",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Hepatitis B viral load",
+     "group": null,
+     "unit": "IU/ml",
+     "range": "Linear reportable range (Roche Taqman): 20 – 170,000,000",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 73,
+   "name": "HEPATITIS B SURFACE ANTIGEN ELISA (HBsAg)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "HBsAg ELISA",
+     "group": null,
+     "unit": "S/CO",
+     "range": "< 1.0: Negative\n≥ 1.0: Positive\n> 100.0: Indicative of acute or chronic HBV",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 74,
+   "name": "HEPATITIS A IgM",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "HAV IgM",
+     "group": null,
+     "unit": "Index",
+     "range": "0 – 0.80: Negative\n0.81 – 0.99: Intermediate\n> 1: Positive",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 75,
+   "name": "BETA HCG",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Serum Beta HCG",
+     "group": null,
+     "unit": "mIU/mL",
+     "range": "< 5: Negative for pregnancy\nGestational age:\n3 – 4 weeks: 6 – 750\n5 – 6 weeks: 160 – 32,000\n7 – 9 weeks: 1,700 – 160,000\n10 – 12 weeks: 47,000 – 210,000\n14 – 15 weeks: 12,000 – 71,000\n16 – 18 weeks: 8,100 – 58,000",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 76,
+   "name": "TOXOPLASMA IgG & IgM",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Toxoplasma IgG",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 1.0\nIndeterminate: 1.0 – < 9.0\nReactive: ≥ 10",
+     "options": null
+    },
+    {
+     "name": "Toxoplasma IgM",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 0.8\nIndeterminate: 0.8 – < 1.0\nReactive: ≥ 1.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 77,
+   "name": "CYTOMEGALOVIRUS (CMV) IgG & IgM",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Cytomegalovirus IgG",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 0.5\nIndeterminate: 0.5 – < 1.0\nReactive: ≥ 1.0",
+     "options": null
+    },
+    {
+     "name": "Cytomegalovirus IgM",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 0.7\nIndeterminate: 0.7 – < 1.0\nReactive: ≥ 1.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 78,
+   "name": "RUBELLA IgG & IgM",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Rubella IgG",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 10\nReactive: ≥ 10",
+     "options": null
+    },
+    {
+     "name": "Rubella IgM",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 0.8\nIndeterminate: 0.8 – < 1.0\nReactive: ≥ 1.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 79,
+   "name": "HERPES SIMPLEX VIRUS 1 (HSV-1) IgG & IgM",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "HSV-1 IgG",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 0.5\nIndeterminate: 0.5 – < 1.0\nReactive: ≥ 1.0",
+     "options": null
+    },
+    {
+     "name": "HSV-1 IgM",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 0.7\nIndeterminate: 0.7 – < 1.0\nReactive: ≥ 1.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 80,
+   "name": "HERPES SIMPLEX VIRUS 2 (HSV-2) IgG & IgM",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "HSV-2 IgG",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 0.5\nIndeterminate: 0.5 – < 1.0\nReactive: ≥ 1.0",
+     "options": null
+    },
+    {
+     "name": "HSV-2 IgM",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Non-reactive: < 0.7\nIndeterminate: 0.7 – < 1.0\nReactive: ≥ 1.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 81,
+   "name": "LACTATE DEHYDROGENASE (LDH)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "LDH",
+     "group": null,
+     "unit": "IU/L",
+     "range": "120 – 250",
+     "options": "Normal / Low / High"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 82,
+   "name": "CREATINE PHOSPHOKINASE (CPK) – Sex-specific",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "CPK",
+     "group": null,
+     "unit": "U/L",
+     "range": "Male: 39 – 308\nFemale: 26 – 192",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 83,
+   "name": "ALDOLASE",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Aldolase",
+     "group": null,
+     "unit": "IU/L",
+     "range": "3 – 12",
+     "options": "Normal / Low / High"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 84,
+   "name": "FASTING INSULIN LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Insulin",
+     "group": null,
+     "unit": "μU/ml",
+     "range": "2.6 – 24.9",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 85,
+   "name": "MAGNESIUM LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Magnesium",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "0.60 – 0.99",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 86,
+   "name": "STOOL ANALYSIS, CULTURE AND SENSITIVITY",
+   "sample": "Stool",
+   "method": null,
+   "params": [
+    {
+     "name": "Consistency",
+     "group": "Macroscopy / Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Colour",
+     "group": "Macroscopy / Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ova / Cysts",
+     "group": "Macroscopy / Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Pus cells",
+     "group": "Macroscopy / Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "RBCs",
+     "group": "Macroscopy / Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Starch granules",
+     "group": "Macroscopy / Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Trophozoites",
+     "group": "Macroscopy / Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Yeast cells",
+     "group": "Macroscopy / Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Organism isolated",
+     "group": "Culture",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Meropenem",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": "Sensitive / Intermediate / Resistant"
+    },
+    {
+     "name": "Ceftriaxone",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": "Sensitive / Intermediate / Resistant"
+    },
+    {
+     "name": "Chloramphenicol",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": "Sensitive / Intermediate / Resistant"
+    },
+    {
+     "name": "Ampicillin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": "Sensitive / Intermediate / Resistant"
+    },
+    {
+     "name": "Cefotaxime",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": "Sensitive / Intermediate / Resistant"
+    },
+    {
+     "name": "Cefuroxime",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": "Sensitive / Intermediate / Resistant"
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 87,
+   "name": "STOOL MACROSCOPY (Modified Ziehl–Neelsen)",
+   "sample": "Stool",
+   "method": "Modified Ziehl–Neelsen (MZN)",
+   "params": [
+    {
+     "name": "Consistency",
+     "group": "Macroscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Colour",
+     "group": "Macroscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Mucoid",
+     "group": "Macroscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Blood stained",
+     "group": "Macroscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Cryptosporidium oocysts / Isospora belli",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ova and cysts",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 88,
+   "name": "BLOOD CULTURE AND SENSITIVITY",
+   "sample": "Blood",
+   "method": null,
+   "params": [
+    {
+     "name": "Organism isolated",
+     "group": "Culture",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Meropenem",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ceftriaxone",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Chloramphenicol",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ampicillin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Cefotaxime",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Cefuroxime",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ofloxacin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 89,
+   "name": "BLOOD CULTURE",
+   "sample": "Blood",
+   "method": null,
+   "params": [
+    {
+     "name": "Gram staining",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Colony morphology",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 90,
+   "name": "HIGH VAGINAL SWAB (HVS) MICROSCOPY, CULTURE AND SENSITIVITY",
+   "sample": "HVS swab",
+   "method": null,
+   "params": [
+    {
+     "name": "Pus cells",
+     "group": "Wet Preparation",
+     "unit": "/HPF",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "RBC",
+     "group": "Wet Preparation",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Yeast cells",
+     "group": "Wet Preparation",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Epithelial cells",
+     "group": "Wet Preparation",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Bacteria",
+     "group": "Wet Preparation",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "T. vaginalis",
+     "group": "Wet Preparation",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Gram stain",
+     "group": "Gram Stain",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Organism isolated",
+     "group": "Culture",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ofloxacin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ceftriaxone",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ciprofloxacin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Gentamicin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ampicillin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Cefotaxime",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Meropenem",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 91,
+   "name": "SERUM CRYPTOCOCCAL ANTIGEN (CrAg)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Serum CrAg",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 92,
+   "name": "EXTRACTABLE NUCLEAR ANTIGEN (ENA) PANEL",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Anti-RNP",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Anti-Sm",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Anti-Jo-1",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Anti-Scl-70",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Anti-SSA",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Anti-SSB",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 93,
+   "name": "PROCALCITONIN (PCT)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "PCT",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "< 0.5",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 94,
+   "name": "SERUM PROTEIN ELECTROPHORESIS – Concentration (g/dL)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Total protein",
+     "group": null,
+     "unit": "g/dL",
+     "range": "6.4 – 8.3",
+     "options": null
+    },
+    {
+     "name": "Serum albumin",
+     "group": null,
+     "unit": "g/dL",
+     "range": "3.57 – 5.42",
+     "options": null
+    },
+    {
+     "name": "Alpha 1 globulin",
+     "group": null,
+     "unit": "g/dL",
+     "range": "0.19 – 0.40",
+     "options": null
+    },
+    {
+     "name": "Alpha 2 globulin",
+     "group": null,
+     "unit": "g/dL",
+     "range": "0.45 – 0.96",
+     "options": null
+    },
+    {
+     "name": "Beta 1 globulin",
+     "group": null,
+     "unit": "g/dL",
+     "range": "0.30 – 0.59",
+     "options": null
+    },
+    {
+     "name": "Beta 2 globulin",
+     "group": null,
+     "unit": "g/dL",
+     "range": "0.20 – 0.53",
+     "options": null
+    },
+    {
+     "name": "Gamma globulin",
+     "group": null,
+     "unit": "g/dL",
+     "range": "0.71 – 1.54",
+     "options": null
+    },
+    {
+     "name": "Albumin/Globulin ratio",
+     "group": null,
+     "unit": null,
+     "range": "1.1 – 2.2",
+     "options": null
+    },
+    {
+     "name": "M-Band",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 95,
+   "name": "SERUM PROTEIN ELECTROPHORESIS – Fractions (% and Conc.)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Total protein",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Serum albumin (%)",
+     "group": null,
+     "unit": "%",
+     "range": "55.8 – 66.1",
+     "options": null
+    },
+    {
+     "name": "Serum albumin (Conc.)",
+     "group": null,
+     "unit": null,
+     "range": "40.2 – 47.6",
+     "options": null
+    },
+    {
+     "name": "Alpha 1 globulin (%)",
+     "group": null,
+     "unit": "%",
+     "range": "2.9 – 4.9",
+     "options": null
+    },
+    {
+     "name": "Alpha 1 globulin (Conc.)",
+     "group": null,
+     "unit": null,
+     "range": "2.1 – 3.5",
+     "options": null
+    },
+    {
+     "name": "Alpha 2 globulin (%)",
+     "group": null,
+     "unit": "%",
+     "range": "7.1 – 11.8",
+     "options": null
+    },
+    {
+     "name": "Alpha 2 globulin (Conc.)",
+     "group": null,
+     "unit": null,
+     "range": "5.1 – 8.5",
+     "options": null
+    },
+    {
+     "name": "Beta 1 globulin (%)",
+     "group": null,
+     "unit": "%",
+     "range": "4.7 – 7.2",
+     "options": null
+    },
+    {
+     "name": "Beta 1 globulin (Conc.)",
+     "group": null,
+     "unit": null,
+     "range": "3.4 – 5.2",
+     "options": null
+    },
+    {
+     "name": "Beta 2 globulin (%)",
+     "group": null,
+     "unit": "%",
+     "range": "3.2 – 6.5",
+     "options": null
+    },
+    {
+     "name": "Beta 2 globulin (Conc.)",
+     "group": null,
+     "unit": null,
+     "range": "2.3 – 4.7",
+     "options": null
+    },
+    {
+     "name": "Gamma globulin (%)",
+     "group": null,
+     "unit": "%",
+     "range": "11.1 – 18.8",
+     "options": null
+    },
+    {
+     "name": "Gamma globulin (Conc.)",
+     "group": null,
+     "unit": null,
+     "range": "8.0 – 13.5",
+     "options": null
+    },
+    {
+     "name": "Albumin/Globulin ratio",
+     "group": null,
+     "unit": null,
+     "range": "1.1 – 2.2",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 96,
+   "name": "CREATINE PHOSPHOKINASE (CPK)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "CPK",
+     "group": null,
+     "unit": "U/L",
+     "range": "24 – 195",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 97,
+   "name": "CD3 / CD4 / CD8 COUNT",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "Total T cells (CD3)",
+     "group": null,
+     "unit": "/uL",
+     "range": "723 – 2737",
+     "options": null
+    },
+    {
+     "name": "CD4 count",
+     "group": null,
+     "unit": "/uL",
+     "range": "500 – 2010",
+     "options": null
+    },
+    {
+     "name": "CD8 count",
+     "group": null,
+     "unit": "/uL",
+     "range": "370 – 1100",
+     "options": null
+    },
+    {
+     "name": "CD4:CD8 ratio",
+     "group": null,
+     "unit": null,
+     "range": "1.0 – 2.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 98,
+   "name": "CD3 / CD4 / CD8 COUNT – Extended (% and Absolute)",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "T Lymphs % of Lymphs (CD3+/CD45+)",
+     "group": null,
+     "unit": "%",
+     "range": "55 – 84",
+     "options": null
+    },
+    {
+     "name": "T Lymphs (CD3+) Abs count",
+     "group": null,
+     "unit": "cells/uL",
+     "range": "690 – 2540",
+     "options": null
+    },
+    {
+     "name": "T Helper % of Lymphs (CD3+CD4+/CD45+)",
+     "group": null,
+     "unit": "%",
+     "range": "31 – 60",
+     "options": null
+    },
+    {
+     "name": "T Helper Lymphs (CD3+CD4+) Abs count",
+     "group": null,
+     "unit": "cells/uL",
+     "range": "410 – 1590",
+     "options": null
+    },
+    {
+     "name": "CD8 count",
+     "group": null,
+     "unit": "cells/uL",
+     "range": "210 – 1200",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 99,
+   "name": "PRO-BNP",
+   "sample": "Serum / Citrated plasma",
+   "method": null,
+   "params": [
+    {
+     "name": "Pro-BNP",
+     "group": null,
+     "unit": "pg/ml",
+     "range": "< 300",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 100,
+   "name": "SPUTUM CULTURE AND SENSITIVITY",
+   "sample": "Sputum",
+   "method": null,
+   "params": [
+    {
+     "name": "Organism isolated",
+     "group": "Culture",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Penicillin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Gentamicin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ciprofloxacin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ceftriaxone",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Vancomycin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ampicillin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Erythromycin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 101,
+   "name": "SPUTUM GENEXPERT (Xpert MTB/RIF)",
+   "sample": "Sputum",
+   "method": null,
+   "params": [
+    {
+     "name": "Assay (Xpert MTB/RIF G4 / Ultra)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "MTB",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Rifampicin resistance",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 102,
+   "name": "SPUTUM Z-N STAINING",
+   "sample": "Sputum",
+   "method": null,
+   "params": [
+    {
+     "name": "Acid fast bacilli (AFB)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Pus cells",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 103,
+   "name": "GRAM STAIN",
+   "sample": "Sputum",
+   "method": null,
+   "params": [
+    {
+     "name": "Pus cells",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Organisms seen",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 104,
+   "name": "POTASSIUM HYDROXIDE TEST (KOH)",
+   "sample": "Skin scrapings",
+   "method": null,
+   "params": [
+    {
+     "name": "KOH (fungal elements)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 105,
+   "name": "TESTOSTERONE LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Testosterone",
+     "group": null,
+     "unit": "nmol/L",
+     "range": "Male: 8 – 30\n  >12: probably does not require therapy\n  <8: may benefit from testosterone therapy\n  8 – 12: if symptomatic and supported by a decreased calculated free testosterone level, may benefit from therapy\nFemale: 0.3 – 2.4",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 106,
+   "name": "TESTOSTERONE PANEL (Total, SHBG, Free, Bioavailable)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Total testosterone",
+     "group": null,
+     "unit": "nmol/L",
+     "range": "Male: 8 – 30\n  <8: may benefit from testosterone therapy\n  8 – 12: if symptomatic and supported by a decreased calculated free testosterone level, may benefit from therapy\n  >12: probably does not require therapy\nFemale: 0.3 – 2.4",
+     "options": null
+    },
+    {
+     "name": "SHBG",
+     "group": null,
+     "unit": "nmol/L",
+     "range": "Male: 10 – 57\nFemale: 18 – 144",
+     "options": null
+    },
+    {
+     "name": "Free testosterone",
+     "group": null,
+     "unit": "ng/dL",
+     "range": "Male: 5 – 22.4\nFemale: 0.1 – 0.85",
+     "options": null
+    },
+    {
+     "name": "Bioavailable testosterone",
+     "group": null,
+     "unit": "ng/dL",
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 107,
+   "name": "ALPHA FETO PROTEIN (AFP)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "AFP",
+     "group": null,
+     "unit": "KU/L",
+     "range": "0 – 5.8",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 108,
+   "name": "ESTRADIOL (E2)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "E2",
+     "group": null,
+     "unit": "pmol/L",
+     "range": "Female:\n  Follicular phase: 66 – 1240\n  Ovulating: 341 – 2110\n  Luteal: 158 – 1560\n  Post menopause: < 73\nMen: 34 – 143",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 109,
+   "name": "LUTEINIZING HORMONE (LH)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "LH",
+     "group": null,
+     "unit": "U/L",
+     "range": "Female:\n  1 – 10 years: 0.03 – 3.9\n  Follicular phase: 1.8 – 11.8\n  Ovulating: 7.6 – 89.1\n  Luteal: 0.56 – 14.0\n  Post menopause: 5.2 – 62.0\nMen: 0.57 – 12.07",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 110,
+   "name": "FOLLICLE STIMULATING HORMONE (FSH)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "FSH",
+     "group": null,
+     "unit": "IU/L",
+     "range": "Female:\n  Follicular phase: 3.5 – 12.5\n  Ovulating: 4.7 – 21.5\n  Luteal: 1.7 – 7.7\n  Post menopause: 25.8 – 134.8\nMen: 0.95 – 12.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 111,
+   "name": "PROLACTIN",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Prolactin",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "Female: 3.4 – 24.1\nMen: 4.1 – 18.4",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 112,
+   "name": "SEMEN ANALYSIS – Format 1",
+   "sample": "Semen",
+   "method": null,
+   "params": [
+    {
+     "name": "Duration of abstinence",
+     "group": null,
+     "unit": "days",
+     "range": "3 – 7 days",
+     "options": null
+    },
+    {
+     "name": "Interval between ejaculation and start of analysis",
+     "group": null,
+     "unit": "minutes",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Appearance",
+     "group": null,
+     "unit": null,
+     "range": "Creamy white / greyish",
+     "options": null
+    },
+    {
+     "name": "Volume",
+     "group": null,
+     "unit": "ml",
+     "range": "> 1.5",
+     "options": null
+    },
+    {
+     "name": "Consistency",
+     "group": null,
+     "unit": null,
+     "range": "Droplets",
+     "options": null
+    },
+    {
+     "name": "pH",
+     "group": null,
+     "unit": null,
+     "range": "> 7.2",
+     "options": null
+    },
+    {
+     "name": "a. Rapid progressive",
+     "group": "Motility (%)",
+     "unit": "%",
+     "range": "Total motility (a+b+c) > 40%",
+     "options": null
+    },
+    {
+     "name": "b. Slow progressive",
+     "group": "Motility (%)",
+     "unit": "%",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "c. Non progressive",
+     "group": "Motility (%)",
+     "unit": "%",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "d. Immotile",
+     "group": "Motility (%)",
+     "unit": "%",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Agglutination type",
+     "group": "Agglutination",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Agglutination severity",
+     "group": "Agglutination",
+     "unit": "%",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Concentration",
+     "group": "Count & Morphology",
+     "unit": "x10^6/ml",
+     "range": "> 15",
+     "options": null
+    },
+    {
+     "name": "Total sperm count",
+     "group": "Count & Morphology",
+     "unit": "x10^6",
+     "range": "> 39.0",
+     "options": null
+    },
+    {
+     "name": "White blood cells",
+     "group": "Count & Morphology",
+     "unit": "x10^6/ml",
+     "range": "< 1.0",
+     "options": null
+    },
+    {
+     "name": "Morphology – Normal",
+     "group": "Count & Morphology",
+     "unit": "%",
+     "range": "> 4 (strict criteria)",
+     "options": null
+    },
+    {
+     "name": "Morphology – Abnormal",
+     "group": "Count & Morphology",
+     "unit": "%",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Comment",
+     "group": "Count & Morphology",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 113,
+   "name": "SEMEN ANALYSIS – Format 2",
+   "sample": "Semen",
+   "method": null,
+   "params": [
+    {
+     "name": "Duration of abstinence",
+     "group": null,
+     "unit": "days",
+     "range": "3 – 7 days",
+     "options": null
+    },
+    {
+     "name": "Time of ejaculation",
+     "group": null,
+     "unit": "hrs",
+     "range": "N/A",
+     "options": null
+    },
+    {
+     "name": "Appearance",
+     "group": null,
+     "unit": null,
+     "range": "Creamy white / greyish",
+     "options": null
+    },
+    {
+     "name": "Volume",
+     "group": null,
+     "unit": "mls",
+     "range": "2 – 6",
+     "options": null
+    },
+    {
+     "name": "Liquefaction at 1 hr",
+     "group": null,
+     "unit": null,
+     "range": "Normal",
+     "options": null
+    },
+    {
+     "name": "pH",
+     "group": null,
+     "unit": null,
+     "range": "7.2 – 8.0",
+     "options": null
+    },
+    {
+     "name": "Viscosity",
+     "group": null,
+     "unit": null,
+     "range": "Normal",
+     "options": null
+    },
+    {
+     "name": "Motility",
+     "group": null,
+     "unit": "%",
+     "range": "> 50",
+     "options": null
+    },
+    {
+     "name": "Viability",
+     "group": null,
+     "unit": "%",
+     "range": "> 58",
+     "options": null
+    },
+    {
+     "name": "Total count",
+     "group": null,
+     "unit": "Millions/mL",
+     "range": "20 – 160",
+     "options": null
+    },
+    {
+     "name": "Progressive",
+     "group": null,
+     "unit": "%",
+     "range": "> 32",
+     "options": null
+    },
+    {
+     "name": "Non-progressive",
+     "group": null,
+     "unit": "%",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Immotile",
+     "group": null,
+     "unit": "%",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Leucocytes",
+     "group": null,
+     "unit": "/HPF",
+     "range": "0 – 2",
+     "options": null
+    },
+    {
+     "name": "RBC",
+     "group": null,
+     "unit": "/HPF",
+     "range": "0",
+     "options": null
+    },
+    {
+     "name": "Morphology",
+     "group": null,
+     "unit": "%",
+     "range": "≥ 4",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 114,
+   "name": "IRON LEVELS – Format 2",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Iron",
+     "group": null,
+     "unit": "μmol/L",
+     "range": "9.0 – 31.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 115,
+   "name": "TOTAL IRON BINDING CAPACITY (TIBC)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "TIBC",
+     "group": null,
+     "unit": "mcg/dl",
+     "range": "42.0 – 72.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 116,
+   "name": "SICKLING TEST",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "Sickling test",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 117,
+   "name": "ANTI DOUBLE STRANDED DNA (Anti-dsDNA) – Titre",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Anti-dsDNA",
+     "group": null,
+     "unit": "Titre",
+     "range": "< 1:10: Negative\n≥ 1:10: Positive",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 118,
+   "name": "ANTI DOUBLE STRANDED DNA (Anti-dsDNA) – Quantitative",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Anti-dsDNA",
+     "group": null,
+     "unit": null,
+     "range": "Negative: 0 – 200\nEquivocal: 201 – 300\nPositive: 301 – 800",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 119,
+   "name": "ANTICARDIOLIPIN ANTIBODIES TEST",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Anticardiolipin Abs IgG",
+     "group": null,
+     "unit": "Index",
+     "range": "< 0.9: Negative\n0.91 – 1.09: Equivocal\n> 1.10: Positive",
+     "options": null
+    },
+    {
+     "name": "Anticardiolipin Abs IgM",
+     "group": null,
+     "unit": "Index",
+     "range": "< 0.9: Negative\n0.91 – 1.09: Equivocal\n> 1.10: Positive",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 120,
+   "name": "COMPLEMENT C4",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "C4",
+     "group": null,
+     "unit": "mg/dl",
+     "range": "13 – 75",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 121,
+   "name": "COMPLEMENT C3",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "C3",
+     "group": null,
+     "unit": "mg/dl",
+     "range": "88 – 206",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 122,
+   "name": "GLOMERULAR FILTRATION RATE (GFR)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "GFR",
+     "group": null,
+     "unit": "mL/min/1.73 m²",
+     "range": "90 – 120",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 123,
+   "name": "PROGESTERONE",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Progesterone",
+     "group": null,
+     "unit": "nmol/L",
+     "range": "Follicular phase: 0.6 – 4.7\nOvulating: 2.4 – 9.4\nLuteal: 5.3 – 86.0\nPost menopause: 0.3 – 2.5\nDuring pregnancy:\n  1st trimester: 32.6 – 139.9\n  2nd trimester: 62.0 – 262.4\n  3rd trimester: 206.7 – 728.2",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 124,
+   "name": "ABNORMAL HAEMOGLOBIN STUDIES (Hb Variants)",
+   "sample": "Whole blood",
+   "method": "HPLC",
+   "params": [
+    {
+     "name": "Foetal haemoglobin (HbF)",
+     "group": null,
+     "unit": "%",
+     "range": "0 – 2.0",
+     "options": null
+    },
+    {
+     "name": "Haemoglobin A0 (HbA0)",
+     "group": null,
+     "unit": "%",
+     "range": "94.3 – 98.5",
+     "options": null
+    },
+    {
+     "name": "Haemoglobin A2 (HbA2)",
+     "group": null,
+     "unit": "%",
+     "range": "1.5 – 3.7",
+     "options": null
+    },
+    {
+     "name": "Haemoglobin S (HbS)",
+     "group": null,
+     "unit": "%",
+     "range": "0 – 0",
+     "options": null
+    },
+    {
+     "name": "Impression",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 125,
+   "name": "URINE TOXICOLOGY – Panel A",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "U-Cocaine",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Amphetamines",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Methamphetamine",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Cannabis/Marijuana",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Methadone",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Morphine",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Opiates",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Phencyclidine",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Barbiturates",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Benzodiazepine",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 126,
+   "name": "URINE TOXICOLOGY – Panel B",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "U-Cocaine (COC)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Amphetamine (AMP)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Methamphetamine (MET)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Cannabis/Marijuana (THC)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Tramadol (TRA)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Morphine (MOP)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Opiates (OPI)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Tricyclic Antidepressants (TCA)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Barbiturates (BAR)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Benzodiazepine (BZO)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 127,
+   "name": "URINE TOXICOLOGY – Panel C",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "U-Cocaine (COC)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Tricyclic Antidepressants (TCA)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Barbiturates (BAR)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Methadone (MTD)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Opiates (OPI)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Cannabis/Marijuana (THC)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Benzodiazepine (BZO)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Amphetamine (AMP)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Tramadol (TRA)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "U-Morphine (MOP)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 128,
+   "name": "CA 125",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "CA 125",
+     "group": null,
+     "unit": "U/ml",
+     "range": "< 35",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 129,
+   "name": "CA 15-3",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "CA 15-3",
+     "group": null,
+     "unit": "U/ml",
+     "range": "< 31.3",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 130,
+   "name": "TREPONEMA PALLIDUM HAEMAGGLUTINATION TEST (TPHA)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "TPHA",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 131,
+   "name": "URINE PROTEIN TEST",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "Urine protein",
+     "group": null,
+     "unit": "g/L",
+     "range": "0 – 0.14",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 132,
+   "name": "LACTIC ACID",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Lactic acid",
+     "group": null,
+     "unit": null,
+     "range": "0.5 – 2.2",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 133,
+   "name": "PERIPHERAL BLOOD FILM (PBF)",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "History",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "RBC morphology",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "WBC (differential & morphology)",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Platelets",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Comment",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 134,
+   "name": "METANEPHRINE LEVEL, ELISA (24-hr Urine)",
+   "sample": "24 hrs urine",
+   "method": "ELISA",
+   "params": [
+    {
+     "name": "Metanephrine in urine",
+     "group": null,
+     "unit": "µg/L",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Urine volume in 24 hours",
+     "group": null,
+     "unit": "ml",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Metanephrine, urine per day",
+     "group": null,
+     "unit": "µg/24 hrs",
+     "range": "< 350",
+     "options": null
+    },
+    {
+     "name": "Creatinine, urine (Jaffe method)",
+     "group": null,
+     "unit": "gm/L",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Metanephrines/creatinine ratio",
+     "group": null,
+     "unit": "ug/g creatinine",
+     "range": "33 – 109",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 135,
+   "name": "METANEPHRINE-FREE, PLASMA",
+   "sample": "EDTA plasma",
+   "method": "ELISA",
+   "params": [
+    {
+     "name": "Metanephrine-free, plasma",
+     "group": null,
+     "unit": "pg/mL",
+     "range": "< 65",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 136,
+   "name": "PROSTATE SPECIFIC ANTIGEN (PSA)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "PSA",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "0.00 – 4.00",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 137,
+   "name": "ANTI-MULLERIAN HORMONE (AMH)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "AMH",
+     "group": null,
+     "unit": "pmol/L",
+     "range": "Optimal fertility: 30 – 51\nSatisfactory fertility: 16.5 – 30\nLow fertility: 2.3 – 16.5\nVery low: 0 – 2.3\n> 51: suggestive of PCOS",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 138,
+   "name": "HEPATITIS B ENVELOPE ANTIGEN TEST (HBeAg) – Quantitative",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Hepatitis B envelope antigen",
+     "group": null,
+     "unit": "Index",
+     "range": "< 0.1: Negative\n≥ 0.1: Positive",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 139,
+   "name": "HEPATITIS B ENVELOPE ANTIBODY (Anti-HBe)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Hepatitis B envelope antibody",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 140,
+   "name": "HEPATITIS B ENVELOPE ANTIGEN (HBeAg) – Rapid",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Hepatitis B envelope antigen",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 141,
+   "name": "RAPID PLASMA REAGIN (RPR)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "RPR",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 142,
+   "name": "BETA 2 MICROGLOBULIN",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Beta 2 microglobulin",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "0 – 2,295",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 143,
+   "name": "ABO AND RHESUS BLOOD GROUPING",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "ABO blood group",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Rhesus",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 144,
+   "name": "LUPUS ANTICOAGULANT TEST",
+   "sample": "Not specified",
+   "method": null,
+   "params": [
+    {
+     "name": "Patient time",
+     "group": null,
+     "unit": "sec",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Normal time",
+     "group": null,
+     "unit": "sec",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Screen ratio",
+     "group": null,
+     "unit": null,
+     "range": "0.8 – 1.2\n(1.2 – 1.5: LA weakly present; 1.5 – 2.0: moderately present; > 2.0: strongly present)",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 145,
+   "name": "BENCE JONES PROTEIN",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "Bence Jones protein",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 146,
+   "name": "CEREBROSPINAL FLUID (CSF) PROTEIN",
+   "sample": "CSF",
+   "method": null,
+   "params": [
+    {
+     "name": "CSF protein",
+     "group": null,
+     "unit": "g/l",
+     "range": "0.15 – 0.45",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 147,
+   "name": "ANTI-HBc IgM (IgM Ab to Hep B Core Ag)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Hepatitis B core IgM",
+     "group": null,
+     "unit": "Ratio",
+     "range": "< 1: Non-reactive\n≥ 1: Reactive",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 148,
+   "name": "ASCITIC FLUID BIOCHEMISTRY – Format 1",
+   "sample": "Ascitic fluid",
+   "method": null,
+   "params": [
+    {
+     "name": "Total protein",
+     "group": null,
+     "unit": "g/l",
+     "range": "Transudates: < 30\nExudates: > 30",
+     "options": null
+    },
+    {
+     "name": "Albumin",
+     "group": null,
+     "unit": "g/l",
+     "range": "Transudates: > 11",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 149,
+   "name": "HEPATITIS C VIRUS ANTIBODY (Anti-HCV) – S/CO",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Anti-HCV",
+     "group": null,
+     "unit": "S/CO",
+     "range": "< 2.0: Negative\n> 2.0: Positive\n> 200.0: Indicative of acute or chronic HCV",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 150,
+   "name": "INSULIN AND C-PEPTIDE LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Insulin",
+     "group": null,
+     "unit": "μU/ml",
+     "range": "2.6 – 24.9",
+     "options": null
+    },
+    {
+     "name": "C-peptide",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "0.78 – 5.1",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 151,
+   "name": "THYROID ANTIBODIES",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Anti-thyroid peroxidase (ATPO)",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "< 20",
+     "options": null
+    },
+    {
+     "name": "Anti-thyroglobulin (ATG)",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "< 116",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 152,
+   "name": "RETICULOCYTE COUNT",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "Reticulocyte count",
+     "group": null,
+     "unit": "%",
+     "range": "0.5 – 2.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 153,
+   "name": "DIRECT COOMBS TEST",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Direct Coombs test",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 154,
+   "name": "INDIRECT COOMBS TEST",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Indirect Coombs test",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 155,
+   "name": "ANTINUCLEAR ANTIBODY TEST (ANA) – Qualitative",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "ANA",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 156,
+   "name": "TB QUANTIFERON GOLD TEST",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "Gamma interferon, antigen tube",
+     "group": null,
+     "unit": "IU/mL",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Gamma interferon, nil tube",
+     "group": null,
+     "unit": "IU/mL",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Final result",
+     "group": null,
+     "unit": "IU/mL",
+     "range": "Negative: < 0.35\nPositive: ≥ 0.35",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 157,
+   "name": "ALKALINE PHOSPHATASE (ALP)",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Alkaline phosphatase (ALP)",
+     "group": null,
+     "unit": "u/l",
+     "range": "53 – 141",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 158,
+   "name": "ORAL GLUCOSE TOLERANCE TEST (OGTT) – 75 g glucose",
+   "sample": "Blood & Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "Blood sugar – 0 hr (fasting)",
+     "group": "Blood Sugar",
+     "unit": "mmol/l",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Blood sugar – ½ hr",
+     "group": "Blood Sugar",
+     "unit": "mmol/l",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Blood sugar – 1 hr",
+     "group": "Blood Sugar",
+     "unit": "mmol/l",
+     "range": "< 11.11",
+     "options": null
+    },
+    {
+     "name": "Blood sugar – 1½ hr",
+     "group": "Blood Sugar",
+     "unit": "mmol/l",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Blood sugar – 2 hr",
+     "group": "Blood Sugar",
+     "unit": "mmol/l",
+     "range": "< 7.78\n(7.78 – 11.11: Impaired glucose tolerance; > 11.11: Diabetes mellitus)",
+     "options": null
+    },
+    {
+     "name": "Urine sugar – 0 hr",
+     "group": "Urine Sugar",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Urine sugar – 1 hr",
+     "group": "Urine Sugar",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Urine sugar – 2 hr",
+     "group": "Urine Sugar",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Comments",
+     "group": "Urine Sugar",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 159,
+   "name": "HEPATITIS B VIRUS IgM",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "HBV IgM",
+     "group": null,
+     "unit": "Index",
+     "range": "0 – 0.80: Negative\n0.81 – 0.99: Intermediate\n> 1: Positive",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 160,
+   "name": "ADENOSINE DEAMINASE (ADA)",
+   "sample": "Pleural fluid / Body fluid",
+   "method": null,
+   "params": [
+    {
+     "name": "ADA",
+     "group": null,
+     "unit": "U/L",
+     "range": "0 – 40",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 161,
+   "name": "CSF CRYPTOCOCCAL ANTIGEN (CrAg)",
+   "sample": "CSF",
+   "method": null,
+   "params": [
+    {
+     "name": "CSF CrAg",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 162,
+   "name": "HOMOCYSTEINE LEVELS",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Homocysteine",
+     "group": null,
+     "unit": "μmol/l",
+     "range": "5.46 – 16.2",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 163,
+   "name": "HIV VIRAL LOAD (LDL copies/ml)",
+   "sample": "Plasma",
+   "method": null,
+   "params": [
+    {
+     "name": "HIV RNA",
+     "group": null,
+     "unit": "copies/ml",
+     "range": "Target not detected: HIV RNA not detected\n< 20 copies/ml (< 1.30 log): Detected, below 20 copies/ml\n20 – 10,000,000 copies/ml (1.30 – 7.00 log): Detected within linear range\n> 10,000,000 (> 7.0 log): Detected above linear range",
+     "options": null
+    },
+    {
+     "name": "Log value",
+     "group": null,
+     "unit": "log copies/ml",
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 164,
+   "name": "PLEURAL FLUID CULTURE AND SENSITIVITY",
+   "sample": "Pleural fluid",
+   "method": null,
+   "params": [
+    {
+     "name": "Colour",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Appearance",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "pH",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Proteins",
+     "group": "Macroscopy / Chemistry",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Gram stain",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Pus cells",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Z-N staining (AFB)",
+     "group": "Microscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Culture and sensitivity",
+     "group": "Culture",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 165,
+   "name": "CSF TOTAL PROTEIN TEST",
+   "sample": "CSF",
+   "method": null,
+   "params": [
+    {
+     "name": "Total protein",
+     "group": null,
+     "unit": "g/dl (as in template)",
+     "range": "0.15 – 0.45",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 166,
+   "name": "GROWTH HORMONE (HGH)",
+   "sample": "Serum",
+   "method": "ECLIA",
+   "params": [
+    {
+     "name": "Growth hormone",
+     "group": null,
+     "unit": "ng/ml",
+     "range": "0.05 – 3.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 167,
+   "name": "ADRENOCORTICOTROPIC HORMONE (ACTH) – pg/ml",
+   "sample": "Plasma",
+   "method": "ECLIA",
+   "params": [
+    {
+     "name": "ACTH",
+     "group": null,
+     "unit": "pg/ml",
+     "range": "7.2 – 63.6",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 168,
+   "name": "ADRENOCORTICOTROPIC HORMONE (ACTH) – pmol/L",
+   "sample": "Plasma",
+   "method": "ECLIA",
+   "params": [
+    {
+     "name": "ACTH",
+     "group": null,
+     "unit": "pmol/L",
+     "range": "1.11 – 6.0",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 169,
+   "name": "CSF CELL COUNT",
+   "sample": "CSF",
+   "method": null,
+   "params": [
+    {
+     "name": "Polymorphs",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Lymphocytes",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Erythrocytes",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Appearance",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Supernatant",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 170,
+   "name": "CSF CULTURE AND SENSITIVITY",
+   "sample": "CSF",
+   "method": null,
+   "params": [
+    {
+     "name": "Colour",
+     "group": "Macroscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Appearance",
+     "group": "Macroscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Gram Stain",
+     "group": "Macroscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Organisms",
+     "group": "Macroscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Pus cells",
+     "group": "Macroscopy",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Culture",
+     "group": "Culture",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 171,
+   "name": "CSF MICROSCOPY, CULTURE AND SENSITIVITY",
+   "sample": "CSF",
+   "method": null,
+   "params": [
+    {
+     "name": "Colour",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Appearance",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Indian ink",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "ZN staining",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Gram stain",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Culture",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 172,
+   "name": "PUS SWAB MICROSCOPY, CULTURE AND SENSITIVITY",
+   "sample": "Pus swab",
+   "method": null,
+   "params": [
+    {
+     "name": "Gram Stain",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Pus cells",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Organisms seen",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Organism isolated",
+     "group": "Culture",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Augmentin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ceftriaxone",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Ampicillin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Levofloxacin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Cefotaxime",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Vancomycin",
+     "group": "Susceptibility Testing (Sensitive / Resistant)",
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 173,
+   "name": "HEPATITIS B SURFACE ANTIGEN ELISA – Index",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Hepatitis B surface antigen ELISA",
+     "group": null,
+     "unit": "Index",
+     "range": "< 1: Negative\n≥ 1: Positive",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 174,
+   "name": "BIOCHEMISTRY CSF TEST",
+   "sample": "CSF",
+   "method": null,
+   "params": [
+    {
+     "name": "Total protein",
+     "group": null,
+     "unit": "g/dL (as in template)",
+     "range": "0.15 – 0.45",
+     "options": null
+    },
+    {
+     "name": "Glucose",
+     "group": null,
+     "unit": "mmol/L",
+     "range": "3.3 – 4.4",
+     "options": null
+    },
+    {
+     "name": "Chloride",
+     "group": null,
+     "unit": "mmol/L",
+     "range": "120 – 130",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 175,
+   "name": "PARATHYROID HORMONE (PTH)",
+   "sample": "Whole blood",
+   "method": null,
+   "params": [
+    {
+     "name": "PTH",
+     "group": null,
+     "unit": "pg/ml",
+     "range": "14 – 72",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 176,
+   "name": "BETA 2 MICROGLOBULIN – Format 2",
+   "sample": "Serum",
+   "method": null,
+   "params": [
+    {
+     "name": "Beta 2 microglobulin",
+     "group": null,
+     "unit": "ng/ml (as in template)",
+     "range": "0.67 – 2.14",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 177,
+   "name": "FLUID BIOCHEMISTRY (Pleural)",
+   "sample": "Pleural fluid",
+   "method": null,
+   "params": [
+    {
+     "name": "Total protein",
+     "group": null,
+     "unit": "g/dl",
+     "range": "Transudate: < 2.0\nExudate: > 3.0",
+     "options": null
+    },
+    {
+     "name": "LDH",
+     "group": null,
+     "unit": "IU/L",
+     "range": "Transudate: < 200\nExudate: > 200",
+     "options": null
+    },
+    {
+     "name": "Glucose",
+     "group": null,
+     "unit": "mmol/l",
+     "range": "Transudate: as blood concentration (3.8 – 8.0)\nExudate: low if bacteria present",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 178,
+   "name": "COVID-19 TEST (PCR)",
+   "sample": "Nasopharyngeal swab",
+   "method": null,
+   "params": [
+    {
+     "name": "Orf1a/1b gene",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "E gene",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "SARS-CoV-2",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Review notes",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 179,
+   "name": "ASCITIC FLUID BIOCHEMISTRY – Format 2",
+   "sample": "Ascitic fluid",
+   "method": null,
+   "params": [
+    {
+     "name": "Total protein",
+     "group": null,
+     "unit": "g/l",
+     "range": "Transudates: < 40\nExudates: > 40",
+     "options": null
+    },
+    {
+     "name": "Glucose",
+     "group": null,
+     "unit": "mmol/L",
+     "range": "Similar to blood glucose: Normal\nLess than blood glucose: TB/Malignancy",
+     "options": null
+    },
+    {
+     "name": "LDH",
+     "group": null,
+     "unit": "IU/L",
+     "range": "Transudate: < 200\nExudate: > 200",
+     "options": null
+    },
+    {
+     "name": "Albumin (SAAG)",
+     "group": null,
+     "unit": "g/l",
+     "range": "Transudates: > 11\nExudates: < 11",
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 180,
+   "name": "URINE PREGNANCY TEST (PDT)",
+   "sample": "Urine",
+   "method": null,
+   "params": [
+    {
+     "name": "Urine PDT",
+     "group": null,
+     "unit": null,
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "no": 181,
+   "name": "APTT / PT / PTI / INR – Format 2",
+   "sample": "Plasma",
+   "method": null,
+   "params": [
+    {
+     "name": "Prothrombin Time (PT)",
+     "group": "Prothrombin Time",
+     "unit": "sec",
+     "range": "11 – 16",
+     "options": null
+    },
+    {
+     "name": "PT Control",
+     "group": "Prothrombin Time",
+     "unit": "sec",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "Index (PTI)",
+     "group": "Prothrombin Time",
+     "unit": "%",
+     "range": null,
+     "options": null
+    },
+    {
+     "name": "PT (INR)",
+     "group": "Prothrombin Time",
+     "unit": null,
+     "range": "Normal: 0.8 – 1.2\nStandard therapy: 2.0 – 3.0\nHigh dose therapy: 3.0 – 4.5",
+     "options": null
+    },
+    {
+     "name": "APTT",
+     "group": "APTT",
+     "unit": "sec",
+     "range": "24.0 – 44.0",
+     "options": null
+    },
+    {
+     "name": "APTT Control",
+     "group": "APTT",
+     "unit": "sec",
+     "range": null,
+     "options": null
+    }
+   ],
+   "note": null
+  }
+ ]
+}

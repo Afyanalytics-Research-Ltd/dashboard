@@ -36,7 +36,7 @@ log = logging.getLogger(__name__)
 
 TARGETS = ["kerugoya_prod", "kerugoya_town_prod"]
 STEPS = ["procedures", "schemes", "scheme_pricing", "product_prices", "inpatient_charges", "company_pricing", "verify",
-         "sha_move", "copy_facility_prices", "catalog"]
+         "sha_move", "copy_facility_prices", "catalog", "level3_scope", "deactivate_non_kmc"]
 
 
 def _run(step: str) -> dict:
@@ -136,8 +136,19 @@ def rate_cards_to_v3():
         """procedure prices this facility lacks, copied from the source facility (level 5)"""
         return _run("copy_facility_prices")
 
+    @task(execution_timeout=timedelta(hours=1))
+    def level3_scope() -> dict:
+        """service groups this facility doesn't offer (Kerugoya level 3: dialysis, radiology, oncology, theatre,
+        inpatient) — their prices and ward charges off here"""
+        return _run("level3_scope")
+
+    @task(execution_timeout=timedelta(hours=2))
+    def deactivate_non_kmc() -> dict:
+        """services not on the hospital's lists and priced nowhere (another hospital's catalogue) → inactive"""
+        return _run("deactivate_non_kmc")
+
     (procedures() >> catalog() >> schemes() >> scheme_pricing() >> product_prices() >> inpatient_charges()
-     >> company_pricing() >> sha_move() >> copy_facility_prices() >> verify())
+     >> company_pricing() >> sha_move() >> copy_facility_prices() >> level3_scope() >> deactivate_non_kmc() >> verify())
 
 
 rate_cards_to_v3()

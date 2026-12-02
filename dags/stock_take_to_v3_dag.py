@@ -29,7 +29,7 @@ from pipelines_common import use_pipelines_dir
 
 log = logging.getLogger(__name__)
 
-TARGETS = ["kerugoya_prod", "kerugoya_town_prod", "fairview_prod", "alphahill_prod"]
+TARGETS = ["kerugoya_prod", "kerugoya_town_prod", "fairview_prod", "alphahill_prod", "stmargaret_prod"]
 STEPS = ["stores", "products", "stock", "tidy", "store_rows", "departments", "verify"]
 
 

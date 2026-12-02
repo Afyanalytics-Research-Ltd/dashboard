@@ -200,6 +200,32 @@ TARGETS = {
                  "deactivate_template_products": True},
         "base_row_stores": [426],
     },
+    # St. Margaret Medical Clinic, production org 181 / facility 179 (the org's only facility; login jnjugun,
+    # connection afya_v3_stmargaret_prod). 2026-12-02 (user): copy the stock in hand at Plaza Medical Services
+    # (org 249 / facility 246, connection afya_v3_plazameds_prod) — dags/jsons/stock_takes/stmargaret_prod.json is
+    # Plaza's stock rows with quantity > 0 as read from V3 that day: product code + name, its batch no. and expiry,
+    # quantity, cost, selling and insurance price (one row per product + batch; the same batch in Plaza's two pharmacy
+    # stores summed). Plaza's Pharmacy (587) + "Phamacy" (575) → St. Margaret Pharmacy 417, Main (586) → Main 416.
+    # Both orgs carry the same template catalogue: a row goes onto St. Margaret's product with the same code, else the
+    # same name (match_org_code); Plaza's own products (PRD-…) are created. St. Margaret's own stock is kept.
+    "stmargaret_prod": {
+        "label": "St. Margaret Medical Clinic: copy of Plaza Medical Services stock 2026-12-02",
+        "count_date": "2026-12-02",
+        "prefix": "SMC-ST",
+        "facility": 179,
+        "unit": "PCS",
+        "format": "v3_copy",
+        "sheets": {"pharmacy": {"file": "Plaza Medical Services stock 2026-12-02", "store_id": 417, "code": "PHARM"},
+                   "main": {"file": "Plaza Medical Services stock 2026-12-02", "store_id": 416, "code": "MAIN"}},
+        "drug_category": "Pharmaceuticals",
+        "fallback_category": {"pharmacy": "Medical Supplies", "main": "Medical Supplies"},
+        "sheet_prices": True,
+        "skip_zero_prices": True,
+        "single_facility_org": True,
+        "match_org_code": True,
+        "never_recount": True,
+        "tidy": {"renames": [], "create": [], "deactivate_stores": [], "keep_stores": ["Main", "Pharmacy"]},
+    },
 }
 
 
@@ -646,6 +672,12 @@ class Run:
                     cand = [q for q in org_name.get(key(r["name"]), []) + ([codes[r["code"]]] if r["code"] in codes else [])
                             if q.get("facility_id") is None and q["id"] in stocked.get(store, set())]
                     p, kind = next(iter(cand), None), "org product already stocked in this store"
+                if not p and self.cfg.get("match_org_code"):  # copy between orgs on the same template catalogue
+                    q = codes.get(r["code"]) if r["code"] else None
+                    if q and q.get("facility_id") is None:
+                        p, kind = q, "org product, same code"
+                    else:
+                        p, kind = next(iter(org_name.get(key(r["name"]), [])), None), "org product, same name"
                 if p:
                     self.product_of[k] = p
                     how[kind] += 1
@@ -662,7 +694,7 @@ class Run:
                     s, c = r["price"], r["cost"]
                 new[k] = {"_key": k, "_sheet": sheet, "uuid": gid(self.target, "product", k), "generic_name": r["name"][:255],
                           "code": code, "item_no": r["code"] or None, "unit_id": self.unit, "pack_size": 1,
-                          "selling_price": s or 0, "insurance_price": self.insurance_of(s or 0),
+                          "selling_price": s or 0, "insurance_price": r.get("insurance") or self.insurance_of(s or 0),
                           "cost_price": c or 0, "trade_price": c,
                           "reorder_level": r.get("reorder"),
                           "is_active": 1, "track_batch": 1, "track_expiry": 1,
@@ -739,11 +771,20 @@ class Run:
                 if not mine or not p.get("id") or p["id"] in seen or "price" not in r:
                     continue
                 seen.add(p["id"])
-                want = {"selling_price": r["price"], "insurance_price": self.insurance_of(r["price"]),
+                want = {"selling_price": r["price"], "insurance_price": r.get("insurance") or self.insurance_of(r["price"]),
                         "cost_price": r["cost"], "reorder_level": r["reorder"]}
+                if self.cfg.get("skip_zero_prices"):     # a 0 in the source is "no price", not a price to copy
+                    want = {f: v for f, v in want.items() if v}
+                    if not want:
+                        continue
                 have = {"selling_price": num(p.get("selling_price")), "insurance_price": num(p.get("insurance_price")),
                         "cost_price": num(p.get("cost_price")), "reorder_level": int(num(p.get("reorder_level")))}
                 diff = {f: v for f, v in want.items() if have[f] != v}
+                if "selling_price" not in want:      # no source price: the stock rows keep theirs
+                    if diff:
+                        upd.append({"_key": p["id"], "id": p["id"], "name": p.get("generic_name"), "row": r["row"],
+                                    "before": {f: have[f] for f in diff}, "data": diff})
+                    continue
                 if diff:
                     upd.append({"_key": p["id"], "id": p["id"], "name": p.get("generic_name"), "row": r["row"],
                                 "before": {f: have[f] for f in diff}, "data": diff})

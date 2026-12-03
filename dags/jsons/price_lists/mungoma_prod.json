@@ -1,0 +1,3589 @@
+{
+ "source": "data-export MUNGOMA HOSPITAL(33).xls + Proposed Radiology pricelist (1).xlsx",
+ "sheet": "Export",
+ "rows": [
+  {
+   "row": 10003,
+   "name": "Thyroid ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10004,
+   "name": "Neck (Neck mass,Submandibular gland,Parathyroid etc)",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10005,
+   "name": "Geberal abdomen",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10006,
+   "name": "Renal doppler",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 10007,
+   "name": "KUB",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10008,
+   "name": "Pelvic ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10009,
+   "name": "Pelvic ultrasound (Male Prostate with pre and post voiding)",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10010,
+   "name": "TVS ( Female follicular tracking/monitoring)",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 10011,
+   "name": "Obstetric scan routine",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10012,
+   "name": "Obstetric scan (Anomaly scan 18-22 weeks)",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10013,
+   "name": "Bilataeral beast",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10014,
+   "name": "Unilateral breast",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10015,
+   "name": "Regional ultrasound (Ankle,Shoulder,Lipoma,ganlion cyst assesment etc)",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10016,
+   "name": "Bilateral lower limb doppler",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 4000.0,
+   "insurance": 5600.0
+  },
+  {
+   "row": 10017,
+   "name": "Unilateral lower limb doppler",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 10018,
+   "name": "Bilatearal upper limb doppler",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 4500.0,
+   "insurance": 6300.0
+  },
+  {
+   "row": 10019,
+   "name": "Unilateral upper limb doppler",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 3500.0,
+   "insurance": 4900.0
+  },
+  {
+   "row": 10020,
+   "name": "Carotid doppler",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 4000.0,
+   "insurance": 5600.0
+  },
+  {
+   "row": 10021,
+   "name": "Scrotal doppler",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 10022,
+   "name": "Penile ultrasound with doppler",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 10023,
+   "name": "Neonatal cranial ultrsound",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 10024,
+   "name": "Scrotal/Testicular ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10025,
+   "name": "Rectal Ultrasound (Prostate )",
+   "department": "Ultrasound",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 10028,
+   "name": "Chest PA/AP",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10029,
+   "name": "Chest AP/PA and either Lateral or Oblique",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10030,
+   "name": "Skull AP/PA",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10031,
+   "name": "Facial bones",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10032,
+   "name": "Paranasal Sinuses (PNS)",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10033,
+   "name": "Cervical spine AP and Lateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10034,
+   "name": "Thoracic Spine AP and Lateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10035,
+   "name": "Lumbar spine AP and Lateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10036,
+   "name": "Sacrum X-ray",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10037,
+   "name": "Pelvis AP",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10038,
+   "name": "Pelvis AP and Oblique views",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1700.0,
+   "insurance": 2380.0
+  },
+  {
+   "row": 10039,
+   "name": "Bilateral Hip X-ray AP view only",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10040,
+   "name": "Unilateral hip AP and Lateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10041,
+   "name": "Frog leg view Hip X-ray",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10042,
+   "name": "Unilateral shoulder",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10043,
+   "name": "Bilateral Shoulder",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10044,
+   "name": "Clavicle x-ray",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10045,
+   "name": "Unilateral humerus",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10046,
+   "name": "Bilateral Humerus",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 10047,
+   "name": "Scapula Unilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10048,
+   "name": "Scapula bilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 10049,
+   "name": "Elbow Unilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10050,
+   "name": "Elbow bilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 10051,
+   "name": "Forearm Unilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10052,
+   "name": "Forearm Bilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2200.0,
+   "insurance": 3080.0
+  },
+  {
+   "row": 10053,
+   "name": "Wrist Unilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10054,
+   "name": "Wrist Bilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2200.0,
+   "insurance": 3080.0
+  },
+  {
+   "row": 10055,
+   "name": "Hand Unilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10056,
+   "name": "Hand bilateral",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2200.0,
+   "insurance": 3080.0
+  },
+  {
+   "row": 10057,
+   "name": "Unilateral femur",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10058,
+   "name": "Bilateral femur",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 10059,
+   "name": "Unilateral knee",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10060,
+   "name": "Bilateral Knee",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2200.0,
+   "insurance": 3080.0
+  },
+  {
+   "row": 10061,
+   "name": "Knee weight bearing",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10062,
+   "name": "Patella X-ray",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1700.0,
+   "insurance": 2380.0
+  },
+  {
+   "row": 10063,
+   "name": "Unilateral tibia and fibula",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10064,
+   "name": "Bilateral tibia and fibula",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10065,
+   "name": "Unilateral ankle",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10066,
+   "name": "Bilataeral ankle",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10067,
+   "name": "Calcaneum",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1700.0,
+   "insurance": 2380.0
+  },
+  {
+   "row": 10068,
+   "name": "Unilateral foot",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 10069,
+   "name": "Bilateral foot",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 10070,
+   "name": "Abdominal xray",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 1700.0,
+   "insurance": 2380.0
+  },
+  {
+   "row": 10071,
+   "name": "Barium Swallow",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 2200.0,
+   "insurance": 3080.0
+  },
+  {
+   "row": 10072,
+   "name": "barium meal",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 4500.0,
+   "insurance": 6300.0
+  },
+  {
+   "row": 10073,
+   "name": "Barium follow through",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 10074,
+   "name": "Barium enema",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 5500.0,
+   "insurance": 7700.0
+  },
+  {
+   "row": 10075,
+   "name": "Fistulogram and Sinogram",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 10076,
+   "name": "RUG and MCU",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 4500.0,
+   "insurance": 6300.0
+  },
+  {
+   "row": 10077,
+   "name": "HSG",
+   "department": "X-Rays",
+   "bill_term": "Proposed radiology price list",
+   "income_category": "Radiology",
+   "cash": 5500.0,
+   "insurance": 7700.0
+  },
+  {
+   "row": 2,
+   "name": "Consultation(plastic surgery)",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 3,
+   "name": "PHYSICIAN CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 4,
+   "name": "GYNAE CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 5,
+   "name": "paediatrician consultation",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 6,
+   "name": "NEURO SURGEON CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 4000.0,
+   "insurance": 5600.0
+  },
+  {
+   "row": 7,
+   "name": "normal delivery",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 8,
+   "name": "physio first consultation",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 9,
+   "name": "surgical review",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 10,
+   "name": "CONSULTATION CORPORATE",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 11,
+   "name": "OPTICAL CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 12,
+   "name": "ORTHOPAEDIC CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 15,
+   "name": "Medical examination",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 16,
+   "name": "home visitation treatment",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 17,
+   "name": "CONSULTATION SERVICE",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 18,
+   "name": "Consultation",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 19,
+   "name": "ROOT CANAL[Pre-Molar]",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 8000.0,
+   "insurance": 11200.0
+  },
+  {
+   "row": 20,
+   "name": "COMPOSITE FILLING",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 4000.0,
+   "insurance": 5600.0
+  },
+  {
+   "row": 21,
+   "name": "PALPOTOMY1",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 7000.0,
+   "insurance": 9800.0
+  },
+  {
+   "row": 22,
+   "name": "PALPOTOMY",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 8000.0,
+   "insurance": 11200.0
+  },
+  {
+   "row": 23,
+   "name": "SCALING",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 24,
+   "name": "composite crown",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 10000.0,
+   "insurance": 14000.0
+  },
+  {
+   "row": 25,
+   "name": "braces",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 30000.0,
+   "insurance": 42000.0
+  },
+  {
+   "row": 26,
+   "name": "TOOTH EXTRACTION",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 27,
+   "name": "Complex Extraction Open disimpaction",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 28,
+   "name": "Endodontics Root Canal Treatment - molar (last molar)",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 8000.0,
+   "insurance": 11200.0
+  },
+  {
+   "row": 30,
+   "name": "AUGUST BALANCE OF DENTAL RENT",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 2800.0,
+   "insurance": 3920.0
+  },
+  {
+   "row": 31,
+   "name": "Monthly Dental Rent",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 32,
+   "name": "Amalgam",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 3500.0,
+   "insurance": 4900.0
+  },
+  {
+   "row": 33,
+   "name": "Extraction",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 34,
+   "name": "Dental Consultation",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 35,
+   "name": "Filling",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental",
+   "cash": 2100.0,
+   "insurance": 2940.0
+  },
+  {
+   "row": 36,
+   "name": "ear syringing",
+   "department": "ENT",
+   "bill_term": "",
+   "income_category": "ENT",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 37,
+   "name": "Tongue tie release",
+   "department": "ENT",
+   "bill_term": "",
+   "income_category": "ENT",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 38,
+   "name": "ENT CONSULTATION",
+   "department": "ENT",
+   "bill_term": "",
+   "income_category": "ENT",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 39,
+   "name": "CORTISOL LEVELS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 40,
+   "name": "Urine Culture",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 3500.0,
+   "insurance": 4900.0
+  },
+  {
+   "row": 41,
+   "name": "Pus Culture",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 3500.0,
+   "insurance": 4900.0
+  },
+  {
+   "row": 42,
+   "name": "Rota/ Adeno virus Test",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 700.0,
+   "insurance": 980.0
+  },
+  {
+   "row": 43,
+   "name": "Sickling Test (RDT)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 44,
+   "name": "Cytology of Body fluid",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 4000.0,
+   "insurance": 5600.0
+  },
+  {
+   "row": 45,
+   "name": "Sample collection",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 46,
+   "name": "HVS Wet & Gram Stain",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 47,
+   "name": "Chlamydia Ag Test",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 900.0,
+   "insurance": 1260.0
+  },
+  {
+   "row": 48,
+   "name": "Gonorrhea Ag Test",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 900.0,
+   "insurance": 1260.0
+  },
+  {
+   "row": 49,
+   "name": "Bone Profie One parameter",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 750.0,
+   "insurance": 1050.0
+  },
+  {
+   "row": 50,
+   "name": "Turp Chiips Biopsy",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 8000.0,
+   "insurance": 11200.0
+  },
+  {
+   "row": 51,
+   "name": "Phosphorous",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 750.0,
+   "insurance": 1050.0
+  },
+  {
+   "row": 52,
+   "name": "D-Dimer",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 53,
+   "name": "HBA1c",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 54,
+   "name": "Beta HCG",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 55,
+   "name": "Lipid profile",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 56,
+   "name": "Bone profile",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 58,
+   "name": "Hepatitis",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 59,
+   "name": "FECAL OCCULT BLOOD",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 60,
+   "name": "TFT ( One Parameter)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1200.0,
+   "insurance": 1680.0
+  },
+  {
+   "row": 61,
+   "name": "LFT (One Parameter)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 400.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 62,
+   "name": "Lipid Profile (One Parameter)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 800.0,
+   "insurance": 1120.0
+  },
+  {
+   "row": 63,
+   "name": "HIV (PMTCT)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 0.0,
+   "insurance": 0.0
+  },
+  {
+   "row": 64,
+   "name": "Vitamin B12 Test",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 3500.0,
+   "insurance": 4900.0
+  },
+  {
+   "row": 65,
+   "name": "OGTT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 67,
+   "name": "blood culture",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 7500.0,
+   "insurance": 10500.0
+  },
+  {
+   "row": 68,
+   "name": "formalin(large)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 900.0,
+   "insurance": 1260.0
+  },
+  {
+   "row": 69,
+   "name": "formalin(medium)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 600.0,
+   "insurance": 840.0
+  },
+  {
+   "row": 70,
+   "name": "formalin(small)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 71,
+   "name": "ELECTROLYTES",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 72,
+   "name": "Urea",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 73,
+   "name": "Creatinine",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 74,
+   "name": "Potasium",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 700.0,
+   "insurance": 980.0
+  },
+  {
+   "row": 75,
+   "name": "Sodium",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 76,
+   "name": "AMYLASE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 77,
+   "name": "THYROID FUNCTION TEST",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 78,
+   "name": "CRP",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 80,
+   "name": "FREE PSA",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 81,
+   "name": "Total Protein",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 400.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 82,
+   "name": "Albumin",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 450.0,
+   "insurance": 630.0
+  },
+  {
+   "row": 83,
+   "name": "GGT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 400.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 84,
+   "name": "AST",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 85,
+   "name": "ALT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 86,
+   "name": "LFT (Direct Bilirubin)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 400.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 87,
+   "name": "LIPASE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 88,
+   "name": "CRAG",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 89,
+   "name": "Liver Function Test",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 3500.0,
+   "insurance": 4900.0
+  },
+  {
+   "row": 90,
+   "name": "Blood crossmatch",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1200.0,
+   "insurance": 1680.0
+  },
+  {
+   "row": 91,
+   "name": "HOME BASED SAMPLE COLLECTION",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 92,
+   "name": "PBF",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 530.0,
+   "insurance": 742.0
+  },
+  {
+   "row": 93,
+   "name": "HVS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1050.0,
+   "insurance": 1470.0
+  },
+  {
+   "row": 94,
+   "name": "Indirect Coombs Test ( ICT)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 900.0,
+   "insurance": 1260.0
+  },
+  {
+   "row": 95,
+   "name": "Direct Coomds Tests (DCT)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 900.0,
+   "insurance": 1260.0
+  },
+  {
+   "row": 96,
+   "name": "D U tests",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1050.0,
+   "insurance": 1470.0
+  },
+  {
+   "row": 97,
+   "name": "Sickling tests",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 900.0,
+   "insurance": 1260.0
+  },
+  {
+   "row": 98,
+   "name": "Uric acid levels",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1200.0,
+   "insurance": 1680.0
+  },
+  {
+   "row": 99,
+   "name": "choleterol",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 750.0,
+   "insurance": 1050.0
+  },
+  {
+   "row": 100,
+   "name": "LFTs",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 101,
+   "name": "uecs",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 102,
+   "name": "HAEMOGLOBIN (HB)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 104,
+   "name": "TB GENE EXPERT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 0.0,
+   "insurance": 0.0
+  },
+  {
+   "row": 105,
+   "name": "Histology(Large)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 10000.0,
+   "insurance": 14000.0
+  },
+  {
+   "row": 106,
+   "name": "Histology(Medium)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 7000.0,
+   "insurance": 9800.0
+  },
+  {
+   "row": 107,
+   "name": "Histology(Small)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 108,
+   "name": "Uristick",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 400.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 109,
+   "name": "Blood Sugars(Rbs)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 110,
+   "name": "Pregnancy Test",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 111,
+   "name": "Vdrl",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 112,
+   "name": "H.Pylori",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 800.0,
+   "insurance": 1120.0
+  },
+  {
+   "row": 113,
+   "name": "Rheumatoid Factor",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 114,
+   "name": "Salmonella Ag",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 800.0,
+   "insurance": 1120.0
+  },
+  {
+   "row": 115,
+   "name": "Asot",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 700.0,
+   "insurance": 980.0
+  },
+  {
+   "row": 116,
+   "name": "Blood Grouping",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 117,
+   "name": "Stool Analysis",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 118,
+   "name": "Esr",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 750.0,
+   "insurance": 1050.0
+  },
+  {
+   "row": 119,
+   "name": "Full Haemogram",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 120,
+   "name": "Brucella Test",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 121,
+   "name": "Malaria Test",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "Lab",
+   "cash": 400.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 122,
+   "name": "CEASERIAN SECTION",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 35000.0,
+   "insurance": 49000.0
+  },
+  {
+   "row": 123,
+   "name": "SURGICAL FEE",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 10000.0,
+   "insurance": 14000.0
+  },
+  {
+   "row": 124,
+   "name": "Laparascopy tower",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 45600.0,
+   "insurance": 63840.0
+  },
+  {
+   "row": 125,
+   "name": "C/S",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 35000.0,
+   "insurance": 49000.0
+  },
+  {
+   "row": 126,
+   "name": "lapascopic surgery",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 250000.0,
+   "insurance": 350000.0
+  },
+  {
+   "row": 127,
+   "name": "APPENDICECTOMY AND CYSTECTOMY",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 80000.0,
+   "insurance": 112000.0
+  },
+  {
+   "row": 129,
+   "name": "Tonsilectomy Procedure",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 90000.0,
+   "insurance": 126000.0
+  },
+  {
+   "row": 130,
+   "name": "Suprapubic Cystostomy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 90000.0,
+   "insurance": 126000.0
+  },
+  {
+   "row": 131,
+   "name": "Skin Traction",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 80000.0,
+   "insurance": 112000.0
+  },
+  {
+   "row": 132,
+   "name": "Repair Of Raptured Bladder",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 90000.0,
+   "insurance": 126000.0
+  },
+  {
+   "row": 133,
+   "name": "Polypectomy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 110000.0,
+   "insurance": 154000.0
+  },
+  {
+   "row": 134,
+   "name": "Plating Of Leg Bones",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 120000.0,
+   "insurance": 168000.0
+  },
+  {
+   "row": 135,
+   "name": "Plating Of Humerus",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 120000.0,
+   "insurance": 168000.0
+  },
+  {
+   "row": 136,
+   "name": "Plating Of Fore Arm Bones",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 80000.0,
+   "insurance": 112000.0
+  },
+  {
+   "row": 137,
+   "name": "Plating Of Femur",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 90000.0,
+   "insurance": 126000.0
+  },
+  {
+   "row": 138,
+   "name": "Orif-Clavicle",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 90000.0,
+   "insurance": 126000.0
+  },
+  {
+   "row": 139,
+   "name": "Orif-Ankle",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 80000.0,
+   "insurance": 112000.0
+  },
+  {
+   "row": 140,
+   "name": "Orif Hand Bones",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 75000.0,
+   "insurance": 105000.0
+  },
+  {
+   "row": 141,
+   "name": "Orif Foot Bones",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 85000.0,
+   "insurance": 119000.0
+  },
+  {
+   "row": 142,
+   "name": "Orif Elbow",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 95000.0,
+   "insurance": 133000.0
+  },
+  {
+   "row": 143,
+   "name": "Intramedullary Nail-Humerus",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 95000.0,
+   "insurance": 133000.0
+  },
+  {
+   "row": 144,
+   "name": "Intramedullary Nail-Femur",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 95000.0,
+   "insurance": 133000.0
+  },
+  {
+   "row": 145,
+   "name": "Hysterectomy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 140000.0,
+   "insurance": 196000.0
+  },
+  {
+   "row": 146,
+   "name": "Hemorrhoidectomy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 95000.0,
+   "insurance": 133000.0
+  },
+  {
+   "row": 147,
+   "name": "Fb Removal Ear Or Nose G.A",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 60000.0,
+   "insurance": 84000.0
+  },
+  {
+   "row": 148,
+   "name": "Excision Of Breast Lump Under G.A",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 80000.0,
+   "insurance": 112000.0
+  },
+  {
+   "row": 149,
+   "name": "Excion Of Skin Lesions Under G.A",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 60000.0,
+   "insurance": 84000.0
+  },
+  {
+   "row": 150,
+   "name": "Ectopic Pregnancy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 95000.0,
+   "insurance": 133000.0
+  },
+  {
+   "row": 151,
+   "name": "Digital Amputation Under L.A",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 65000.0,
+   "insurance": 91000.0
+  },
+  {
+   "row": 152,
+   "name": "Debridement Procedure Large Under G.A",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 80000.0,
+   "insurance": 112000.0
+  },
+  {
+   "row": 153,
+   "name": "Ceasarian Section",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 110000.0,
+   "insurance": 154000.0
+  },
+  {
+   "row": 154,
+   "name": "Bilateral Orchiodopexy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 120000.0,
+   "insurance": 168000.0
+  },
+  {
+   "row": 155,
+   "name": "Unlateral Orchiodopexy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 90000.0,
+   "insurance": 126000.0
+  },
+  {
+   "row": 156,
+   "name": "Bilateral Herniotomy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 180000.0,
+   "insurance": 252000.0
+  },
+  {
+   "row": 157,
+   "name": "Unlateral Herniotomy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 160000.0,
+   "insurance": 224000.0
+  },
+  {
+   "row": 158,
+   "name": "Below Knee Amputation",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 140000.0,
+   "insurance": 196000.0
+  },
+  {
+   "row": 159,
+   "name": "Below Elbow Amputation",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 150000.0,
+   "insurance": 210000.0
+  },
+  {
+   "row": 160,
+   "name": "Bartholinian Abscess",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 60000.0,
+   "insurance": 84000.0
+  },
+  {
+   "row": 161,
+   "name": "Appendectomy",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 110000.0,
+   "insurance": 154000.0
+  },
+  {
+   "row": 162,
+   "name": "Angled Plating Of Femur",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 140000.0,
+   "insurance": 196000.0
+  },
+  {
+   "row": 163,
+   "name": "Adenotonsillar Hypertrophy Procedure",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 110000.0,
+   "insurance": 154000.0
+  },
+  {
+   "row": 164,
+   "name": "Above Knee Amputation",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 150000.0,
+   "insurance": 210000.0
+  },
+  {
+   "row": 165,
+   "name": "Above Elbow Amputation",
+   "department": "Major Theatre",
+   "bill_term": "",
+   "income_category": "Major Theatre",
+   "cash": 120000.0,
+   "insurance": 168000.0
+  },
+  {
+   "row": 166,
+   "name": "removal of IUCD",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 167,
+   "name": "REMOVAL OF STICHES(medium)",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 168,
+   "name": "ng tube insertion",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 4350.0,
+   "insurance": 6090.0
+  },
+  {
+   "row": 169,
+   "name": "Ascitic tap release",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 170,
+   "name": "Surgical blade (24\")",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 20.0,
+   "insurance": 28.0
+  },
+  {
+   "row": 171,
+   "name": "Cotton Wool(for dressing /stitching)",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 50.0,
+   "insurance": 70.0
+  },
+  {
+   "row": 172,
+   "name": "Sterilized gauze roll(piece)",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 70.0,
+   "insurance": 98.0
+  },
+  {
+   "row": 173,
+   "name": "Speculum examination",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 750.0,
+   "insurance": 1050.0
+  },
+  {
+   "row": 174,
+   "name": "ANESTHETIST FEE(MINOR PROCEDURE)",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 175,
+   "name": "Tubal Ligation (Btl) Under La",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 25000.0,
+   "insurance": 35000.0
+  },
+  {
+   "row": 176,
+   "name": "Testicular Torsion",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 45000.0,
+   "insurance": 63000.0
+  },
+  {
+   "row": 177,
+   "name": "Testicular Biopsy",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 35000.0,
+   "insurance": 49000.0
+  },
+  {
+   "row": 178,
+   "name": "Proctoscopy & Biopsy",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 45000.0,
+   "insurance": 63000.0
+  },
+  {
+   "row": 179,
+   "name": "Passage Of Sound",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 30000.0,
+   "insurance": 42000.0
+  },
+  {
+   "row": 180,
+   "name": "Mc Donald'S Procedure Stitch",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 20000.0,
+   "insurance": 28000.0
+  },
+  {
+   "row": 181,
+   "name": "Keloid Removal",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 25000.0,
+   "insurance": 35000.0
+  },
+  {
+   "row": 182,
+   "name": "I & D Under G.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 35000.0,
+   "insurance": 49000.0
+  },
+  {
+   "row": 183,
+   "name": "I & D For Perenial Abscess G.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 45000.0,
+   "insurance": 63000.0
+  },
+  {
+   "row": 184,
+   "name": "I & D For Perenial Abscess L.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 30000.0,
+   "insurance": 42000.0
+  },
+  {
+   "row": 185,
+   "name": "Fb Removal Ear Or Nose L.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 30000.0,
+   "insurance": 42000.0
+  },
+  {
+   "row": 186,
+   "name": "Excision Of Lipoma Under G.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 25000.0,
+   "insurance": 35000.0
+  },
+  {
+   "row": 187,
+   "name": "Excision Of Lipoma Under L.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 15000.0,
+   "insurance": 21000.0
+  },
+  {
+   "row": 188,
+   "name": "Excision Of Ganglion Under G.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 25000.0,
+   "insurance": 35000.0
+  },
+  {
+   "row": 189,
+   "name": "Excision Of Ganglion Under L.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 10000.0,
+   "insurance": 14000.0
+  },
+  {
+   "row": 190,
+   "name": "Excision Biopsy Of Lymph Nodes Under L.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 25000.0,
+   "insurance": 35000.0
+  },
+  {
+   "row": 191,
+   "name": "Debridment Procedure L.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 12000.0,
+   "insurance": 16800.0
+  },
+  {
+   "row": 192,
+   "name": "Circumcision Under L.A.(Adult)",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 15000.0,
+   "insurance": 21000.0
+  },
+  {
+   "row": 193,
+   "name": "Circumcision Under G.A (Peads)",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 35000.0,
+   "insurance": 49000.0
+  },
+  {
+   "row": 194,
+   "name": "Circumcision Under L.A (Peads)",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 15000.0,
+   "insurance": 21000.0
+  },
+  {
+   "row": 195,
+   "name": "Breast Lump Excision Procedure L.A",
+   "department": "Minor Theatre",
+   "bill_term": "",
+   "income_category": "Minor Theatre",
+   "cash": 30000.0,
+   "insurance": 42000.0
+  },
+  {
+   "row": 196,
+   "name": "nutritionist consultation",
+   "department": "NUTRITIONIST",
+   "bill_term": "",
+   "income_category": "NUTRITIONIST",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 197,
+   "name": "FPAL PHOTOMAR LENSES",
+   "department": "OPTICAL",
+   "bill_term": "",
+   "income_category": "OPTICAL",
+   "cash": 8500.0,
+   "insurance": 11900.0
+  },
+  {
+   "row": 198,
+   "name": "B/F PHOTOMAR LENSES",
+   "department": "OPTICAL",
+   "bill_term": "",
+   "income_category": "OPTICAL",
+   "cash": 6500.0,
+   "insurance": 9100.0
+  },
+  {
+   "row": 199,
+   "name": "SV PHOTOMAR LENSES",
+   "department": "OPTICAL",
+   "bill_term": "",
+   "income_category": "OPTICAL",
+   "cash": 6500.0,
+   "insurance": 9100.0
+  },
+  {
+   "row": 200,
+   "name": "frames",
+   "department": "OPTICAL",
+   "bill_term": "",
+   "income_category": "OPTICAL",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 201,
+   "name": "dyna cast",
+   "department": "ORTHOPAEDIC",
+   "bill_term": "",
+   "income_category": "ORTHOPAEDIC",
+   "cash": 5500.0,
+   "insurance": 7700.0
+  },
+  {
+   "row": 202,
+   "name": "stocking net",
+   "department": "ORTHOPAEDIC",
+   "bill_term": "",
+   "income_category": "ORTHOPAEDIC",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 203,
+   "name": "CRUTCHES",
+   "department": "ORTHOPAEDIC",
+   "bill_term": "",
+   "income_category": "ORTHOPAEDIC",
+   "cash": 3500.0,
+   "insurance": 4900.0
+  },
+  {
+   "row": 204,
+   "name": "November rental charges",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 20756.0,
+   "insurance": 29058.4
+  },
+  {
+   "row": 205,
+   "name": "october rental charges",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 20756.0,
+   "insurance": 29058.4
+  },
+  {
+   "row": 206,
+   "name": "september rental charges",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 20756.0,
+   "insurance": 29058.4
+  },
+  {
+   "row": 207,
+   "name": "sample Bottle",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 200.0,
+   "insurance": 280.0
+  },
+  {
+   "row": 208,
+   "name": "SODA(plastic)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 50.0,
+   "insurance": 70.0
+  },
+  {
+   "row": 209,
+   "name": "Ambulance",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 6000.0,
+   "insurance": 8400.0
+  },
+  {
+   "row": 210,
+   "name": "NURSING FEE",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 211,
+   "name": "August rental charges",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 20756.0,
+   "insurance": 29058.4
+  },
+  {
+   "row": 212,
+   "name": "July rental charges",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 20756.0,
+   "insurance": 29058.4
+  },
+  {
+   "row": 213,
+   "name": "june rental charges",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 20756.0,
+   "insurance": 29058.4
+  },
+  {
+   "row": 214,
+   "name": "private room",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 215,
+   "name": "Hemodialysis",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 10650.0,
+   "insurance": 14910.0
+  },
+  {
+   "row": 216,
+   "name": "Oxygen per Hour",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 217,
+   "name": "Supra pubic Catheterization",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 10000.0,
+   "insurance": 14000.0
+  },
+  {
+   "row": 219,
+   "name": "BOTTLE WATER",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 40.0,
+   "insurance": 56.0
+  },
+  {
+   "row": 220,
+   "name": "soda",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 40.0,
+   "insurance": 56.0
+  },
+  {
+   "row": 221,
+   "name": "Mental health counselling",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 3000.0,
+   "insurance": 4200.0
+  },
+  {
+   "row": 222,
+   "name": "SHA facilitation",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 8400.0,
+   "insurance": 11760.0
+  },
+  {
+   "row": 223,
+   "name": "Pelvic clearance",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1.0,
+   "insurance": 1.4
+  },
+  {
+   "row": 224,
+   "name": "skin Grafting",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1.0,
+   "insurance": 1.4
+  },
+  {
+   "row": 227,
+   "name": "Admission fee",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 228,
+   "name": "Branulation",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 229,
+   "name": "IP FILE",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 230,
+   "name": "x ray",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 231,
+   "name": "PRIVATE ROOM(LARGE)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 232,
+   "name": "PRIVATE ROOM(SMALL)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 233,
+   "name": "Eye Conjuctival Growth Incision",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 44800.0,
+   "insurance": 62720.0
+  },
+  {
+   "row": 234,
+   "name": "Eye lid growth Tumor",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 51520.0,
+   "insurance": 72128.0
+  },
+  {
+   "row": 235,
+   "name": "Physiotheraphy consultation",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 236,
+   "name": "Simple Skeletal traction",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 8000.0,
+   "insurance": 11200.0
+  },
+  {
+   "row": 237,
+   "name": "Skin Traction Kit (Adult)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 4000.0,
+   "insurance": 5600.0
+  },
+  {
+   "row": 238,
+   "name": "Diapers Small size 3kg-6kgs",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 30.0,
+   "insurance": 42.0
+  },
+  {
+   "row": 239,
+   "name": "Morphine inj 10mg",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 400.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 240,
+   "name": "Implant",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 15000.0,
+   "insurance": 21000.0
+  },
+  {
+   "row": 241,
+   "name": "Simple lipoma excision",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 242,
+   "name": "maternity consultation",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 243,
+   "name": "Bread",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 50.0,
+   "insurance": 70.0
+  },
+  {
+   "row": 244,
+   "name": "pop fixing charge",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 4000.0,
+   "insurance": 5600.0
+  },
+  {
+   "row": 245,
+   "name": "TOT'HEMA",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 70.0,
+   "insurance": 98.0
+  },
+  {
+   "row": 246,
+   "name": "Summarized invoices for family treatment",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 20385.0,
+   "insurance": 28539.0
+  },
+  {
+   "row": 247,
+   "name": "triage fees",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 200.0,
+   "insurance": 280.0
+  },
+  {
+   "row": 248,
+   "name": "Ortho consultattion",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 249,
+   "name": "CAPITATION(APRIL- JUNE) 2024",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2202900.0,
+   "insurance": 3084060.0
+  },
+  {
+   "row": 250,
+   "name": "Oxygen charges per hr",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 251,
+   "name": "BP service charge",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 50.0,
+   "insurance": 70.0
+  },
+  {
+   "row": 252,
+   "name": "CAPITATION(JAN-MARCH) 2024",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2224600.0,
+   "insurance": 3114440.0
+  },
+  {
+   "row": 253,
+   "name": "NATIONAL SCHEME CAPITATION 2nd QUARTER",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2306500.0,
+   "insurance": 3229100.0
+  },
+  {
+   "row": 254,
+   "name": "NATIONA SCHEME CAPITATION",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2147950.0,
+   "insurance": 3007130.0
+  },
+  {
+   "row": 255,
+   "name": "Copay",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1.0,
+   "insurance": 1.4
+  },
+  {
+   "row": 256,
+   "name": "NATIONA SCHEME CAPITATION(Additional amount)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 532400.0,
+   "insurance": 745360.0
+  },
+  {
+   "row": 257,
+   "name": "NATIONAL SCHEME CAPITATION(oct to dec 22)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1847650.0,
+   "insurance": 2586710.0
+  },
+  {
+   "row": 258,
+   "name": "National scheme capitation 4th quarter",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1535400.0,
+   "insurance": 2149560.0
+  },
+  {
+   "row": 259,
+   "name": "consumables",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1200.0,
+   "insurance": 1680.0
+  },
+  {
+   "row": 261,
+   "name": "NATIONAL SCHEME",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1469400.0,
+   "insurance": 2057160.0
+  },
+  {
+   "row": 262,
+   "name": "CIVIL SERVANTS",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 58425.0,
+   "insurance": 81795.0
+  },
+  {
+   "row": 264,
+   "name": "PRESSURE SOCKS",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 10000.0,
+   "insurance": 14000.0
+  },
+  {
+   "row": 265,
+   "name": "Gastric lavage",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 10000.0,
+   "insurance": 14000.0
+  },
+  {
+   "row": 266,
+   "name": "incision and drainage(large)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 8000.0,
+   "insurance": 11200.0
+  },
+  {
+   "row": 267,
+   "name": "NATIONAL SCHEME(last quarter addition)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1.0,
+   "insurance": 1.4
+  },
+  {
+   "row": 272,
+   "name": "additional capitation(17/5/2020-30/06/2020)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 24917.0,
+   "insurance": 34883.8
+  },
+  {
+   "row": 273,
+   "name": "CIVIL SERVANTS SCHEME",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 31350.0,
+   "insurance": 43890.0
+  },
+  {
+   "row": 275,
+   "name": "MANUAL VACUUM ASPIRATION",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 15000.0,
+   "insurance": 21000.0
+  },
+  {
+   "row": 276,
+   "name": "IV omeprazole 40mg",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 600.0,
+   "insurance": 840.0
+  },
+  {
+   "row": 278,
+   "name": "sundry fee",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 279,
+   "name": "ambubag",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 6500.0,
+   "insurance": 9100.0
+  },
+  {
+   "row": 280,
+   "name": "optical room(rent charges)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 281,
+   "name": "Health Insurance Subsidy Programme (HISP)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 18000.0,
+   "insurance": 25200.0
+  },
+  {
+   "row": 282,
+   "name": "SVL LP DSN",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 15300.0,
+   "insurance": 21420.0
+  },
+  {
+   "row": 283,
+   "name": "SVL LP BGT",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 14600.0,
+   "insurance": 20440.0
+  },
+  {
+   "row": 284,
+   "name": "sutures",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 150.0,
+   "insurance": 210.0
+  },
+  {
+   "row": 285,
+   "name": "Inpatient file",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 50.0,
+   "insurance": 70.0
+  },
+  {
+   "row": 286,
+   "name": "CAPITATION(CIVIL SERVANTS)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 30637.5,
+   "insurance": 42892.5
+  },
+  {
+   "row": 287,
+   "name": "CAPITATION (NATIONAL SCHEME)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1.0,
+   "insurance": 1.4
+  },
+  {
+   "row": 288,
+   "name": "theatre fee",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 25000.0,
+   "insurance": 35000.0
+  },
+  {
+   "row": 289,
+   "name": "TETANUS INJECTION",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 150.0,
+   "insurance": 210.0
+  },
+  {
+   "row": 290,
+   "name": "removal of foreign body",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 292,
+   "name": "insertion of coil",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 293,
+   "name": "removal of coil",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 294,
+   "name": "insertion of implant",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 295,
+   "name": "Removal of implant",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 296,
+   "name": "removal of stitches(small)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 200.0,
+   "insurance": 280.0
+  },
+  {
+   "row": 297,
+   "name": "PATIENT MONITORING (spo2)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 298,
+   "name": "child welfare(immunization)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 50.0,
+   "insurance": 70.0
+  },
+  {
+   "row": 299,
+   "name": "cleaning and dressing(medium wound)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 300,
+   "name": "cleaning and dressing(large wound)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 301,
+   "name": "cleaning and dressing(small wound)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 302,
+   "name": "stitching and dressing(large)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 303,
+   "name": "stitching and dressing(medium)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1200.0,
+   "insurance": 1680.0
+  },
+  {
+   "row": 304,
+   "name": "Stichting and dressing(small)",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 550.0,
+   "insurance": 770.0
+  },
+  {
+   "row": 305,
+   "name": "HIV",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 306,
+   "name": "doctors fee",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 307,
+   "name": "anaesthetist feee",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 15000.0,
+   "insurance": 21000.0
+  },
+  {
+   "row": 309,
+   "name": "GYNAE FEE",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 30000.0,
+   "insurance": 42000.0
+  },
+  {
+   "row": 310,
+   "name": "BED AND MEALS",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 311,
+   "name": "SUNDRY",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 600.0,
+   "insurance": 840.0
+  },
+  {
+   "row": 312,
+   "name": "FILE",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 100.0,
+   "insurance": 140.0
+  },
+  {
+   "row": 313,
+   "name": "ANC Visit",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 200.0,
+   "insurance": 280.0
+  },
+  {
+   "row": 314,
+   "name": "catheterization",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 500.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 315,
+   "name": "NURSING FEE RENAL",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 316,
+   "name": "BED MEALS AND SUNDRY",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 2500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 318,
+   "name": "Consultation - review",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 300.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 319,
+   "name": "DRESSING large wound",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 320,
+   "name": "ANC FIRST VISIT",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 0.0,
+   "insurance": 0.0
+  },
+  {
+   "row": 321,
+   "name": "ANC FIRST VISIST",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1200.0,
+   "insurance": 1680.0
+  },
+  {
+   "row": 322,
+   "name": "ANC PROFILE",
+   "department": "Other",
+   "bill_term": "",
+   "income_category": "Other",
+   "cash": 1200.0,
+   "insurance": 1680.0
+  },
+  {
+   "row": 323,
+   "name": "Trunk Strengening",
+   "department": "Physiotherapy",
+   "bill_term": "",
+   "income_category": "Physiotherapy",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 324,
+   "name": "Barium enema(BE)",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 7000.0,
+   "insurance": 9800.0
+  },
+  {
+   "row": 325,
+   "name": "hysterosalpingogram (HSG)",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 5000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 326,
+   "name": "MCU (Micturating Cystourethrogram)",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 4500.0,
+   "insurance": 6300.0
+  },
+  {
+   "row": 327,
+   "name": "IVU intravenous Urography",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 6000.0,
+   "insurance": 8400.0
+  },
+  {
+   "row": 330,
+   "name": "KNEE xray",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 331,
+   "name": "SHOULDER AP/LATERAL",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 332,
+   "name": "CHEST XRAY(Mildmay)",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 333,
+   "name": "POP removal",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 4500.0,
+   "insurance": 6300.0
+  },
+  {
+   "row": 334,
+   "name": "Bone X-ray:",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 336,
+   "name": "Abdominal X-ray",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 337,
+   "name": "Chest X-ray",
+   "department": "Radiology",
+   "bill_term": "",
+   "income_category": "Radiology",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 338,
+   "name": "Syringes & Consumables",
+   "department": "Renal",
+   "bill_term": "",
+   "income_category": "Renal",
+   "cash": 1460.0,
+   "insurance": 2044.0
+  },
+  {
+   "row": 339,
+   "name": "Iron Sucrose Injection",
+   "department": "Renal",
+   "bill_term": "",
+   "income_category": "Renal",
+   "cash": 1200.0,
+   "insurance": 1680.0
+  },
+  {
+   "row": 340,
+   "name": "Hepatitis B Screening",
+   "department": "Renal",
+   "bill_term": "",
+   "income_category": "Renal",
+   "cash": 2000.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 341,
+   "name": "Acid Concentrate",
+   "department": "Renal",
+   "bill_term": "",
+   "income_category": "Renal",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 342,
+   "name": "Bicarbonate Concentrate",
+   "department": "Renal",
+   "bill_term": "",
+   "income_category": "Renal",
+   "cash": 1200.0,
+   "insurance": 1680.0
+  },
+  {
+   "row": 343,
+   "name": "Heparin Injection",
+   "department": "Renal",
+   "bill_term": "",
+   "income_category": "Renal",
+   "cash": 1000.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 344,
+   "name": "ULTRASOUND COOPERATE",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "Ultrasound",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 345,
+   "name": "ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "Ultrasound",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 346,
+   "name": "Testicular Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "Ultrasound",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 347,
+   "name": "Abdominal Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "Ultrasound",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  },
+  {
+   "row": 348,
+   "name": "Obstretic Ultrasound",
+   "department": "Ultrasound",
+   "bill_term": "",
+   "income_category": "Ultrasound",
+   "cash": 1500.0,
+   "insurance": 2100.0
+  }
+ ],
+ "not_loaded": [
+  "row 13 ORTHOPAEDIC CONSULTATION cash 1000.0/ins 1400.0 (kept row 12 1000.0/1400.0)",
+  "row 14 physician consultation cash 2500.0/ins 3500.0 (kept row 3 1500.0/2100.0)",
+  "row 29 tooth extraction cash 2050.0/ins 2870.0 (kept row 26 1000.0/1400.0)",
+  "row 57 BONE PROFILE cash 2000.0/ins 2800.0 (kept row 56 2000.0/2800.0)",
+  "row 66 Lipid Profile cash 2500.0/ins 3500.0 (kept row 55 2500.0/3500.0)",
+  "row 79 HBA1C cash 1500.0/ins 2100.0 (kept row 53 1500.0/2100.0)",
+  "row 103 PBF cash 500.0/ins 700.0 (kept row 92 530.0/742.0)",
+  "row 128 surgical review cash 1500.0/ins 2100.0 (kept row 9 500.0/700.0)",
+  "row 218 oxygen per hour cash 500.0/ins 700.0 (kept row 216 500.0/700.0)",
+  "row 225 Skin Grafting cash 1.0/ins 1.4 (kept row 224 1.0/1.4)",
+  "row 226 NORMAL DELIVERY cash 6000.0/ins 8400.0 (kept row 7 3000.0/4200.0)",
+  "row 260 gynae consultation cash 1500.0/ins 2100.0 (kept row 4 1500.0/2100.0)",
+  "row 263 NATIONAL SCHEME cash 1.0/ins 1.4 (kept row 261 1469400.0/2057160.0)",
+  "row 268 NATIONAL SCHEME cash 1.0/ins 1.4 (kept row 261 1469400.0/2057160.0)",
+  "row 269 CIVIL SERVANTS cash 44175.0/ins 61845.0 (kept row 262 58425.0/81795.0)",
+  "row 270 CIVIL SERVANTS cash 34200.0/ins 47880.0 (kept row 262 58425.0/81795.0)",
+  "row 271 NATIONAL SCHEME cash 1.0/ins 1.4 (kept row 261 1469400.0/2057160.0)",
+  "row 274 NATIONAL SCHEME cash 1.0/ins 1.4 (kept row 261 1469400.0/2057160.0)",
+  "row 277 CIVIL SERVANTS cash 34200.0/ins 47880.0 (kept row 262 58425.0/81795.0)",
+  "row 291 normal delivery cash 5000.0/ins 7000.0 (kept row 7 3000.0/4200.0)",
+  "row 308 theatre fee cash 30000.0/ins 42000.0 (kept row 288 25000.0/35000.0)",
+  "row 317 ADMISSION FEE cash 1000.0/ins 1400.0 (kept row 227 1000.0/1400.0)",
+  "row 328 Barium Meal cash 5000.0/ins 7000.0 (kept radiology 10072 4500.0/6300.0)",
+  "row 329 Barium Swallow cash 2500.0/ins 3500.0 (kept radiology 10071 2200.0/3080.0)",
+  "row 335 Barium Enema cash 2550.0/ins 3570.0 (kept radiology 10074 5500.0/7700.0)",
+  "row 349 Pelvic Ultrasound cash 1500.0/ins 2100.0 (kept radiology 10008 1500.0/2100.0)"
+ ]
+}

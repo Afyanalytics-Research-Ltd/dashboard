@@ -1040,6 +1040,10 @@ class Run:
             log.info("no copy_prices_from_facility for %s", self.target)
             return
         uid_t = self.cfg.get("data_target", self.target)
+        # a procedure on the hospital's sheets is priced by the sheets (procedures step), never overwritten from the
+        # other facility — TFTS / RBS / NG tube were, 2026-12-02
+        self.read_procedures()
+        sheet_pids = {p["id"] for p in self.match().values() if p and p.get("id")}
         procs = {p["id"]: p for p in self.live("evaluation", "procedures")}
         rows = [p for p in self.c.read_all("evaluation", "procedure_prices", workers=8) if not p.get("deleted_at")]
         mine = {}
@@ -1064,7 +1068,7 @@ class Run:
                 if num(m.get("cash_charge")) != num(s.get("cash_charge")):
                     differ.append(f"{pr.get('code')} {pr.get('name')}: {src} cash {num(s.get('cash_charge'))} | "
                                   f"{self.fac} cash {num(m.get('cash_charge'))}")
-                    if self.cfg.get("copy_overwrite_cash"):   # rates must be the same at both levels
+                    if self.cfg.get("copy_overwrite_cash") and pid not in sheet_pids:   # same rates at both levels
                         overwrite.append({"_key": f"ow|{pid}", "id": m["id"], "data": {"cash_charge": num(s.get("cash_charge"))}})
                 continue
             ins = num(s.get("insurance_charge"))

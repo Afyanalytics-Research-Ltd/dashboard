@@ -4663,7 +4663,8 @@ def run_migration(
     batch_size: int,
     dry_run: bool,
     max_pages: int | None = None,
-) -> None:
+) -> list[str] | None:
+    """Returns the failed job keys ([] = all ok), or None when V3 was unreachable and nothing ran."""
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     global _completed_jobs
     _completed_jobs = _load_progress(run_id)
@@ -4875,6 +4876,7 @@ def run_migration(
             "%d job(s) FAILED — watermarks NOT advanced. Re-run to retry.\n  %s",
             len(failures), "\n  ".join(failures),
         )
+    return failures
 
 
 # ─── CLI ─────────────────────────────────────────────────────────────────────

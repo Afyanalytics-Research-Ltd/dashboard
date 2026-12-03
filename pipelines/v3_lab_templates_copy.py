@@ -63,6 +63,7 @@ class Run:
         self.source, self.target = source, target
         self.dry_run, self.workers, self.limit = dry_run, workers, limit
         self.failures: list = []
+        self.ignored: list = []
         self._lock = threading.Lock()
 
     def gid(self, kind: str, src_uuid) -> str:
@@ -112,8 +113,16 @@ class Run:
             r = self.dst.post(svc, {"action": "update", "model": alias, "source_tenant_id": self.dst.organization_id,
                                     "destination_tenant_id": self.dst.organization_id, "ids": [vid], "data": data})
             body = r.json() if r.ok else {}
-            bad = any((x or {}).get("ignored") for x in (body.get("data") or []) if isinstance(x, dict))
-            return r.ok and not bad, f"{r.status_code} {r.text[:250]}"
+            # success with changed:false = the row already holds these values; "ignored" lists columns the model
+            # doesn't take (logged, not a failure)
+            ign = sorted({str(f) for x in (body.get("data") or []) if isinstance(x, dict)
+                          for f in (x.get("ignored") if isinstance(x.get("ignored"), list) else [])})
+            if ign:
+                with self._lock:
+                    if ign not in self.ignored:
+                        self.ignored.append(ign)
+                        log.info("  %s update: V3 ignores columns %s", alias, ign)
+            return r.ok and body.get("success", True) is not False, f"{r.status_code} {r.text[:250]}"
         return self._many(f"update {alias}", items, fn)
 
     def read(self, c: V3Client, alias: str) -> list[dict]:

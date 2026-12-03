@@ -226,6 +226,31 @@ TARGETS = {
         "never_recount": True,
         "tidy": {"renames": [], "create": [], "deactivate_stores": [], "keep_stores": ["Main", "Pharmacy"]},
     },
+    # Mungoma Hospital, production org 2 / facility 2 (the org's only facility; connection afya_v3_mungoma_prod),
+    # 2026-12-03 — "MUNGOMA PRODUCTS.xls" (Name, Receiving / Dispensing Unit, Selling Price, Available?, WAVCO,
+    # Quantities) + "data-export (34).xls" (same export with Latest Buying Price, no quantity). Fairview / Alpha Hill
+    # way: every product into Pharmacy 6, the 27,210-item template catalogue off, Selling Price = cash, insurance =
+    # 1.4 × cash (= the sheet's WAVCO column on every row), cost = (34)'s Latest Buying Price, Quantities → a
+    # placeholder batch MGH-ST-20261203-<row>, no expiry (none on the sheet). A name twice → first row; the 4 names
+    # only on (34) → products without stock (rows ≥ 5000). JSON built by ~/.cache/ws-qa/mungoma/build.sh.
+    "mungoma_prod": {
+        "label": "Mungoma Hospital products & stock 2026-12-03",
+        "count_date": "2026-12-03",
+        "prefix": "MGH-ST",
+        "facility": 2,
+        "unit": "PCS",
+        "format": "items_xlsx",
+        "sheets": {"pharmacy": {"file": "MUNGOMA PRODUCTS.xls", "store_id": 6, "code": "PHARM"}},
+        "drug_category": "Pharmaceuticals",
+        "fallback_category": {"pharmacy": "Medical Supplies"},
+        "sheet_prices": True,
+        "insurance_factor": 1.4,
+        "single_facility_org": True,
+        "never_recount": True,
+        "tidy": {"renames": [], "create": [], "deactivate_stores": [], "keep_stores": ["Main", "Pharmacy", "KITCHEN STORE"],
+                 "deactivate_template_products": True},
+        "base_row_stores": [6],
+    },
 }
 
 

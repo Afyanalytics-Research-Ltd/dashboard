@@ -93,6 +93,15 @@ TARGETS = {
                        "format": "tariff", "sheet": "Tariffs", "sha_company": r"\bsha\b|social health",
                        "columns": {"name": "service name", "department": "department category", "price": "price kes",
                                    "note": "notes"}},
+    # Mungoma Hospital, production org 2 / facility 2 (connection afya_v3_mungoma_prod), 2026-12-03 —
+    # "data-export MUNGOMA HOSPITAL(33).xls" (old system service export: Name, Category, insurance Prices, Selling
+    # Price; supersedes data-export (33).xls, same 326 names + the insurance column) and "Proposed Radiology
+    # pricelist (1).xlsx" (section header rows ULTRASOUND / X-RAY / … then name + one price). Selling Price = cash,
+    # insurance Prices = insurance; radiology: the price = cash, insurance = 1.4 × cash (the hospital's ratio on every
+    # export row). A name on both lists → the radiology (proposed) price; a name twice on one list → first row.
+    # Rows ≥ 10000 are radiology rows (10000 + spreadsheet row). JSON built by ~/.cache/ws-qa/mungoma/build.sh.
+    "mungoma_prod": {"code_prefix": "MGH", "label": "Mungoma Hospital services & radiology price list (2026-12-03)",
+                     "format": "prebuilt", "sha_company": r"\bsha\b|social health"},
 }
 # sheet department → org category name, used only when no matched row of that department shows the org's own choice
 DEPARTMENT_CATEGORY = {

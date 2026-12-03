@@ -55,7 +55,9 @@ def live(rows):
 
 
 class Run:
-    def __init__(self, source: str, target: str, dry_run: bool = True, workers: int = 16, limit: int = 0):
+    def __init__(self, source: str, target: str, dry_run: bool = True, workers: int = 16, limit: int = 0,
+                 use_cache: bool = False):
+        self.use_cache = use_cache
         self.src, self.dst = V3Client(source), V3Client(target)
         self.dst.send_facility_header = True
         self.source, self.target = source, target
@@ -121,12 +123,17 @@ class Run:
 
     # ── the copy ─────────────────────────────────────────────────────────────────────────────────────────────────
     def load(self) -> dict:
-        S = {a: self.read(self.src, a) for a in ("procedure_categories", "procedures", "subprocedures", "template_labs",
-                                                  "bio_reference_ranges", "age_groups", "sample_types",
-                                                  "lab_test_additives", "lab_test_categories")}
-        T = {a: self.read(self.dst, a) for a in ("procedure_categories", "procedures", "subprocedures", "template_labs",
-                                                  "bio_reference_ranges", "age_groups", "sample_types",
-                                                  "lab_test_additives", "lab_test_categories")}
+        models = ("procedure_categories", "procedures", "subprocedures", "template_labs", "bio_reference_ranges",
+                  "age_groups", "sample_types", "lab_test_additives", "lab_test_categories")
+        cache = OUT / f"cache_{self.source}_to_{self.target}.json"
+        if self.use_cache and cache.exists():                    # the reads of a dry run just made (subprocedures: 200k+)
+            S, T = json.loads(cache.read_text())
+            log.info("using cached reads %s", cache)
+        else:
+            S = {a: self.read(self.src, a) for a in models}
+            T = {a: self.read(self.dst, a) for a in models}
+            OUT.mkdir(parents=True, exist_ok=True)
+            cache.write_text(json.dumps([S, T], default=str))
         org = self.src.organization_id
         sprocs = {p["id"]: p for p in S["procedures"] if p.get("organization_id") in (None, org)}
         scats = {c["id"]: c for c in S["procedure_categories"]}
@@ -176,7 +183,8 @@ class Run:
             if own:
                 pmap[i] = own["id"]
             elif cands:
-                best = sorted(cands, key=lambda t: (t.get("category") != cat_map.get(p.get("category")),
+                best = sorted(cands, key=lambda t: (str(t.get("code")) != str(p.get("code")),
+                                                    t.get("category") != cat_map.get(p.get("category")),
                                                     not active(t), t["id"]))[0]
                 pmap[i] = best["id"]
                 matched += 1
@@ -204,7 +212,25 @@ class Run:
             tid = {norm(r.get(key)): r["id"] for r in T[alias]}
             return lambda v: tid.get(sname.get(v)) if v not in (None, "") else None
         sample, additive, labcat = lookup("sample_types"), lookup("lab_test_additives"), lookup("lab_test_categories")
-        age = lookup("age_groups")
+
+        # age groups: names repeat ('child' ×n) — match on every field but ids / org / timestamps
+        def sig(r):
+            return tuple(sorted((k, norm(v)) for k, v in r.items() if k not in SKIP))
+        t_age = defaultdict(list)
+        for r in T["age_groups"]:
+            t_age[sig(r)].append(r["id"])
+        s_age = {r["id"]: sig(r) for r in S["age_groups"]}
+        new_ages = [{**{k: v for k, v in r.items() if k not in SKIP}, "uuid": self.gid("age", r["uuid"])}
+                    for r in S["age_groups"] if not t_age.get(s_age[r["id"]])
+                    and any(x.get("age_group_id") == r["id"] for x in br)]
+        res_age = self.insert("evaluation", "age_groups", new_ages)
+        if new_ages and not self.dry_run:
+            for r in self.read(self.dst, "age_groups"):
+                t_age[sig(r)].append(r["id"])
+
+        def age(v):
+            ids = t_age.get(s_age.get(v)) if v not in (None, "") else None
+            return min(ids) if ids else None
 
         # subprocedures — one row per procedure: update the target's, else insert ours
         tsub = {}
@@ -243,11 +269,26 @@ class Run:
         plan.update({"subprocedures to insert": len(sub_new), "subprocedures to update": len(sub_upd),
                      "template lines": len(lines), "reference ranges": len(ranges),
                      "ranges whose age group isn't on the target (sent without)": no_age})
-        res["template_labs"] = self.insert("evaluation", "template_labs", lines)
+        res["age_groups"] = res_age
+        # a target line already on the same panel + sub-test is updated in place (results keep their links)
+        t_line = {}
+        for r in T["template_labs"]:
+            t_line.setdefault((r.get("procedure_id"), r.get("subtest_id")), r)
+        line_upd, line_new, keep = [], [], set()
+        for x in lines:
+            have = t_line.get((x["procedure_id"], x["subtest_id"]))
+            if have and str(have.get("uuid")).lower() not in keep and x["procedure_id"] is not None:
+                keep.add(str(have.get("uuid")).lower())
+                line_upd.append((have["id"], {k: v for k, v in x.items() if k != "uuid"}))
+            else:
+                line_new.append(x)
+        plan.update({"template lines updated in place": len(line_upd), "template lines inserted": len(line_new)})
+        res["template_labs"] = self.insert("evaluation", "template_labs", line_new)
+        res["template_labs updated"] = self.update("evaluation", "template_labs", line_upd)
         res["bio_reference_ranges"] = self.insert("evaluation", "bio_reference_ranges", ranges)
 
         # the target's other lines / ranges on the tests we templated → one inactive retired test
-        keep = {x["uuid"] for x in lines + ranges}
+        keep |= {x["uuid"] for x in line_new + ranges}
         panels = {x["procedure_id"] for x in lines} | {x["parent_procedure_id"] or x["procedure_id"] for x in ranges}
         old_lines = [r for r in T["template_labs"] if r.get("procedure_id") in panels and str(r.get("uuid")).lower() not in keep]
         old_ranges = [r for r in T["bio_reference_ranges"] if (r.get("parent_procedure_id") or r.get("procedure_id")) in panels
@@ -285,8 +326,9 @@ if __name__ == "__main__":
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--cache", action="store_true", help="reuse the last run's reads")
     a = ap.parse_args()
     from dotenv import load_dotenv
     load_dotenv(Path(__file__).resolve().parent / ".env")
-    rep = Run(a.source, a.target, not a.apply, a.workers, a.limit).load()
+    rep = Run(a.source, a.target, not a.apply, a.workers, a.limit, a.cache).load()
     print(json.dumps({k: rep[k] for k in rep if k not in ("procedure_map", "retired_from")}, default=str, indent=1)[:6000])

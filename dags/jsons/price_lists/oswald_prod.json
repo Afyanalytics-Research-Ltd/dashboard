@@ -1,0 +1,3183 @@
+{
+ "source": "St Oswald 7 service sheets",
+ "sheet": "Sheet1",
+ "rows": [
+  {
+   "row": 1003,
+   "name": "CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "CIC MICRO CONSULTATION",
+   "income_category": "Consultation services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 1004,
+   "name": "DENTAL CONSULTATION (SHA)",
+   "department": "Consultation",
+   "bill_term": "SHA",
+   "income_category": "Consultation services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 1005,
+   "name": "SHA CIVIL SERVANT CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "CONSULTATION FEE",
+   "income_category": "Consultation services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 1006,
+   "name": "AAR MTIBA CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "CONSULTATION FEE",
+   "income_category": "Consultation services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 1007,
+   "name": "CIC CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "CONSULTATION FEES",
+   "income_category": "Consultation services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 1008,
+   "name": "LIAISON CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "CONSULTATION FEE",
+   "income_category": "Consultation services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 1009,
+   "name": "GENERAL CONSULTATION MUA",
+   "department": "Consultation",
+   "bill_term": "",
+   "income_category": "Consultation services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 1010,
+   "name": "DENTAL CONSULTATION (DENTAL CONSULTATION FEE)",
+   "department": "Consultation",
+   "bill_term": "DENTAL CONSULTATION FEE",
+   "income_category": "Consultation services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 1011,
+   "name": "SHA CONSULTATION FEE",
+   "department": "Consultation",
+   "bill_term": "SHA CONSULTATION FEE",
+   "income_category": "Consultation services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 1012,
+   "name": "AAR SMART CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "CONSULTATION FEE",
+   "income_category": "Consultation services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 1013,
+   "name": "DENTAL CONSULTATION (GENERAL)",
+   "department": "Consultation",
+   "bill_term": "GENERAL",
+   "income_category": "Consultation services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 1014,
+   "name": "CONSULTATION ON REVIEW",
+   "department": "Consultation",
+   "bill_term": "GENERAL REVIEW WITHIN 1 WEEK",
+   "income_category": "Consultation services",
+   "cash": 0.0,
+   "insurance": 0.0
+  },
+  {
+   "row": 1015,
+   "name": "SPECIAL CONSULTATION (GYNA)",
+   "department": "Consultation",
+   "bill_term": "SPECIAL PT",
+   "income_category": "Consultation services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 1016,
+   "name": "GENERAL CONSULTATION",
+   "department": "Consultation",
+   "bill_term": "NORMAL PT",
+   "income_category": "Consultation services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 2003,
+   "name": "DENTAL X-RAY (CIC)",
+   "department": "Dental",
+   "bill_term": "CIC",
+   "income_category": "Dental services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 2004,
+   "name": "COMPOSITE FILLING (CIC)",
+   "department": "Dental",
+   "bill_term": "CIC",
+   "income_category": "Dental services",
+   "cash": 4000.0,
+   "insurance": 4000.0
+  },
+  {
+   "row": 2005,
+   "name": "DENTAL CONSULTATION (CIC)",
+   "department": "Dental",
+   "bill_term": "CIC",
+   "income_category": "Dental services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 2006,
+   "name": "DENTAL CONSULTATION (INSURANCE)",
+   "department": "Dental",
+   "bill_term": "INSURANCE",
+   "income_category": "Dental services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 2007,
+   "name": "DENTAL CONSULTATION (MPESA)",
+   "department": "Dental",
+   "bill_term": "MPESA",
+   "income_category": "Dental services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 2008,
+   "name": "DENTAL CONSULTARION",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 2009,
+   "name": "Endodontics Root Canal Treatment - molar (last molar)",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 10000.0,
+   "insurance": 10000.0
+  },
+  {
+   "row": 2010,
+   "name": "Endodontics Root Canal Treatment - premolar",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 8000.0,
+   "insurance": 8000.0
+  },
+  {
+   "row": 2011,
+   "name": "Endodontics Root Canal Treatment - anterior",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 7000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 2012,
+   "name": "Endodontics Pulpectomy",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 6000.0,
+   "insurance": 6000.0
+  },
+  {
+   "row": 2013,
+   "name": "Endodontics Pulpotomy",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 6000.0,
+   "insurance": 6000.0
+  },
+  {
+   "row": 2014,
+   "name": "Filling Tooth coloured masking",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 2015,
+   "name": "Filling Tooth coloured composite build\u00c3\u00a2??up",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 3500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 2016,
+   "name": "Filling Tooth coloured 3 (composite)- surfaces",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 2017,
+   "name": "Filling Tooth coloured 2 (composite) \u00c3\u00a2?? surface",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 2018,
+   "name": "Filling Tooth coloured 1 (Composite)- surface",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 2019,
+   "name": "Orthopantomogram OPG",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 2020,
+   "name": "Oral Radiographs Bite wings BBW",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 2021,
+   "name": "Oral Radiographs Periapical IOPA",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 2022,
+   "name": "Complex Extraction Retained roots",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 2023,
+   "name": "Complex Extraction Closed disimpaction",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 4000.0,
+   "insurance": 4000.0
+  },
+  {
+   "row": 2024,
+   "name": "Complex Extraction Open disimpaction",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 7000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 2025,
+   "name": "Dental Extraction Deciduous",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 2026,
+   "name": "Dental Extractions Permanent",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 2027,
+   "name": "Dental Consultation (SHA)",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 2028,
+   "name": "Gingivitis and Periodontitis by Scaling and Polishing",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 2029,
+   "name": "Dry Socket Debridement",
+   "department": "Dental",
+   "bill_term": "SHA",
+   "income_category": "Dental services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 2030,
+   "name": "DENTAL X-RAY",
+   "department": "Dental",
+   "bill_term": "",
+   "income_category": "Dental services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 2031,
+   "name": "BRACES",
+   "department": "Dental",
+   "bill_term": "BRACES",
+   "income_category": "Dental services",
+   "cash": 30000.0,
+   "insurance": 30000.0
+  },
+  {
+   "row": 2032,
+   "name": "MASKING",
+   "department": "Dental",
+   "bill_term": "MASKING",
+   "income_category": "Dental services",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 2033,
+   "name": "BRIDGE PER UNIT",
+   "department": "Dental",
+   "bill_term": "BRIDGE PER UNIT",
+   "income_category": "Dental services",
+   "cash": 10000.0,
+   "insurance": 10000.0
+  },
+  {
+   "row": 2034,
+   "name": "CROWN",
+   "department": "Dental",
+   "bill_term": "CROWN",
+   "income_category": "Dental services",
+   "cash": 10000.0,
+   "insurance": 10000.0
+  },
+  {
+   "row": 2035,
+   "name": "PARTIAL DENTURE",
+   "department": "Dental",
+   "bill_term": "PARTIAL DENTURE",
+   "income_category": "Dental services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 2036,
+   "name": "MMF",
+   "department": "Dental",
+   "bill_term": "MMF",
+   "income_category": "Dental services",
+   "cash": 10000.0,
+   "insurance": 10000.0
+  },
+  {
+   "row": 2037,
+   "name": "DISIMPACTION",
+   "department": "Dental",
+   "bill_term": "DISIMPACTION",
+   "income_category": "Dental services",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 2038,
+   "name": "SPLINTING",
+   "department": "Dental",
+   "bill_term": "SPLINTING",
+   "income_category": "Dental services",
+   "cash": 2500.0,
+   "insurance": 2500.0
+  },
+  {
+   "row": 2039,
+   "name": "DRY SOCKET",
+   "department": "Dental",
+   "bill_term": "DRY SOCKET",
+   "income_category": "Dental services",
+   "cash": 300.0,
+   "insurance": 300.0
+  },
+  {
+   "row": 2040,
+   "name": "PULPOTOMY",
+   "department": "Dental",
+   "bill_term": "PULPOTOMY",
+   "income_category": "Dental services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 2041,
+   "name": "POLLISHING",
+   "department": "Dental",
+   "bill_term": "POLLISHING",
+   "income_category": "Dental services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 2042,
+   "name": "FULL MOUTH SCALLING",
+   "department": "Dental",
+   "bill_term": "FULL MOUTH SCALLING",
+   "income_category": "Dental services",
+   "cash": 4500.0,
+   "insurance": 4500.0
+  },
+  {
+   "row": 2043,
+   "name": "ROOT CANAL",
+   "department": "Dental",
+   "bill_term": "ROOT CANAL",
+   "income_category": "Dental services",
+   "cash": 4000.0,
+   "insurance": 4000.0
+  },
+  {
+   "row": 2044,
+   "name": "COMPOSITE FILLING (INSURANCE)",
+   "department": "Dental",
+   "bill_term": "INSURANCE",
+   "income_category": "Dental services",
+   "cash": 4500.0,
+   "insurance": 4500.0
+  },
+  {
+   "row": 2045,
+   "name": "EXTRACTION",
+   "department": "Dental",
+   "bill_term": "EXTRACTION",
+   "income_category": "Dental services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 3003,
+   "name": "ULTRA SOUND LABOUR DAY OFFER",
+   "department": "ULTRA-SOUND",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 3004,
+   "name": "ECG-LABOUR DAY OFFER",
+   "department": "ULTRASOUND",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 900.0,
+   "insurance": 900.0
+  },
+  {
+   "row": 3005,
+   "name": "ECHO-BED SIDE",
+   "department": "ULTRA-SOUND",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 4000.0,
+   "insurance": 4000.0
+  },
+  {
+   "row": 3006,
+   "name": "ECHO",
+   "department": "ULTRA-SOUND",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 3007,
+   "name": "ULTRA-SONOGRAPHY OFFER",
+   "department": "ULTRASOUND",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 100.0,
+   "insurance": 100.0
+  },
+  {
+   "row": 3008,
+   "name": "U/S KNEE",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 3009,
+   "name": "HOLTER MONOTORING",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 10000.0,
+   "insurance": 10000.0
+  },
+  {
+   "row": 3010,
+   "name": "ECHOCARDIOGRAM HEART 2D",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 10000.0,
+   "insurance": 10000.0
+  },
+  {
+   "row": 3011,
+   "name": "U/S - OBSTETRIC 3RD TRIMESTER",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 3012,
+   "name": "U/S - OBSTETRIC 2ND TRIMESTER",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 3013,
+   "name": "U/S - SOFT TISSUE",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 3014,
+   "name": "U/S - RENAL K.U.B",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 2500.0,
+   "insurance": 2500.0
+  },
+  {
+   "row": 3015,
+   "name": "U/S - PROSTATE",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 3016,
+   "name": "U/S - CAROTID",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 3017,
+   "name": "U/S - PELVIC",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 2500.0,
+   "insurance": 2500.0
+  },
+  {
+   "row": 3018,
+   "name": "U/S - OBSTETRIC IST TRIMESTER SCAN",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 3019,
+   "name": "U/S - ABDOMEN",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 3020,
+   "name": "U/S - THYROID",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 3021,
+   "name": "U/S - SCROTUM",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 3022,
+   "name": "U/S - BREAST",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 3023,
+   "name": "U/S - ABDOMEN / PELVIC",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 2500.0,
+   "insurance": 2500.0
+  },
+  {
+   "row": 3024,
+   "name": "U/S - DOPPLER BOTH LIMBS TWO SYSTEMS",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 4000.0,
+   "insurance": 4000.0
+  },
+  {
+   "row": 3025,
+   "name": "U/S - DOPPLER BOTH LIMBS ONE SYSTEM",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 6000.0,
+   "insurance": 6000.0
+  },
+  {
+   "row": 3026,
+   "name": "U/S - DOPPLER ONE LIMB TWO SYSTEMS",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 6000.0,
+   "insurance": 6000.0
+  },
+  {
+   "row": 3027,
+   "name": "U/S - DOPPLER ONE LIMB ONE SYSTEM",
+   "department": "SCAN",
+   "bill_term": "",
+   "income_category": "imaging services",
+   "cash": 4000.0,
+   "insurance": 4000.0
+  },
+  {
+   "row": 4003,
+   "name": "HB",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 300.0,
+   "insurance": 300.0
+  },
+  {
+   "row": 4004,
+   "name": "TRINSCREEN RAPID TEST",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 4005,
+   "name": "BS FOR MPS / MRDT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 300.0,
+   "insurance": 300.0
+  },
+  {
+   "row": 4006,
+   "name": "URINALYSIS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 300.0,
+   "insurance": 250.0
+  },
+  {
+   "row": 4007,
+   "name": "WIDAL TEST",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 4008,
+   "name": "PUS SWAB",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 300.0,
+   "insurance": 300.0
+  },
+  {
+   "row": 4009,
+   "name": "HVS/URETHRAL SWAB",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 350.0,
+   "insurance": 350.0
+  },
+  {
+   "row": 4010,
+   "name": "OCCULT BLOOD",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 550.0,
+   "insurance": 550.0
+  },
+  {
+   "row": 4011,
+   "name": "GTT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1100.0,
+   "insurance": 1100.0
+  },
+  {
+   "row": 4012,
+   "name": "BRUCELLA AGGLUTINATION",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 750.0,
+   "insurance": 750.0
+  },
+  {
+   "row": 4013,
+   "name": "PAP SMEAR",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1100.0,
+   "insurance": 1100.0
+  },
+  {
+   "row": 4014,
+   "name": "H.PYLORI ANTIGEN RAPID",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4016,
+   "name": "RBS /FBS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 4017,
+   "name": "MALARIA ANTIGEN TEST",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 600.0,
+   "insurance": 600.0
+  },
+  {
+   "row": 4018,
+   "name": "BRUCELLA AG",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4019,
+   "name": "FBS - FASTING BLOOD SUGAR FBS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 4020,
+   "name": "PBF",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 560.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 4021,
+   "name": "ESR TEST",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 320.0,
+   "insurance": 320.0
+  },
+  {
+   "row": 4022,
+   "name": "COOMBS DIRECT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1300.0,
+   "insurance": 1300.0
+  },
+  {
+   "row": 4023,
+   "name": "COOMBS INDIRECT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1300.0,
+   "insurance": 1300.0
+  },
+  {
+   "row": 4024,
+   "name": "QUANTITATIVE PDF",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2880.0,
+   "insurance": 2880.0
+  },
+  {
+   "row": 4025,
+   "name": "COAGULATION PROFILE(TBC",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 0.0,
+   "insurance": 0.0
+  },
+  {
+   "row": 4026,
+   "name": "BLEEDING TIME",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 420.0,
+   "insurance": 420.0
+  },
+  {
+   "row": 4027,
+   "name": "CLOTTING TIME",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 280.0,
+   "insurance": 280.0
+  },
+  {
+   "row": 4028,
+   "name": "APTT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1125.0,
+   "insurance": 1125.0
+  },
+  {
+   "row": 4029,
+   "name": "INR",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 660.0,
+   "insurance": 660.0
+  },
+  {
+   "row": 4030,
+   "name": "D DIMERS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 4210.0,
+   "insurance": 4210.0
+  },
+  {
+   "row": 4031,
+   "name": "LUPUS ANTICOAGULANT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 7525.0,
+   "insurance": 7525.0
+  },
+  {
+   "row": 4032,
+   "name": "HB ELECTROPHORESIS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 4495.0,
+   "insurance": 4495.0
+  },
+  {
+   "row": 4033,
+   "name": "PLATELET COUNT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 560.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 4034,
+   "name": "WBC COUNT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 560.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 4035,
+   "name": "VENESECTION",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1090.0,
+   "insurance": 1090.0
+  },
+  {
+   "row": 4036,
+   "name": "SICKLING TEST",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 560.0,
+   "insurance": 560.0
+  },
+  {
+   "row": 4037,
+   "name": "VITAMIN B12",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2150.0,
+   "insurance": 2150.0
+  },
+  {
+   "row": 4038,
+   "name": "FOLIC ACID",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2570.0,
+   "insurance": 2570.0
+  },
+  {
+   "row": 4039,
+   "name": "RETICULOITE COUNT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 600.0,
+   "insurance": 600.0
+  },
+  {
+   "row": 4040,
+   "name": "UECS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2150.0,
+   "insurance": 2150.0
+  },
+  {
+   "row": 4041,
+   "name": "ELECTROLYTES",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1300.0,
+   "insurance": 1300.0
+  },
+  {
+   "row": 4042,
+   "name": "UREA",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 4043,
+   "name": "CREATININE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 550.0,
+   "insurance": 550.0
+  },
+  {
+   "row": 4044,
+   "name": "URIC ACID",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 600.0,
+   "insurance": 600.0
+  },
+  {
+   "row": 4045,
+   "name": "GFR WITH CREATININE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 800.0,
+   "insurance": 800.0
+  },
+  {
+   "row": 4046,
+   "name": "CALCIUM",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4047,
+   "name": "CORRECTED CALCIUM",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1200.0,
+   "insurance": 1200.0
+  },
+  {
+   "row": 4048,
+   "name": "PHOSPHOROUS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 600.0,
+   "insurance": 600.0
+  },
+  {
+   "row": 4049,
+   "name": "SODIUM (NA)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 600.0,
+   "insurance": 600.0
+  },
+  {
+   "row": 4050,
+   "name": "POTTASIUM",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 600.0,
+   "insurance": 600.0
+  },
+  {
+   "row": 4051,
+   "name": "CHLORIDE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 600.0,
+   "insurance": 600.0
+  },
+  {
+   "row": 4052,
+   "name": "MAGNESIUM",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1030.0,
+   "insurance": 1030.0
+  },
+  {
+   "row": 4053,
+   "name": "CREATININE CLEARANCE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1350.0,
+   "insurance": 1350.0
+  },
+  {
+   "row": 4054,
+   "name": "CREATININE QUANTATIVE URINE 24 HR",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1200.0,
+   "insurance": 1200.0
+  },
+  {
+   "row": 4055,
+   "name": "ACR",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1800.0,
+   "insurance": 1800.0
+  },
+  {
+   "row": 4056,
+   "name": "ANGIOTENSING CONVERTING ENZYME (ACE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3300.0,
+   "insurance": 3300.0
+  },
+  {
+   "row": 4057,
+   "name": "LIPID PROFILE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1900.0,
+   "insurance": 1900.0
+  },
+  {
+   "row": 4058,
+   "name": "TOTAL CHOLESTEROL",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4059,
+   "name": "TRIGLYCERIDES",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4060,
+   "name": "APO LIPOPROTEIN A1 B",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 5400.0,
+   "insurance": 5400.0
+  },
+  {
+   "row": 4061,
+   "name": "LIPOPROTEIN A",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3500.0,
+   "insurance": 3500.0
+  },
+  {
+   "row": 4062,
+   "name": "HDL CHOLS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4063,
+   "name": "LDL CHOLS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4064,
+   "name": "THYROID FUNCTION TESTS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3650.0,
+   "insurance": 3650.0
+  },
+  {
+   "row": 4065,
+   "name": "TSH",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1545.0,
+   "insurance": 1545.0
+  },
+  {
+   "row": 4066,
+   "name": "FT3",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1545.0,
+   "insurance": 1545.0
+  },
+  {
+   "row": 4067,
+   "name": "FT4",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1545.0,
+   "insurance": 1545.0
+  },
+  {
+   "row": 4068,
+   "name": "THYROID ANTIBODIES",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 5565.0,
+   "insurance": 5565.0
+  },
+  {
+   "row": 4069,
+   "name": "LFTS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 4070,
+   "name": "BILIRUBIN T",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 0.0,
+   "insurance": 0.0
+  },
+  {
+   "row": 4071,
+   "name": "T BILIRUBIN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4072,
+   "name": "SERUM BILIRUBIN (DIR INDIR)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4073,
+   "name": "ALKALINE PHOSPHATASE (ALP)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4074,
+   "name": "GGT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4075,
+   "name": "AST SGOT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4076,
+   "name": "ALT SGPT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 700.0,
+   "insurance": 700.0
+  },
+  {
+   "row": 4077,
+   "name": "AMYLASE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1125.0,
+   "insurance": 1125.0
+  },
+  {
+   "row": 4078,
+   "name": "LIPASE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1400.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 4079,
+   "name": "PROTEINS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1125.0,
+   "insurance": 1125.0
+  },
+  {
+   "row": 4080,
+   "name": "ALBUMIN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 800.0,
+   "insurance": 800.0
+  },
+  {
+   "row": 4081,
+   "name": "FSH",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2245.0,
+   "insurance": 2245.0
+  },
+  {
+   "row": 4082,
+   "name": "LH",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2245.0,
+   "insurance": 2245.0
+  },
+  {
+   "row": 4083,
+   "name": "ESTROGEN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2480.0,
+   "insurance": 2480.0
+  },
+  {
+   "row": 4084,
+   "name": "PROGESTRONE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2800.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 4085,
+   "name": "PROLACTIN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2340.0,
+   "insurance": 2340.0
+  },
+  {
+   "row": 4086,
+   "name": "BETA HCG",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2525.0,
+   "insurance": 2525.0
+  },
+  {
+   "row": 4087,
+   "name": "TOTAL TETOSTERONE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2810.0,
+   "insurance": 2810.0
+  },
+  {
+   "row": 4088,
+   "name": "FREE TESTOSTERONE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2925.0,
+   "insurance": 2925.0
+  },
+  {
+   "row": 4089,
+   "name": "CORTISOL (AM PM/RANDOM)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2525.0,
+   "insurance": 2525.0
+  },
+  {
+   "row": 4090,
+   "name": "INSULIN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2805.0,
+   "insurance": 2805.0
+  },
+  {
+   "row": 4091,
+   "name": "PTH",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 4020.0,
+   "insurance": 4020.0
+  },
+  {
+   "row": 4092,
+   "name": "AMH",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 8200.0,
+   "insurance": 8200.0
+  },
+  {
+   "row": 4093,
+   "name": "ACTH",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 4810.0,
+   "insurance": 4810.0
+  },
+  {
+   "row": 4094,
+   "name": "GLUCOSE POST PRANDIAL",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 470.0,
+   "insurance": 470.0
+  },
+  {
+   "row": 4095,
+   "name": "GLUCOSE CHALLENGE TEST",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1690.0,
+   "insurance": 1690.0
+  },
+  {
+   "row": 4096,
+   "name": "HBA1C",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1780.0,
+   "insurance": 1780.0
+  },
+  {
+   "row": 4097,
+   "name": "C PEPTIDE (FASTING)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3030.0,
+   "insurance": 3030.0
+  },
+  {
+   "row": 4098,
+   "name": "MICROALBUMINURIA (ACR)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1730.0,
+   "insurance": 1730.0
+  },
+  {
+   "row": 4099,
+   "name": "HS TROPONIN T",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 4960.0,
+   "insurance": 4960.0
+  },
+  {
+   "row": 4100,
+   "name": "SGOT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 655.0,
+   "insurance": 655.0
+  },
+  {
+   "row": 4101,
+   "name": "LDH",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 935.0,
+   "insurance": 935.0
+  },
+  {
+   "row": 4102,
+   "name": "CRP",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2710.0,
+   "insurance": 2710.0
+  },
+  {
+   "row": 4103,
+   "name": "PRO BNP",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 5610.0,
+   "insurance": 5610.0
+  },
+  {
+   "row": 4104,
+   "name": "ALDOLASE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3240.0,
+   "insurance": 3240.0
+  },
+  {
+   "row": 4105,
+   "name": "PRO CALCITONIN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 5610.0,
+   "insurance": 5610.0
+  },
+  {
+   "row": 4106,
+   "name": "HOMOCYSTEIN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3815.0,
+   "insurance": 3815.0
+  },
+  {
+   "row": 4107,
+   "name": "TOTAL IRON",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1125.0,
+   "insurance": 1125.0
+  },
+  {
+   "row": 4108,
+   "name": "FERRITIN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2525.0,
+   "insurance": 2525.0
+  },
+  {
+   "row": 4109,
+   "name": "TOTAL IRON BINDING CAPACITY TRANSFERRIN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2340.0,
+   "insurance": 2340.0
+  },
+  {
+   "row": 4110,
+   "name": "IRON STUDIES (IRON",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 0.0,
+   "insurance": 0.0
+  },
+  {
+   "row": 4111,
+   "name": "ALFA FETO PROTEIN (AFP)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2945.0,
+   "insurance": 2945.0
+  },
+  {
+   "row": 4112,
+   "name": "BHCG",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2525.0,
+   "insurance": 2525.0
+  },
+  {
+   "row": 4113,
+   "name": "CEA",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2430.0,
+   "insurance": 2430.0
+  },
+  {
+   "row": 4114,
+   "name": "CA 125",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2805.0,
+   "insurance": 2805.0
+  },
+  {
+   "row": 4115,
+   "name": "CA 19 9",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2805.0,
+   "insurance": 2805.0
+  },
+  {
+   "row": 4116,
+   "name": "CA 15 3",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2990.0,
+   "insurance": 2990.0
+  },
+  {
+   "row": 4117,
+   "name": "TOTAL PSA",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2480.0,
+   "insurance": 2480.0
+  },
+  {
+   "row": 4118,
+   "name": "FREE PSA & TOTAL PSA",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 5610.0,
+   "insurance": 5610.0
+  },
+  {
+   "row": 4119,
+   "name": "PROTEIN ELECTROPHORESIS REFLEX IMUNOFIXATION SERUM",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 7370.0,
+   "insurance": 7370.0
+  },
+  {
+   "row": 4120,
+   "name": "PROTEIN ELECTROPHORESIS SERUM",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3030.0,
+   "insurance": 3030.0
+  },
+  {
+   "row": 4121,
+   "name": "PROTEIN ELECTROPHORESIS 24 HR URINE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3030.0,
+   "insurance": 3030.0
+  },
+  {
+   "row": 4122,
+   "name": "FREE LIGHT CHAIN (KAPPA",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 0.0,
+   "insurance": 0.0
+  },
+  {
+   "row": 4123,
+   "name": "HIV 1 & 2 DETERMIN",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1590.0,
+   "insurance": 1590.0
+  },
+  {
+   "row": 4124,
+   "name": "CD4 CD8 COUNTS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3240.0,
+   "insurance": 3240.0
+  },
+  {
+   "row": 4125,
+   "name": "HIV QUALITATIVE PCR DNA",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 9930.0,
+   "insurance": 9930.0
+  },
+  {
+   "row": 4126,
+   "name": "HIV 1 VIRAL LOAD",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 7315.0,
+   "insurance": 7315.0
+  },
+  {
+   "row": 4127,
+   "name": "HEPATITIS A TOTAL",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2980.0,
+   "insurance": 2980.0
+  },
+  {
+   "row": 4128,
+   "name": "HEPATITIS A IGM",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2980.0,
+   "insurance": 2980.0
+  },
+  {
+   "row": 4129,
+   "name": "HEP B SURFACE AG (HBSAG)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2800.0,
+   "insurance": 2800.0
+  },
+  {
+   "row": 4130,
+   "name": "HEP B S ANTIBODY",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3240.0,
+   "insurance": 3240.0
+  },
+  {
+   "row": 4131,
+   "name": "ANTI HEP B CAG (TOTAL)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3345.0,
+   "insurance": 3345.0
+  },
+  {
+   "row": 4132,
+   "name": "HEP B CORE AB (IGM)",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3345.0,
+   "insurance": 3345.0
+  },
+  {
+   "row": 4133,
+   "name": "HEP A Ag",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3550.0,
+   "insurance": 3550.0
+  },
+  {
+   "row": 4134,
+   "name": "HEP B Ag",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3345.0,
+   "insurance": 3345.0
+  },
+  {
+   "row": 4135,
+   "name": "HEP C Ag",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 18290.0,
+   "insurance": 18290.0
+  },
+  {
+   "row": 4136,
+   "name": "DENGUE IGG",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 0.0,
+   "insurance": 0.0
+  },
+  {
+   "row": 4137,
+   "name": "URINE M C/S",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2480.0,
+   "insurance": 2480.0
+  },
+  {
+   "row": 4138,
+   "name": "BLOOD C S",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3275.0,
+   "insurance": 3275.0
+  },
+  {
+   "row": 4139,
+   "name": "HVS C S",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2340.0,
+   "insurance": 2340.0
+  },
+  {
+   "row": 4140,
+   "name": "SEMEN C S",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2340.0,
+   "insurance": 2340.0
+  },
+  {
+   "row": 4141,
+   "name": "THROAT SWAB C S",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2340.0,
+   "insurance": 2340.0
+  },
+  {
+   "row": 4142,
+   "name": "STOOL CULTURE & SENSITIVITY",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2805.0,
+   "insurance": 2805.0
+  },
+  {
+   "row": 4143,
+   "name": "STOOL FECAL FAT & MUSCLE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 5000.0,
+   "insurance": 5000.0
+  },
+  {
+   "row": 4144,
+   "name": "ROTA AND ADENO VIRUS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1870.0,
+   "insurance": 1870.0
+  },
+  {
+   "row": 4145,
+   "name": "SKIN SCRAPPING -KOH PREPARATION",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1030.0,
+   "insurance": 1030.0
+  },
+  {
+   "row": 4146,
+   "name": "SKIN SCRAPPING FUNGAL CULTURE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 6165.0,
+   "insurance": 6165.0
+  },
+  {
+   "row": 4147,
+   "name": "NAIL FUNGAL CULTURE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 6165.0,
+   "insurance": 6165.0
+  },
+  {
+   "row": 4148,
+   "name": "SEMEN ANALYSIS",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2150.0,
+   "insurance": 2150.0
+  },
+  {
+   "row": 4149,
+   "name": "PAP SMEAR STAINING& REPORTING",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 4150,
+   "name": "PAP LIQUID SMEAR & HPV TYPING",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 8310.0,
+   "insurance": 8310.0
+  },
+  {
+   "row": 4151,
+   "name": "PAP SMEAR FULL WITH COLLECTION",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2420.0,
+   "insurance": 2420.0
+  },
+  {
+   "row": 4152,
+   "name": "HISTOLOGY SMALL",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3970.0,
+   "insurance": 3970.0
+  },
+  {
+   "row": 4153,
+   "name": "HISTOLOGY MEDIUM",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 6060.0,
+   "insurance": 6060.0
+  },
+  {
+   "row": 4154,
+   "name": "HISTOLOGY LARGE",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 8360.0,
+   "insurance": 8360.0
+  },
+  {
+   "row": 4155,
+   "name": "CYTOLOGY",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 2925.0,
+   "insurance": 2925.0
+  },
+  {
+   "row": 4156,
+   "name": "FNA COLLECTION ONLY",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3080.0,
+   "insurance": 3080.0
+  },
+  {
+   "row": 4157,
+   "name": "ASOT",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 1400.0,
+   "insurance": 1400.0
+  },
+  {
+   "row": 4158,
+   "name": "BRUCELLA IG G",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3290.0,
+   "insurance": 3290.0
+  },
+  {
+   "row": 4159,
+   "name": "BRUCELLA IGM",
+   "department": "Lab",
+   "bill_term": "",
+   "income_category": "lab test services",
+   "cash": 3290.0,
+   "insurance": 3290.0
+  },
+  {
+   "row": 5003,
+   "name": "PHYSIOTHERAPY CHARGES PER SESSION",
+   "department": "Physiotherapy",
+   "bill_term": "SHA",
+   "income_category": "physiotherapy services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 5004,
+   "name": "MANUAL BACK MANIPULATION",
+   "department": "Physiotherapy",
+   "bill_term": "MANUAL BACK MANIPULATION",
+   "income_category": "physiotherapy services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 5005,
+   "name": "REMOVAL OF PLASTER",
+   "department": "Physiotherapy",
+   "bill_term": "REMOVAL OF PLASTER",
+   "income_category": "physiotherapy services",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 5006,
+   "name": "APPLICATION OF CREPE BANDAGE",
+   "department": "Physiotherapy",
+   "bill_term": "APPLICATION OF CREPE BANDAGE",
+   "income_category": "physiotherapy services",
+   "cash": 100.0,
+   "insurance": 100.0
+  },
+  {
+   "row": 5007,
+   "name": "APPLICATION OF PLASTER (LARGE)",
+   "department": "Physiotherapy",
+   "bill_term": "APPLICATION OF PLASTER (LARGE)",
+   "income_category": "physiotherapy services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 5008,
+   "name": "APPLICATION OF PLASTER (SMALL)",
+   "department": "Physiotherapy",
+   "bill_term": "APPLICATION OF PLASTER (SMALL)",
+   "income_category": "physiotherapy services",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 5009,
+   "name": "REDUCTION OF HIP JOINT DISLOCSTION",
+   "department": "Physiotherapy",
+   "bill_term": "REDUCTION OF HIP JOINT DISLOCSTION",
+   "income_category": "physiotherapy services",
+   "cash": 2500.0,
+   "insurance": 2500.0
+  },
+  {
+   "row": 5010,
+   "name": "REDUCTION OF SHOULDER JOINT DISLOCATION",
+   "department": "Physiotherapy",
+   "bill_term": "REDUCTION OF SHOULDER JOINT DISLOCATION",
+   "income_category": "physiotherapy services",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 5011,
+   "name": "PHYSIOTHERAPY EXERCISES",
+   "department": "Physiotherapy",
+   "bill_term": "PHYSIOTHERAPY EXERCISES",
+   "income_category": "physiotherapy services",
+   "cash": 100.0,
+   "insurance": 100.0
+  },
+  {
+   "row": 5012,
+   "name": "PHYSIOTHERAPY TREATMENT",
+   "department": "Physiotherapy",
+   "bill_term": "PHYSIOTHERAPY TREATMENT",
+   "income_category": "physiotherapy services",
+   "cash": 400.0,
+   "insurance": 400.0
+  },
+  {
+   "row": 5013,
+   "name": "USE OF TENS",
+   "department": "Physiotherapy",
+   "bill_term": "USE OF TENS",
+   "income_category": "physiotherapy services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 5014,
+   "name": "USE OF MOIST HEAT",
+   "department": "Physiotherapy",
+   "bill_term": "USE OF MOIST HEAT",
+   "income_category": "physiotherapy services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 5015,
+   "name": "SOFT TISSUE MANIPULATION",
+   "department": "Physiotherapy",
+   "bill_term": "SOFT TISSUE MANIPULATION",
+   "income_category": "physiotherapy services",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 5016,
+   "name": "PHYSIOTHERAPY CONSULTATION",
+   "department": "Physiotherapy",
+   "bill_term": "PHYSIOTHERAPY CONSULTATION",
+   "income_category": "physiotherapy services",
+   "cash": 400.0,
+   "insurance": 400.0
+  },
+  {
+   "row": 6003,
+   "name": "CAESERIAN SECTION",
+   "department": "MARTENITY",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 11000.0,
+   "insurance": 11000.0
+  },
+  {
+   "row": 6004,
+   "name": "MCH 1 HALH YR",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 150.0,
+   "insurance": 150.0
+  },
+  {
+   "row": 6005,
+   "name": "MCH 1 YR",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 150.0,
+   "insurance": 150.0
+  },
+  {
+   "row": 6006,
+   "name": "MCH 9 MONTHS",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 150.0,
+   "insurance": 150.0
+  },
+  {
+   "row": 6007,
+   "name": "MCH 6 MONTHS",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 100.0,
+   "insurance": 100.0
+  },
+  {
+   "row": 6008,
+   "name": "MCH WEIGHT",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 50.0,
+   "insurance": 50.0
+  },
+  {
+   "row": 6009,
+   "name": "MCH INJ 14 WEEKS",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 100.0,
+   "insurance": 100.0
+  },
+  {
+   "row": 6010,
+   "name": "MCH INJ 10 WEEKS",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 100.0,
+   "insurance": 100.0
+  },
+  {
+   "row": 6011,
+   "name": "MCH INJ 6 WEEKS",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 100.0,
+   "insurance": 100.0
+  },
+  {
+   "row": 6012,
+   "name": "CAESAREAN SECTION(MULTIPLE BIRTHS)",
+   "department": "MARTENITY",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 85000.0,
+   "insurance": 85000.0
+  },
+  {
+   "row": 6013,
+   "name": "CAESAREAN SECTION",
+   "department": "MARTENITY",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 70000.0,
+   "insurance": 70000.0
+  },
+  {
+   "row": 6014,
+   "name": "NORMAL DELIVERY(MULTIPLE BIRTHS)",
+   "department": "MARTENITY",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 40000.0,
+   "insurance": 40000.0
+  },
+  {
+   "row": 6015,
+   "name": "VAGINAL DELIVERY",
+   "department": "MARTENITY",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 30000.0,
+   "insurance": 30000.0
+  },
+  {
+   "row": 6016,
+   "name": "ANT D",
+   "department": "MARTENITY",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 8000.0,
+   "insurance": 8000.0
+  },
+  {
+   "row": 6017,
+   "name": "2ND STAGE FEE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 3000.0,
+   "insurance": 3000.0
+  },
+  {
+   "row": 6018,
+   "name": "INCISION AND DRAINAGE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 6019,
+   "name": "EAR SYRINGING",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 6020,
+   "name": "ANC BOOKLET",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 300.0,
+   "insurance": 300.0
+  },
+  {
+   "row": 6021,
+   "name": "IV INJECTION FEE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 250.0,
+   "insurance": 250.0
+  },
+  {
+   "row": 6022,
+   "name": "VIA",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 6023,
+   "name": "POST-NATAL CARE",
+   "department": "MARTENITY",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 300.0,
+   "insurance": 300.0
+  },
+  {
+   "row": 6024,
+   "name": "ANTI-RABIES",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 6025,
+   "name": "MEDICAL REPORT",
+   "department": "GENERAL CONSULTATION",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 6027,
+   "name": "IM INJECTION FEE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 150.0,
+   "insurance": 150.0
+  },
+  {
+   "row": 6029,
+   "name": "SICKSHEET",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 6030,
+   "name": "IUCD INSERTION",
+   "department": "FP - FAMILY PLANING",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 6031,
+   "name": "MCH BELOW 1 YR",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 50.0,
+   "insurance": 50.0
+  },
+  {
+   "row": 6032,
+   "name": "MCH 1YR AND ABOVE",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 150.0,
+   "insurance": 150.0
+  },
+  {
+   "row": 6033,
+   "name": "ANC",
+   "department": "ANC - ANTENATAL",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 6034,
+   "name": "TETANUS",
+   "department": "THEATRE",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 6035,
+   "name": "PRESSURE",
+   "department": "GENERAL CONSULTATION",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 50.0,
+   "insurance": 50.0
+  },
+  {
+   "row": 6036,
+   "name": "IUCD REMOVAL",
+   "department": "GENERAL CONSULTATION",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 6037,
+   "name": "JADELLE REMOVAL",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 800.0,
+   "insurance": 800.0
+  },
+  {
+   "row": 6038,
+   "name": "JADELLE 5YRS",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1300.0,
+   "insurance": 1300.0
+  },
+  {
+   "row": 6039,
+   "name": "IMPLANT REMOVAL",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 600.0,
+   "insurance": 600.0
+  },
+  {
+   "row": 6040,
+   "name": "IMPLANT INSERTION",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 6041,
+   "name": "DEPO",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 6042,
+   "name": "DEWORMERS",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 50.0,
+   "insurance": 50.0
+  },
+  {
+   "row": 6043,
+   "name": "INJECTION FEE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 150.0,
+   "insurance": 150.0
+  },
+  {
+   "row": 6044,
+   "name": "VITA",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 50.0,
+   "insurance": 50.0
+  },
+  {
+   "row": 6045,
+   "name": "WEIGHT",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 50.0,
+   "insurance": 50.0
+  },
+  {
+   "row": 6046,
+   "name": "CERVICAL CANCER SCREENING",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 6047,
+   "name": "FOREIGNBODY",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 6048,
+   "name": "MATERNITY",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 6000.0,
+   "insurance": 6000.0
+  },
+  {
+   "row": 6049,
+   "name": "BED CHARGES",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 6050,
+   "name": "NURSING FEE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 6051,
+   "name": "MVA",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 10000.0,
+   "insurance": 10000.0
+  },
+  {
+   "row": 6052,
+   "name": "SPECULAM EXAM",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 6053,
+   "name": "SUCTION",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 6054,
+   "name": "OXYGEN PER HOUR",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 6055,
+   "name": "NEBULIZATION WITH OWN MASK",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 800.0,
+   "insurance": 800.0
+  },
+  {
+   "row": 6056,
+   "name": "NEBULIZATION WITH MASK",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1200.0,
+   "insurance": 1200.0
+  },
+  {
+   "row": 6057,
+   "name": "CATHETERIZATION",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 6058,
+   "name": "CANNULATION & CREPE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 300.0,
+   "insurance": 300.0
+  },
+  {
+   "row": 6059,
+   "name": "CIRCUMSISION",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 4000.0,
+   "insurance": 4000.0
+  },
+  {
+   "row": 6060,
+   "name": "SUTURING-ETRA LAGRE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 2500.0,
+   "insurance": 2500.0
+  },
+  {
+   "row": 6061,
+   "name": "SUTURING-LARGE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 6062,
+   "name": "SUTURING-MEDIUM",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 6063,
+   "name": "SUTURING-SMALL",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 6064,
+   "name": "STITCH REMOVAL",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 200.0,
+   "insurance": 200.0
+  },
+  {
+   "row": 6065,
+   "name": "DRESSING-LARGE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 600.0,
+   "insurance": 600.0
+  },
+  {
+   "row": 6066,
+   "name": "DRESSING-MEDIUM",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 400.0,
+   "insurance": 400.0
+  },
+  {
+   "row": 6067,
+   "name": "DRESSING-SMALL",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 300.0,
+   "insurance": 300.0
+  },
+  {
+   "row": 6068,
+   "name": "AMBULANCE",
+   "department": "Others",
+   "bill_term": "",
+   "income_category": "services lists updated",
+   "cash": 7000.0,
+   "insurance": 7000.0
+  },
+  {
+   "row": 7030,
+   "name": "MALE - WARD SHA - Room Charges",
+   "department": "Inpatient",
+   "bill_term": "SHA MALE PATIENTS",
+   "income_category": "beds master",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 7031,
+   "name": "MALE - WARD SHA - Caretaker Charges",
+   "department": "Inpatient",
+   "bill_term": "SHA MALE PATIENTS",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7032,
+   "name": "MALE - WARD SHA - Doctor Charges",
+   "department": "Inpatient",
+   "bill_term": "SHA MALE PATIENTS",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7033,
+   "name": "MALE - WARD SHA - Nurse Charges",
+   "department": "Inpatient",
+   "bill_term": "SHA MALE PATIENTS",
+   "income_category": "beds master",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 7040,
+   "name": "FEMALE - WARD SHA - Room Charges",
+   "department": "Inpatient",
+   "bill_term": "SHA FEMALE PATIENTS",
+   "income_category": "beds master",
+   "cash": 2000.0,
+   "insurance": 2000.0
+  },
+  {
+   "row": 7041,
+   "name": "FEMALE - WARD SHA - Caretaker Charges",
+   "department": "Inpatient",
+   "bill_term": "SHA FEMALE PATIENTS",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7042,
+   "name": "FEMALE - WARD SHA - Doctor Charges",
+   "department": "Inpatient",
+   "bill_term": "SHA FEMALE PATIENTS",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7043,
+   "name": "FEMALE - WARD SHA - Nurse Charges",
+   "department": "Inpatient",
+   "bill_term": "SHA FEMALE PATIENTS",
+   "income_category": "beds master",
+   "cash": 1500.0,
+   "insurance": 1500.0
+  },
+  {
+   "row": 7050,
+   "name": "HDU - Room Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 4000.0,
+   "insurance": 4000.0
+  },
+  {
+   "row": 7051,
+   "name": "HDU - Caretaker Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7052,
+   "name": "HDU - Doctor Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7053,
+   "name": "HDU - Nurse Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 7070,
+   "name": "FEMALE WARD - Room Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7071,
+   "name": "FEMALE WARD - Caretaker Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7072,
+   "name": "FEMALE WARD - Doctor Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7073,
+   "name": "FEMALE WARD - Nurse Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 7100,
+   "name": "MALE WARD - Room Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7101,
+   "name": "MALE WARD - Caretaker Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7102,
+   "name": "MALE WARD - Doctor Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7103,
+   "name": "MALE WARD - Nurse Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 500.0,
+   "insurance": 500.0
+  },
+  {
+   "row": 7130,
+   "name": "MATERNITY WARD - Room Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7131,
+   "name": "MATERNITY WARD - Caretaker Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7132,
+   "name": "MATERNITY WARD - Doctor Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7133,
+   "name": "MATERNITY WARD - Nurse Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7160,
+   "name": "PEADIATRIC WARD - Room Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7161,
+   "name": "PEADIATRIC WARD - Caretaker Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7162,
+   "name": "PEADIATRIC WARD - Doctor Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 1000.0,
+   "insurance": 1000.0
+  },
+  {
+   "row": 7163,
+   "name": "PEADIATRIC WARD - Nurse Charges",
+   "department": "Inpatient",
+   "bill_term": "",
+   "income_category": "beds master",
+   "cash": 500.0,
+   "insurance": 500.0
+  }
+ ],
+ "not_loaded": [
+  "lab_test_services.xlsx row 15 H.PYLORI ANTIGEN RAPID: same name already loaded",
+  "lab_test_services.xlsx row 160 URYTHROCYTE SEDIMENTATION: no price",
+  "lab_test_services.xlsx row 161 PREGNANCY TEST (URINE): no price",
+  "lab_test_services.xlsx row 162 COVID AG TEST: no price",
+  "lab_test_services.xlsx row 163 HCG BLOOD: no price",
+  "lab_test_services.xlsx row 164 ANC PROFILE: no price",
+  "lab_test_services.xlsx row 165 RHEUMATOID FACTOR(RF): no price",
+  "lab_test_services.xlsx row 166 LIPID PROFILE DISC: no price",
+  "lab_test_services.xlsx row 167 P24 MARKERS: no price",
+  "lab_test_services.xlsx row 168 P24 MARKERS: no price",
+  "lab_test_services.xlsx row 169 HBSAG: no price",
+  "lab_test_services.xlsx row 170 HEPATITIS B RAPID AG: no price",
+  "lab_test_services.xlsx row 171 BRUCELLA(BAT): no price",
+  "lab_test_services.xlsx row 172 CHOLERA ANTIGEN: no price",
+  "lab_test_services.xlsx row 173 FASTING INSULIN: no price",
+  "lab_test_services.xlsx row 174 PROLACTIN (PRL): no price",
+  "lab_test_services.xlsx row 175 TESTOSTERONE (TES): no price",
+  "lab_test_services.xlsx row 176 FREE TRI-LODOHYRONINE (TT3): no price",
+  "lab_test_services.xlsx row 177 FREE THYROXINE (TT4): no price",
+  "lab_test_services.xlsx row 178 (PROG) PROGESTERONE: no price",
+  "lab_test_services.xlsx row 179 HEPATITIS TOTAL ANTIBODY SERUM: no price",
+  "lab_test_services.xlsx row 180 HEPATITIS C TOTAL ANTIBODIES SERUM: no price",
+  "lab_test_services.xlsx row 181 SERUM ALCOHOL LEVELS: no price",
+  "lab_test_services.xlsx row 182 PBF SMEAR: no price",
+  "lab_test_services.xlsx row 183 GLUCOSE TOLERANCE TEST: no price",
+  "lab_test_services.xlsx row 184 ORAL GLUCOSE TOLERANCE TEST: no price",
+  "lab_test_services.xlsx row 185 HEPATITIS A IGG: no price",
+  "lab_test_services.xlsx row 186 C-REACTIVE PROTEIN: no price",
+  "lab_test_services.xlsx row 187 CROSS MARCH AND BLOOD BAG: no price",
+  "lab_test_services.xlsx row 188 PREGNANCY TEST (BLOOD): no price",
+  "lab_test_services.xlsx row 189 FULL HAEMOGRAM FHG/CBC: no price",
+  "lab_test_services.xlsx row 190 TRIPPLE SEROLOGY: no price",
+  "lab_test_services.xlsx row 191 STOOL ANALYSIS AND MICROSCOPY: no price",
+  "lab_test_services.xlsx row 192 SALMONELLA AG: no price",
+  "lab_test_services.xlsx row 193 HB: no price",
+  "lab_test_services.xlsx row 194 HEPATITIS B: no price",
+  "lab_test_services.xlsx row 195 BLOOD GROUP: no price",
+  "lab_test_services.xlsx row 196 TSH: no price",
+  "lab_test_services.xlsx row 197 BLOOD GROUP: no price",
+  "lab_test_services.xlsx row 198 FULL HAEMOGRAM FHG/CBC: no price",
+  "lab_test_services.xlsx row 199 CRP: no price",
+  "lab_test_services.xlsx row 200 CRP: no price",
+  "lab_test_services.xlsx row 201 B/S FOR MPS: no price",
+  "lab_test_services.xlsx row 202 H.PYLORI ANTIGEN RAPID: no price",
+  "lab_test_services.xlsx row 203 RBS /FBS: no price",
+  "lab_test_services.xlsx row 204 ASOT: no price",
+  "lab_test_services.xlsx row 205 LFTS: no price",
+  "lab_test_services.xlsx row 206 UECS: no price",
+  "lab_test_services.xlsx row 207 ESR TEST: no price",
+  "lab_test_services.xlsx row 208 ASOT: no price",
+  "lab_test_services.xlsx row 209 SALMONELLA AG: no price",
+  "lab_test_services.xlsx row 210 BRUCELLA (BAT): no price",
+  "lab_test_services.xlsx row 211 RHEUMATOID FACTOR(RF): no price",
+  "lab_test_services.xlsx row 212 STOOL ANALYSIS AND MICROSCOPY: no price",
+  "lab_test_services.xlsx row 213 URINALYSIS: no price",
+  "lab_test_services.xlsx row 214 BS FOR MPS/MRDT: no price",
+  "lab_test_services.xlsx row 215 PREGNANCY TEST (BLOOD): no price",
+  "lab_test_services.xlsx row 216 HB: no price",
+  "lab_test_services.xlsx row 217 HVS: no price",
+  "lab_test_services.xlsx row 218 TRINSCREEN RAPID TEST: no price",
+  "lab_test_services.xlsx row 219 HVS/URETHRAL SWAB: no price",
+  "lab_test_services.xlsx row 220 ROTA AND ADENO VIRUS: no price",
+  "lab_test_services.xlsx row 221 HEPATITIS C: no price",
+  "lab_test_services.xlsx row 222 TRINSCREEN RAPID TEST: no price",
+  "lab_test_services.xlsx row 223 TRINSCREEN RAPID TEST: no price",
+  "lab_test_services.xlsx row 224 HBA1C: no price",
+  "lab_test_services.xlsx row 225 HEPATITIS B: no price",
+  "lab_test_services.xlsx row 226 VDRL RAPID: no price",
+  "lab_test_services.xlsx row 227 THYROID FUNCTION TEST: no price",
+  "lab_test_services.xlsx row 228 BRUCELLA (BAT): no price",
+  "lab_test_services.xlsx row 229 OCCULT BLOOD: no price",
+  "lab_test_services.xlsx row 230 VDRL RAPID: no price",
+  "lab_test_services.xlsx row 231 ALP: no price",
+  "lab_test_services.xlsx row 232 CALCIUM: no price",
+  "lab_test_services.xlsx row 233 CRP: no price",
+  "lab_test_services.xlsx row 234 ANC PROFILE: no price",
+  "lab_test_services.xlsx row 235 TOTAL AND DIRECT BILIRUBIN: no price",
+  "services_lists_updated.xlsx row 26 HVP VACCINE: no price",
+  "services_lists_updated.xlsx row 28 SICKSHEET: no price"
+ ]
+}

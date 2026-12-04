@@ -43,7 +43,8 @@ OUT = Path(__file__).resolve().parent / "output" / "v3_lab_templates_copy"
 
 
 def norm(x) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", str(x or "").lower()).strip()
+    # '#', '%' and '+' tell tests apart (Monocytes# ≠ Monocytes%, HIV 1+2) — keep them
+    return re.sub(r"[^a-z0-9#%+]+", " ", str(x or "").lower()).strip()
 
 
 def active(p) -> bool:

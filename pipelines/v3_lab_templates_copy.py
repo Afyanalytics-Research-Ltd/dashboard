@@ -40,6 +40,12 @@ PROC_DROP = SKIP | {"sub_category_id", "status_updated_by", "sha_intervention_ma
                     "sha_intervention_suggested_code", "sha_intervention_suggested_score", "terminology_suggested_at",
                     "terminology_suggested_code", "terminology_suggested_name", "terminology_suggested_system"}
 OUT = Path(__file__).resolve().parent / "output" / "v3_lab_templates_copy"
+# target tests that aren't in the source but must carry a source panel's template too:
+# "<source>><target>" → {source panel id: [target test ids]}
+EXTRA_PANELS = {
+    # St Paul's own "urinalysis" (URINAL) gets KSH's "Urine Examination, Routine" (LAB-0086) — user, 2026-12-04
+    "org284>stpauls_prod": {477813: [4880155]},
+}
 
 
 def norm(x) -> str:
@@ -263,6 +269,22 @@ class Run:
                 sub_upd.append((tsub[tp]["id"], d))
             else:
                 sub_new.append({**d, "uuid": self.gid("sub", s["uuid"])})
+        extra = EXTRA_PANELS.get(f"{self.source}>{self.target}", {})
+        ssub_by = {}
+        for s in ssubs:
+            ssub_by.setdefault(s["procedure"], s)
+        for sp_id, tids in extra.items():                     # the extra test's own result setup = the panel's
+            s = ssub_by.get(sp_id)
+            for tid in tids:
+                if not s or tid not in tprocs:
+                    continue
+                d = {k: v for k, v in s.items() if k not in SKIP}
+                d.update({"procedure": tid, "parent": None, "lab_sample_type": sample(s.get("lab_sample_type")),
+                          "additive": additive(s.get("additive")), "category": labcat(s.get("category"))})
+                if tid in tsub:
+                    sub_upd.append((tsub[tid]["id"], d))
+                else:
+                    sub_new.append({**d, "uuid": self.gid("sub", f"{s['uuid']}@{tid}")})
         res["subprocedures"] = self.insert("evaluation", "subprocedures", sub_new)
         res["subprocedures updated"] = self.update("evaluation", "subprocedures", sub_upd)
 
@@ -274,6 +296,17 @@ class Run:
                    "parent_procedure_id": pmap.get(r.get("parent_procedure_id")) if r.get("parent_procedure_id") else None,
                    "age_group_id": age(r.get("age_group_id")), "uuid": self.gid("br", r["uuid"])}
                   for r in br if (r.get("parent_procedure_id") or r.get("procedure_id")) in scope]
+        for sp_id, tids in extra.items():                     # the same lines / panel ranges on the extra tests
+            for tid in [t for t in tids if t in tprocs]:
+                lines += [{**{k: v for k, v in r.items() if k not in SKIP}, "procedure_id": tid,
+                           "subtest_id": tid if r["subtest_id"] == sp_id else pmap.get(r["subtest_id"]),
+                           "uuid": self.gid("tl", f"{r['uuid']}@{tid}")} for r in tl if r.get("procedure_id") == sp_id]
+                ranges += [{**{k: v for k, v in r.items() if k not in SKIP},
+                            "procedure_id": tid if r.get("procedure_id") == sp_id else pmap.get(r.get("procedure_id")),
+                            "parent_procedure_id": tid, "age_group_id": age(r.get("age_group_id")),
+                            "uuid": self.gid("br", f"{r['uuid']}@{tid}")}
+                           for r in br if r.get("parent_procedure_id") == sp_id
+                           or (not r.get("parent_procedure_id") and r.get("procedure_id") == sp_id)]
         no_age = sum(1 for r, s in zip(ranges, [x for x in br if (x.get("parent_procedure_id") or x.get("procedure_id")) in scope])
                      if s.get("age_group_id") and not r["age_group_id"])
         plan.update({"subprocedures to insert": len(sub_new), "subprocedures to update": len(sub_upd),
@@ -285,9 +318,11 @@ class Run:
         for r in T["template_labs"]:
             t_line.setdefault((r.get("procedure_id"), r.get("subtest_id")), r)
         line_upd, line_new, keep = [], [], set()
+        own_line = {x["uuid"] for x in lines}                 # rows that are (or will be) another source line's own
         for x in lines:
             have = t_line.get((x["procedure_id"], x["subtest_id"]))
-            if have and str(have.get("uuid")).lower() not in keep and x["procedure_id"] is not None:
+            hu = str((have or {}).get("uuid")).lower()
+            if have and hu not in keep and (hu not in own_line or hu == x["uuid"]) and x["procedure_id"] is not None:
                 keep.add(str(have.get("uuid")).lower())
                 line_upd.append((have["id"], {k: v for k, v in x.items() if k != "uuid"}))
             else:

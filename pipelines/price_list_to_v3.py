@@ -102,6 +102,14 @@ TARGETS = {
     # Rows ≥ 10000 are radiology rows (10000 + spreadsheet row). JSON built by ~/.cache/ws-qa/mungoma/build.sh.
     "mungoma_prod": {"code_prefix": "MGH", "label": "Mungoma Hospital services & radiology price list (2026-12-03)",
                      "format": "prebuilt", "sha_company": r"\bsha\b|social health"},
+    # St Oswald Medical Center, production org 386 / facility 397 (connection afya_v3_oswald_prod), 2026-12-04 —
+    # 7 sheets (Consultation, Dental, imaging, lab test, physiotherapy, services lists updated, beds master): first
+    # price = cash, "Credit rate" = insurance (cash when blank). A name repeated within a sheet with another
+    # Description gets " (<Description>)"; rows without a price are not loaded; beds master → per ward type the
+    # Room / Caretaker / Doctor / Nurse charges as services. Row key = sheet # × 1000 + spreadsheet row.
+    # JSON built by ~/.cache/ws-qa/oswald/build.sh.
+    "oswald_prod": {"code_prefix": "SOM", "label": "St Oswald Medical Center services (2026-12-04)",
+                    "format": "prebuilt"},
 }
 # sheet department → org category name, used only when no matched row of that department shows the org's own choice
 DEPARTMENT_CATEGORY = {

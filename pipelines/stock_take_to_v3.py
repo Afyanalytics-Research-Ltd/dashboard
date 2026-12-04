@@ -251,6 +251,36 @@ TARGETS = {
                  "deactivate_template_products": True},
         "base_row_stores": [6],
     },
+    # Trans Marigold Hospital, production org 87 / facility 85 (connection afya_v3_transmarigold_prod), 2026-12-04 —
+    # "transmarigold hospital.xlsx" (Sheet6: no, type, Product, Quantity, Cost Price, cash SELLING PRICE, insurance
+    # SELLING PRICE; no batch / expiry). Fairview way: every product into Pharmacy 153 (org-wide), sheet cash / cost,
+    # insurance = 1.4 × cash (the sheet's insurance column on every row), template catalogue off, counted lines →
+    # placeholder batch TMH-ST-20261204-<no>, no expiry. A name twice → first row. JSON by ~/.cache/ws-qa/tmh/build.sh.
+    "transmarigold_prod": {
+        "label": "Trans Marigold Hospital products & stock 2026-12-04",
+        "count_date": "2026-12-04",
+        "prefix": "TMH-ST",
+        "facility": 85,
+        "unit": "PCS",
+        "format": "items_xlsx",
+        # + "Stock Report.csv" / "Pharmacutical Item List.csv" (old system, store Pharmacy-Kibra; really .xls): user
+        # 2026-12-04 → a NEW store "Pharmacy-Kibra" with the report's own batch numbers and expiries; items on the
+        # list without stock → products only. Price = the list's Selling Price ("false" → 0), cost = report / list.
+        "sheets": {"pharmacy": {"file": "transmarigold hospital.xlsx", "store_id": 153, "code": "PHARM"},
+                   "kibra": {"file": "Stock Report.csv", "code": "KIBRA",
+                             "create": {"name": "Pharmacy-Kibra", "code": "TMH-KIBRA", "type": "department",
+                                        "is_consumable": 0, "parent_store_id": 152,
+                                        "description": "Pharmacy-Kibra store, Trans Marigold Hospital (facility 85)"}}},
+        "drug_category": "Pharmaceuticals",
+        "fallback_category": {"pharmacy": "Medical Supplies", "kibra": "Medical Supplies"},
+        "sheet_prices": True,
+        "insurance_factor": 1.4,
+        "single_facility_org": True,
+        "never_recount": True,
+        "tidy": {"renames": [], "create": [], "deactivate_stores": [], "keep_stores": ["Main", "Pharmacy", "LAB", "Pharmacy-Kibra"],
+                 "deactivate_template_products": True},
+        "base_row_stores": [153],
+    },
 }
 
 

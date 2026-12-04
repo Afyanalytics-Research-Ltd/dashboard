@@ -263,21 +263,17 @@ TARGETS = {
         "facility": 85,
         "unit": "PCS",
         "format": "items_xlsx",
-        # + "Stock Report.csv" / "Pharmacutical Item List.csv" (old system, store Pharmacy-Kibra; really .xls): user
-        # 2026-12-04 → a NEW store "Pharmacy-Kibra" with the report's own batch numbers and expiries; items on the
-        # list without stock → products only. Price = the list's Selling Price ("false" → 0), cost = report / list.
-        "sheets": {"pharmacy": {"file": "transmarigold hospital.xlsx", "store_id": 153, "code": "PHARM"},
-                   "kibra": {"file": "Stock Report.csv", "code": "KIBRA",
-                             "create": {"name": "Pharmacy-Kibra", "code": "TMH-KIBRA", "type": "department",
-                                        "is_consumable": 0, "parent_store_id": 152,
-                                        "description": "Pharmacy-Kibra store, Trans Marigold Hospital (facility 85)"}}},
+        # (2026-12-04: "Pharmacutical Item List.csv" / "Stock Report.csv" — store Pharmacy-Kibra — were loaded by
+        # mistake: NOT Trans Marigold's (user). Wiped the same day: products / batches / stock soft-deleted, prices
+        # reverted, store Pharmacy-Kibra off. Never add them back to this target.)
+        "sheets": {"pharmacy": {"file": "transmarigold hospital.xlsx", "store_id": 153, "code": "PHARM"}},
         "drug_category": "Pharmaceuticals",
-        "fallback_category": {"pharmacy": "Medical Supplies", "kibra": "Medical Supplies"},
+        "fallback_category": {"pharmacy": "Medical Supplies"},
         "sheet_prices": True,
         "insurance_factor": 1.4,
         "single_facility_org": True,
         "never_recount": True,
-        "tidy": {"renames": [], "create": [], "deactivate_stores": [], "keep_stores": ["Main", "Pharmacy", "LAB", "Pharmacy-Kibra"],
+        "tidy": {"renames": [], "create": [], "deactivate_stores": [], "keep_stores": ["Main", "Pharmacy", "LAB"],
                  "deactivate_template_products": True},
         "base_row_stores": [153],
     },

@@ -1926,6 +1926,9 @@ _PER_KEY_INJECT: dict[str, dict[str, Any]] = {
         # in_morgue — same NOT NULL class of column on the same table.
         "in_morgue": lambda r: 0,
         "inpatient": lambda r: 0,
+        # same NOT NULL / no-default class (2026-12-03, Thistle: 477 visits
+        # rejected with "Column 'theatre' cannot be null")
+        "theatre": lambda r: 0,
     },
 }
 

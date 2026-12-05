@@ -82,26 +82,45 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))  # → dashboards/
 
+import os
+from contextlib import nullcontext
+
+# Which warehouse this dashboard reads from. Default Databend; set
+# KSH_CLINICALS_WAREHOUSE=snowflake to roll back without a code change.
+WAREHOUSE = os.environ.get("KSH_CLINICALS_WAREHOUSE", "databend").strip().lower()
+
+
+def _warehouse():
+    """Pin the connector to this dashboard's warehouse (not the platform-wide toggle)."""
+    from afya_backends import toggles
+    choice = toggles.normalize(toggles.WAREHOUSE, WAREHOUSE)
+    return toggles.override(toggles.WAREHOUSE, choice) if choice else nullcontext()
+
+
 try:
     from snowflake_service.snowflake_client import SnowflakeClient as _SnowflakeClient
 
-    @st.cache_resource
-    def _get_client():
-        return _SnowflakeClient()
+    # warehouse is an argument so the cache key changes with the setting;
+    # deploys do not restart the Streamlit container.
+    @st.cache_resource(show_spinner=False)
+    def _get_client(warehouse: str):
+        with _warehouse():
+            return _SnowflakeClient()
 
     def _normalise(df: pd.DataFrame) -> pd.DataFrame:
         df.columns = [c.lower() for c in df.columns]
         return df
 
     @st.cache_data(ttl=3600, show_spinner=False)
-    def run_query(sql: str) -> pd.DataFrame:
+    def run_query(sql: str, warehouse: str = WAREHOUSE) -> pd.DataFrame:
+        # warehouse is part of the cache key so Snowflake and Databend results never mix
         try:
-            return _normalise(_get_client().query(sql))
+            return _normalise(_get_client(warehouse).query(sql))
         except Exception as e:
             if any(k in str(e).lower() for k in ("expired", "authentication", "390114")):
                 _get_client.clear()
                 run_query.clear()
-                return _normalise(_get_client().query(sql))
+                return _normalise(_get_client(warehouse).query(sql))
             raise
 
 except ImportError:
@@ -406,7 +425,7 @@ def load_patient_profile(filters: dict, run_query) -> pd.DataFrame:
 WITH {_vb(filters)},
 dx1 AS (   -- primary coded diagnosis label per visit
     SELECT visit_key, COALESCE(condition, disease_group) AS clean_diagnosis
-    FROM {_V2}.diagnoses
+    FROM {_DX}
     WHERE COALESCE(condition, disease_group) IS NOT NULL
     QUALIFY ROW_NUMBER() OVER (PARTITION BY visit_key ORDER BY recorded_order) = 1
 )
@@ -452,7 +471,7 @@ last_v AS (
 ),
 chronic AS (
     SELECT vb.patient_key, MAX(d.burden_group) AS primary_condition
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
     WHERE d.is_chronic
     GROUP BY vb.patient_key
 ),
@@ -465,8 +484,8 @@ elev AS (   -- two or more visits with elevated BP or sugar
 ),
 ncd AS (    -- ever coded with a cardiovascular, diabetes or endocrine condition
     SELECT patient_key
-    FROM {_V2}.diagnoses
-    WHERE ARRAY_CONTAINS('priority_ncd'::VARIANT, reporting_groups)
+    FROM {_DX}
+    WHERE ARRAY_CONTAINS(TO_VARIANT('priority_ncd'), reporting_groups)
     GROUP BY patient_key
 ),
 undetected AS (
@@ -572,7 +591,7 @@ WITH adm AS (
 ),
 dx1 AS (
     SELECT visit_key, disease_group, burden_group
-    FROM {_V2}.diagnoses WHERE patient_id = '{pid}'
+    FROM {_DX} WHERE patient_id = '{pid}'
     QUALIFY ROW_NUMBER() OVER (PARTITION BY visit_key ORDER BY recorded_order) = 1
 )
 SELECT v.visit_at                                                  AS visit_date,
@@ -889,6 +908,10 @@ ltfu_cohort AS (
 # ══════════════════════════════════════════════════════════════════════════════
 
 _V2 = "HOSPITALS.STAGING_V2"
+# Diagnoses table the loaders read. TEMPORARY: "diagnoses_v3" is our own copy that carries reporting_groups
+# (the Databend `diagnoses` lacks it and we cannot alter it). Once the grants land and 20_seed/05 are run on the
+# real table, set KSH_DIAGNOSES_TABLE=diagnoses (or change the default) and drop the _v3 copy.
+_DX = f"{_V2}." + os.environ.get("KSH_DIAGNOSES_TABLE", "diagnoses_v3").strip()
 _LC = "HOSPITALS.REPORTING.rpt_chronic_patient_lifecycle"
 
 
@@ -1068,7 +1091,7 @@ by_dx AS (
            d.burden_group AS category,
            COUNT(DISTINCT e.patient_key) AS patient_count
     FROM early e
-    JOIN {_V2}.diagnoses d ON d.patient_key = e.patient_key
+    JOIN {_DX} d ON d.patient_key = e.patient_key
     WHERE d.burden_group IS NOT NULL
     GROUP BY 2
 )
@@ -1252,20 +1275,50 @@ _AGE_OI = """CASE WHEN {c} IS NULL THEN 'Unknown'
          ELSE 'Senior 65+' END"""
 
 
+# FLAG SOURCE (2026-12-05): the Databend copy of clinical_visit_summary does not yet carry the 3.4
+# columns is_admitted / is_complex_visit / has_by_design_dx. Until it does, _vb derives the same
+# flags at query time from tables that exist on Databend: admitted from `admissions`, complex from
+# `diagnoses` joined to the frozen `complex_diagnosis_list` (03_derived_tables.sql 3.3c).
+# The Databend summary table was rebuilt on 2026-12-05 (stored flags verified equal to the derived ones
+# on all 53,250 visits), so the default is now the stored columns. KSH_SUMMARY_FLAGS=0 falls back to
+# the derive branch; delete that branch once nothing needs it.
+_SUMMARY_HAS_FLAGS = os.environ.get("KSH_SUMMARY_FLAGS", "1").strip() == "1"
+
+
 def _vb(filters: dict) -> str:
     """CTE list (no leading WITH) defining `vb`: one row per non-deleted visit in scope."""
     sf = _cw(filters, "s", date_col="visit_at")
-    return f"""dxf AS (
+    if _SUMMARY_HAS_FLAGS:
+        adm_cte, adm_join = "", ""
+        is_adm = "COALESCE(s.is_admitted, FALSE)"
+        complex_cols = ("COALESCE(s.is_complex_visit, FALSE)             AS is_complex,\n"
+                        "           COALESCE(s.has_by_design_dx, FALSE)             AS has_by_design_dx,")
+    else:
+        adm_cte = (f"adm AS (SELECT DISTINCT visit_key FROM {_V2}.admissions),\n"
+                   f"cx AS (\n"
+                   f"    SELECT d.visit_key,\n"
+                   f"           COUNT_IF(l.list_role = 'complex')            > 0 AS is_complex_visit,\n"
+                   f"           COUNT_IF(l.list_role = 'admitted_by_design') > 0 AS has_by_design_dx\n"
+                   f"    FROM {_DX} d\n"
+                   f"    JOIN {_V2}.complex_diagnosis_list l ON l.burden_group = d.burden_group\n"
+                   f"    GROUP BY d.visit_key\n"
+                   f"),\n")
+        adm_join = ("LEFT JOIN adm a ON a.visit_key = s.visit_key\n"
+                    "    LEFT JOIN cx  x ON x.visit_key = s.visit_key")
+        is_adm = "(a.visit_key IS NOT NULL)"
+        complex_cols = ("COALESCE(x.is_complex_visit, FALSE)             AS is_complex,\n"
+                        "           COALESCE(x.has_by_design_dx, FALSE)             AS has_by_design_dx,")
+    return f"""{adm_cte}dxf AS (
     SELECT visit_key,
         MAX(IFF(burden_group ILIKE '%oncol%' OR burden_group ILIKE '%cancer%', 1, 0))   AS onc,
         MAX(IFF(burden_group ILIKE '%maternal%' OR burden_group ILIKE '%obstet%'
              OR burden_group ILIKE '%mnch%' OR burden_group ILIKE '%perinatal%', 1, 0)) AS mat,
         MAX(IFF(burden_group ILIKE '%mental%' OR burden_group ILIKE '%psychiat%', 1, 0)) AS mh
-    FROM {_V2}.diagnoses GROUP BY visit_key
+    FROM {_DX} GROUP BY visit_key
 ),
 cond AS (
     SELECT visit_key, burden_group AS condition
-    FROM {_V2}.diagnoses
+    FROM {_DX}
     WHERE burden_group IS NOT NULL
     QUALIFY ROW_NUMBER() OVER (PARTITION BY visit_key ORDER BY recorded_order) = 1
 ),
@@ -1276,13 +1329,12 @@ vb AS (
            COALESCE(s.diagnosis_count, 0)                  AS diagnosis_count,
            COALESCE(s.has_chronic_diagnosis, FALSE)        AS is_chronic,
            COALESCE(s.has_comorbidity, FALSE)              AS has_comorbidity,
-           COALESCE(s.is_complex_visit, FALSE)             AS is_complex,
-           COALESCE(s.has_by_design_dx, FALSE)             AS has_by_design_dx,
+           {complex_cols}
            v.age_years_at_visit, v.payment_mode, v.clinician,
            COALESCE(v.is_first_visit, FALSE)               AS is_first,
            p.sex                                           AS gender,
-           IFF(COALESCE(s.is_admitted, FALSE), 'Inpatient', 'Outpatient') AS visit_type,
-           IFF(COALESCE(s.is_admitted, FALSE), 1, 0)       AS is_ipd,
+           IFF({is_adm}, 'Inpatient', 'Outpatient')        AS visit_type,
+           IFF({is_adm}, 1, 0)                             AS is_ipd,
            CASE WHEN f.onc = 1 THEN 'Oncology'
                 WHEN f.mat = 1 THEN 'Maternal'
                 WHEN f.mh  = 1 THEN 'Mental Health'
@@ -1293,6 +1345,7 @@ vb AS (
     JOIN {_V2}.patients p ON p.patient_key = s.patient_key
     LEFT JOIN dxf  f ON f.visit_key = s.visit_key
     LEFT JOIN cond c ON c.visit_key = s.visit_key
+    {adm_join}
     WHERE 1=1
       {sf}
 )"""
@@ -1725,7 +1778,7 @@ esc AS (
 ),
 adm_dx AS (
     SELECT visit_key, COALESCE(icd10_name, burden_group) AS classified_dx, burden_group
-    FROM {_V2}.diagnoses
+    FROM {_DX}
     QUALIFY ROW_NUMBER() OVER (PARTITION BY visit_key ORDER BY recorded_order) = 1
 ),
 tagged AS (
@@ -1797,7 +1850,7 @@ _VT = f"""vt AS (
 
 _ELEV = "(vt.sys >= 140 OR vt.dia >= 90 OR vt.sugar >= 200)"
 
-_HTN = "ARRAY_CONTAINS('htn'::VARIANT, d.reporting_groups)"
+_HTN = "ARRAY_CONTAINS(TO_VARIANT('htn'), d.reporting_groups)"
 
 
 def _pay(a: str = "vb") -> str:
@@ -1811,18 +1864,18 @@ def _nodate(filters: dict) -> dict:
 
 def _dlbl(a: str = "d") -> str:
     return f"""CASE
-        WHEN ARRAY_CONTAINS('tb'::VARIANT, {a}.reporting_groups) THEN 'TB'
-        WHEN ARRAY_CONTAINS('malaria_dl'::VARIANT, {a}.reporting_groups) THEN 'Malaria'
-        WHEN ARRAY_CONTAINS('urti_dl'::VARIANT, {a}.reporting_groups) THEN 'URTI'
-        WHEN ARRAY_CONTAINS('typhoid_dl'::VARIANT, {a}.reporting_groups) THEN 'Typhoid'
-        WHEN ARRAY_CONTAINS('enteric_gi'::VARIANT, {a}.reporting_groups) THEN 'Enteric / GI'
-        WHEN ARRAY_CONTAINS('hiv'::VARIANT, {a}.reporting_groups) THEN 'HIV'
+        WHEN ARRAY_CONTAINS(TO_VARIANT('tb'), {a}.reporting_groups) THEN 'TB'
+        WHEN ARRAY_CONTAINS(TO_VARIANT('malaria_dl'), {a}.reporting_groups) THEN 'Malaria'
+        WHEN ARRAY_CONTAINS(TO_VARIANT('urti_dl'), {a}.reporting_groups) THEN 'URTI'
+        WHEN ARRAY_CONTAINS(TO_VARIANT('typhoid_dl'), {a}.reporting_groups) THEN 'Typhoid'
+        WHEN ARRAY_CONTAINS(TO_VARIANT('enteric_gi'), {a}.reporting_groups) THEN 'Enteric / GI'
+        WHEN ARRAY_CONTAINS(TO_VARIANT('hiv'), {a}.reporting_groups) THEN 'HIV'
     END"""
 
 
 # `dl`: one row per visit that carries a tracked communicable disease (needs `vb` defined first)
 _DL = f"""dl0 AS (
-    SELECT visit_key, lbl FROM (SELECT d.visit_key, {_dlbl('d')} AS lbl, d.recorded_order FROM {_V2}.diagnoses d)
+    SELECT visit_key, lbl FROM (SELECT d.visit_key, {_dlbl('d')} AS lbl, d.recorded_order FROM {_DX} d)
     WHERE lbl IS NOT NULL
     QUALIFY ROW_NUMBER() OVER (PARTITION BY visit_key ORDER BY recorded_order) = 1
 ),
@@ -1836,15 +1889,15 @@ def load_ncd_kpis(filters: dict, run_query) -> pd.DataFrame:
 -- GRAIN: one row (NCD patient KPIs)
 -- COST: scope filters (date, source_schema, deleted_at) sit once in the vb CTE and drive pruning on visits; named columns only.
 WITH {_vb(filters)}, {_VT},
-ncd AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key WHERE d.is_chronic),
+ncd AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key WHERE d.is_chronic),
 multi AS (
     SELECT vb.patient_key, COUNT(DISTINCT d.burden_group) AS n
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
     WHERE d.is_chronic AND d.burden_group IS NOT NULL GROUP BY vb.patient_key
 ),
 htn_bp AS (
     SELECT vb.patient_key, AVG(vt.sys) AS s, AVG(vt.dia) AS dd
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
     JOIN vt ON vt.visit_key = vb.visit_key
     WHERE {_HTN} AND vt.sys IS NOT NULL GROUP BY vb.patient_key
 ),
@@ -1872,8 +1925,8 @@ ev AS (
     SELECT vb.*, vt.sys, vt.sugar
     FROM vb JOIN vt ON vt.visit_key = vb.visit_key
     WHERE {_ELEV} AND vb.diagnosis_count > 0
-      AND vb.visit_key NOT IN (SELECT visit_key FROM {_V2}.diagnoses
-                               WHERE ARRAY_CONTAINS('non_ncd_dx'::VARIANT, reporting_groups))
+      AND vb.visit_key NOT IN (SELECT visit_key FROM {_DX}
+                               WHERE ARRAY_CONTAINS(TO_VARIANT('non_ncd_dx'), reporting_groups))
 ),
 pat AS (
     SELECT patient_key, MAX(source_schema) AS ss,
@@ -1884,7 +1937,7 @@ pat AS (
            MAX_BY(payment_mode, visit_at) AS payment_mode
     FROM ev GROUP BY patient_key HAVING COUNT(DISTINCT visit_key) >= 2
 ),
-ncd AS (SELECT DISTINCT patient_key FROM {_V2}.diagnoses WHERE is_chronic AND patient_key IS NOT NULL)
+ncd AS (SELECT DISTINCT patient_key FROM {_DX} WHERE is_chronic AND patient_key IS NOT NULL)
 SELECT p.patient_key AS patient, COALESCE(p.gender, 'Unknown') AS gender,
        {_AGE5.format(c='p.age')} AS age_group,
        {_pay('p')} AS payment_mode,
@@ -1937,7 +1990,7 @@ def load_ncd_complexity_distribution(filters: dict, run_query) -> pd.DataFrame:
 WITH {_vb(filters)},
 pn AS (
     SELECT vb.patient_key, COUNT(DISTINCT d.burden_group) AS distinct_ncds
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
     WHERE d.is_chronic AND d.burden_group IS NOT NULL GROUP BY vb.patient_key
 )
 SELECT CASE WHEN distinct_ncds = 1 THEN '1 NCD' WHEN distinct_ncds = 2 THEN '2 NCDs'
@@ -1957,7 +2010,7 @@ def load_chronic_comorbidity_pairs(filters: dict, run_query) -> pd.DataFrame:
 WITH {_vb(filters)},
 pc AS (
     SELECT vb.patient_key, d.burden_group AS condition, MIN(vb.visit_at) AS first_seen
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
     WHERE d.is_chronic AND d.burden_group IS NOT NULL
     GROUP BY 1, 2
 ),
@@ -1981,7 +2034,7 @@ def load_htn_uncontrolled_profile(filters: dict, run_query) -> pd.DataFrame:
 -- GRAIN: one row per BP status x demographic attributes
 -- COST: scope filters (date, source_schema, deleted_at) sit once in the vb CTE and drive pruning on visits; named columns only.
 WITH {_vb(filters)}, {_VT},
-htn AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key WHERE {_HTN}),
+htn AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key WHERE {_HTN}),
 bp AS (
     SELECT vb.patient_key, AVG(vt.sys) AS avg_sys, AVG(vt.dia) AS avg_dia
     FROM vb JOIN vt ON vt.visit_key = vb.visit_key
@@ -1995,7 +2048,7 @@ demo AS (
 ),
 cc AS (
     SELECT vb.patient_key, GREATEST(COUNT(DISTINCT d.burden_group) - 1, 0) AS other_ncd_count
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
     WHERE d.is_chronic AND d.burden_group IS NOT NULL
       AND vb.patient_key IN (SELECT patient_key FROM htn) GROUP BY vb.patient_key
 ),
@@ -2045,7 +2098,7 @@ def load_htn_visit_gap(filters: dict, run_query) -> pd.DataFrame:
 -- GRAIN: one row per bp_status
 -- COST: scope filters (date, source_schema, deleted_at) sit once in the vb CTE and drive pruning on visits; named columns only.
 WITH {_vb(filters)}, {_VT},
-htn AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key WHERE {_HTN}),
+htn AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key WHERE {_HTN}),
 vbp AS (
     SELECT vb.patient_key, vb.visit_at, vb.clinician AS doctor_id,
            IFF(AVG(vt.sys) OVER (PARTITION BY vb.patient_key) < 140, 'Controlled', 'Uncontrolled') AS bp_status
@@ -2094,9 +2147,9 @@ cls AS (
                                         'O33%','O35%','O37%','O40%','O41%','O42%','O43%','JA6%') THEN 6
             WHEN d.icd10_code LIKE ANY ('Z34%','Z36%') THEN 7
             WHEN d.icd10_code LIKE ANY ('Z39%','JB3%') THEN 8
-            WHEN ARRAY_CONTAINS('mnch_maternal'::VARIANT, d.reporting_groups) THEN 9
+            WHEN ARRAY_CONTAINS(TO_VARIANT('mnch_maternal'), d.reporting_groups) THEN 9
         END AS pr
-    FROM {_V2}.diagnoses d
+    FROM {_DX} d
 ),
 vc AS (SELECT visit_key, MIN(pr) AS pr FROM cls WHERE pr IS NOT NULL GROUP BY visit_key),
 mv AS (
@@ -2129,7 +2182,7 @@ SELECT COALESCE(d.icd10_name, 'Unspecified pregnancy loss') AS diagnosis_name,
        {_MAT_AGE.format(c='vb.age_years_at_visit')} AS age_group,
        COUNT(DISTINCT vb.patient_key) AS unique_patients,
        COUNT(DISTINCT vb.visit_key)   AS total_visits
-FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
 WHERE d.icd10_code LIKE ANY ('O00%','O01%','O02%','O03%','O04%','O08%')
 GROUP BY 1, 2 ORDER BY unique_patients DESC
 """
@@ -2142,12 +2195,12 @@ def load_pregnancy_comorbidities(filters: dict, run_query) -> pd.DataFrame:
 -- COST: scope filters (date, source_schema, deleted_at) sit once in the vb CTE and drive pruning on visits; named columns only.
 WITH {_vb(filters)},
 preg AS (
-    SELECT DISTINCT vb.patient_key FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    SELECT DISTINCT vb.patient_key FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
     WHERE d.icd10_code LIKE ANY ('Z34%','Z35%')
 )
 SELECT COALESCE(NULLIF(TRIM(d.disease_group), ''), 'Unclassified') AS condition_group,
        COUNT(DISTINCT vb.patient_key) AS patient_count, COUNT(*) AS occurrence_count
-FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
 WHERE vb.patient_key IN (SELECT patient_key FROM preg)
   AND d.icd10_code NOT LIKE ALL ('Z34%','Z35%','Z36%','Z39%')
   AND d.disease_group IS NOT NULL AND TRIM(d.disease_group) <> ''
@@ -2164,7 +2217,7 @@ def load_anc_funnel(filters: dict, run_query) -> pd.DataFrame:
 WITH {_vb(filters)},
 av AS (
     SELECT DISTINCT vb.patient_key, vb.visit_key, vb.visit_at
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key WHERE d.icd10_code LIKE 'Z34%'
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key WHERE d.icd10_code LIKE 'Z34%'
 ),
 anc AS (SELECT patient_key, ROW_NUMBER() OVER (PARTITION BY patient_key ORDER BY visit_at) AS anc_seq FROM av)
 SELECT COUNT(DISTINCT IFF(anc_seq >= 1, patient_key, NULL)) AS anc1,
@@ -2185,7 +2238,7 @@ def load_high_risk_anc_dropout(filters: dict, run_query) -> pd.DataFrame:
 WITH {_vb(filters)},
 av AS (
     SELECT DISTINCT vb.patient_key, vb.visit_key, vb.visit_at, vb.age_years_at_visit
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
     WHERE d.icd10_code LIKE ANY ('Z34%','Z35%','Z36%','O09%')
 ),
 hr AS (SELECT DISTINCT patient_key FROM av WHERE age_years_at_visit >= 35),
@@ -2212,8 +2265,8 @@ pv AS (
     SELECT DISTINCT vb.patient_key, vb.visit_key, vb.visit_date,
            CASE WHEN vb.age_years_at_visit < 5 THEN 'Under 5' WHEN vb.age_years_at_visit < 12 THEN '5-11'
                 ELSE '12-17' END AS age_group
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
-    WHERE vb.age_years_at_visit < 18 AND ARRAY_CONTAINS('urti_acute'::VARIANT, d.reporting_groups)
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
+    WHERE vb.age_years_at_visit < 18 AND ARRAY_CONTAINS(TO_VARIANT('urti_acute'), d.reporting_groups)
 ),
 tc AS (
     SELECT patient_key, age_group, COUNT(DISTINCT visit_key) AS n,
@@ -2234,11 +2287,11 @@ def load_paediatric_resp_first_presentation(filters: dict, run_query) -> pd.Data
 WITH {_vb(filters)},
 pr AS (
     SELECT vb.patient_key, vb.visit_key, vb.visit_at, DATE_TRUNC('quarter', vb.visit_at) AS quarter,
-           IFF(MAX(IFF(ARRAY_CONTAINS('resp_chronic'::VARIANT, d.reporting_groups), 1, 0)) = 1,
+           IFF(MAX(IFF(ARRAY_CONTAINS(TO_VARIANT('resp_chronic'), d.reporting_groups), 1, 0)) = 1,
                'Chronic Respiratory', 'Acute URTI') AS visit_type
-    FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
     WHERE vb.age_years_at_visit < 18
-      AND (ARRAY_CONTAINS('urti'::VARIANT, d.reporting_groups) OR ARRAY_CONTAINS('resp_chronic'::VARIANT, d.reporting_groups))
+      AND (ARRAY_CONTAINS(TO_VARIANT('urti'), d.reporting_groups) OR ARRAY_CONTAINS(TO_VARIANT('resp_chronic'), d.reporting_groups))
     GROUP BY vb.patient_key, vb.visit_key, vb.visit_at
 ),
 rk AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY patient_key ORDER BY visit_at) AS visit_rank FROM pr)
@@ -2278,10 +2331,10 @@ def load_tb_hiv_coinfection(filters: dict, run_query) -> pd.DataFrame:
 -- GRAIN: one row (TB / HIV co-infection counts)
 -- COST: scope filters (date, source_schema, deleted_at) sit once in the vb CTE and drive pruning on visits; named columns only.
 WITH {_vb(filters)}, {_VT},
-tb  AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
-        WHERE ARRAY_CONTAINS('tb'::VARIANT, d.reporting_groups)),
-hiv AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
-        WHERE ARRAY_CONTAINS('hiv'::VARIANT, d.reporting_groups)),
+tb  AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
+        WHERE ARRAY_CONTAINS(TO_VARIANT('tb'), d.reporting_groups)),
+hiv AS (SELECT DISTINCT vb.patient_key FROM vb JOIN {_DX} d ON d.visit_key = vb.visit_key
+        WHERE ARRAY_CONTAINS(TO_VARIANT('hiv'), d.reporting_groups)),
 hivtest AS (
     SELECT DISTINCT vb.patient_key FROM vb JOIN {_V2}.investigations i ON i.visit_key = vb.visit_key
     WHERE vb.patient_key IN (SELECT patient_key FROM tb)
@@ -2335,13 +2388,13 @@ cp AS (SELECT DISTINCT patient_key, disease_label FROM dl WHERE disease_label <>
 oc AS (
     SELECT cp.disease_label, COALESCE(NULLIF(TRIM(d.disease_group), ''), 'Unclassified') AS comorbidity, cp.patient_key
     FROM cp JOIN vb ON vb.patient_key = cp.patient_key
-    JOIN {_V2}.diagnoses d ON d.visit_key = vb.visit_key
+    JOIN {_DX} d ON d.visit_key = vb.visit_key
     WHERE d.disease_group IS NOT NULL
-      AND NOT ARRAY_CONTAINS('comm_excl_group'::VARIANT, d.reporting_groups)
+      AND NOT ARRAY_CONTAINS(TO_VARIANT('comm_excl_group'), d.reporting_groups)
 )
-SELECT disease_label, comorbidity, COUNT(DISTINCT patient_key) AS patient_count
-FROM oc GROUP BY 1, 2
-QUALIFY ROW_NUMBER() OVER (PARTITION BY disease_label ORDER BY COUNT(DISTINCT patient_key) DESC) <= 5
+SELECT disease_label, comorbidity, patient_count
+FROM (SELECT disease_label, comorbidity, COUNT(DISTINCT patient_key) AS patient_count FROM oc GROUP BY 1, 2)
+QUALIFY ROW_NUMBER() OVER (PARTITION BY disease_label ORDER BY patient_count DESC, comorbidity) <= 5
 ORDER BY disease_label, patient_count DESC
 """
     return run_query(sql)
@@ -2364,19 +2417,22 @@ top10 AS (SELECT disease_label FROM recent GROUP BY 1 ORDER BY COUNT(DISTINCT vi
 lab AS (SELECT DISTINCT visit_key FROM {_V2}.investigations
         WHERE NOT COALESCE(is_cancelled, FALSE) AND investigation_type IS NOT NULL),
 anyinv AS (SELECT DISTINCT visit_key FROM {_V2}.investigations WHERE NOT COALESCE(is_cancelled, FALSE)),
-am AS (SELECT disease_label, age_sex_cat AS primary_age_sex FROM recent
-       GROUP BY disease_label, age_sex_cat
-       QUALIFY ROW_NUMBER() OVER (PARTITION BY disease_label ORDER BY COUNT(*) DESC) = 1),
-pm AS (SELECT disease_label, payer AS primary_payer FROM recent
-       GROUP BY disease_label, payer
-       QUALIFY ROW_NUMBER() OVER (PARTITION BY disease_label ORDER BY COUNT(*) DESC) = 1),
+am AS (SELECT disease_label, primary_age_sex
+       FROM (SELECT disease_label, age_sex_cat AS primary_age_sex, COUNT(*) AS n FROM recent GROUP BY disease_label, age_sex_cat)
+       QUALIFY ROW_NUMBER() OVER (PARTITION BY disease_label ORDER BY n DESC, primary_age_sex) = 1),
+pm AS (SELECT disease_label, primary_payer
+       FROM (SELECT disease_label, payer AS primary_payer, COUNT(*) AS n FROM recent GROUP BY disease_label, payer)
+       QUALIFY ROW_NUMBER() OVER (PARTITION BY disease_label ORDER BY n DESC, primary_payer) = 1),
 cm AS (
-    SELECT r.disease_label, d.burden_group AS primary_comorbidity
-    FROM recent r JOIN {_V2}.diagnoses d ON d.visit_key = r.visit_key
-    WHERE d.burden_group IS NOT NULL
-      AND NOT ARRAY_CONTAINS('pipeline_excl'::VARIANT, d.reporting_groups)
-    GROUP BY r.disease_label, d.burden_group
-    QUALIFY ROW_NUMBER() OVER (PARTITION BY r.disease_label ORDER BY COUNT(*) DESC) = 1
+    SELECT disease_label, primary_comorbidity
+    FROM (
+        SELECT r.disease_label, d.burden_group AS primary_comorbidity, COUNT(*) AS n
+        FROM recent r JOIN {_DX} d ON d.visit_key = r.visit_key
+        WHERE d.burden_group IS NOT NULL
+          AND NOT ARRAY_CONTAINS(TO_VARIANT('pipeline_excl'), d.reporting_groups)
+        GROUP BY r.disease_label, d.burden_group
+    )
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY disease_label ORDER BY n DESC, primary_comorbidity) = 1
 )
 SELECT r.disease_label AS disease_group,
        COUNT(DISTINCT r.visit_key) AS quarterly_visits,
@@ -2456,7 +2512,7 @@ dxa AS (
            MIN_BY(burden_group, IFF(burden_group IS NULL, 999, recorded_order)) AS burden_primary,
            ARRAY_UNION_AGG(reporting_groups) AS groups_all,
            MIN_BY(reporting_groups, IFF(burden_group IS NULL, 999, recorded_order)) AS groups_primary
-    FROM {_V2}.diagnoses GROUP BY visit_key
+    FROM {_DX} GROUP BY visit_key
 ),
 abd AS (
     SELECT ab.*, dxa.icd10_code, dxa.icd10_name, dxa.burden_all, dxa.burden_primary, dxa.groups_all, dxa.groups_primary,
@@ -2469,7 +2525,7 @@ abd AS (
 )"""
 
 
-_SEPSIS = "ARRAY_CONTAINS('sepsis_case'::VARIANT, abd.groups_all)"
+_SEPSIS = "ARRAY_CONTAINS(TO_VARIANT('sepsis_case'), abd.groups_all)"
 
 
 # ── Clinical Activity ─────────────────────────────────────────────────────────
@@ -2650,12 +2706,12 @@ base AS (
            is_30day_readmission, discharged_at, los_days, icd10_code, icd10_name,
            COALESCE(burden_primary, 'Unclassified') AS final_disease_burden_group,
            has_chronic_diagnosis, has_comorbidity,
-           CASE WHEN ARRAY_CONTAINS('cardiovascular'::VARIANT, groups_primary) THEN 'Priority - Cardiac'
-                WHEN ARRAY_CONTAINS('respiratory'::VARIANT, groups_primary) THEN 'Priority - Respiratory'
-                WHEN ARRAY_CONTAINS('diabetes'::VARIANT, groups_primary) THEN 'Priority - Diabetes'
-                WHEN ARRAY_CONTAINS('renal'::VARIANT, groups_primary) THEN 'Priority - Renal'
-                WHEN ARRAY_CONTAINS('sepsis'::VARIANT, groups_primary) THEN 'Priority - Sepsis'
-                WHEN ARRAY_CONTAINS('lrti_pneumonia'::VARIANT, groups_primary) THEN 'Priority - Pneumonia'
+           CASE WHEN ARRAY_CONTAINS(TO_VARIANT('cardiovascular'), groups_primary) THEN 'Priority - Cardiac'
+                WHEN ARRAY_CONTAINS(TO_VARIANT('respiratory'), groups_primary) THEN 'Priority - Respiratory'
+                WHEN ARRAY_CONTAINS(TO_VARIANT('diabetes'), groups_primary) THEN 'Priority - Diabetes'
+                WHEN ARRAY_CONTAINS(TO_VARIANT('renal'), groups_primary) THEN 'Priority - Renal'
+                WHEN ARRAY_CONTAINS(TO_VARIANT('sepsis'), groups_primary) THEN 'Priority - Sepsis'
+                WHEN ARRAY_CONTAINS(TO_VARIANT('lrti_pneumonia'), groups_primary) THEN 'Priority - Pneumonia'
                 ELSE 'Standard' END AS international_priority_flag
     FROM abd WHERE los_days IS NOT NULL
 )
@@ -2681,12 +2737,12 @@ def load_ca_section_e(filters: dict, run_query) -> pd.DataFrame:
 WITH {_ABD(filters)}
 SELECT {_ss('abd')} AS source_schema, DATE_TRUNC('month', admitted_at) AS month, ward_name, ward_category,
        COUNT(*) AS total_admissions,
-       COUNT_IF(ARRAY_CONTAINS('communicable'::VARIANT, groups_primary)) AS communicable_admissions,
-       ROUND(DIV0(COUNT_IF(ARRAY_CONTAINS('communicable'::VARIANT, groups_primary)), COUNT(*)) * 100.0, 2) AS communicable_pct,
-       COUNT_IF(ARRAY_CONTAINS('typhoid'::VARIANT, groups_primary)) AS typhoid_admissions,
-       COUNT_IF(ARRAY_CONTAINS('malaria'::VARIANT, groups_primary)) AS malaria_admissions,
-       COUNT_IF(ARRAY_CONTAINS('sepsis_other'::VARIANT, groups_primary)) AS sepsis_other_admissions,
-       COUNT_IF(ARRAY_CONTAINS('resp_infection'::VARIANT, groups_primary)) AS respiratory_infection_admissions
+       COUNT_IF(ARRAY_CONTAINS(TO_VARIANT('communicable'), groups_primary)) AS communicable_admissions,
+       ROUND(DIV0(COUNT_IF(ARRAY_CONTAINS(TO_VARIANT('communicable'), groups_primary)), COUNT(*)) * 100.0, 2) AS communicable_pct,
+       COUNT_IF(ARRAY_CONTAINS(TO_VARIANT('typhoid'), groups_primary)) AS typhoid_admissions,
+       COUNT_IF(ARRAY_CONTAINS(TO_VARIANT('malaria'), groups_primary)) AS malaria_admissions,
+       COUNT_IF(ARRAY_CONTAINS(TO_VARIANT('sepsis_other'), groups_primary)) AS sepsis_other_admissions,
+       COUNT_IF(ARRAY_CONTAINS(TO_VARIANT('resp_infection'), groups_primary)) AS respiratory_infection_admissions
 FROM abd GROUP BY 1, 2, 3, 4 ORDER BY month DESC, communicable_admissions DESC
 """
     return run_query(sql)
@@ -2699,7 +2755,7 @@ def load_ca_typhoid(filters: dict, run_query) -> pd.DataFrame:
 WITH {_ABD(filters)},
 mt AS (
     SELECT {_ss('abd')} AS source_schema, DATE_TRUNC('month', admitted_at) AS month, ward_name, COUNT(*) AS typhoid_admissions
-    FROM abd WHERE ARRAY_CONTAINS('typhoid'::VARIANT, groups_all) GROUP BY 1, 2, 3
+    FROM abd WHERE ARRAY_CONTAINS(TO_VARIANT('typhoid'), groups_all) GROUP BY 1, 2, 3
 )
 SELECT source_schema, month, ward_name, typhoid_admissions,
        ROUND(AVG(typhoid_admissions) OVER (PARTITION BY source_schema, ward_name ORDER BY month
@@ -2773,13 +2829,13 @@ sb AS (SELECT {_ss('abd')} AS source_schema, ward_name, DATE_TRUNC('month', admi
        FROM abd WHERE {_SEPSIS} AND ward_name IS NOT NULL),
 cm AS (
     SELECT sb.visit_key,
-           MAX(IFF(ARRAY_CONTAINS('diabet'::VARIANT, d.reporting_groups), 1, 0)) AS dm,
-           MAX(IFF(ARRAY_CONTAINS('malaria'::VARIANT, d.reporting_groups), 1, 0)) AS mal,
-           MAX(IFF(ARRAY_CONTAINS('resp_or_urti'::VARIANT, d.reporting_groups), 1, 0)) AS resp,
-           MAX(IFF(ARRAY_CONTAINS('gyn'::VARIANT, d.reporting_groups), 1, 0)) AS gyn,
-           MAX(IFF(ARRAY_CONTAINS('nutrition'::VARIANT, d.reporting_groups), 1, 0)) AS nut,
-           MAX(IFF(ARRAY_CONTAINS('non_infectious_dx'::VARIANT, d.reporting_groups), 1, 0)) AS anyc
-    FROM sb JOIN {_V2}.diagnoses d ON d.visit_key = sb.visit_key GROUP BY sb.visit_key
+           MAX(IFF(ARRAY_CONTAINS(TO_VARIANT('diabet'), d.reporting_groups), 1, 0)) AS dm,
+           MAX(IFF(ARRAY_CONTAINS(TO_VARIANT('malaria'), d.reporting_groups), 1, 0)) AS mal,
+           MAX(IFF(ARRAY_CONTAINS(TO_VARIANT('resp_or_urti'), d.reporting_groups), 1, 0)) AS resp,
+           MAX(IFF(ARRAY_CONTAINS(TO_VARIANT('gyn'), d.reporting_groups), 1, 0)) AS gyn,
+           MAX(IFF(ARRAY_CONTAINS(TO_VARIANT('nutrition'), d.reporting_groups), 1, 0)) AS nut,
+           MAX(IFF(ARRAY_CONTAINS(TO_VARIANT('non_infectious_dx'), d.reporting_groups), 1, 0)) AS anyc
+    FROM sb JOIN {_DX} d ON d.visit_key = sb.visit_key GROUP BY sb.visit_key
 ),
 wt AS (SELECT {_ss('abd')} AS source_schema, ward_name, DATE_TRUNC('month', admitted_at) AS month, COUNT(*) AS n
        FROM abd WHERE ward_name IS NOT NULL GROUP BY 1, 2, 3)
@@ -2815,7 +2871,7 @@ po AS (
     SELECT so.admission_key, DATEDIFF('day', v.visit_at, so.admitted_at) AS last_opd_days_before, dn.icd10_name AS last_opd_diagnosis
     FROM so JOIN {_V2}.visits v ON v.patient_key = so.patient_key AND DATEDIFF('day', v.visit_at, so.admitted_at) >= 0
          AND NOT COALESCE(v.is_deleted, FALSE) AND v.visit_key <> so.visit_key
-    LEFT JOIN (SELECT visit_key, MIN_BY(icd10_name, recorded_order) AS icd10_name FROM {_V2}.diagnoses GROUP BY visit_key) dn
+    LEFT JOIN (SELECT visit_key, MIN_BY(icd10_name, recorded_order) AS icd10_name FROM {_DX} GROUP BY visit_key) dn
       ON dn.visit_key = v.visit_key
     QUALIFY ROW_NUMBER() OVER (PARTITION BY so.admission_key ORDER BY v.visit_at DESC) = 1
 ),
@@ -2825,7 +2881,7 @@ pi AS (
            DATEDIFF('day', a.admitted_at, so.admitted_at) AS prior_condition_days,
            DATEDIFF('hour', a.discharged_at, so.admitted_at) AS hours_since_prior_discharge
     FROM so JOIN {_V2}.admissions a ON a.patient_key = so.patient_key AND a.admitted_at < so.admitted_at
-    LEFT JOIN (SELECT visit_key, MIN_BY(icd10_name, recorded_order) AS icd10_name FROM {_V2}.diagnoses GROUP BY visit_key) dn
+    LEFT JOIN (SELECT visit_key, MIN_BY(icd10_name, recorded_order) AS icd10_name FROM {_DX} GROUP BY visit_key) dn
       ON dn.visit_key = a.visit_key
     QUALIFY ROW_NUMBER() OVER (PARTITION BY so.admission_key ORDER BY a.admitted_at DESC) = 1
 )
@@ -2876,7 +2932,7 @@ def load_ca_opd_revisits(filters: dict, run_query) -> pd.DataFrame:
 -- GRAIN: one row per index OPD visit with a return in 5-7 days
 -- COST: scope filters (date, source_schema, deleted_at) sit once in the vb CTE and drive pruning on visits; named columns only.
 WITH {_vb(filters)},
-dn AS (SELECT visit_key, MIN_BY(icd10_name, recorded_order) AS icd10_name FROM {_V2}.diagnoses GROUP BY visit_key),
+dn AS (SELECT visit_key, MIN_BY(icd10_name, recorded_order) AS icd10_name FROM {_DX} GROUP BY visit_key),
 rv AS (
     SELECT i.visit_key AS index_visit_key, {_ss('i')} AS source_schema, COALESCE(dn.icd10_name, 'Unclassified') AS index_diagnosis,
            IFF(i.condition IS NOT NULL AND r.condition IS NOT NULL AND i.condition = r.condition, 'SAME_GROUP', 'DIFFERENT_GROUP') AS match_type,
@@ -2952,7 +3008,7 @@ def load_ward_breakdown(filters: dict, run_query) -> pd.DataFrame:
 -- GRAIN: one row per ward
 -- COST: scope filters sit once in the ab/abd CTE on admitted_at + source_schema (pruning); named columns only.
 WITH {_AB(filters)},
-beds AS (SELECT source_schema, ward_id, COUNT(DISTINCT composite_bed_id) AS num_beds FROM {_V2}.beds GROUP BY 1, 2)
+bed_counts AS (SELECT source_schema, ward_id, COUNT(DISTINCT composite_bed_id) AS num_beds FROM {_V2}.beds GROUP BY 1, 2)
 SELECT ab.ward_name AS ward, ab.ward_category, COALESCE(MAX(b.num_beds), 0) AS num_beds,
        COUNT(DISTINCT ab.visit_key) AS admissions,
        COUNT(DISTINCT IFF(ab.is_open, ab.visit_key, NULL)) AS active_admissions,
@@ -2962,7 +3018,7 @@ SELECT ab.ward_name AS ward, ab.ward_category, COALESCE(MAX(b.num_beds), 0) AS n
        ROUND(DIV0(COUNT(DISTINCT IFF(ab.is_30day_readmission, ab.visit_key, NULL)), COUNT(DISTINCT ab.visit_key)) * 100, 1) AS readmission_rate_pct,
        ROUND(AVG(ab.admission_cost), 0) AS avg_admission_cost,
        ROUND(SUM(ab.admission_cost), 0) AS total_admission_revenue
-FROM ab LEFT JOIN beds b ON b.source_schema = ab.source_schema AND b.ward_id = ab.ward_id
+FROM ab LEFT JOIN bed_counts b ON b.source_schema = ab.source_schema AND b.ward_id = ab.ward_id
 GROUP BY 1, 2 ORDER BY admissions DESC
 """
     return run_query(sql)
@@ -3082,7 +3138,7 @@ pressure AS (
     FROM mv CROSS JOIN pb GROUP BY mv.ward
 ),
 fd AS (SELECT visit_key, MIN_BY(COALESCE(NULLIF(TRIM(disease_group), ''), 'Other / Unspecified'), recorded_order) AS cg
-       FROM {_V2}.diagnoses GROUP BY visit_key),
+       FROM {_DX} GROUP BY visit_key),
 dx_raw AS (SELECT abt.ward, COALESCE(fd.cg, 'Other / Unspecified') AS cg, COUNT(DISTINCT abt.visit_key) AS cnt
            FROM abt LEFT JOIN fd ON fd.visit_key = abt.visit_key GROUP BY 1, 2),
 dx_tot AS (SELECT ward, SUM(cnt) AS total_dx FROM dx_raw GROUP BY 1),
@@ -3174,7 +3230,7 @@ WITH {_AB(filters)},
 u AS (
     SELECT DATE_TRUNC('month', ab.admitted_at) AS visit_month, ab.visit_key,
            COALESCE(d.burden_group, d.icd10_name) AS diagnosis_name
-    FROM ab JOIN {_V2}.diagnoses d ON d.visit_key = ab.visit_key
+    FROM ab JOIN {_DX} d ON d.visit_key = ab.visit_key
     WHERE ab.ward_id = '{int(ward_id)}'
 ),
 top5 AS (SELECT diagnosis_name FROM u WHERE diagnosis_name IS NOT NULL GROUP BY 1 ORDER BY COUNT(DISTINCT visit_key) DESC LIMIT 5)

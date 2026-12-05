@@ -1799,21 +1799,71 @@ def render_ward_deepdive(filters: dict, run_query):
 # PAGE — TODAY'S BRIEFING
 # ══════════════════════════════════════════════════════════════════════════════
 
-def render_briefing(filters: dict, run_query):
-    """Today's Briefing — 3 sections: headline numbers, signals, priority actions."""
-    from ksh.clinical_module.ui_template import (
-        page_header, section_header, stat_strip,
-        anomaly_banner, action_cards,
-    )
+_SEGMENT_REF = {
+    "Chronic":       (8,  15),
+    "Maternal":      (15, 25),
+    "Oncology":      (15, 25),
+    "Mental Health": (8,  15),
+}
+
+# Vague / non-clinical categories that have no meaningful reference floor
+_BENCH_EXCLUDE_PATTERNS = [
+    "symptom", "undiagnosed", "unspecified", "not elsewhere",
+    "other and unspecified", "ill-defined", "unknown", "encounter for",
+    "screening", "observation", "administrative",
+    "skin", "eye and ear", "ear", "eye", "external cause", "other ",
+]
+
+
+def _bench_ref_range(name: str):
+    n = str(name).lower()
+    if any(k in n for k in ["oncol","cancer","chemo"]):               return (15, 25)
+    if any(k in n for k in ["maternal","obstet","intrapartum","antenatal",
+                              "anc","congenital","mnch","perinatal"]):  return (15, 25)
+    if any(k in n for k in ["cardiovascular","cardiac","heart",
+                              "coronary","pulmonary vascular",
+                              "hypertension"]):                         return (10, 20)
+    if any(k in n for k in ["neurolog","stroke"]):                      return (10, 20)
+    if any(k in n for k in ["renal","kidney","genitourinary"]):         return (10, 20)
+    return (8, 15)
+
+
+def _bench_short_name(name: str) -> str:
+    for sep in [" - ", ": "]:
+        if sep in name:
+            return name.split(sep, 1)[-1]
+    return name
+
+
+def _worst_benchmark_gap(df_bench: pd.DataFrame):
+    """The diagnosis furthest below its reference floor, as ranked on the OPD → IPD tab."""
+    if df_bench.empty:
+        return None
+    df = df_bench[~df_bench["cleaned_diagnosis_name"].str.lower().apply(
+        lambda n: any(p in n for p in _BENCH_EXCLUDE_PATTERNS))].copy()
+    if df.empty:
+        return None
+    df["actual_rate_pct"] = pd.to_numeric(df["actual_rate_pct"], errors="coerce")
+    df["ref_lower"] = df["cleaned_diagnosis_name"].apply(lambda x: _bench_ref_range(x)[0])
+    df["ref_upper"] = df["cleaned_diagnosis_name"].apply(lambda x: _bench_ref_range(x)[1])
+    df["gap"] = df["actual_rate_pct"] - df["ref_lower"]
+    worst = df.nsmallest(1, "gap").iloc[0]
+    return worst if worst["gap"] < 0 else None
+
+
+def load_briefing_snapshot(filters: dict, run_query) -> dict:
+    """Today's Briefing content — shared by the page and the emailed report."""
+    load_errors, missing = [], []
 
     def _load(fn, label=""):
         try:
             df = fn(filters, run_query)
             df.columns = [c.lower() for c in df.columns]
+            if df.empty:
+                missing.append(label)
             return df
         except Exception as e:
-            if label:
-                st.warning(f"{label}: {e}")
+            load_errors.append(f"{label}: {e}")
             return pd.DataFrame()
 
     def _val(df, col, default=None):
@@ -1848,11 +1898,13 @@ def render_briefing(filters: dict, run_query):
         except: return "—"
 
     # ── Load all data ─────────────────────────────────────────────────────
-    with st.spinner("Loading briefing…"):
-        df_opd    = _load(Q.load_opd_ipd_overall,     "OPD→IPD")
-        df_ret    = _load(Q.load_retention_overview,   "Retention")
-        df_acq    = _load(Q.load_acquisition_overview, "Acquisition")
-        df_lap    = _load(Q.load_lapsing_cohort,       "Lapsing")
+    df_opd    = _load(Q.load_opd_ipd_overall,     "OPD→IPD")
+    df_ret    = _load(Q.load_retention_overview,   "Retention")
+    df_acq    = _load(Q.load_acquisition_overview, "Acquisition")
+    df_lap    = _load(Q.load_lapsing_cohort,       "Lapsing")
+    df_cp     = _load(Q.load_care_pathway,         "Care pathway")
+    df_bench  = _load(Q.load_opd_ipd_benchmark,    "Benchmark")
+    df_seg    = _load(Q.load_opd_ipd_segments,     "Segments")
 
     # ── Derive scalars ────────────────────────────────────────────────────
     total_ipd       = _f(_val(df_opd, "total_ipd_admissions"))
@@ -1867,25 +1919,38 @@ def render_briefing(filters: dict, run_query):
     escalation_rate = _f(_val(df_opd, "mix_gap_pp"))
     rev_at_risk     = _val(df_lap, "recoverable_revenue_kes")
 
-    # ── Page header ───────────────────────────────────────────────────────
-    page_header("Today's Briefing", "Your daily clinical pulse: what changed, what needs attention, and where to act")
+    _nofup       = df_cp[df_cp["signal"] == "No follow-up date"] if not df_cp.empty else df_cp
+    nofup_pct    = _f(_val(_nofup, "pct"))
+    nofup_count  = _f(_val(_nofup, "patient_count"))
+    nofup_total  = _f(_val(_nofup, "total_patients"))
+    nofup_cov    = _f(_val(_nofup, "followup_date_coverage_pct"))
+    nofup_ok     = nofup_cov >= 5   # return dates must actually be captured for "no date" to mean anything
+
+    # Same segment rules as OPD → IPD Conversion Section A
+    below_segments = []
+    for _seg, (_lo, _hi) in _SEGMENT_REF.items():
+        _row  = df_seg[df_seg["segment"] == _seg] if not df_seg.empty else df_seg
+        _rate = universe_rate if _seg == "Chronic" else _f(_val(_row, "conversion_rate_pct"))
+        if 0 < _rate < _lo:
+            below_segments.append(f"{_seg} {_p(_rate)} (reference {_lo}–{_hi}%)")
+
+    worst_dx = _worst_benchmark_gap(df_bench)
 
     # ── A — Headline numbers ──────────────────────────────────────────────
-    section_header("A — Headline numbers")
-    stat_strip([
+    headline = [
         {"label": "Total IPD admissions",
          "value": _n(total_ipd),
          "hint":  "Sep 2024 – present"},
         {"label": "Conversion rate",
          "value": _p(conversion_rate),
          "hint":  f"Complex patients {_p(universe_rate)}",
-         "hint_good": conversion_rate >= 8,
-         "accent_color": "#A32D2D" if conversion_rate < 8 else "#0F6E56"},
+         "hint_good": conversion_rate >= 5,
+         "accent_color": "#A32D2D" if conversion_rate < 5 else "#0F6E56"},
         {"label": "Active chronic patients",
          "value": _p(active_pct),
-         "hint":  f"{_n(active_count)} retained",
-         "hint_good": True,
-         "accent_color": "#0F6E56"},
+         "hint":  f"{_n(active_count)} seen in the last 90 days",
+         "hint_good": active_pct >= 60,
+         "accent_color": "#0F6E56" if active_pct >= 60 else "#854F0B" if active_pct >= 40 else "#A32D2D"},
         {"label": "LTFU (>180d)",
          "value": _n(ltfu_count),
          "hint":  f"{_p(ltfu_pct)} of chronic",
@@ -1893,20 +1958,23 @@ def render_briefing(filters: dict, run_query):
          "accent_color": "#A32D2D"},
         {"label": "OPD return rate",
          "value": _p(return_rate),
-         "hint":  f"{_p(escalation_rate)}% mix gap",
+         "hint":  "Patients with a prior visit",
          "hint_good": return_rate >= 40,
          "accent_color": "#854F0B" if return_rate < 40 else "#0F6E56"},
-    ])
+    ]
 
     # ── B — Signals requiring attention ───────────────────────────────────
     signals = []
 
-    if conversion_rate > 0 and conversion_rate < 8:
+    _conversion_notes = []
+    if 0 < conversion_rate < 5:
+        _conversion_notes.append(f"Overall rate is {_p(conversion_rate)} — below the 5% reference floor.")
+    if below_segments:
+        _conversion_notes.append("Below reference: " + "; ".join(below_segments) + ".")
+    if _conversion_notes:
         signals.append((
             "OPD → IPD conversion below reference",
-            f"Overall rate is {_p(conversion_rate)} — below the 8% reference floor. "
-            f"Complex patient rate {_p(universe_rate)} shows the potential. "
-            "See OPD → IPD Conversion tab.",
+            " ".join(_conversion_notes) + " See OPD → IPD Conversion tab.",
         ))
 
     if ltfu_pct > 35:
@@ -1914,7 +1982,9 @@ def render_briefing(filters: dict, run_query):
             "LTFU rate above threshold",
             f"{_p(ltfu_pct)} of chronic patients are lost to follow-up (>180d) — "
             "above the 35% investigation threshold. "
-            "100% had no documented follow-up date. See Flow and Retention tab.",
+            + (f"{_p(nofup_pct, 0)} had no documented follow-up date. " if (nofup_ok and nofup_pct > 0) else "")
+            + (f"Return dates are recorded on only {_p(nofup_cov, 0)} of visits, so the follow-up gap cannot be measured yet. " if not nofup_ok else "")
+            + "See Flow and Retention tab.",
         ))
 
     if return_rate > 0 and return_rate < 30:
@@ -1924,33 +1994,93 @@ def render_briefing(filters: dict, run_query):
             "Review discharge communication and follow-up scheduling. See Patient Acquisition tab.",
         ))
 
-    if signals:
+    # ── C — Priority actions ───────────────────────────────────────────────
+    def _action(title, reason, action, priority):
+        return {"action": action, "canonical_name": title, "reason": reason, "clinical_priority": priority}
+
+    _followup_level = (
+        ("MONITOR", "STANDARD") if not nofup_ok
+        else ("ORDER NOW", "CRITICAL") if nofup_pct >= 50
+        else ("ORDER THIS WEEK", "HIGH") if nofup_pct >= 20
+        else ("MONITOR", "STANDARD")
+    )
+    if worst_dx is not None:
+        _diagnosis_action = _action(
+            f"{_bench_short_name(worst_dx['cleaned_diagnosis_name'])} admission protocol",
+            f"{worst_dx['actual_rate_pct']:.1f}% conversion vs {worst_dx['ref_lower']}–{worst_dx['ref_upper']}% reference "
+            "— OPD → IPD Conversion tab, Section B",
+            *(("ORDER THIS WEEK", "HIGH") if worst_dx["gap"] <= -5 else ("MONITOR", "STANDARD")),
+        )
+    else:
+        _diagnosis_action = _action(
+            "Diagnosis conversion review",
+            "All diagnoses are at or above their reference floor — OPD → IPD Conversion tab, Section B",
+            "MONITOR", "STANDARD",
+        )
+    actions = [
+        _action(
+            "Follow-up date documentation" if nofup_ok else "Return-date capture",
+            (f"{_p(nofup_pct, 0)} of LTFU patients ({int(nofup_count):,} of {int(nofup_total):,}) left their last visit "
+             "without a return date — Flow and Retention tab, Section E")
+            if nofup_ok else
+            (f"Return dates are recorded on only {_p(nofup_cov, 0)} of visits in the data — fix capture before judging "
+             "follow-up practice — Flow and Retention tab, Section E"),
+            *_followup_level,
+        ),
+        _diagnosis_action,
+        _action(
+            f"Outreach — {_n(lapsing_count)} lapsing patients",
+            f"{_kes_m(rev_at_risk)} recoverable if re-engaged this month — Flow and Retention tab, Section C",
+            *(("ORDER THIS WEEK", "HIGH") if lapsing_count > 0 else ("MONITOR", "STANDARD")),
+        ),
+    ]
+
+    return {
+        "headline":    headline,
+        "signals":     signals,
+        "actions":     actions,
+        "load_errors": load_errors,
+        "missing":     missing,
+    }
+
+
+def render_briefing(filters: dict, run_query):
+    """Today's Briefing — 3 sections: headline numbers, signals, priority actions."""
+    from ksh.clinical_module.ui_template import (
+        page_header, section_header, kpi_row,
+        anomaly_banner, action_cards,
+    )
+
+    snapshot = load_briefing_snapshot(filters, run_query)
+
+    for error in snapshot["load_errors"]:
+        st.warning(error)
+
+    # ── Page header ───────────────────────────────────────────────────────
+    page_header("Today's Briefing", "Your daily clinical pulse: what changed, what needs attention, and where to act")
+
+    # ── A — Headline numbers ──────────────────────────────────────────────
+    section_header("A — Headline numbers")
+    kpi_row([
+        {
+            "label": item["label"],
+            "value": item["value"],
+            "delta": item["hint"],
+            **({"delta_good": item["hint_good"]} if "hint_good" in item else {}),
+            **({"accent_color": item["accent_color"]} if "accent_color" in item else {}),
+        }
+        for item in snapshot["headline"]
+    ])
+
+    # ── B — Signals requiring attention ───────────────────────────────────
+    if snapshot["signals"]:
         section_header("B — Signals requiring attention")
-        for title, body in signals:
+        for title, body in snapshot["signals"]:
             anomaly_banner(title, body)
 
     # ── C — Priority actions ───────────────────────────────────────────────
     section_header("C — Priority actions")
-    action_cards([
-        {
-            "action":            "ORDER NOW",
-            "canonical_name":    "Follow-up date documentation",
-            "reason":            "100% LTFU patients left last visit without a return date — Retention tab Section E",
-            "clinical_priority": "CRITICAL",
-        },
-        {
-            "action":            "ORDER THIS WEEK",
-            "canonical_name":    "Hypertension admission protocol",
-            "reason":            "~2.7% conversion vs 10–20% reference — OPD → IPD Conversion Section F",
-            "clinical_priority": "HIGH",
-        },
-        {
-            "action":            "ORDER THIS WEEK",
-            "canonical_name":    f"Outreach — {_n(lapsing_count)} lapsing patients",
-            "reason":            f"{_kes_m(rev_at_risk)} recoverable if re-engaged this month — Retention tab Section C",
-            "clinical_priority": "HIGH",
-        },
-    ])
+    action_cards(snapshot["actions"])
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -1990,7 +2120,7 @@ def render_tab_opd_ipd(filters: dict, run_query):
     # ── load all dataframes ────────────────────────────────────────────────
     df_ov      = _load(Q.load_opd_ipd_overall,          "Overall KPIs")
     df_seg     = _load(Q.load_opd_ipd_segments,         "Segments")
-    df_monthly = _load(Q.load_opd_ipd_monthly,          "Monthly trend")
+    df_monthly = pd.DataFrame()  # replaced by monthly_counts in the redesigned KPI strip and Section A
     df_bench   = _load(Q.load_opd_ipd_benchmark,        "Benchmark")
     df_comorb  = _load(Q.load_opd_ipd_comorbidity,      "Comorbidity")
     df_age     = _load(Q.load_opd_ipd_age_conversion,   "Age conversion")
@@ -2030,177 +2160,42 @@ def render_tab_opd_ipd(filters: dict, run_query):
     child_row  = pd.DataFrame()
     gap        = 0.0
     n_strain   = strain_months
+    _esc_top_name, _esc_top_n = None, 0
+    _no_strain = False
+    _assoc_txt, _assoc_r = "", 0.0
     avg_strain = 0.0
     avg_normal = 0.0
     peak_load  = 0.0
 
-    REF_MAP = {
-        "Chronic":       (8,  15),
-        "Maternal":      (15, 25),
-        "Oncology":      (15, 25),
-        "Mental Health": (8,  15),
-    }
+    REF_MAP = _SEGMENT_REF
 
     # ── Page header ───────────────────────────────────────────────────────
     page_header("OPD → IPD Conversion")
 
-    # ── SECTION 0 — HEADER KPI STRIP ─────────────────────────────────────
-    kpi_row([
-        {"label": "Conversion rate",
-         "value": f"{overall_rate:.2f}%",
-         "delta": "All OPD visits · Sep 2024 – present",
-         "delta_good": overall_rate >= 5,
-         "accent_color": "#A32D2D" if overall_rate < 5 else "#0C447C"},
-        {"label": "Complex patient rate",
-         "value": f"{universe_rate:.1f}%",
-         "delta": "Patients with chronic / complex conditions",
-         "delta_good": True,
-         "accent_color": "#0C447C"},
-        {"label": "Mix gap",
-         "value": f"+{mix_gap:.1f}%",
-         "delta": "Acute walk-ins suppressing headline",
-         "delta_good": False,
-         "accent_color": "#D97706"},
-        {"label": "Total admissions",
-         "value": _fmt_num(total_ipd),
-         "delta": "From OPD across all visits",
-         "accent_color": "#0C447C"},
-        {"label": "Strain months",
-         "value": f"{strain_months} / {total_months}",
-         "delta": "High workload · below avg conversion",
-         "delta_good": strain_months < total_months // 2,
-         "accent_color": "#D97706" if strain_months >= total_months // 2 else "#0F6E56"},
-    ])
+    # ── KPI STRIP + SECTION A (latest complete month vs the 3 months before it) ──
+    from ksh.clinical_module.opd_ipd_overview import render_conversion_overview
+    df_counts = _load(Q.load_opd_ipd_monthly_counts, "Monthly visits and admissions")
+    render_conversion_overview(df_counts, _pc, _gap)
 
-    if len(below_segs) == 0 and overall_rate < 5:
-        anomaly_banner(
-            "Overall conversion below reference",
-            f"Overall rate is {overall_rate:.2f}% — below the 5% floor. "
-            "Review OPD severity assessment criteria.",
-        )
-
-    _gap(16)
-
-    # ── SECTION A — CONVERSION RATE OVERVIEW ─────────────────────────────
-    section_header("A — Conversion rate overview")
-
-    # Segment cards
-    seg_cols = st.columns(4)
-    for _i_seg, _seg in enumerate(["Chronic", "Maternal", "Oncology", "Mental Health"]):
+    # Section F still reads below_segs / mh_rate from the old segment rules (the segment cards left Section A)
+    for _seg in ["Chronic", "Maternal", "Oncology", "Mental Health"]:
         _ref_lo, _ref_hi = REF_MAP[_seg]
         _seg_row = df_seg[df_seg["segment"] == _seg] if not df_seg.empty else pd.DataFrame()
-        if not _seg_row.empty:
-            _seg_rate   = _sf(_seg_row.iloc[0].get("conversion_rate_pct"))
-            _seg_visits = int(_sf(_seg_row.iloc[0].get("total_opd_visits")))
-            _seg_adm    = int(_sf(_seg_row.iloc[0].get("ipd_admissions")))
-        else:
-            _seg_rate, _seg_visits, _seg_adm = 0.0, 0, 0
-
-        # For Chronic: use retention universe rate (segment query has known fan-out bug)
+        _seg_rate = _sf(_seg_row.iloc[0].get("conversion_rate_pct")) if not _seg_row.empty else 0.0
         _display_rate = universe_rate if _seg == "Chronic" else _seg_rate
-        _within       = _ref_lo <= _display_rate <= _ref_hi
-        _badge_class  = "bw" if _within else "bb"
-        _badge_text   = f"Within ref {_ref_lo}–{_ref_hi}%" if _within else f"Below ref {_ref_lo}–{_ref_hi}%"
-        _accent_color = ACCENT_POSITIVE if _within else ACCENT_CRITICAL
-        _sub_text     = "Complex patient rate" if _seg == "Chronic" else f"{_seg_visits:,} visits"
-
         if _seg == "Mental Health":
             mh_rate = _seg_rate
-        if not _within:
+        if not (_ref_lo <= _display_rate <= _ref_hi):
             below_segs.append(_seg)
-
-        with seg_cols[_i_seg]:
-            st.markdown(
-                f'<div class="kpi-tile" style="border-top-color:{_accent_color};">'
-                f'<div class="kpi-label">{_seg}</div>'
-                f'<div class="kpi-value" style="color:{_accent_color}">{_display_rate:.1f}%</div>'
-                f'<div class="kpi-delta" style="color:#9CA3AF">{_sub_text}</div>'
-                f'<span class="{_badge_class}">{_badge_text}</span>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-
-    # ── Section A continued: monthly charts ───────────────────────────────
-    _gap(12)
-    if not df_monthly.empty:
-        df_monthly["visit_month"] = pd.to_datetime(df_monthly["visit_month"], errors="coerce")
-        df_monthly = df_monthly.sort_values("visit_month")
-
-    col_left, col_right = st.columns(2)
-    with col_left:
-        chart_card("Monthly overall conversion rate", f"Avg {overall_rate:.2f}% · Sep 2024 – present")
-        if not df_monthly.empty:
-            _fig_ov = go.Figure()
-            _fig_ov.add_hline(y=overall_rate, line_dash="dot",
-                              line_color="rgba(128,128,128,0.3)", line_width=1)
-            _fig_ov.add_trace(go.Scatter(
-                x=df_monthly["visit_month"], y=df_monthly["overall_rate_pct"],
-                mode="lines+markers", line=dict(color=_BLUE, width=2), marker=dict(size=4),
-                fill="tozeroy", fillcolor="rgba(0,114,206,0.06)", name="Overall rate",
-            ))
-            _fig_ov.update_layout(**{**CHART_LAYOUT, "height": 220},
-                xaxis=_ax_t(), yaxis={**_ax_t(), "ticksuffix": "%", "range": [0, 12]},
-                showlegend=False)
-            _pc(_fig_ov)
-        chart_card_close()
-
-    with col_right:
-        chart_card("Retention universe vs overall rate",
-                   "Gap widens in high-volume months when acute walk-ins are highest.")
-        if not df_monthly.empty:
-            _fig_uni = go.Figure()
-            for _col_n, _lbl_n, _clr_n, _dash_n in [
-                ("overall_rate_pct",           "Overall",           _BLUE,  "solid"),
-                ("retention_universe_rate_pct","Retention universe", _GREEN, "dash"),
-            ]:
-                _fig_uni.add_trace(go.Scatter(
-                    x=df_monthly["visit_month"], y=df_monthly[_col_n],
-                    name=_lbl_n, mode="lines+markers",
-                    line=dict(color=_clr_n, width=2, dash=_dash_n), marker=dict(size=3),
-                ))
-            _fig_uni.update_layout(**{**CHART_LAYOUT, "height": 220},
-                xaxis=_ax_t(), yaxis={**_ax_t(), "ticksuffix": "%"})
-            _pc(_fig_uni)
-        chart_card_close()
-
-    _below_text = ", ".join(below_segs) if below_segs else "none"
-    insight_bar([
-        f"Retention universe rate ({universe_rate:.1f}%) sits above the overall rate in every month — gap widens when acute walk-in volume peaks.",
-        f"Segments below reference: <strong>{_below_text}</strong>.",
-        "<strong>Action:</strong> implement structured psychiatric severity screening at OPD for Mental Health — the only segment consistently below its reference floor.",
-    ], variant="blue" if not below_segs else "amber")
-
-    _gap(16)
 
     # ── SECTION B — DIAGNOSIS BENCHMARK ──────────────────────────────────
     section_header("B — Diagnosis benchmark comparison")
 
-    def _get_ref_range(name: str):
-        n = str(name).lower()
-        if any(k in n for k in ["oncol","cancer","chemo"]):               return (15, 25)
-        if any(k in n for k in ["maternal","obstet","intrapartum","antenatal",
-                                  "anc","congenital","mnch","perinatal"]):  return (15, 25)
-        if any(k in n for k in ["cardiovascular","cardiac","heart",
-                                  "coronary","pulmonary vascular",
-                                  "hypertension"]):                         return (10, 20)
-        if any(k in n for k in ["neurolog","stroke"]):                      return (10, 20)
-        if any(k in n for k in ["renal","kidney","genitourinary"]):         return (10, 20)
-        return (8, 15)
-
-    def _shorten(name: str) -> str:
-        for sep in [" - ", ": "]:
-            if sep in name:
-                return name.split(sep, 1)[-1]
-        return name
+    _get_ref_range = _bench_ref_range
+    _shorten = _bench_short_name
 
     if not df_bench.empty:
-        # Remove vague / non-clinical categories that have no meaningful reference floor
-        _EXCLUDE_PATTERNS = [
-            "symptom", "undiagnosed", "unspecified", "not elsewhere",
-            "other and unspecified", "ill-defined", "unknown", "encounter for",
-            "screening", "observation", "administrative",
-            "skin", "eye and ear", "ear", "eye", "external cause", "other ",
-        ]
+        _EXCLUDE_PATTERNS = _BENCH_EXCLUDE_PATTERNS
         _excl_mask = df_bench["cleaned_diagnosis_name"].str.lower().apply(
             lambda n: any(p in n for p in _EXCLUDE_PATTERNS)
         )
@@ -2323,11 +2318,23 @@ def render_tab_opd_ipd(filters: dict, run_query):
 
         _single_rate   = _sf(_comorb_overall[_comorb_overall["patient_group"] == "Single diagnosis"]["conversion_rate_pct"].iloc[0]) if not _comorb_overall[_comorb_overall["patient_group"] == "Single diagnosis"].empty else 0
         _comorbid_rate = _sf(_comorb_overall[_comorb_overall["patient_group"] == "Comorbid"]["conversion_rate_pct"].iloc[0]) if not _comorb_overall[_comorb_overall["patient_group"] == "Comorbid"].empty else 0
-        insight_bar([
-            f"Comorbid patients ({_comorbid_rate:.1f}%) convert at nearly double the rate of single-diagnosis patients ({_single_rate:.1f}%).",
-            f"{' and '.join(low_age)} are the lowest converting chronic age groups and also show the highest LTFU rates in the Retention tab — under-admitted, then lost.",
-            "<strong>Action:</strong> review OPD chronic disease protocols for these age groups.",
-        ], variant="amber")
+        _ratio = (_comorbid_rate / _single_rate) if _single_rate else 0
+        _ratio_txt = ("nearly double" if 1.7 <= _ratio < 2.3 else
+                      f"{_ratio:.1f}x" if _ratio >= 1.15 else "about the same as")
+        _cr = _sf(_comorb_overall[_comorb_overall["patient_group"] == "Chronic comorbid"]["conversion_rate_pct"].iloc[0]) \
+            if not _comorb_overall[_comorb_overall["patient_group"] == "Chronic comorbid"].empty else 0
+        _age_rate_map = dict(zip(df_age["age_group"], df_age["conversion_rate_pct"])) if not df_age.empty else {}
+        _low_below = [a for a in low_age if _age_rate_map.get(a, 99) < 8.0]
+        _c1 = (f"Comorbid patients ({_comorbid_rate:.1f}%) convert {_ratio_txt} single-diagnosis patients ({_single_rate:.1f}%)"
+               + (f"; chronic comorbid patients convert at {_cr:.1f}%." if _cr else "."))
+        if _low_below:
+            _c2 = (f"{' and '.join(_low_below)} are the lowest-converting chronic age groups "
+                   f"({', '.join(f'{_age_rate_map[a]:.1f}%' for a in _low_below)} vs the 8% reference).")
+            _c3 = "<strong>Action:</strong> review OPD chronic disease assessment for these age groups."
+        else:
+            _c2 = "No chronic age group falls below the 8% reference."
+            _c3 = "<strong>Action:</strong> no age-specific protocol change indicated — keep monitoring."
+        insight_bar([_c1, _c2, _c3], variant="amber" if _low_below else "blue")
 
     _gap(16)
 
@@ -2396,14 +2403,18 @@ def render_tab_opd_ipd(filters: dict, run_query):
             _top_age_row  = _df_esc_age.sort_values("total_escalations", ascending=False).iloc[0]
             _top_age_name = _top_age_row["age_group"]
             _top_age_n    = int(_sf(_top_age_row["total_escalations"]))
-            _child_bullet = (
-                " Watch for under-triage of paediatric presentations at OPD."
-                if len(child_row) > 0 else ""
+            _esc_top_name, _esc_top_n = _top_age_name, _top_age_n
+            _is_paed = any(k in str(_top_age_name) for k in ("Toddler", "Child", "Adolescent", "Under 5"))
+            _share = (_top_age_n / _total_esc * 100) if _total_esc else 0
+            _esc_act = (
+                f"implement a paediatric early-warning score (PEWS) at OPD triage for {_top_age_name}. Target: 30% reduction within 6 months."
+                if _is_paed else
+                f"review OPD triage and discharge criteria for {_top_age_name} patients (older adults often present with atypical severity). Target: 30% reduction within 6 months."
             )
             insight_bar([
-                f"{_top_age_name} leads 72h escalations with {_top_age_n:,} cases.{_child_bullet}",
-                f"{_total_esc:,} patients returned for admission within 72h — these should have been admitted at first contact.",
-                "<strong>Action:</strong> implement PEWS at OPD triage for Child 5–12. Target: 30% reduction within 6 months.",
+                f"{_top_age_name} leads 72h escalations with {_top_age_n:,} cases ({_share:.0f}% of {_total_esc:,}).",
+                f"{_total_esc:,} OPD visits were followed by an admission within 72h ({_esc_rate:.2f}% of visits) — review whether they could have been admitted at first contact.",
+                f"<strong>Action:</strong> {_esc_act}",
             ], variant="red")
 
     _gap(16)
@@ -2419,22 +2430,41 @@ def render_tab_opd_ipd(filters: dict, run_query):
         _normal_df = df_tri[df_tri["strain_signal"] == "AS_EXPECTED"]
         avg_strain = float(_strain_df["conversion_rate_pct"].mean()) if not _strain_df.empty else 0.0
         avg_normal = float(_normal_df["conversion_rate_pct"].mean()) if not _normal_df.empty else 0.0
-        gap        = round(avg_normal - avg_strain, 2)
+        _no_strain = _strain_df.empty
+        gap        = 0.0 if _no_strain else round(avg_normal - avg_strain, 2)
         peak_load  = float(df_tri["avg_visits_per_clinician"].max())
         _peak_mon  = df_tri.loc[df_tri["avg_visits_per_clinician"].idxmax(), "visit_month"]
         n_strain   = len(_strain_df)
         _n_normal  = len(_normal_df)
+        # load vs conversion across ALL months (latest month is usually partial, so it is excluded here)
+        _d2 = df_tri.dropna(subset=["conversion_rate_pct", "avg_visits_per_clinician"]).iloc[:-1]
+        if len(_d2) >= 8:
+            _assoc_r = float(_d2["conversion_rate_pct"].corr(_d2["avg_visits_per_clinician"]))
+            _q_lo = _d2["avg_visits_per_clinician"].quantile(0.25)
+            _q_hi = _d2["avg_visits_per_clinician"].quantile(0.75)
+            _lo_c = float(_d2[_d2["avg_visits_per_clinician"] <= _q_lo]["conversion_rate_pct"].mean())
+            _hi_c = float(_d2[_d2["avg_visits_per_clinician"] >= _q_hi]["conversion_rate_pct"].mean())
+            if _assoc_r <= -0.3:
+                _assoc_txt = (f"Across months, conversion is higher when clinician load is lighter: the lightest-load quarter of months "
+                              f"averages {_lo_c:.2f}% vs {_hi_c:.2f}% in the busiest quarter (correlation {_assoc_r:.2f}; latest partial month excluded). "
+                              f"The strain rule is too strict to flag this — worth a staffing review. This is an association, not proof of cause.")
+            elif _assoc_r >= 0.3:
+                _assoc_txt = (f"Conversion is higher in busier months: {_hi_c:.2f}% in the busiest quarter vs {_lo_c:.2f}% in the lightest "
+                              f"(correlation {_assoc_r:.2f}) — more visits are not reducing admissions.")
+            else:
+                _assoc_txt = (f"No clear link between load and conversion across months (correlation {_assoc_r:.2f}; "
+                              f"lightest-load quarter {_lo_c:.2f}% vs busiest {_hi_c:.2f}%).")
 
         _e1, _e2, _e3, _e4 = st.columns(4)
         with _e1:
-            kpi_card("Avg rate — strain months", f"{avg_strain:.2f}%",
+            kpi_card("Avg rate — strain months", "—" if _no_strain else f"{avg_strain:.2f}%",
                      sub=f"{n_strain} months flagged", color=_RED)
         with _e2:
             kpi_card("Avg rate — normal months", f"{avg_normal:.2f}%",
                      sub=f"{_n_normal} months as expected", color=_GREEN)
         with _e3:
-            kpi_card("Strain impact", f"–{gap:.2f}%",
-                     sub="Conversion drops in strain months",
+            kpi_card("Strain impact", "—" if _no_strain else f"–{gap:.2f}%",
+                     sub="No month combined high load with low conversion" if _no_strain else "Conversion drops in strain months",
                      color=_AMBER if gap < 1.0 else _RED)
         with _e4:
             kpi_card("Peak workload", f"{peak_load:.1f}",
@@ -2471,8 +2501,16 @@ def render_tab_opd_ipd(filters: dict, run_query):
             chart_card_close()
 
         with _e_right:
-            chart_card("Strain month detail")
-            for _, _srow in _strain_df.iterrows():
+            chart_card("Strain month detail" if not _no_strain else "Highest-load months (no strain months flagged)")
+            _detail_df = _strain_df if not _no_strain else df_tri.nlargest(5, "avg_visits_per_clinician")
+            if _no_strain:
+                st.markdown(
+                    '<div style="font-size:11px;color:#6B7280;margin-bottom:6px;">'
+                    'No month combined high load with below-average conversion. '
+                    'These are the five busiest months for reference.</div>',
+                    unsafe_allow_html=True,
+                )
+            for _, _srow in _detail_df.iterrows():
                 _ms   = pd.to_datetime(_srow["visit_month"]).strftime("%b %Y")
                 _cv   = float(_srow["conversion_rate_pct"])
                 _lv   = float(_srow["avg_visits_per_clinician"])
@@ -2486,7 +2524,13 @@ def render_tab_opd_ipd(filters: dict, run_query):
                 )
             chart_card_close()
 
-        if gap > 1.0:
+        if _no_strain:
+            _e_msg = (
+                f"No month met the strain rule (load more than 30% above average and conversion below average) — conversion averaged {avg_normal:.2f}% across {_n_normal} months. "
+                f"Peak load reached {peak_load:.1f} visits/clinician in {pd.to_datetime(_peak_mon).strftime('%b %Y') if pd.notna(_peak_mon) else '—'}."
+            )
+            _e_var = "amber" if _assoc_r <= -0.3 else "teal"
+        elif gap > 1.0:
             _e_msg = (
                 f"In {n_strain} high-load months, conversion averaged {avg_strain:.2f}% — {gap:.2f}% below "
                 f"the {avg_normal:.2f}% seen in normal months. Peak load reached {peak_load:.1f} visits/clinician. "
@@ -2507,362 +2551,273 @@ def render_tab_opd_ipd(filters: dict, run_query):
             )
             _e_var = "teal"
 
-        insight_bar(_e_msg, variant=_e_var)
+        insight_bar([_e_msg, _assoc_txt] if _assoc_txt else _e_msg, variant=_e_var)
 
     _gap(16)
 
     # ── SECTION F — RECOMMENDATIONS ──────────────────────────────────────
-    section_header(
-        f"F — Recommendations — what is holding the conversion rate at {overall_rate:.2f}%"
-    )
+    # Recommendations only. The "why is it 5.05%?" breakdown belongs on Today's Briefing.
+    import re as _re
+    from html import escape as _esc
+    from urllib.parse import urlencode as _urlencode
 
-    _htn_rate_text = (
-        f"{htn.iloc[0]['actual_rate_pct']:.1f}%"
-        if not htn.empty else "~2.7%"
-    )
-    _child_esc_n = (
-        int(_sf(child_row["total_escalations"].iloc[0]))
-        if not child_row.empty else 134
-    )
-    _low_age_text = " and ".join(low_age) if low_age else "Adolescent and Young Adult"
+    section_header("F — Recommendations")
 
-    # ── KPI bar ───────────────────────────────────────────────────────────────
-    _bar_fill_pct = min(round(overall_rate / universe_rate * 100), 95) \
-                    if universe_rate > 0 else 0
-    _ref_right_pct = round((1 - 8 / universe_rate) * 100) \
-                     if universe_rate > 0 else 20
+    # Total OPD visits = denominator for "potential gain" (case-type groups are mutually exclusive)
+    _cm_all = df_comorb[df_comorb["visit_month"].isna()] if (not df_comorb.empty and "visit_month" in df_comorb.columns) else pd.DataFrame()
+    _tot_vis = float(_cm_all["total_opd_visits"].sum()) if not _cm_all.empty else 0.0
+    if _tot_vis <= 0 and overall_rate > 0:
+        _tot_vis = total_ipd / (overall_rate / 100.0)
 
+    def _gain_pts(rate, ref, visits):
+        """What-if: points the overall rate would rise if this group reached `ref`
+        with its visit volume unchanged. Not a forecast."""
+        try:
+            rate, ref, visits = float(rate), float(ref), float(visits)
+        except (TypeError, ValueError):
+            return 0.0
+        if _tot_vis <= 0 or rate >= ref:
+            return 0.0
+        return (ref - rate) / 100.0 * visits / _tot_vis * 100.0
+
+    # ── Diagnoses below their reference floor ────────────────────────────────
+    _dx = pd.DataFrame()
+    if not df_bench.empty and "gap" in df_bench.columns:
+        _dx = df_bench[df_bench["gap"] < 0].copy()
+        if "ipd_admissions" in _dx.columns:
+            _dx["ipd_admissions"] = pd.to_numeric(_dx["ipd_admissions"], errors="coerce")
+        _dx["gain_pts"] = _dx.apply(
+            lambda r: _gain_pts(r["actual_rate_pct"], r["ref_lower"], r["total_opd_visits"]), axis=1)
+        _dx = _dx.sort_values("gain_pts", ascending=False)
+    _n_below_f = len(_dx)
+
+    # ── Candidate actions (each carries a sized potential gain where one exists) ──
+    _seg_rate_map = dict(zip(df_seg["segment"], df_seg["conversion_rate_pct"])) if not df_seg.empty else {}
+    _seg_vis_map  = dict(zip(df_seg["segment"], df_seg["total_opd_visits"])) if not df_seg.empty else {}
+    _age_rate_map = dict(zip(df_age["age_group"], df_age["conversion_rate_pct"])) if not df_age.empty else {}
+    _age_vis_map  = dict(zip(df_age["age_group"], df_age["total_chronic_visits"])) if not df_age.empty else {}
+    _low_age_below = [a for a in low_age if _age_rate_map.get(a, 99) < 8.0]
+
+    _cands = []
+    if _n_below_f:
+        _t = _dx.iloc[0]
+        _cands.append({
+            "gain": float(_dx["gain_pts"].sum()), "prefix": "up to ",
+            "title": "Review admission criteria for below-reference diagnoses",
+            "evidence": (f"<b>{_n_below_f}</b> diagnoses sit below their reference floor. Largest potential gain: "
+                         f"<b>{_esc(str(_t['diagnosis_label']))}</b> at {float(_t['actual_rate_pct']):.1f}% vs "
+                         f"{float(_t['ref_lower']):.0f}% ({float(_t['gap']):+.1f} pts, {int(_t['total_opd_visits']):,} visits). "
+                         f"The table below sizes each one."),
+            "action": "Every below-reference case needs a documented admit / do-not-admit decision at OPD.",
+            "track": "Diagnosis conversion vs reference, monthly",
+        })
+    for _sg in below_segs:
+        _sr = float(universe_rate if _sg == "Chronic" else _seg_rate_map.get(_sg, 0.0))
+        _sv = float(_seg_vis_map.get(_sg, 0.0))
+        _lo = REF_MAP.get(_sg, (8, 15))[0]
+        _cands.append({
+            "gain": _gain_pts(_sr, _lo, _sv), "prefix": "",
+            "title": f"{_sg}: review OPD severity assessment",
+            "evidence": f"{_sg} converts at <b>{_sr:.1f}%</b> against a <b>{_lo}%</b> reference floor across <b>{int(_sv):,}</b> visits.",
+            "action": f"Confirm whether specialist input is available at triage for {_sg} presentations.",
+            "track": f"{_sg} conversion vs {_lo}% floor, monthly",
+        })
+    if _low_age_below:
+        _g_age = sum(_gain_pts(_age_rate_map[a], 8.0, _age_vis_map.get(a, 0)) for a in _low_age_below)
+        _cands.append({
+            "gain": _g_age, "prefix": "",
+            "title": "Chronic care: review OPD protocols for under-converting age groups",
+            "evidence": " ".join(f"<b>{_esc(a)}</b> converts at <b>{_age_rate_map[a]:.1f}%</b>." for a in _low_age_below)
+                        + " Both are below the 8% reference.",
+            "action": "Review OPD chronic disease assessment for these age groups so admission decisions reflect clinical severity.",
+            "track": "Chronic conversion by age group, monthly",
+        })
+    if _esc_top_name:
+        _paed = any(k in str(_esc_top_name) for k in ("Toddler", "Child", "Adolescent", "Under 5"))
+        _cands.append({
+            "gain": None, "pot_text": f"{_esc_top_n:,} cases",
+            "title": f"{_esc_top_name}: review triage and discharge criteria",
+            "evidence": f"<b>{_esc_top_n:,}</b> {_esc(str(_esc_top_name))} patients were seen at OPD, sent home, then admitted within 72 hours.",
+            "action": ("Implement a paediatric early-warning score at OPD triage." if _paed else
+                       "Review OPD triage and discharge criteria for this group."),
+            "track": "72h escalation rate, monthly",
+        })
+    if (not _no_strain) and n_strain > 0:
+        _cands.append({
+            "gain": None, "pot_text": f"{n_strain} of {total_months} months",
+            "title": "Workload: review staffing in high-load months",
+            "evidence": (f"In <b>{n_strain}</b> high-load months conversion averaged <b>{avg_strain:.2f}%</b> vs "
+                         f"<b>{avg_normal:.2f}%</b> in normal months. Peak load: {peak_load:.1f} visits/clinician."),
+            "action": "If the gap exceeds 1.0% over two consecutive months, start a staffing review.",
+            "track": "Conversion in high-load vs normal months",
+        })
+    # Largest sized gain first; unsized items after
+    _cands.sort(key=lambda c: (c["gain"] is None, -(c["gain"] or 0.0)))
+
+    # ── Context header ────────────────────────────────────────────────────────
+    _scale = max(10.0, float(np.ceil(max(universe_rate, 8.0, overall_rate) * 1.07)))
+    _fill_pct  = min(overall_rate / _scale * 100, 100)
+    _floor_pct = 8.0 / _scale * 100
+    _cx_pct    = min(universe_rate / _scale * 100, 99) if universe_rate > 0 else None
+    if overall_rate < 8:
+        _pill = f'−{8 - overall_rate:.2f} pts to the 8% floor'
+        _pill_bg, _pill_fc = "#FDECEC", "#C53030"
+    else:
+        _pill = 'At or above the 8% floor'
+        _pill_bg, _pill_fc = "#E6F4EC", "#2F855A"
+    _brief_href = "?" + _urlencode({**st.query_params.to_dict(),
+                                    "tab": _re.sub(r"[^a-z0-9]+", "-", "today's briefing").strip("-")})
+    _cx_tick = (
+        f'<div style="position:absolute;top:-5px;left:{_cx_pct:.1f}%;width:2px;height:20px;background:#2F855A;">'
+        f'<span style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:11px;'
+        f'font-weight:700;color:#2F855A;white-space:nowrap;">{universe_rate:.1f}% complex</span></div>'
+        if _cx_pct is not None else ""
+    )
     st.markdown(
-        f'<div style="background:white;border-radius:10px;padding:16px 20px;'
-        f'border:1px solid #E5E7EB;margin-bottom:14px;">'
-        f'<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:6px;">'
-        f'<span style="font-size:36px;font-weight:700;color:#C53030;line-height:1;">'
-        f'{overall_rate:.2f}%</span>'
-        f'<span style="font-size:13px;color:#6B8CAE;">OPD → IPD · all visits</span>'
-        f'</div>'
-        f'<div style="font-size:12px;color:var(--text-color);opacity:0.7;'
-        f'line-height:1.6;margin-bottom:12px;">'
-        f'Six factors explain the gap to the 8% floor. Complex patients already '
-        f'convert at {universe_rate:.1f}% — the problem is case mix and specific '
-        f'protocol gaps.</div>'
-        f'<div style="position:relative;margin-bottom:22px;">'
-        f'<div style="font-size:10px;color:#185FA5;font-weight:600;position:absolute;'
-        f'right:{_ref_right_pct}%;top:-16px;transform:translateX(50%);">8% floor</div>'
-        f'<div style="font-size:10px;color:#6B8CAE;position:absolute;'
-        f'top:-16px;right:0;">{universe_rate:.1f}% complex</div>'
-        f'<div style="position:relative;height:10px;background:#F3F4F6;'
-        f'border-radius:5px;">'
-        f'<div style="width:{_bar_fill_pct}%;height:100%;background:#C53030;'
-        f'border-radius:5px;"></div>'
-        f'<div style="position:absolute;right:{_ref_right_pct}%;top:-4px;'
-        f'width:1.5px;height:18px;background:#185FA5;"></div>'
-        f'</div>'
-        f'<div style="display:flex;justify-content:space-between;'
-        f'font-size:10px;color:#9CA3AF;margin-top:4px;">'
-        f'<span>0%</span><span>8%</span></div>'
-        f'</div></div>',
-        unsafe_allow_html=True,
-    )
-
-    # ── ACT NOW header ────────────────────────────────────────────────────────
-    st.markdown(
-        f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">'
-        f'<div style="flex:1;height:1px;background:#FCA5A5;"></div>'
-        f'<div style="font-size:10px;font-weight:700;text-transform:uppercase;'
-        f'letter-spacing:0.8px;color:#A32D2D;white-space:nowrap;">'
-        f'ACT NOW — TWO FACTORS ACCOUNT FOR MOST OF THE GAP TO 8%</div>'
-        f'<div style="flex:1;height:1px;background:#FCA5A5;"></div>'
+        f'<div style="background:white;border:1px solid #E5E7EB;border-radius:12px;padding:18px 22px;'
+        f'display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-bottom:16px;">'
+        # left: headline + gap pill
+        f'<div style="min-width:230px;">'
+        f'<div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B8CAE;font-weight:700;margin-bottom:4px;">'
+        f'OPD → IPD conversion · all visits</div>'
+        f'<div style="display:flex;align-items:center;gap:12px;">'
+        f'<span style="font-size:40px;font-weight:800;color:#C53030;line-height:1;">{overall_rate:.2f}%</span>'
+        f'<span style="background:{_pill_bg};color:{_pill_fc};font-weight:700;font-size:12px;border-radius:999px;'
+        f'padding:4px 10px;white-space:nowrap;">{_pill}</span></div></div>'
+        # middle: gauge (scale chosen from the data)
+        f'<div style="flex:1;min-width:260px;">'
+        f'<div style="position:relative;height:10px;background:#E8EBF2;border-radius:5px;margin:24px 0 4px;">'
+        f'<div style="width:{_fill_pct:.1f}%;height:100%;background:#C53030;border-radius:5px;"></div>'
+        f'<div style="position:absolute;top:-5px;left:{_floor_pct:.1f}%;width:2px;height:20px;background:#185FA5;">'
+        f'<span style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:11px;'
+        f'font-weight:700;color:#185FA5;white-space:nowrap;">8% floor</span></div>'
+        f'{_cx_tick}</div>'
+        f'<div style="display:flex;justify-content:space-between;font-size:11px;color:#9CA3AF;">'
+        f'<span>0%</span><span>{_scale:.0f}%</span></div></div>'
+        # right: counts + link
+        f'<div style="border-left:1px solid #E5E7EB;padding-left:22px;display:grid;grid-template-columns:auto auto;gap:6px 18px;">'
+        f'<div><div style="font-size:22px;font-weight:700;color:#003467;line-height:1;">{len(_cands)}</div>'
+        f'<div style="font-size:11px;color:#6B8CAE;">priority actions</div></div>'
+        f'<div><div style="font-size:22px;font-weight:700;color:#003467;line-height:1;">{_n_below_f}</div>'
+        f'<div style="font-size:11px;color:#6B8CAE;">diagnoses below reference</div></div>'
+        f'<a href="{_esc(_brief_href)}" target="_self" style="grid-column:1/-1;font-size:12px;font-weight:600;'
+        f'color:#185FA5;text-decoration:none;">Why? See Today\'s Briefing ↗</a></div>'
         f'</div>',
         unsafe_allow_html=True,
     )
 
-    # ── High impact cards — two columns ──────────────────────────────────────
-    def _hi_action_items(items):
-        html = ""
-        for i, item in enumerate(items, 1):
-            html += (
-                f'<li style="display:flex;align-items:flex-start;gap:8px;'
-                f'font-size:12px;color:#003467;line-height:1.55;">'
-                f'<div style="width:18px;height:18px;border-radius:50%;'
-                f'background:#E24B4A;color:white;font-size:11px;font-weight:700;'
-                f'display:flex;align-items:center;justify-content:center;'
-                f'flex-shrink:0;margin-top:1px;">{i}</div>'
-                f'<div>{item}</div></li>'
-            )
-        return html
+    # ── Action cards ──────────────────────────────────────────────────────────
+    def _pot_label(c):
+        if c["gain"] is None:
+            return c.get("pot_text", "Not sized")
+        if c["gain"] < 0.01:
+            return "<0.01 pts"
+        return f'{c.get("prefix", "")}+{c["gain"]:.2f} pts'
 
-    def _hi_findings_html(items):
-        return "".join(
-            f'<li style="font-size:12px;color:#374151;line-height:1.7;">'
-            f'<span style="color:#9CA3AF;">· </span>{item}</li>'
-            for item in items
-        )
-
-    def _hi_card(type_label, impact_text, title, findings, actions):
+    def _act_card(rank, c):
         return (
-            f'<div style="background:var(--secondary-background-color);border-radius:8px;'
-            f'padding:16px 18px;border:1px solid #E5E7EB;border-top:3px solid #E24B4A;'
-            f'box-shadow:0 1px 3px rgba(0,0,0,0.06);height:100%;box-sizing:border-box;">'
-            f'<div style="font-size:11px;font-weight:600;text-transform:uppercase;'
-            f'letter-spacing:0.5px;color:#9CA3AF;margin-bottom:6px;">'
-            f'{type_label}</div>'
-            f'<div style="font-size:24px;font-weight:700;color:#E24B4A;'
-            f'line-height:1;margin-bottom:6px;">{impact_text}</div>'
-            f'<div style="font-size:13px;font-weight:500;color:#374151;'
-            f'line-height:1.5;margin-bottom:10px;">{title}</div>'
-            f'<ul style="list-style:none;padding:0;margin:0 0 12px;">'
-            f'{_hi_findings_html(findings)}</ul>'
-            f'<div style="height:1px;background:#F3F4F6;margin-bottom:12px;"></div>'
-            f'<div style="font-size:11px;font-weight:700;text-transform:uppercase;'
-            f'letter-spacing:0.5px;color:#A32D2D;margin-bottom:8px;">'
-            f'To improve conversion</div>'
-            f'<ul style="list-style:none;padding:0;margin:0;'
-            f'display:flex;flex-direction:column;gap:6px;">'
-            f'{_hi_action_items(actions)}</ul>'
+            f'<div style="flex:1 1 0;min-width:0;background:white;border:1px solid #E5E7EB;border-top:3px solid #C53030;'
+            f'border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;">'
+            f'<div style="display:flex;align-items:center;justify-content:space-between;">'
+            f'<div style="width:24px;height:24px;border-radius:50%;background:#C53030;color:white;font-size:12px;'
+            f'font-weight:700;display:flex;align-items:center;justify-content:center;">{rank}</div>'
+            f'<div style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9CA3AF;">'
+            f'Potential gain</div></div>'
+            f'<div style="font-size:26px;font-weight:800;color:#C53030;line-height:1;">{_pot_label(c)}</div>'
+            f'<div style="font-size:15px;font-weight:700;color:#003467;line-height:1.35;">{c["title"]}</div>'
+            f'<div style="font-size:12px;color:#6B7280;line-height:1.55;">{c["evidence"]}</div>'
+            f'<div style="font-size:12px;color:#003467;line-height:1.55;">{c["action"]}</div>'
+            f'<div style="margin-top:auto;border-top:1px solid #F0F2F7;padding-top:8px;font-size:12px;color:#374151;">'
+            f'<span style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#9CA3AF;">'
+            f'Track </span>{c["track"]}'
+            f'<br><span style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#9CA3AF;">'
+            f'Re-check </span>Next refresh</div>'
             f'</div>'
         )
 
-    _card1_html = _hi_card(
-        type_label   = "Case mix",
-        impact_text  = f"~{mix_gap:.1f}% suppression",
-        title        = "High acute walk-in volume is diluting the overall rate",
-        findings     = [
-            f"Acute walk-ins convert at ~5.4% vs ~{universe_rate:.1f}% "
-            f"for complex patients",
-            f"Mixed into the headline, they pull the overall rate down — "
-            f"making the primary KPI misleading as a management metric",
-        ],
-        actions      = [
-            "Build referral pathways for complex cases — "
-            "chronic disease, oncology, maternal",
-            f"Track complex ({universe_rate:.1f}%) and acute (~5.4%) "
-            f"conversion separately as distinct KPIs",
-            f"The {overall_rate:.2f}% headline will improve as case mix "
-            f"shifts — do not use it as a standalone target",
-        ],
-    )
-
-    _card2_html = _hi_card(
-        type_label   = "Clinical protocol gap",
-        impact_text  = f"−5.8% below reference",
-        title        = (
-            f"Hypertension at {_htn_rate_text} against a "
-            f"10–20% cardiovascular reference floor"
-        ),
-        findings     = [
-            "Systolic >180 presentations leaving OPD without a "
-            "documented admission decision",
-            "Largest single-diagnosis gap on the benchmark chart",
-        ],
-        actions      = [
-            "Write admission criteria for systolic >180 — every case "
-            "at this threshold requires a documented clinical decision",
-            "This single protocol change directly moves the "
-            "cardiovascular segment conversion rate",
-        ],
-    )
-
     st.markdown(
-        f'<div style="display:flex;gap:16px;align-items:stretch;">'
-        f'<div style="flex:1;">{_card1_html}</div>'
-        f'<div style="flex:1;">{_card2_html}</div>'
-        f'</div>',
+        '<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B8CAE;font-weight:700;'
+        'margin:6px 0 10px;">What to do first — ranked by potential gain</div>',
         unsafe_allow_html=True,
     )
-
-    # ── Contributing factors — accordion rows ─────────────────────────────────
-    _ACC_FACTORS = [
-        {
-            "badge":        "Medium",
-            "badge_bg":     "#FAEEDA", "badge_fc": "#633806",
-            "type":         "Segment gap",
-            "summary":      f"Mental Health at {mh_rate:.1f}% — only segment below floor",
-            "impact":       f"−{abs(8 - mh_rate):.1f}%",
-            "impact_color": "#BA7517",
-            "action_label_color": "#633806",
-            "findings": [
-                "Mental Health is the only segment below its 8% reference floor",
-                "Psychiatric severity may not be assessed consistently at OPD, "
-                "or psychiatrist input is only available after the admission "
-                "decision rather than at triage",
-            ],
-            "action": (
-                "Implement a structured psychiatric severity screening tool at "
-                "OPD for Mental Health presentations. Confirm whether psychiatrist "
-                "input is available at triage."
-            ),
-        },
-        {
-            "badge":        "Medium",
-            "badge_bg":     "#FAEEDA", "badge_fc": "#633806",
-            "type":         "Age leakage",
-            "summary":      f"{_low_age_text} below 8% reference",
-            "impact":       "",
-            "impact_color": "#6B8CAE",
-            "action_label_color": "#633806",
-            "findings": [
-                f"{_low_age_text} are the lowest converting chronic age groups",
-                "Both also show the highest LTFU dropout rates in the Retention "
-                "tab — under-admitted, then lost",
-            ],
-            "action": (
-                "Review OPD chronic disease assessment for these age groups. "
-                "Ensure admission decisions reflect clinical severity — not "
-                "patient preference to avoid admission."
-            ),
-        },
-        {
-            "badge":        "Medium",
-            "badge_bg":     "#FAEEDA", "badge_fc": "#633806",
-            "type":         "Under-triage",
-            "summary":      f"Child 5–12: {_child_esc_n} escalations within 72h",
-            "impact":       f"{_child_esc_n} cases",
-            "impact_color": "#6B8CAE",
-            "action_label_color": "#633806",
-            "findings": [
-                "Child 5–12 patients are assessed at OPD, sent home, and "
-                "return for admission within 72 hours",
-                "The OPD assessment is not detecting paediatric severity — "
-                "these admissions should have happened at first contact",
-            ],
-            "action": (
-                "Implement Paediatric Early Warning Score (PEWS) at OPD triage "
-                "for all Child 5–12 presentations. Track 72h escalation rate "
-                "monthly. Target: 30% reduction within 6 months."
-            ),
-        },
-        {
-            "badge":        "Monitor",
-            "badge_bg":     "#EBF5FF", "badge_fc": "#0C447C",
-            "type":         "Workload",
-            "summary":      (
-                f"−{gap:.2f}% in high-load months · "
-                f"{n_strain} of {total_months} flagged"
-            ),
-            "impact":       f"−{gap:.2f}%",
-            "impact_color": "#185FA5",
-            "action_label_color": "#0C447C",
-            "findings": [
-                f"In {n_strain} high-load months, conversion averaged "
-                f"{avg_strain:.2f}% vs {avg_normal:.2f}% in normal months",
-                f"Peak load: {peak_load:.1f} visits/clinician — "
-                f"gap below 1.0% threshold",
-            ],
-            "action": (
-                f"Monitor monthly. If gap exceeds 1.0% over two consecutive "
-                f"months, initiate a staffing review. Target: no month above "
-                f"90 visits/clinician."
-            ),
-        },
-    ]
-
-    st.markdown(
-        f'<div style="font-size:10px;font-weight:600;text-transform:uppercase;'
-        f'letter-spacing:0.8px;color:#9CA3AF;margin-bottom:8px;margin-top:14px;">'
-        f'Contributing to the gap between {overall_rate:.2f}% and the 8% floor'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
-
-    _acc_css = (
-        '<style>'
-        '.opd-acc{background:white;border:1px solid #E5E7EB;border-radius:8px;'
-        'margin-bottom:6px;}'
-        '.opd-acc>summary{display:flex;align-items:center;gap:10px;'
-        'padding:9px 14px;cursor:pointer;list-style:none;border-radius:8px;}'
-        '.opd-acc>summary::-webkit-details-marker{display:none;}'
-        '.opd-acc[open]>summary{border-radius:8px 8px 0 0;'
-        'border-bottom:1px solid #E5E7EB;}'
-        '.opd-acc>summary::after{content:"▼";color:#9CA3AF;font-size:11px;'
-        'flex-shrink:0;}'
-        '.opd-acc[open]>summary::after{content:"▲";}'
-        '.opd-acc-badge{font-size:10px;font-weight:600;padding:2px 8px;'
-        'border-radius:4px;white-space:nowrap;flex-shrink:0;}'
-        '.opd-acc-type{font-size:10px;font-weight:600;text-transform:uppercase;'
-        'letter-spacing:0.5px;color:#9CA3AF;white-space:nowrap;flex-shrink:0;}'
-        '.opd-acc-dot{color:#D1D5DB;font-size:10px;flex-shrink:0;}'
-        '.opd-acc-sum{font-size:12px;color:#003467;flex:1;min-width:0;'
-        'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}'
-        '.opd-acc-imp{font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0;}'
-        '.opd-acc-body{padding:10px 14px 12px;background:#FAFAFA;'
-        'border-radius:0 0 8px 8px;}'
-        '.opd-acc-finds{list-style:none;padding:0;margin:0 0 10px;}'
-        '.opd-acc-finds li{font-size:11px;color:#374151;line-height:1.7;}'
-        '.opd-acc-albl{font-size:10px;font-weight:700;text-transform:uppercase;'
-        'letter-spacing:0.5px;margin-bottom:5px;}'
-        '.opd-acc-act{font-size:11px;padding:8px 10px;background:white;'
-        'border-radius:6px;border:0.5px solid #E5E7EB;color:#003467;line-height:1.5;}'
-        '</style>'
-    )
-    _acc_rows = ""
-    for _af in _ACC_FACTORS:
-        _imp_span = (
-            f'<span class="opd-acc-imp" style="color:{_af["impact_color"]};">'
-            f'{_af["impact"]}</span>'
-            if _af["impact"] else ""
+    if _cands:
+        st.markdown(
+            '<div style="display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;">'
+            + "".join(_act_card(i, c) for i, c in enumerate(_cands[:3], 1))
+            + '</div>',
+            unsafe_allow_html=True,
         )
-        _finds_li = "".join(
-            f'<li><span style="color:#9CA3AF;">· </span>{pt}</li>'
-            for pt in _af["findings"]
+        st.markdown(
+            '<div style="font-size:11px;color:#9CA3AF;margin:8px 0 4px;line-height:1.5;">'
+            'Potential gain = (reference − actual) × visits ÷ all OPD visits. It is a what-if: how far the overall rate '
+            'would rise if the group reached its reference with visit volume unchanged, not a forecast. '
+            'Visits with several diagnoses count under each, so the diagnosis total is an upper bound.</div>',
+            unsafe_allow_html=True,
         )
-        _acc_rows += (
-            f'<details class="opd-acc">'
-            f'<summary>'
-            f'<span class="opd-acc-badge" style="background:{_af["badge_bg"]};'
-            f'color:{_af["badge_fc"]};">{_af["badge"]}</span>'
-            f'<span class="opd-acc-type">{_af["type"]}</span>'
-            f'<span class="opd-acc-dot">·</span>'
-            f'<span class="opd-acc-sum">{_af["summary"]}</span>'
-            f'{_imp_span}'
-            f'</summary>'
-            f'<div class="opd-acc-body">'
-            f'<ul class="opd-acc-finds">{_finds_li}</ul>'
-            f'<div class="opd-acc-albl" style="color:{_af["action_label_color"]};">'
-            f'Action</div>'
-            f'<div class="opd-acc-act">{_af["action"]}</div>'
-            f'</div>'
-            f'</details>'
+        if len(_cands) > 3:
+            _more = "".join(
+                f'<div style="padding:10px 14px;background:white;border:1px solid #E5E7EB;border-radius:8px;margin-bottom:6px;">'
+                f'<div style="font-size:13px;font-weight:700;color:#003467;">{i}. {c["title"]} '
+                f'<span style="color:#C53030;">· {_pot_label(c)}</span></div>'
+                f'<div style="font-size:12px;color:#6B7280;line-height:1.55;">{c["evidence"]} {c["action"]}</div></div>'
+                for i, c in enumerate(_cands[3:], 4)
+            )
+            st.markdown(
+                f'<details style="margin-top:8px;"><summary style="cursor:pointer;font-size:13px;font-weight:600;'
+                f'color:#185FA5;padding:6px 2px;">More actions ({len(_cands) - 3})</summary>{_more}</details>',
+                unsafe_allow_html=True,
+            )
+    else:
+        st.markdown(
+            '<div style="background:white;border:1px solid #E5E7EB;border-radius:10px;padding:16px 18px;'
+            'font-size:13px;color:#2F855A;">No action needed: every segment, diagnosis and age group is at or above '
+            'its reference floor.</div>',
+            unsafe_allow_html=True,
         )
-    st.markdown(_acc_css + _acc_rows, unsafe_allow_html=True)
 
-    # ── START HERE block ──────────────────────────────────────────────────────
-    st.markdown(
-        f'<div style="font-size:10px;font-weight:700;text-transform:uppercase;'
-        f'letter-spacing:0.8px;color:#6B8CAE;margin-bottom:10px;margin-top:14px;">'
-        f'Start here</div>',
-        unsafe_allow_html=True,
-    )
+    # ── Diagnoses below reference (table + CSV) ───────────────────────────────
+    if _n_below_f:
+        with st.expander(f"All {_n_below_f} diagnoses below reference", expanded=False):
+            _out = pd.DataFrame({
+                "Diagnosis":            _dx["diagnosis_label"].values,
+                "OPD visits":           _dx["total_opd_visits"].astype(int).values,
+                "Admissions":           (_dx["ipd_admissions"].fillna(0).astype(int).values
+                                         if "ipd_admissions" in _dx.columns else 0),
+                "Conversion (%)":       _dx["actual_rate_pct"].round(1).values,
+                "Reference (%)":        _dx["ref_lower"].round(1).values,
+                "Gap (pts)":            _dx["gap"].round(1).values,
+                "Potential gain (pts)": _dx["gain_pts"].round(3).values,
+            })
+            st.dataframe(_out, hide_index=True, use_container_width=True)
+            st.caption(f"Sorted by potential gain. Diagnoses with fewer than 50 OPD visits are not benchmarked.")
 
-    _START_ITEMS = [
-        (
-            "Build referral pathways for complex cases — "
-            f"<strong>track complex and acute conversion as separate KPIs,</strong> "
-            f"not as a blended {overall_rate:.2f}%"
-        ),
-        (
-            f"Write <strong>hypertensive urgency admission criteria</strong> "
-            f"for systolic >180 at OPD"
-        ),
-        (
-            "Implement <strong>PEWS at paediatric OPD triage</strong> "
-            "for all Child 5–12 presentations"
-        ),
-    ]
+            _fac = filters.get("facilities") or ([filters["facility"]] if filters.get("facility") else [])
+            _csv = pd.DataFrame({
+                "diagnosis":          _dx["diagnosis_label"].values,
+                "opd_visits":         _dx["total_opd_visits"].astype(int).values,
+                "admissions":         (_dx["ipd_admissions"].fillna(0).astype(int).values
+                                       if "ipd_admissions" in _dx.columns else 0),
+                "conversion_rate":    (_dx["actual_rate_pct"] / 100).round(4).values,
+                "reference_rate":     (_dx["ref_lower"] / 100).round(4).values,
+                "gap_pts":            _dx["gap"].round(2).values,
+                "potential_gain_pts": _dx["gain_pts"].round(4).values,
+            })
+            _csv["facility"]     = "; ".join(str(f) for f in _fac) if _fac else "All facilities"
+            _csv["period_start"] = str(filters.get("date_from") or "")
+            _csv["period_end"]   = str(filters.get("date_to") or "")
+            _csv["generated_at"] = pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")
+            _dl_kwargs = dict(
+                label="⬇ Download CSV",
+                data=_csv.to_csv(index=False).encode("utf-8-sig"),   # BOM so Excel opens it cleanly
+                file_name=f"ksh_conversion_diagnoses_{pd.Timestamp.now():%Y-%m-%d}.csv",
+                mime="text/csv",
+                key="opd_ipd_dx_csv",
+            )
+            try:
+                st.download_button(on_click="ignore", **_dl_kwargs)   # no rerun on download (Streamlit ≥ 1.43)
+            except TypeError:
+                st.download_button(**_dl_kwargs)
 
-    _sh_html = ""
-    for _i, _item in enumerate(_START_ITEMS, 1):
-        _sh_html += (
-            f'<div style="display:flex;align-items:flex-start;gap:12px;'
-            f'padding:10px 14px;background:white;border-radius:8px;'
-            f'border:1px solid #E5E7EB;margin-bottom:6px;">'
-            f'<div style="width:22px;height:22px;border-radius:50%;'
-            f'background:#C53030;color:white;font-size:11px;font-weight:700;'
-            f'display:flex;align-items:center;justify-content:center;'
-            f'flex-shrink:0;margin-top:1px;">{_i}</div>'
-            f'<div style="font-size:12px;color:#003467;line-height:1.55;flex:1;">'
-            f'{_item}</div></div>'
-        )
-    st.markdown(_sh_html, unsafe_allow_html=True)
 
     # render_tab_opd_ipd — end of function
 
@@ -3781,6 +3736,13 @@ def render_tab_clinical_activity(filters: dict, run_query):
     df_f       = _load(Q.load_ca_section_f,                 "Section F")
     df_revisit = _load(Q.load_ca_opd_revisits,              "OPD revisits")
     df_opd_tot = _load(Q.load_ca_total_opd_visits,          "Total OPD visits")
+    _unspec_pct = 0
+    try:
+        if not df_sepsis.empty and "sepsis_condition" in df_sepsis.columns:
+            _unspec_pct = int(round(df_sepsis["sepsis_condition"].astype(str)
+                                    .str.contains("unspecified|other sepsis", case=False, na=False).mean() * 100))
+    except Exception:
+        _unspec_pct = 0
 
     # ══════════════════════════════════════════════════════════════════════════
     # HEADER KPIs
@@ -3804,6 +3766,11 @@ def render_tab_clinical_activity(filters: dict, run_query):
         read_pct   = round(read30 / total_disc * 100, 1) if total_disc else 0
         prd_ct     = int(df_ward["patient_request_discharge"].sum())
         prd_pct    = round(prd_ct / total_disc * 100, 1) if total_disc else 0
+        _rw = df_ward.sort_values("readmission_rate", ascending=False).iloc[0]
+        _rw_name, _rw_rate = str(_rw["ward_name"]), float(_rw["readmission_rate"] or 0)
+        _mean_los = float((df_ward["avg_los"].astype(float) * df_ward["total_admissions"]).sum() / max(total_adm, 1))
+        _los_delta = (f"Mean {_mean_los:.1f}d — pulled up by long-stay outliers"
+                      if _mean_los > med_los * 1.15 else f"Mean {_mean_los:.1f}d — close to the median")
 
         _total_opd   = int(df_opd_tot["total_opd_visits"].iloc[0]) if not df_opd_tot.empty else 0
         _revisit_ct  = len(df_revisit)
@@ -3827,11 +3794,11 @@ def render_tab_clinical_activity(filters: dict, run_query):
              "accent_color": "#D97706"},
             {"label": "Median LOS",
              "value": f"{med_los}d",
-             "delta": "Mean pulled up by Sepsis outliers",
+             "delta": _los_delta,
              "accent_color": "#E5E7EB"},
             {"label": "30-Day Readmission",
              "value": f"{read_pct:.1f}%",
-             "delta": "General Male ward — investigate" if read_pct > 6 else "Within reference",
+             "delta": f"Highest: {_rw_name} ({_rw_rate:.1f}%)",
              "delta_good": read_pct <= 6,
              "accent_color": "#A32D2D" if read_pct > 6 else "#D97706" if read_pct > 4 else "#0F6E56"},
             {"label": "OPD Re-visit Rate",
@@ -3841,15 +3808,22 @@ def render_tab_clinical_activity(filters: dict, run_query):
              "accent_color": "#A32D2D" if _revisit_rt > 20 else "#D97706" if _revisit_rt > 5 else "#0F6E56"},
             {"label": "Patient req. d/c",
              "value": f"{prd_pct:.1f}%",
-             "delta": "Includes data recording inconsistency",
+             "delta": (f"{prd_ct:,} of {total_disc:,} discharges" if prd_pct else "None recorded — check discharge-type coding"),
              "accent_color": "#D97706"},
         ])
 
-        if read_pct > 6:
+        if _rw_rate > 6:
+            _rw_ctx = ""
+            try:
+                _rwd = df_c_l4c[df_c_l4c["ward_name"] == _rw_name] if not df_c_l4c.empty else pd.DataFrame()
+                if not _rwd.empty and "primary_cond" in _rwd.columns:
+                    _rw_ctx = f"{_rwd['primary_cond'].value_counts().index[0]} is the leading condition among its readmissions. "
+            except Exception:
+                _rw_ctx = ""
             _anomaly_banner(
-                "General Male readmission rate",
-                f"30-day readmission is {read_pct:.1f}% — above the 6% investigation threshold. "
-                "NCD-Oncology and HIV/AIDS are the primary conditions. See Section C for full analysis.",
+                f"{_rw_name} readmission rate",
+                f"30-day readmission is {_rw_rate:.1f}% on {_rw_name} — above the 6% investigation threshold. "
+                f"{_rw_ctx}See Section C for full analysis.",
                 color="#C53030", bg="#FCEBEB",
             )
         if _revisit_rt > 20:
@@ -4092,38 +4066,43 @@ def render_tab_clinical_activity(filters: dict, run_query):
 
         _b_bullets.append(
             f"<strong>{_widest['ward_name']} has the widest IQR "
-            f"({_widest['iqr']:.1f}d)</strong> — a diverse case mix "
-            f"(Sepsis, Typhoid, Oncology) drives variability, not care inconsistency. "
+            f"({_widest['iqr']:.1f}d)</strong> — the most variable stay lengths; "
+            f"see the diagnosis breakdown to separate case mix from process. "
             f"{_narrowest['ward_name']} has the narrowest IQR ({_narrowest['iqr']:.1f}d) "
-            f"— a homogeneous case mix with predictable discharge timing."
+            f"— the most predictable discharge timing."
         )
 
     if not df_lout.empty:
-        _b_sep_n    = 0
-        _b_sep_pct  = 0
         _b_total_out = len(df_lout)
+        # strict: coded as sepsis (not any "infectious" group)
+        _b_sep_mask = pd.Series(False, index=df_lout.index)
         if "primary_burden_group" in df_lout.columns:
-            _b_sep_mask = df_lout["primary_burden_group"].str.contains(
-                "Sepsis|Infectious", case=False, na=False
-            )
-            _b_sep_n   = int(_b_sep_mask.sum())
-            _b_sep_pct = round(_b_sep_n / _b_total_out * 100) if _b_total_out else 0
-        _b_max_los  = int(df_lout["los_days"].max())
-        _b_max_ward = str(df_lout.loc[df_lout["los_days"].idxmax(), "ward_name"])
-
+            _b_sep_mask |= df_lout["primary_burden_group"].astype(str).str.contains("sepsis", case=False, na=False)
+        if "icd10_name" in df_lout.columns:
+            _b_sep_mask |= df_lout["icd10_name"].astype(str).str.contains("sepsis", case=False, na=False)
+        _b_sep_n   = int(_b_sep_mask.sum())
+        _b_sep_pct = round(_b_sep_n / _b_total_out * 100) if _b_total_out else 0
+        _b_top_grp = ""
+        if "primary_burden_group" in df_lout.columns and df_lout["primary_burden_group"].notna().any():
+            _b_vc = df_lout["primary_burden_group"].value_counts()
+            _b_top_grp = f" The most common outlier group is {_b_vc.index[0]} ({int(_b_vc.iloc[0])})."
         _b_bullets.append(
-            f"<strong>Sepsis accounts for {_b_sep_pct}% of LOS outliers "
-            f"({_b_sep_n} of {_b_total_out} admissions).</strong> "
-            f"These are patients who arrived already systemically unwell — "
-            f"the long stay is clinical necessity, not a process failure. "
+            f"<strong>{_b_sep_n} of {_b_total_out} LOS outliers ({_b_sep_pct}%) are coded as sepsis.</strong>{_b_top_grp} "
             f"The full Sepsis analysis is in Section E."
         )
-        _b_bullets.append(
-            f"<strong>The {_b_max_los}d {_b_max_ward} stay is the extreme outlier</strong> "
-            f"pulling the ward mean above the median. "
-            f"Individual case review recommended — documentation anomaly or "
-            f"highly complex infection course."
-        )
+        _CHART_MAX = 150
+        _b_off = df_lout[df_lout["los_days"] > _CHART_MAX]
+        if len(_b_off):
+            _b_o = _b_off.loc[_b_off["los_days"].idxmax()]
+            _b_bullets.append(
+                f"<strong>{len(_b_off)} admission{'s' if len(_b_off) != 1 else ''} exceed{'s' if len(_b_off) == 1 else ''} {_CHART_MAX} days and "
+                f"{'are' if len(_b_off) != 1 else 'is'} not plotted</strong> — the longest is {int(_b_o['los_days'])}d on {_b_o['ward_name']}. "
+                f"Verify the admission and discharge dates before treating {'these' if len(_b_off) != 1 else 'it'} as real stays."
+            )
+        else:
+            _b_max_los  = int(df_lout["los_days"].max())
+            _b_max_ward = str(df_lout.loc[df_lout["los_days"].idxmax(), "ward_name"])
+            _b_bullets.append(f"The longest outlier is {_b_max_los}d on {_b_max_ward} — worth reviewing individually.")
 
     if _b_bullets:
         _insight(_b_bullets, variant="info")
@@ -4219,10 +4198,24 @@ def render_tab_clinical_activity(filters: dict, run_query):
     _gap(12)
     with st.container():
         st.markdown("**General Male Readmission Profile**")
+        _gm = df_genmale if not df_genmale.empty else pd.DataFrame()
+        _gm_n = len(_gm)
+        _gm_age_top, _gm_age_n, _gm_cond_top, _gm_cond_n, _gm_rep_n = "—", 0, "—", 0, 0
+        if _gm_n:
+            if "age_band" in _gm.columns and _gm["age_band"].notna().any():
+                _gvc = _gm["age_band"].value_counts()
+                _gm_age_top, _gm_age_n = str(_gvc.index[0]), int(_gvc.iloc[0])
+            _gcc = _gm["final_disease_burden_group"].fillna("Unclassified").value_counts()
+            _gm_cond_top, _gm_cond_n = str(_gcc.index[0]), int(_gcc.iloc[0])
+            if "admission_number" in _gm.columns:
+                _gm_rep_n = int(_gm.loc[pd.to_numeric(_gm["admission_number"], errors="coerce") >= 3, "patient_id"].nunique())
         _kpi_row([
-            {"label": "Top age group",    "value": "Senior (65+)",   "delta": "21 of 31 readmissions · 67.7%",                  "accent_color": "#0C447C"},
-            {"label": "Top condition",    "value": "NCD — Oncology", "delta": "8 readmissions incl. HIV+Oncology comorbidity",   "accent_color": "#0C447C"},
-            {"label": "Repeat admitters", "value": "7 patients",     "delta": "Admitted 3+ times · chronic disease revolving door", "accent_color": "#E24B4A"},
+            {"label": "Top age group",    "value": _gm_age_top,
+             "delta": f"{_gm_age_n} of {_gm_n} readmissions · {(_gm_age_n / _gm_n * 100) if _gm_n else 0:.1f}%", "accent_color": "#0C447C"},
+            {"label": "Top condition",    "value": _gm_cond_top,
+             "delta": f"{_gm_cond_n} readmissions", "accent_color": "#0C447C"},
+            {"label": "Repeat admitters", "value": f"{_gm_rep_n} patients",
+             "delta": "Readmitted on their 3rd+ admission", "accent_color": "#E24B4A"},
         ])
         _gap(16)
         gcl, gcr = st.columns([1, 1])
@@ -4231,11 +4224,7 @@ def render_tab_clinical_activity(filters: dict, run_query):
                 age_vc = df_genmale["age_band"].value_counts().reset_index()
                 age_vc.columns = ["age_band", "count"]
             else:
-                age_vc = pd.DataFrame({
-                    "age_band": ["Senior (65+)", "Older Adult (55-64)",
-                                 "Middle Age (45-54)", "Adult (35-44)"],
-                    "count": [21, 5, 3, 2],
-                })
+                age_vc = pd.DataFrame({"age_band": [], "count": []})
             age_vc["colour"] = age_vc["count"].apply(
                 lambda c: _RED if c >= 10 else (_AMBER if c >= 5 else _BLUE)
             )
@@ -4264,27 +4253,51 @@ def render_tab_clinical_activity(filters: dict, run_query):
                 "Chronic": '<span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500;background:#FCEBEB;color:#791F1F">Chronic</span>',
                 "Acute":   '<span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500;background:#E1F5EE;color:#085041">Acute</span>',
             }
-            _gm_df = pd.DataFrame({
-                "Condition":    ["NCD — Oncology", "HIV/AIDS + Oncology",
-                                 "NCD — Neurologic", "BPH + Renal", "Typhoid"],
-                "Readmissions": [6, 2, 2, 2, 1],
-                "Type":         [_TYPE_BADGE.get(t, t) for t in
-                                 ["Chronic", "Chronic", "Chronic", "Chronic", "Acute"]],
-                "Pattern":      ["Repeat admitters", "Comorbid",
-                                 "Stable → returned", "Stable → returned",
-                                 "Single episode"],
-            })
-            render_sortable_table(_gm_df, height=260, key="gm_conditions")
+            if _gm_n:
+                _g = (_gm.assign(_cond=_gm["final_disease_burden_group"].fillna("Unclassified"),
+                                 _adm=pd.to_numeric(_gm["admission_number"], errors="coerce"))
+                         .groupby("_cond")
+                         .agg(Readmissions=("patient_id", "count"), chronic=("has_chronic_diagnosis", "max"),
+                              comorbid=("has_comorbidity", "max"), repeat=("_adm", lambda s: bool((s >= 3).any())))
+                         .reset_index().sort_values("Readmissions", ascending=False).head(6))
+                _gm_df = pd.DataFrame({
+                    "Condition": _g["_cond"].values,
+                    "Readmissions": _g["Readmissions"].values,
+                    "Type": [_TYPE_BADGE["Chronic" if bool(c) else "Acute"] for c in _g["chronic"]],
+                    "Pattern": ["Repeat admitters" if r else ("Comorbid" if bool(m) else "Single episode")
+                                for r, m in zip(_g["repeat"], _g["comorbid"])],
+                })
+            else:
+                _gm_df = pd.DataFrame({"Condition": [], "Readmissions": [], "Type": [], "Pattern": []})
+            if _gm_n:
+                render_sortable_table(_gm_df, height=260, key="gm_conditions")
+            else:
+                st.info("No General Male readmissions in the selected period.")
 
-    _insight([
-        "21 of 31 General Male readmissions are Senior (65+) patients. "
-        "NCD-Oncology is the leading condition — 7 patients admitted 3+ times. "
-        "Action: review whether structured oncology outpatient management would reduce revolving-door admissions.",
-        "30 stable-discharge readmissions = wrong discharge decision — highest clinical priority. "
-        "42 patient-request readmissions = patient chose to leave — counselling and retention gap.",
-        "Elderly oncology patients with no curative pathway are driving the 8.29% rate. "
-        "Action: clinical review for palliative care or structured outpatient oncology pathway for repeat admitters.",
-    ], variant="warn")
+    _gmw = df_ward[df_ward["ward_name"] == "General Male"] if not df_ward.empty else pd.DataFrame()
+    _gm_rate = float(_gmw["readmission_rate"].iloc[0]) if not _gmw.empty else None
+    if _gm_n:
+        _gm_req = int(_gm["discharge_type"].astype(str).str.contains("request", case=False, na=False).sum())
+        _gm_oth = _gm_n - _gm_req
+        _gm_act = ("review whether a structured oncology outpatient pathway would reduce repeat admissions."
+                   if "oncol" in _gm_cond_top.lower() else
+                   f"review discharge planning and follow-up for {_gm_cond_top} patients.")
+        _gm_b = [
+            f"{_gm_age_n} of {_gm_n} General Male readmissions are {_gm_age_top} patients "
+            f"({_gm_age_n / _gm_n * 100:.0f}%). {_gm_cond_top} is the leading condition ({_gm_cond_n} readmissions); "
+            f"{_gm_rep_n} patients were on their 3rd+ admission. Action: {_gm_act}",
+            f"{_gm_oth} readmissions followed a discharge that was not patient-requested — review those discharge decisions first. "
+            f"{_gm_req} followed a patient-request discharge — a counselling and retention gap.",
+        ]
+        if _gm_rate is not None:
+            _gm_b.append(
+                f"General Male's 30-day readmission rate is {_gm_rate:.1f}%"
+                + (" — above the 6% investigation threshold." if _gm_rate > 6 else
+                   " — within the 4–6% monitor band." if _gm_rate > 4 else " — within the expected range.")
+            )
+        _insight(_gm_b, variant="warn")
+    else:
+        _insight(["No General Male readmissions in the selected period."], variant="info")
 
     _gap(12)
 
@@ -4329,30 +4342,29 @@ def render_tab_clinical_activity(filters: dict, run_query):
 
     with lc2:
         _sub("LOS comparison summary per ward")
-        for sig in [
-            {
-                "ward": "General Maternity",
-                "before": "3.1 days avg", "after": "15.4 days avg",
-                "signal": "5× longer — concern",
-                "color": _RED,
-                "sub": ("Under insurance, 5× longer readmission stays are the highest risk "
-                        "for claim dispute on grounds of preventable readmission."),
-            },
-            {
-                "ward": "General Female",
-                "before": "3.5 days avg", "after": "6.8 days avg",
-                "signal": "Nearly 2× longer — concern",
-                "color": _RED,
-                "sub": "",
-            },
-            {
-                "ward": "Pediatric General",
-                "before": "2.7 days avg", "after": "2.2 days avg",
-                "signal": "Shorter — no premature discharge signal",
-                "color": _GREEN,
-                "sub": "",
-            },
-        ]:
+        _l3_sigs = []
+        if not df_c3.empty:
+            _i3 = df_c3[df_c3["is_30day_readmission"] == False][["ward_name", "avg_los"]].rename(columns={"avg_los": "before"})
+            _r3 = df_c3[df_c3["is_30day_readmission"] == True][["ward_name", "avg_los"]].rename(columns={"avg_los": "readmit"})
+            _m3 = _i3.merge(_r3, on="ward_name").dropna()
+            _m3 = _m3[_m3["ward_name"].str.lower() != "private maternity"].copy()
+            _m3["ratio"] = _m3["readmit"].astype(float) / _m3["before"].astype(float).replace(0, float("nan"))
+            for _, _w3 in _m3.sort_values("ratio", ascending=False).head(3).iterrows():
+                _rt = float(_w3["ratio"]) if pd.notna(_w3["ratio"]) else 0.0
+                if _rt >= 1.5:
+                    _sg, _cl = f"{_rt:.1f}× longer — concern", _RED
+                elif _rt >= 1.15:
+                    _sg, _cl = f"{_rt:.1f}× longer — monitor", _AMBER
+                else:
+                    _sg, _cl = "Shorter or similar — no premature-discharge signal", _GREEN
+                _l3_sigs.append({
+                    "ward": _w3["ward_name"],
+                    "before": f"{float(_w3['before']):.1f} days avg", "after": f"{float(_w3['readmit']):.1f} days avg",
+                    "signal": _sg, "color": _cl,
+                    "sub": ("Longer readmission stays are the highest risk for an insurer disputing a preventable readmission."
+                            if (_rt >= 1.5 and "maternity" in str(_w3["ward_name"]).lower()) else ""),
+                })
+        for sig in _l3_sigs:
             sub_html = (
                 f'<div style="font-size:11px;color:#6B8CAE;margin-top:4px">{sig["sub"]}</div>'
                 if sig["sub"] else ""
@@ -4640,13 +4652,10 @@ def render_tab_clinical_activity(filters: dict, run_query):
         late_top  = _top(late)
         if ward == "General Male":
             return [
-                f"General Male has two distinct spikes. Early returns (0–7d, "
-                f"{early_n} patients) led by {early_top} — patients deteriorating "
-                f"immediately after discharge.",
-                f"Late returns (15–30d, {late_n} patients) dominated by {late_top} "
-                f"— disease progression within the month, not a discharge failure.",
-                "Action: 0–7d needs a same-day or next-day review protocol; "
-                "15–30d needs structured follow-up recall within 14 days.",
+                f"General Male: {early_n} early returns (0–7d, {early_pct}% of {total}) led by {early_top}, "
+                f"and {late_n} late returns (15–30d) led by {late_top}.",
+                "Action: early returns need a same-day or next-day review protocol after discharge; "
+                "late returns need structured follow-up recall within 14 days.",
             ]
         else:
             return [
@@ -4659,14 +4668,7 @@ def render_tab_clinical_activity(filters: dict, run_query):
     if not df_c_l4c.empty and "primary_cond" in df_c_l4c.columns:
         _insight(_l4_insight(selected_ward, df_c_l4c), variant="warn")
     else:
-        _insight([
-            "General Male 0–7d returns: patient-request (left before ready) and "
-            "clinician-stable (deteriorated immediately) — two separate problems.",
-            "General Male 15–30d returns: elderly oncology disease progression "
-            "within the month.",
-            "Action: 0–7d needs patient retention protocol; 15–30d needs "
-            "structured follow-up recall.",
-        ], variant="warn")
+        _insight(["Condition detail for the selected ward is not available for this period."], variant="info")
 
     # ── Layer 5 — TCA documentation (full-width 3-column row) ─────────────────
     _gap(12)
@@ -4674,13 +4676,13 @@ def render_tab_clinical_activity(filters: dict, run_query):
 
     if not df_c5.empty:
         rdm_rows  = df_c5[df_c5["is_30day_readmission"] == True]
-        total_rdm = int(rdm_rows["total_admissions"].sum()) if not rdm_rows.empty else 127
-        tca_ct    = int(rdm_rows["tca_documented_count"].sum()) if not rdm_rows.empty else 46
-        tca_pct   = round(tca_ct / total_rdm * 100) if total_rdm else 36
-        opd_ct    = int(rdm_rows["had_followup_opd_count"].sum()) if not rdm_rows.empty else total_rdm
-        opd_pct   = round(opd_ct / total_rdm * 100) if total_rdm else 100
+        total_rdm = int(rdm_rows["total_admissions"].sum()) if not rdm_rows.empty else 0
+        tca_ct    = int(rdm_rows["tca_documented_count"].sum()) if not rdm_rows.empty else 0
+        tca_pct   = round(tca_ct / total_rdm * 100) if total_rdm else 0
+        opd_ct    = int(rdm_rows["had_followup_opd_count"].sum()) if not rdm_rows.empty else 0
+        opd_pct   = round(opd_ct / total_rdm * 100) if total_rdm else 0
     else:
-        tca_pct, opd_pct, tca_ct, total_rdm = 36, 100, 46, 127
+        tca_pct, opd_pct, tca_ct, total_rdm = 0, 0, 0, 0
 
     l5c1, l5c2, l5c3 = st.columns(3)
 
@@ -4691,7 +4693,7 @@ def render_tab_clinical_activity(filters: dict, run_query):
          _RED),
         (l5c2, "Had OPD visit before readmission",
          f"{opd_pct}%",
-         "All readmitted patients visited OPD before returning",
+         f"{opd_ct} of {total_rdm} readmitted patients had another visit in the 30 days before returning",
          _BLUE),
     ]:
         with l5col:
@@ -4707,15 +4709,20 @@ def render_tab_clinical_activity(filters: dict, run_query):
             )
 
     with l5c3:
-        _insight([
-            "64% of readmitted patients left without a scheduled follow-up date.",
-            "Action: make TCA documentation mandatory before ward discharge, "
-            "especially General Male.",
-        ], variant="warn")
-        _insight([
-            "All readmitted patients returned via OPD — the care pathway is working.",
-            "Returns were unplanned in 64% of cases — reactive, not proactive.",
-        ], variant="info")
+        if total_rdm:
+            _insight([
+                f"{100 - tca_pct}% of readmitted patients had no documented follow-up (TCA) date at their preceding discharge.",
+                ("Action: make TCA documentation mandatory before ward discharge."
+                 if tca_pct < 50 else
+                 "TCA documentation is mostly in place — check whether appointments were kept."),
+            ], variant="warn" if tca_pct < 50 else "info")
+            _insight([
+                f"{opd_pct}% of readmitted patients had another visit in the 30 days before returning"
+                + (" — OPD is the natural point to intervene." if opd_pct >= 60 else "."),
+                f"{100 - opd_pct}% came back with no visit in between.",
+            ], variant="info")
+        else:
+            _insight(["No readmissions in the selected period."], variant="info")
 
     _gap(16)
 
@@ -4999,12 +5006,16 @@ def render_tab_clinical_activity(filters: dict, run_query):
             })
             render_sortable_table(tbl_display, height=460, key="d_priority")
 
+    try:
+        _dv_txt = " and ".join(diag_filtered.sort_values("total", ascending=False).head(2)["label"].tolist())
+    except Exception:
+        _dv_txt = "the highest-volume conditions"
     _insight([
         f"Priority 1: {_p1_txt} — international priority reduction targets.",
         f"Priority 2: {_mon_txt}.",
         "Action: structured discharge protocols and scheduled follow-up for these conditions.",
         "High readmission rate diagnoses (≥10%) need dedicated outpatient follow-up pathways — "
-        "Priority conditions by volume (Oncology, Typhoid) require both rate and count monitoring.",
+        f"Highest-volume conditions ({_dv_txt}) need both rate and count monitoring.",
     ], variant="warn")
     _gap(16)
 
@@ -5303,8 +5314,8 @@ def render_tab_clinical_activity(filters: dict, run_query):
             # ── coding quality rows ──
             _cq_rows_html = ""
             for _cq_lbl, _cq_pct, _cq_clr in [
-                ("Unspecified (A41.9)", 100, _RED),
-                ("Named organism",      0,   _BLUE),
+                ("Unspecified sepsis", _unspec_pct,       _RED),
+                ("Named organism",     100 - _unspec_pct, _BLUE),
             ]:
                 _cq_rows_html += (
                     f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">'
@@ -5365,8 +5376,7 @@ def render_tab_clinical_activity(filters: dict, run_query):
                 f'<div style="margin-top:6px;padding:7px 10px;background:white;'
                 f'border-radius:4px;border-left:2px solid {_RED};'
                 f'font-size:11px;color:#374151;line-height:1.5;margin-bottom:14px;">'
-                f'Every case coded "Other Sepsis" — no organism named. '
-                f'Consistent across all months, not improving over time.</div>'
+                f'{_unspec_pct}% of Sepsis cases are coded as unspecified sepsis — no organism named.</div>'
                 f'<div style="font-size:10px;font-weight:600;color:{_AMBER};'
                 f'text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">'
                 f'Top co-occurring conditions — all wards</div>'
@@ -5666,8 +5676,7 @@ def render_tab_clinical_activity(filters: dict, run_query):
             f"{_pm('same_day_escalation')}d to {_pm('community_acquired')}d "
             "depending on pathway.",
             f"{_pp(_same_n)} of outliers are same-day escalations: patients arrived at OPD "
-            "already systemically unwell. The long LOS is biology, not a care failure. "
-            "It cannot be compressed.",
+            "already systemically unwell, which explains much of the long stay.",
             None,
         ))
         if _dama_n > 0:
@@ -5680,14 +5689,14 @@ def render_tab_clinical_activity(filters: dict, run_query):
                 "who leave against medical advice.",
             ))
 
-        _e_cpts.append((_GREY,
-            "100% of Sepsis admissions are coded 'Other Sepsis' — "
-            "no organism named, not improving over time.",
-            "Volume and LOS figures cannot be used for public health escalation decisions "
-            "until coding specificity improves.",
-            "Action: ICD10 coding review — document suspected organism at every "
-            "Sepsis admission, even if culture is pending.",
-        ))
+        if _unspec_pct >= 30:
+            _e_cpts.append((_GREY,
+                f"{_unspec_pct}% of Sepsis admissions are coded as unspecified sepsis — no organism named.",
+                "Volume and LOS figures should be read with caution for public health decisions "
+                "while coding specificity is low.",
+                "Action: ICD10 coding review — document the suspected organism at every "
+                "Sepsis admission, even if culture is pending.",
+            ))
 
         if _e_cpts:
             _cp_bullets = ""
@@ -5723,7 +5732,7 @@ def render_tab_clinical_activity(filters: dict, run_query):
     # ── Typhoid trend — full width ─────────────────────────────────────────────
     _gap(12)
     _card_title("Typhoid Monthly Admissions — Kisumu Total")
-    _sub("Rising from 4–6 per month in 2024 to 31 per month by Jan 2026. 7.2× increase.")
+    _sub("Monthly typhoid admissions across the selected period.")
     if not df_typh.empty:
         tm = (
             df_typh.groupby("month")["typhoid_admissions"]
@@ -5732,6 +5741,7 @@ def render_tab_clinical_activity(filters: dict, run_query):
             .sort_values("month")
         )
         tm["month_dt"] = pd.to_datetime(tm["month"])
+        _ty_peak_dt = tm.loc[tm["typhoid_admissions"].idxmax(), "month_dt"]
         fig = go.Figure()
         fig.add_trace(go.Scatter(
             x=tm["month_dt"],
@@ -5745,11 +5755,11 @@ def render_tab_clinical_activity(filters: dict, run_query):
         ))
         try:
             fig.add_vline(
-                x=pd.Timestamp("2025-09-01").timestamp() * 1000,
+                x=_ty_peak_dt.timestamp() * 1000,
                 line_dash="dash",
                 line_color=_RED,
                 line_width=1,
-                annotation_text="Sep 2025",
+                annotation_text=f"Peak {_ty_peak_dt.strftime('%b %Y')}",
                 annotation_font_size=10,
                 annotation_font_color=_RED,
                 annotation_position="top right",
@@ -5765,12 +5775,21 @@ def render_tab_clinical_activity(filters: dict, run_query):
                        gridcolor="#EBF3FB", rangemode="tozero"),
         )
         _pc(fig)
+        _tv = tm["typhoid_admissions"].astype(float).tolist()
+        _base = float(pd.Series(_tv[:6]).median()) if _tv else 0.0
+        _peak = max(_tv) if _tv else 0.0
+        _l3m = float(pd.Series(_tv[-3:]).mean()) if _tv else 0.0
+        _p3m = float(pd.Series(_tv[-6:-3]).mean()) if len(_tv) >= 6 else _base
+        _chg = ((_l3m - _p3m) / _p3m * 100) if _p3m else 0.0
+        _rising = (_l3m >= _p3m * 1.2) and (_l3m >= _base * 2 if _base else _l3m > 0)
         _insight([
-            "Admissions increased 7.2× — baseline 4–6/month to 31/month by Jan 2026.",
-            "Sustained rise from September 2025, not a single outbreak event.",
-            "Action: escalate to public health — pattern warrants investigation and "
-            "community-level response.",
-        ], variant="warn")
+            f"Peak of {_peak:.0f} admissions in {_ty_peak_dt.strftime('%b %Y')}"
+            + (f" vs a baseline of {_base:.0f}/month over the first months ({_peak / _base:.1f}×)." if _base else "."),
+            f"The last 3 months average {_l3m:.1f}/month vs {_p3m:.1f} in the 3 months before ({_chg:+.0f}%).",
+            ("Action: sustained rise — escalate to public health for investigation and a community-level response."
+             if _rising else
+             "Admissions are not currently rising — keep monitoring monthly."),
+        ], variant="warn" if _rising else "info")
 
     _gap(16)
 
@@ -6537,7 +6556,9 @@ def render_tab3_retention(filters: dict, run_query):
             return pd.DataFrame()
 
     def _sf(v, d=0.0):
-        try: return float(v)
+        try:
+            f = float(v)
+            return d if f != f else f   # NaN -> default
         except: return d
 
     # ── Load all data up-front ────────────────────────────────────────────
@@ -6574,8 +6595,9 @@ def render_tab3_retention(filters: dict, run_query):
         top_clin_rate= _sf(_top_clin["ltfu_rate_pct"])
         top_clin_n   = int(_sf(_top_clin["chronic_seen"]))
         above_50     = int((df_clin["ltfu_rate_pct"] >= 50).sum())
+        above_60     = int((df_clin["ltfu_rate_pct"] >= 60).sum())
     else:
-        top_clin_id, top_clin_rate, top_clin_n, above_50 = "—", 0.0, 0, 0
+        top_clin_id, top_clin_rate, top_clin_n, above_50, above_60 = "—", 0.0, 0, 0, 0
 
     # ── Page header + KPI strip ───────────────────────────────────────────
     page_header("Flow and Retention")
@@ -6640,11 +6662,20 @@ def render_tab3_retention(filters: dict, run_query):
         chart_card_close()
 
         _dropout_pct = round((lapsing + ltfu) / chronic * 100, 1) if chronic else 0
-        insight_bar([
-            f"Combined dropout (lapsing + LTFU) is {_dropout_pct}% of chronic patients.",
-            f"{ltfu_pct}% fully lapsed (>180d) · {lapsing_pct}% in the recovery window (91–180d).",
-            "<strong>Action:</strong> start with the lapsing cohort — still reachable before they become LTFU.",
-        ], variant="red")
+        if chronic:
+            _a_act = (
+                f"<strong>Action:</strong> start with the {lapsing:,} lapsing patients — still reachable before they become LTFU."
+                if lapsing >= ltfu * 0.25 else
+                f"<strong>Action:</strong> LTFU ({ltfu:,}) far outnumbers lapsing ({lapsing:,}) — most of the recovery window has passed; "
+                "call the LTFU patients most worth recovering and fix follow-up booking for new chronic patients."
+            )
+            insight_bar([
+                f"Combined dropout (lapsing + LTFU) is {_dropout_pct}% of {chronic:,} chronic patients.",
+                f"{ltfu_pct}% fully lapsed (>180d) · {lapsing_pct}% in the recovery window (91–180d) · {active_pct}% active.",
+                _a_act,
+            ], variant="red" if _dropout_pct >= 50 else "amber")
+        else:
+            insight_bar(["No chronic patients found for the selected filters."], variant="amber")
 
     with _col_tr:
         chart_card("Monthly trend — active vs lapsing vs LTFU",
@@ -6679,31 +6710,40 @@ def render_tab3_retention(filters: dict, run_query):
         _payer_df  = df_demo[df_demo["dimension"] == "Payer"]
         _gender_df = df_demo[df_demo["dimension"] == "Gender"]
 
-        def _demo_bar(df_b, title, subtitle, height=240):
-            chart_card(title, subtitle)
-            _fig_b = go.Figure(go.Bar(
-                y=df_b["category"], x=df_b["ltfu_rate_pct"],
-                orientation="h", marker_color=CA_BLUE_R,
-                text=df_b["ltfu_rate_pct"].apply(lambda v: f"{v:.0f}%"),
-                textposition="outside", textfont=dict(size=11),
-            ))
-            _fig_b.update_layout(
-                **{**CHART_LAYOUT, "height": height},
-                xaxis={**_ax_t(), "range": [0, 65], "ticksuffix": "%",
-                       "title": {"text": "LTFU rate %"}},
-                yaxis={**_ax_t(), "showgrid": False},
-                showlegend=False,
-            )
-            _pc(_fig_b)
-            chart_card_close()
+        # One shared scale so bars can be compared across all three panels.
+        _rate_axis_max = float(df_demo["ltfu_rate_pct"].max()) * 1.2
 
-        _b1, _b2, _b3 = st.columns(3)
+        def _demo_bar(df_b, title, subtitle, panel_key, row_height=30):
+            df_b = df_b.sort_values("ltfu_rate_pct", ascending=True)
+            with st.container(key=panel_key):
+                st.markdown(
+                    f'<div class="chart-title">{title}</div><div class="chart-sub">{subtitle}</div>',
+                    unsafe_allow_html=True,
+                )
+                _fig_b = go.Figure(go.Bar(
+                    y=df_b["category"], x=df_b["ltfu_rate_pct"],
+                    orientation="h", marker_color=CA_BLUE_R,
+                    text=df_b["ltfu_rate_pct"].apply(lambda v: f"{v:.0f}%"),
+                    textposition="outside", cliponaxis=False,
+                    textfont=dict(size=12, color="#111827"),
+                    hovertemplate="<b>%{y}</b><br>LTFU rate: %{x:.1f}%<extra></extra>",
+                ))
+                _fig_b.update_layout(
+                    **{**CHART_LAYOUT, "height": len(df_b) * row_height + 8,
+                       "margin": dict(l=0, r=6, t=4, b=4), "bargap": 1 - 20 / row_height},
+                    xaxis=dict(visible=False, range=[0, _rate_axis_max], fixedrange=True),
+                    yaxis=dict(showgrid=False, zeroline=False, automargin=True, fixedrange=True,
+                               ticksuffix="  ", tickfont=dict(size=12, color="#374151")),
+                    showlegend=False,
+                )
+                _pc(_fig_b)
+
+        _b1, _b2 = st.columns(2)
         with _b1:
-            _demo_bar(_age_df, "By age group", "LTFU rate % per age group.", height=260)
+            _demo_bar(_age_df, "By age group", "LTFU rate % per age group.", "chart_panel_age")
         with _b2:
-            _demo_bar(_payer_df, "By payment mode", "LTFU rate % by how patients pay.", height=160)
-        with _b3:
-            _demo_bar(_gender_df, "By gender", "LTFU rate % by gender.", height=160)
+            _demo_bar(_payer_df, "By payment mode", "LTFU rate % by how patients pay.", "chart_panel_payer", row_height=38)
+            _demo_bar(_gender_df, "By gender", "LTFU rate % by gender.", "chart_panel_gender", row_height=38)
 
         _all_rates  = df_demo["ltfu_rate_pct"]
         _spread     = round(float(_all_rates.max() - _all_rates.min()), 1)
@@ -6714,11 +6754,28 @@ def render_tab3_retention(filters: dict, run_query):
         _gen_min    = round(float(_gender_df["ltfu_rate_pct"].min()), 0) if not _gender_df.empty else 0
         _gen_max    = round(float(_gender_df["ltfu_rate_pct"].max()), 0) if not _gender_df.empty else 0
 
-        insight_bar([
-            f"LTFU rates are near-identical across age ({_age_min:.0f}–{_age_max:.0f}%), payer ({_payer_min:.0f}–{_payer_max:.0f}%), and gender ({_gen_min:.0f}–{_gen_max:.0f}%) — only a {_spread:.0f}pp spread.",
-            "Dropout is not concentrated in a specific demographic — pointing to a systemic workflow issue, not a patient-level characteristic.",
-            "<strong>Action:</strong> focus retention intervention on workflow (follow-up scheduling) rather than targeted demographic outreach.",
-        ], variant="blue")
+        def _hi(_d):
+            if _d.empty:
+                return None
+            _r = _d.sort_values("ltfu_rate_pct", ascending=False).iloc[0]
+            return f"{_r['category']} ({float(_r['ltfu_rate_pct']):.0f}%)"
+        _hi_age, _hi_pay, _hi_gen = _hi(_age_df), _hi(_payer_df), _hi(_gender_df)
+        if _spread < 10:
+            insight_bar([
+                f"LTFU rates are close across age ({_age_min:.0f}–{_age_max:.0f}%), payer ({_payer_min:.0f}–{_payer_max:.0f}%) and gender ({_gen_min:.0f}–{_gen_max:.0f}%) — only a {_spread:.0f}pp spread.",
+                "Dropout is not concentrated in one demographic — this points to a workflow issue rather than a patient characteristic.",
+                "<strong>Action:</strong> focus retention intervention on follow-up scheduling rather than demographic targeting.",
+            ], variant="blue")
+        else:
+            _hi_txt = " · ".join(x for x in [
+                f"age: {_hi_age}" if _hi_age else None,
+                f"payer: {_hi_pay}" if _hi_pay else None,
+                f"gender: {_hi_gen}" if _hi_gen else None] if x)
+            insight_bar([
+                f"LTFU rates differ by up to {_spread:.0f}pp across groups — age {_age_min:.0f}–{_age_max:.0f}%, payer {_payer_min:.0f}–{_payer_max:.0f}%, gender {_gen_min:.0f}–{_gen_max:.0f}%.",
+                f"Highest-LTFU group in each cut — {_hi_txt}.",
+                "<strong>Action:</strong> aim recall at the highest-LTFU groups first, alongside the follow-up scheduling fix.",
+            ], variant="amber")
 
     _gap(16)
 
@@ -6746,14 +6803,22 @@ def render_tab3_retention(filters: dict, run_query):
         },
     ])
 
+    _c_l1 = (f"{cash_pct:.0f}% of lapsing patients are cash-paying — direct phone or SMS outreach is the main channel"
+             if cash_pct >= 50 else
+             f"{100 - cash_pct:.0f}% of lapsing patients are insured or split-bill — reachable through their insurer's care coordination channel")
+    _c_l2 = (f"The other {100 - cash_pct:.0f}% are insured or split-bill and can also be reached through their insurer"
+             if cash_pct >= 50 else
+             f"{cash_pct:.0f}% are cash-paying — direct phone or SMS outreach")
+    _c_act = (f"Trigger outreach for the {total_lapsing:,} lapsing patients this month, starting with those who had abnormal vitals at their last visit."
+              if total_lapsing else "No lapsing patients in the selected scope.")
     insight_card(
         text=(
             f'<ul style="margin:4px 0 6px;padding-left:16px;line-height:1.8;">'
-            f'<li>{cash_pct:.0f}% of lapsing patients are cash-paying — direct phone outreach is the most effective channel</li>'
-            f'<li>Insured patients may be reachable via their insurer\'s care coordination channel</li>'
+            f'<li>{_c_l1}</li>'
+            f'<li>{_c_l2}</li>'
             f'</ul>'
             f'<div style="padding:5px 8px;background:rgba(0,0,0,0.04);border-radius:5px;font-size:11px;">'
-            f'<strong>Action:</strong> Trigger outreach for all {total_lapsing:,} lapsing patients this month. Priority: uncontrolled vitals at last visit → Oncology → Neurologic.'
+            f'<strong>Action:</strong> {_c_act}'
             f'</div>'
         ),
         label="Lapsing cohort", variant="amber",
@@ -6767,37 +6832,51 @@ def render_tab3_retention(filters: dict, run_query):
     if not df_tier.empty:
         df_tier["patient_count"] = pd.to_numeric(df_tier["patient_count"], errors="coerce")
         df_tier["share_pct"]     = pd.to_numeric(df_tier["share_pct"],     errors="coerce")
-        st.caption("LTFU patients by number of visits before dropout")
-        st.caption("How many visits did LTFU patients have before they stopped returning?")
-
-        _TIER_CLR = {"1-2 visits": CA_RED_R, "3-5 visits": CA_AMBER_R, "5+ visits": CA_BLUE_R}
-        _fig_tier = go.Figure()
-        for _, _tr in df_tier.iterrows():
-            _fig_tier.add_trace(go.Bar(
-                y=["LTFU patients"], x=[_tr["patient_count"]],
-                name=f"{_tr['visit_tier']} · {_tr['share_pct']:.0f}% · {int(_tr['patient_count']):,}",
+        _TIER_ORDER = {"1-2 visits": 0, "3-5 visits": 1, "5+ visits": 2}
+        _tier_plot = (df_tier.assign(_order=df_tier["visit_tier"].map(_TIER_ORDER).fillna(len(_TIER_ORDER)))
+                      .sort_values("_order", ascending=False))
+        with st.container(key="chart_panel_tier"):
+            st.markdown(
+                '<div class="chart-title">LTFU patients by number of visits before dropout</div>'
+                '<div class="chart-sub">How many visits did LTFU patients have before they stopped returning?</div>',
+                unsafe_allow_html=True,
+            )
+            _fig_tier = go.Figure(go.Bar(
+                y=_tier_plot["visit_tier"].str.replace("-", "–", regex=False),
+                x=_tier_plot["patient_count"],
                 orientation="h",
-                marker_color=_TIER_CLR.get(_tr["visit_tier"], "#888780"),
+                marker_color=[CA_RED_R if t == "1-2 visits" else CA_BLUE_R for t in _tier_plot["visit_tier"]],
+                text=[f"{int(n):,} patients · {s:.0f}%" for n, s in zip(_tier_plot["patient_count"], _tier_plot["share_pct"])],
+                textposition="outside", cliponaxis=False,
+                textfont=dict(size=12, color="#111827"),
+                hovertemplate="<b>%{y}</b><br>%{text}<extra></extra>",
             ))
-        _fig_tier.update_layout(
-            **{**CHART_LAYOUT, "height": 130, "barmode": "stack",
-               "legend": dict(orientation="h", y=-0.18, x=0.5, xanchor="center",
-                              font=dict(size=11), bgcolor="rgba(0,0,0,0)")},
-            xaxis=_ax_t(), yaxis={**_ax_t(), "showgrid": False},
-        )
-        _pc(_fig_tier)
+            _fig_tier.update_layout(
+                **{**CHART_LAYOUT, "height": len(_tier_plot) * 40 + 8,
+                   "margin": dict(l=0, r=6, t=4, b=4), "bargap": 0.4},
+                xaxis=dict(visible=False, range=[0, float(_tier_plot["patient_count"].max()) * 1.3], fixedrange=True),
+                yaxis=dict(showgrid=False, zeroline=False, automargin=True, fixedrange=True,
+                           ticksuffix="  ", tickfont=dict(size=12, color="#374151")),
+                showlegend=False,
+            )
+            _pc(_fig_tier)
 
         _tier_12   = df_tier[df_tier["visit_tier"] == "1-2 visits"]
         _n_12      = int(_sf(_tier_12["patient_count"].iloc[0])) if not _tier_12.empty else 0
         _pct_12    = _sf(_tier_12["share_pct"].iloc[0])          if not _tier_12.empty else 0
         _total_ltfu = int(df_tier["patient_count"].sum())
 
+        _tier_li = (
+            "Most were never established in ongoing care — they came once or twice and did not return"
+            if _pct_12 >= 50 else
+            "Most LTFU patients had 3+ visits — they were established in care and then lapsed, so look at what happened at the last visit (Section E)"
+        )
         insight_card(
             text=(
                 f'<ul style="margin:4px 0 6px;padding-left:16px;line-height:1.8;">'
                 f'<li>{_pct_12:.0f}% of LTFU patients — {_n_12:,} of {_total_ltfu:,} — had only 1 or 2 visits before dropout</li>'
-                f'<li>These patients were never established in ongoing care — they came once or twice and never returned</li>'
-                f'<li>These are not resolved cases</li>'
+                f'<li>{_tier_li}</li>'
+                f'<li>None of these are resolved cases — they remain on the recall list</li>'
                 f'</ul>'
             ),
             label="Visit history", variant="red",
@@ -6805,6 +6884,9 @@ def render_tab3_retention(filters: dict, run_query):
 
     _gap(14)
 
+    _top_dx_lbl, _top_age_lbl, _top_dx_n, _top_age_n = "—", "—", 0, 0
+    _nofup_pct, _rx_pct = 0.0, 0.0
+    _cov, _nofup_reliable = 100.0, True
     if not df_drop.empty:
         _age_drop = df_drop[df_drop["dimension"] == "Age group"].sort_values("patient_count", ascending=True)
         _dx_drop  = df_drop[df_drop["dimension"] == "Diagnosis"].sort_values("patient_count", ascending=True)
@@ -6867,15 +6949,17 @@ def render_tab3_retention(filters: dict, run_query):
         _top_dx  = _dx_drop.sort_values("patient_count",  ascending=False).iloc[0] if not _dx_drop.empty  else None
         _top_age_lbl = _top_age["category"] if _top_age is not None else "—"
         _top_dx_lbl  = _top_dx["label"]     if _top_dx  is not None else "—"
+        _top_age_n = int(_top_age["patient_count"]) if _top_age is not None else 0
+        _top_dx_n  = int(_top_dx["patient_count"])  if _top_dx  is not None else 0
 
         insight_card(
             text=(
                 f'<ul style="margin:4px 0 6px;padding-left:16px;line-height:1.8;">'
-                f'<li>{_top_dx_lbl} leads dropout by diagnosis — the most severe chronic condition has the highest early LTFU count</li>'
-                f'<li>{_top_age_lbl} is the largest age group for early dropout — chronic disease management is failing at first contact for this group</li>'
+                f'<li>{_top_dx_lbl} has the most 1–2 visit LTFU patients by diagnosis ({_top_dx_n:,})</li>'
+                f'<li>{_top_age_lbl} is the largest age group for early dropout ({_top_age_n:,} patients)</li>'
                 f'</ul>'
                 f'<div style="padding:5px 8px;background:rgba(0,0,0,0.04);border-radius:5px;font-size:11px;">'
-                f'<strong>Action:</strong> Implement condition-specific recall for {_top_dx_lbl} and Neurologic. Review guardian engagement protocols for Under-18 chronic patients.'
+                f'<strong>Action:</strong> Add condition-specific recall for {_top_dx_lbl} and review first-visit follow-up booking for {_top_age_lbl} patients.'
                 f'</div>'
             ),
             label="1–2 visit dropout profile", variant="amber",
@@ -6922,15 +7006,33 @@ def render_tab3_retention(filters: dict, run_query):
             _nofup_pct = _sf(_nofup_row["pct"].iloc[0]) if not _nofup_row.empty else 0
             _rx_pct    = _sf(_rx_row["pct"].iloc[0])    if not _rx_row.empty    else 0
 
+            _cov = _sf(_nofup_row["followup_date_coverage_pct"].iloc[0]) if (not _nofup_row.empty and "followup_date_coverage_pct" in _nofup_row.columns) else 100.0
+            _nofup_reliable = _cov >= 5
+            _wf_note = (
+                f"Return dates are recorded on only {_cov:.0f}% of visits in the data, so this cannot yet be read as a documentation failure"
+                if not _nofup_reliable else
+                "A missing follow-up date at the last visit points to a clinical workflow gap, not only patient behaviour"
+                if _nofup_pct >= 50 else
+                "A sizeable share left without a follow-up date, but most did have one — recall after the missed date matters as much as documentation"
+                if _nofup_pct >= 20 else
+                "Most last visits did carry a follow-up date, so dropout is not mainly a documentation gap — look at recall and access barriers"
+            )
+            _cp_act = (
+                "Fix return-date capture in the pipeline (doctor notes) before judging follow-up practice."
+                if not _nofup_reliable else
+                "Make follow-up date documentation mandatory before any chronic patient is discharged from OPD."
+                if _nofup_pct >= 20 else
+                "Follow-up dates are mostly documented — add a missed-appointment recall rather than another documentation prompt."
+            )
             insight_card(
                 text=(
                     f'<ul style="margin:4px 0 6px;padding-left:16px;line-height:1.8;">'
                     f'<li>{_nofup_pct:.0f}% of chronic LTFU patients had no documented follow-up date at their last visit</li>'
-                    f'<li>{_rx_pct:.1f}% received a prescription with no return scheduled — medication dispensed without booking the next clinical review</li>'
-                    f'<li>This is a clinical workflow failure, not a patient behaviour problem</li>'
+                    f'<li>{_rx_pct:.0f}% received a prescription at their last visit</li>'
+                    f'<li>{_wf_note}</li>'
                     f'</ul>'
                     f'<div style="padding:5px 8px;background:rgba(0,0,0,0.04);border-radius:5px;font-size:11px;">'
-                    f'<strong>Action:</strong> Make follow-up date documentation mandatory before any chronic patient is discharged from OPD.'
+                    f'<strong>Action:</strong> {_cp_act}'
                     f'</div>'
                 ),
                 label="Care pathway signals", variant="red",
@@ -7031,7 +7133,7 @@ def render_tab3_retention(filters: dict, run_query):
                 f'<li>{above_50} clinicians are above the 50% reference line — more than half of their chronic patients are LTFU</li>'
                 f'</ul>'
                 f'<div style="padding:5px 8px;background:rgba(0,0,0,0.04);border-radius:5px;font-size:11px;">'
-                f'<strong>Action:</strong> Clinical supervision conversations about chronic patient follow-up scheduling for all clinicians above 60% LTFU rate. Start with Clinician {top_clin_id}.'
+                f'<strong>Action:</strong> Clinical supervision conversations about chronic follow-up scheduling for the {above_60} clinician(s) above 60% LTFU rate. Start with Clinician {top_clin_id}.'
                 f'</div>'
             ),
             label="Clinician LTFU rates", variant="red",
@@ -7050,7 +7152,10 @@ def render_tab3_retention(filters: dict, run_query):
             "body":     (
                 "Implement a system-level prompt that requires a return date before any chronic patient can be discharged from OPD. "
                 "Block prescription dispensing for chronic conditions without a scheduled follow-up. "
-                "Target: 0% of chronic OPD visits discharged without a documented return date."
+                + (f"Today {_nofup_pct:.0f}% of chronic LTFU patients had no return date at their last visit. "
+                   if _nofup_reliable else
+                   f"Return dates are recorded on only {_cov:.0f}% of visits in the data, so the gap cannot be measured yet. ")
+                + "Target: 0% of chronic OPD visits discharged without a documented return date."
             ),
         },
         {
@@ -7059,27 +7164,27 @@ def render_tab3_retention(filters: dict, run_query):
             "title":    f"Outreach to {lapsing:,} lapsing patients this month",
             "body":     (
                 f"These {lapsing:,} patients are in the 91–180 day window and recoverable. "
-                f"Phone call or SMS for each. Priority order: patients with uncontrolled vitals at last visit, then Oncology, then Neurologic. "
+                f"Phone call or SMS for each. Start with patients who had abnormal vitals at their last visit. "
                 f"KES {rev_m:.1f}M in revenue is recoverable if re-engaged before they cross 180 days."
             ),
         },
         {
             "priority": 3,
             "colour":   ("#FAEEDA", "#633806"),
-            "title":    "Condition-specific recall for Oncology and Neurologic",
+            "title":    f"Condition-specific recall for {_top_dx_lbl}",
             "body":     (
-                "NCD-Oncology is the top dropout diagnosis at both 1–2 visit and overall LTFU level. "
-                "Implement a 30-day recall trigger for any Oncology or Neurologic patient who misses a scheduled appointment. "
-                "These conditions cannot be self-managed without clinical oversight."
+                f"{_top_dx_lbl} has the most 1–2 visit LTFU patients ({_top_dx_n:,}). "
+                f"Implement a 30-day recall trigger for any {_top_dx_lbl} patient who misses a scheduled appointment."
             ),
         },
         {
             "priority": 4,
             "colour":   ("#FAEEDA", "#633806"),
-            "title":    "Address paediatric early dropout — Under-18 chronic patients",
+            "title":    f"Address early dropout in {_top_age_lbl}",
             "body":     (
-                "Under-18 is the largest age group for 1–2 visit dropout. Review whether guardians are being engaged with follow-up instructions "
-                "and whether appointment scheduling accounts for school schedules."
+                f"{_top_age_lbl} is the largest age group for 1–2 visit dropout ({_top_age_n:,} patients). "
+                "Review how follow-up is booked and communicated for this group"
+                + (" — including whether guardians receive the instructions and whether scheduling fits school days." if any(k in str(_top_age_lbl) for k in ("Toddler", "Child", "Adolescent", "Under 18")) else ".")
             ),
         },
         {

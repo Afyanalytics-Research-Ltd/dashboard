@@ -223,26 +223,64 @@ section[data-testid="stSidebarNav"],
     border: 1px solid #E5E7EB;
     border-top: 3px solid #E5E7EB;
     border-radius: 10px;
-    padding: 14px 14px 12px;
+    padding: 8px 10px 7px;
     font-family: Inter, -apple-system, sans-serif;
 }
 .kpi-label {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.03em;
     color: #9CA3AF;
-    margin-bottom: 6px;
-    line-height: 1.4;
+    margin-bottom: 3px;
+    line-height: 1.25;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
 }
 .kpi-value {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
     color: #111827;
     line-height: 1.1;
     word-break: break-word;
 }
-.kpi-delta { font-size: 11px; font-weight: 600; margin-top: 4px; }
+.kpi-delta { font-size: 10.5px; font-weight: 600; margin-top: 2px; line-height: 1.25; }
+/* tighter gap between KPI tiles in a row */
+[data-testid="stHorizontalBlock"]:has(.kpi-tile) { gap: 8px !important; }
+
+/* KPI tiles in a row stretch to match the tallest tile in that row */
+.kpi-tile { box-sizing: border-box; }
+[data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:only-child .kpi-tile) {
+    align-items: stretch !important;
+}
+[data-testid="stColumn"]:has(> [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:only-child .kpi-tile) {
+    align-self: stretch !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+[data-testid="stColumn"] > [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"]:only-child .kpi-tile),
+[data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:only-child:has(.kpi-tile),
+[data-testid="stElementContainer"]:only-child:has(.kpi-tile) div:has(.kpi-tile) {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    margin-bottom: 0 !important;
+}
+[data-testid="stElementContainer"]:only-child .kpi-tile {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+}
+
+/* ── Chart panels (title and chart inside one white card) ─────────────────── */
+[class*="st-key-chart_panel"] {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 14px 16px 10px;
+    gap: 6px;
+}
 
 /* ── legacy kpi-card ──────────────────────────────────────────────────────── */
 .kpi-card {

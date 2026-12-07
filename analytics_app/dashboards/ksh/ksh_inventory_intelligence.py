@@ -25,7 +25,7 @@ try:  # the dashboard loader may already have called set_page_config
 except Exception:  # noqa: BLE001
     pass
 
-from inventory_intelligence_v3 import context, data, ui  # noqa: E402
+from inventory_intelligence_v3 import context, data, db, ui  # noqa: E402
 from inventory_intelligence_v3.tabs import ask, briefing, control, dead_stock, demand, orders, stockouts  # noqa: E402
 
 TABS = {
@@ -73,7 +73,7 @@ def main() -> None:
         try:
             d = data.load_all()
         except Exception as exc:  # noqa: BLE001
-            st.error(f"Could not load data from Snowflake: {str(exc).splitlines()[0][:300]}")
+            st.error(f"Could not load data from the warehouse ({db.warehouse()}): {str(exc).splitlines()[0][:300]}")
             return
     f = _sidebar(d)
     as_of = data.as_of(d)

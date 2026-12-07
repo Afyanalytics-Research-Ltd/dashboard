@@ -2,7 +2,7 @@
 
 All reads are from HOSPITALS.REPORTING V3 objects (marts, dims, the daily/dispensing fact tables).
 Everything loads once in parallel and is cached for an hour; filters are applied in pandas so changing a
-filter never re-queries Snowflake.
+filter never re-queries the warehouse.
 """
 from __future__ import annotations
 

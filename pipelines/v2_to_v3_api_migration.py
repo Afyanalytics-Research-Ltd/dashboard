@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import argparse
 import atexit
+import uuid as _uuid
 import base64
 import contextlib
 import hashlib
@@ -1929,6 +1930,17 @@ _PER_KEY_INJECT: dict[str, dict[str, Any]] = {
         # same NOT NULL / no-default class (2026-12-03, Thistle: 477 visits
         # rejected with "Column 'theatre' cannot be null")
         "theatre": lambda r: 0,
+        # visits.visit_no is globally unique and V3's own generator hands every
+        # migrated visit the same number (Thistle 2026-12-08: 493/493 rejected
+        # "Duplicate entry 'VST…' for key visits_visit_no_unique"). Send our own:
+        # V2's unique_id (uniqid, unique across sites), else the V2 id.
+        "visit_no": lambda r: f"V2-{r.get('unique_id') or r.get('id')}",
+        # V2 visits carry no uuid: without one an insert has no match_on, V3
+        # answers a successful save with a 422 and the V3 id is never mapped,
+        # so every child (notes, vitals, prescriptions) fails its visit FK.
+        # A stable uuid from unique_id makes the insert an upsert that returns
+        # the id (verified on prod org 388, 2026-12-08).
+        "uuid": lambda r: str(_uuid.uuid5(_uuid.NAMESPACE_URL, f"afya-v2-visit:{r.get('unique_id') or r.get('id')}")),
     },
 }
 

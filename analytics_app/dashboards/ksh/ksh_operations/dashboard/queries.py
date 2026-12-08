@@ -36,7 +36,7 @@ def q_opd_homepage():
                 wait_over_b_n,
                 station_gap_count,
                 ROW_NUMBER() OVER (ORDER BY visit_date DESC) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
             WHERE is_settled = TRUE
         )
         SELECT
@@ -77,7 +77,7 @@ def q_lab_homepage():
                 pct_within_60min,
                 over_1d_count,
                 ROW_NUMBER() OVER (ORDER BY month DESC) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_TAT
+            FROM `REPORTING`.`RPT_KSH_V3_LAB_TAT`
             WHERE test_type = 'LAB'
               AND is_partial_month = FALSE
         )
@@ -124,7 +124,7 @@ def q_pharmacy_homepage():
                 ROUND(pct_within_60min * 100, 1)        AS pct_within_60min,
                 coverage_n,
                 ROW_NUMBER() OVER (ORDER BY month DESC) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_PHARMACY_TAT
+            FROM `REPORTING`.`RPT_KSH_V3_PHARMACY_TAT`
             WHERE store_code = 'PHARMACY'
               AND is_partial_month = FALSE
         ),
@@ -135,10 +135,10 @@ def q_pharmacy_homepage():
         ),
         opd_visits AS (
             SELECT COUNT(*) AS opd_visit_count
-            FROM HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS v
+            FROM `STAGING`.`STG_KSH_V3_OPD_VISITS` v
             WHERE DATE_TRUNC('month', v.created_at) = (SELECT MAX(month) FROM complete_months)
               AND NOT EXISTS (
-                  SELECT 1 FROM HOSPITALS.STAGING.STG_KSH_V3_INPATIENT_ADMISSIONS ia
+                  SELECT 1 FROM `STAGING`.`STG_KSH_V3_INPATIENT_ADMISSIONS` ia
                   WHERE ia.visit_id = v.visit_id
               )
         )
@@ -182,27 +182,27 @@ def q_pharmacy_trend():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month) AS last_complete
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_PHARMACY_TAT
+            FROM `REPORTING`.`RPT_KSH_V3_PHARMACY_TAT`
             WHERE store_code = 'PHARMACY'
               AND is_partial_month = FALSE
         ),
         opd_ids AS (
             SELECT DISTINCT v.visit_id
-            FROM HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS v
+            FROM `STAGING`.`STG_KSH_V3_OPD_VISITS` v
             WHERE NOT EXISTS (
-                SELECT 1 FROM HOSPITALS.STAGING.STG_KSH_V3_INPATIENT_ADMISSIONS ia
+                SELECT 1 FROM `STAGING`.`STG_KSH_V3_INPATIENT_ADMISSIONS` ia
                 WHERE ia.visit_id = v.visit_id
             )
         ),
         dispensed_ids AS (
             SELECT DISTINCT prescription_id
-            FROM HOSPITALS.STAGING.STG_KSH_V3_DISPENSING
+            FROM `STAGING`.`STG_KSH_V3_DISPENSING`
         ),
         opd_visits_monthly AS (
             SELECT
                 DATE_TRUNC('month', v.created_at)::DATE AS month,
                 COUNT(*)                                AS opd_visit_count
-            FROM HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS v
+            FROM `STAGING`.`STG_KSH_V3_OPD_VISITS` v
             INNER JOIN opd_ids o ON o.visit_id = v.visit_id
             GROUP BY 1
         ),
@@ -211,7 +211,7 @@ def q_pharmacy_trend():
                 DATE_TRUNC('month', p.created_at)::DATE    AS month,
                 COUNT(*)                                   AS opd_lines,
                 COUNT_IF(d.prescription_id IS NOT NULL)    AS opd_dispensed
-            FROM HOSPITALS.STAGING.STG_KSH_V3_PRESCRIPTIONS p
+            FROM `STAGING`.`STG_KSH_V3_PRESCRIPTIONS` p
             INNER JOIN opd_ids o ON o.visit_id = p.visit_id
             LEFT JOIN dispensed_ids d ON d.prescription_id = p.id
             WHERE p.store_id > 0
@@ -231,7 +231,7 @@ def q_pharmacy_trend():
             ROUND(rx.opd_dispensed / NULLIF(rx.opd_lines, 0) * 100, 1)    AS opd_fulfillment_pct,
             ROUND(rx.opd_lines    / NULLIF(ov.opd_visit_count, 0), 2)      AS lines_per_opd_visit,
             ROUND(rx.opd_dispensed / NULLIF(ov.opd_visit_count, 0), 2)     AS dispensed_per_opd_visit
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_PHARMACY_TAT t
+        FROM `REPORTING`.`RPT_KSH_V3_PHARMACY_TAT` t
         CROSS JOIN latest
         LEFT JOIN opd_visits_monthly ov ON ov.month = t.month
         LEFT JOIN opd_rx_monthly     rx ON rx.month = t.month
@@ -249,7 +249,7 @@ def q_pharmacy_heatmap():
     return run_query("""
         WITH fd AS (
             SELECT prescription_id, MIN(created_at) AS disp_ts
-            FROM HOSPITALS.STAGING.STG_KSH_V3_DISPENSING
+            FROM `STAGING`.`STG_KSH_V3_DISPENSING`
             GROUP BY prescription_id
         ),
         rx AS (
@@ -258,7 +258,7 @@ def q_pharmacy_heatmap():
                 HOUR(p.created_at)                             AS hr,
                 p.created_at::DATE                             AS d,
                 DATEDIFF('minute', p.created_at, fd.disp_ts)   AS tat
-            FROM HOSPITALS.STAGING.STG_KSH_V3_PRESCRIPTIONS p
+            FROM `STAGING`.`STG_KSH_V3_PRESCRIPTIONS` p
             JOIN fd ON fd.prescription_id = p.id
             WHERE p.store_id > 0
               AND p.created_at >= DATEADD('month', -12, CURRENT_DATE())
@@ -268,11 +268,11 @@ def q_pharmacy_heatmap():
         )
         SELECT
             dow,
-            DECODE(dow,1,'Mon',2,'Tue',3,'Wed',4,'Thu',5,'Fri',6,'Sat',7,'Sun') AS day_name,
+            CASE dow WHEN 1 THEN 'Mon' WHEN 2 THEN 'Tue' WHEN 3 THEN 'Wed' WHEN 4 THEN 'Thu' WHEN 5 THEN 'Fri' WHEN 6 THEN 'Sat' WHEN 7 THEN 'Sun' END AS day_name,
             hr,
             COUNT(*)                                                        AS lines,
             ROUND(MEDIAN(tat), 1)                                           AS p50,
-            ROUND(PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY tat), 1)      AS p90,
+            ROUND(QUANTILE_CONT(0.9)(tat), 1)                               AS p90,
             ROUND(COUNT_IF(tat BETWEEN 0 AND 59) * 100.0 / COUNT(*), 1)     AS pct_within_60,
             COUNT(*) < 30                                                   AS thin_cell
         FROM rx
@@ -290,7 +290,7 @@ def q_inpatient_homepage():
         WITH week_ranks AS (
             SELECT week_start,
                    ROW_NUMBER() OVER (ORDER BY week_start DESC) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_SUMMARY
+            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
             GROUP BY week_start
         ),
@@ -315,7 +315,7 @@ def q_inpatient_homepage():
                 SUM(i.latent_capacity_bed_days)                   AS latent_capacity_bed_days,
                 SUM(i.estimated_bed_revenue)                      AS estimated_bed_revenue,
                 MAX(i.as_of_date)                                 AS as_of_date
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_SUMMARY i
+            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY` i
             JOIN week_ranks w ON w.week_start = i.week_start
             WHERE w.rn IN (1, 2)
             GROUP BY i.week_start, w.rn
@@ -357,13 +357,13 @@ def q_inpatient_bor():
         WITH week_ranks AS (
             SELECT week_start,
                    ROW_NUMBER() OVER (ORDER BY week_start DESC) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_SUMMARY
+            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
             GROUP BY week_start
         ),
         worst_ward AS (
             SELECT i.ward_name, i.week_start, ROUND(i.bor_pct, 1) AS bor_pct
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_SUMMARY i
+            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY` i
             JOIN week_ranks w ON w.week_start = i.week_start AND w.rn = 1
             WHERE i.bor_pct IS NOT NULL
             ORDER BY i.bor_pct DESC
@@ -371,7 +371,7 @@ def q_inpatient_bor():
         ),
         prior_week AS (
             SELECT i.ward_name, ROUND(i.bor_pct, 1) AS prior_bor_pct
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_SUMMARY i
+            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY` i
             JOIN week_ranks w ON w.week_start = i.week_start AND w.rn = 2
         )
         SELECT
@@ -390,7 +390,7 @@ def q_inpatient_breach():
         WITH week_ranks AS (
             SELECT week_start,
                    ROW_NUMBER() OVER (ORDER BY week_start DESC) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_SUMMARY
+            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
             GROUP BY week_start
         )
@@ -401,7 +401,7 @@ def q_inpatient_breach():
             SUM(i.discharge_over_4h_n)   AS discharge_over_4h_n,
             MIN(w.week_start)                           AS period_from,
             DATEADD('day', 6, MAX(w.week_start))        AS period_to
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_SUMMARY i
+        FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY` i
         JOIN week_ranks w ON w.week_start = i.week_start
         WHERE w.rn <= 4
     """)
@@ -415,7 +415,7 @@ def q_inpatient_bor_monthly():
                    bed_days AS occupied_bed_days, capacity_bed_days AS available_bed_days,
                    data_as_of,
                    ROW_NUMBER() OVER (ORDER BY month_start DESC) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_BOR_MONTHLY
+            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
             WHERE ward_id = 0
               AND is_partial_month = FALSE
         )
@@ -439,7 +439,7 @@ def q_inpatient_flow_trend():
     """Last 6 complete months from RPT_KSH_V3_INPATIENT_FLOW for trend chart."""
     return run_query("""
         SELECT visit_month, opd_visit_count, converted_any, any_conversion_pct
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_FLOW
+        FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_FLOW`
         WHERE is_partial_month = FALSE
         ORDER BY visit_month DESC
         LIMIT 12
@@ -451,13 +451,13 @@ def q_inpatient_bor_payer():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month_start) AS m
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_BOR_MONTHLY
+            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
             WHERE ward_id = 0 AND is_partial_month = FALSE
         ),
         mw AS (SELECT m AS ms, DATEADD('month', 1, m) AS me FROM latest),
         ao AS (
             SELECT GREATEST(MAX(admitted_at), MAX(discharged_at))::DATE AS d
-            FROM HOSPITALS.STAGING.STG_KSH_V3_INPATIENT_ADMISSIONS WHERE ward_id > 0
+            FROM `STAGING`.`STG_KSH_V3_INPATIENT_ADMISSIONS` WHERE ward_id > 0
         ),
         stays AS (
             SELECT s.ward_id, s.payment_mode,
@@ -467,7 +467,7 @@ def q_inpatient_bor_payer():
                                       DATEADD('day', 1, s.admitted_at::DATE)) END AS end_excl,
                    (s.discharged_at IS NULL
                     AND DATEDIFF('day', s.admitted_at::DATE, ao.d) > 90) AS is_stale
-            FROM HOSPITALS.STAGING.STG_KSH_V3_INPATIENT_ADMISSIONS s
+            FROM `STAGING`.`STG_KSH_V3_INPATIENT_ADMISSIONS` s
             CROSS JOIN ao
             WHERE NOT COALESCE(s.discharged_at < s.admitted_at, FALSE)
         ),
@@ -476,7 +476,7 @@ def q_inpatient_bor_payer():
                    SUM(IFF(s.is_stale, 0, GREATEST(0, DATEDIFF('day',
                        GREATEST(s.a_d, mw.ms), LEAST(s.end_excl, mw.me))))) AS bed_days
             FROM stays s
-            JOIN HOSPITALS.STAGING.STG_KSH_V3_WARD_CONFIG c ON c.ward_id = s.ward_id
+            JOIN `STAGING`.`STG_KSH_V3_WARD_CONFIG` c ON c.ward_id = s.ward_id
             CROSS JOIN mw
             WHERE s.a_d < mw.me AND s.end_excl > mw.ms
             GROUP BY 1, 2
@@ -484,7 +484,7 @@ def q_inpatient_bor_payer():
         capacity AS (
             SELECT c.ward_type,
                    SUM(c.registered_in_his) * DATEDIFF('day', mw.ms, mw.me) AS capacity_bed_days
-            FROM HOSPITALS.STAGING.STG_KSH_V3_WARD_CONFIG c
+            FROM `STAGING`.`STG_KSH_V3_WARD_CONFIG` c
             CROSS JOIN mw
             WHERE c.registered_in_his IS NOT NULL
             GROUP BY c.ward_type, mw.ms, mw.me
@@ -505,20 +505,20 @@ def q_inpatient_bti_ward():
         WITH latest AS (
             SELECT MAX(month_start) AS m,
                    DATEADD('month', 1, MAX(month_start)) AS m_end
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_BOR_MONTHLY
+            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
             WHERE ward_id != 0 AND is_partial_month = FALSE
         ),
         bor AS (
             SELECT b.ward_id, b.ward_name, b.month_start,
                    b.bed_days AS occupied_bed_days,
                    b.capacity_bed_days
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_BOR_MONTHLY b
+            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY` b
             JOIN latest l ON l.m = b.month_start
             WHERE b.ward_id != 0
         ),
         discharges AS (
             SELECT ward_id, COUNT(*) AS discharge_count
-            FROM HOSPITALS.STAGING.STG_KSH_V3_INPATIENT_ADMISSIONS
+            FROM `STAGING`.`STG_KSH_V3_INPATIENT_ADMISSIONS`
             WHERE discharged_at::DATE >= (SELECT m     FROM latest)
               AND discharged_at::DATE <  (SELECT m_end FROM latest)
               AND is_open_admission = FALSE
@@ -544,7 +544,7 @@ def q_inpatient_alos_monthly():
         WITH latest AS (
             SELECT MAX(month_start) AS m,
                    DATEADD('month', -1, MAX(month_start)) AS m_prior
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_BOR_MONTHLY
+            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
             WHERE ward_id = 0 AND is_partial_month = FALSE
         ),
         monthly_alos AS (
@@ -552,7 +552,7 @@ def q_inpatient_alos_monthly():
                 DATE_TRUNC('month', discharged_at::DATE)  AS discharge_month,
                 ROUND(AVG(los_days), 1)                   AS alos_days,
                 COUNT(*)                                  AS discharge_n
-            FROM HOSPITALS.STAGING.STG_KSH_V3_INPATIENT_ADMISSIONS
+            FROM `STAGING`.`STG_KSH_V3_INPATIENT_ADMISSIONS`
             WHERE is_open_admission = FALSE
               AND admission_type_id NOT IN (10, 16)
               AND NOT COALESCE(discharged_at < admitted_at, FALSE)
@@ -575,7 +575,7 @@ def q_inpatient_bor_ward():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month_start) AS m
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_BOR_MONTHLY
+            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
             WHERE ward_id != 0 AND is_partial_month = FALSE
         )
         SELECT
@@ -591,9 +591,9 @@ def q_inpatient_bor_ward():
             (b.capacity_bed_days - b.bed_days) * c.bed_rate_cash_ksh     AS opportunity_cost_ksh,
             ROUND(b.bed_days * c.bed_rate_cash_ksh
                   / NULLIF(b.capacity_bed_days, 0), 0)                   AS revenue_per_bed_day
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_BOR_MONTHLY b
+        FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY` b
         JOIN latest l ON l.m = b.month_start
-        JOIN HOSPITALS.STAGING.STG_KSH_V3_WARD_CONFIG c ON c.ward_id = b.ward_id
+        JOIN `STAGING`.`STG_KSH_V3_WARD_CONFIG` c ON c.ward_id = b.ward_id
         WHERE b.ward_id != 0
           AND b.is_partial_month = FALSE
         ORDER BY b.bor_pct DESC
@@ -606,7 +606,7 @@ def q_inpatient_flow():
         WITH ranked AS (
             SELECT *,
                    ROW_NUMBER() OVER (ORDER BY visit_month DESC) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_FLOW`
             WHERE is_partial_month = FALSE
         )
         SELECT
@@ -663,7 +663,7 @@ def q_theatre_homepage():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -672,9 +672,9 @@ def q_theatre_homepage():
                 booking_id,
                 DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS month,
                 LOWER(MAX(theatre_name))                            AS theatre_name,
-                BOOLOR_AGG(has_operation)                           AS done,
-                BOOLOR_AGG(is_emergency)                            AS is_emergency
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+                BOOL_OR(has_operation)                           AS done,
+                BOOL_OR(is_emergency)                            AS is_emergency
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
             GROUP BY booking_id
         ),
@@ -728,12 +728,12 @@ def q_clinician_homepage():
     return run_query("""
         WITH latest AS (
             SELECT MAX(week_start) AS latest_week
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_CLINICIAN_WORKLOAD
+            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD`
             WHERE NOT is_partial_week
         ),
         week_data AS (
             SELECT c.user_id, c.opd_visits_seen, c.theatre_procedures, c.days_active
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_CLINICIAN_WORKLOAD c
+            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD` c
             CROSS JOIN latest l
             WHERE c.week_start = l.latest_week
         ),
@@ -771,7 +771,7 @@ def q_clinician_weekly():
             SELECT
                 MAX(CASE WHEN NOT is_partial_week THEN week_start END) AS latest_week,
                 MAX(CASE WHEN is_partial_week     THEN week_start END) AS partial_week_start
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_CLINICIAN_WORKLOAD
+            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD`
         )
         SELECT
             c.user_id,
@@ -782,7 +782,7 @@ def q_clinician_weekly():
             c.opd_visits_per_opd_day,
             p.latest_week,
             p.partial_week_start                                        AS data_as_of
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_CLINICIAN_WORKLOAD c
+        FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD` c
         CROSS JOIN params p
         WHERE c.week_start = p.latest_week
         ORDER BY c.opd_visits_seen DESC
@@ -796,7 +796,7 @@ def q_clinician_concentration_wait():
     return run_query("""
         WITH params AS (
             SELECT MAX(week_start) AS latest_week
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_CLINICIAN_WORKLOAD
+            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD`
             WHERE NOT is_partial_week
         ),
         ranked AS (
@@ -808,7 +808,7 @@ def q_clinician_concentration_wait():
                     PARTITION BY c.week_start
                     ORDER BY c.opd_visits_seen DESC
                 ) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_CLINICIAN_WORKLOAD c
+            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD` c
             CROSS JOIN params p
             WHERE c.week_start >= DATEADD('week', -12, p.latest_week)
               AND c.week_start <= p.latest_week
@@ -839,7 +839,7 @@ def q_clinician_opd_to_inpatient():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(time_in))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE station = 'Doctor' AND time_in IS NOT NULL
         ),
         doctor_visits AS (
@@ -847,7 +847,7 @@ def q_clinician_opd_to_inpatient():
                 user_id,
                 visit_id,
                 DATE_TRUNC('month', MIN(time_in))::DATE AS month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE station = 'Doctor'
               AND user_id IS NOT NULL
               AND visit_id IS NOT NULL
@@ -855,7 +855,7 @@ def q_clinician_opd_to_inpatient():
         ),
         admissions AS (
             SELECT DISTINCT visit_id
-            FROM HOSPITALS.STAGING.STG_KSH_V3_INPATIENT_ADMISSIONS
+            FROM `STAGING`.`STG_KSH_V3_INPATIENT_ADMISSIONS`
         )
         SELECT
             dv.month,
@@ -878,7 +878,7 @@ def q_clinician_lab_per_doctor():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month) AS latest_month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_UTILISATION
+            FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION`
             WHERE is_partial_month = FALSE
         )
         SELECT
@@ -889,7 +889,7 @@ def q_clinician_lab_per_doctor():
             ROUND(SUM(u.lab_orders) * 100.0 / NULLIF(SUM(u.opd_visits), 0), 1)       AS lab_per_100_opd,
             ROUND(SUM(u.radiology_orders) * 100.0 / NULLIF(SUM(u.opd_visits), 0), 1) AS rad_per_100_opd,
             l.latest_month
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_UTILISATION u
+        FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION` u
         CROSS JOIN latest l
         WHERE u.month = l.latest_month
           AND u.is_partial_month = FALSE
@@ -910,7 +910,7 @@ def q_opd_summary():
             COUNT(*)                     AS total_visits,
             MIN(DATE(created_at))        AS first_visit,
             MAX(DATE(created_at))        AS last_visit
-        FROM HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS
+        FROM `STAGING`.`STG_KSH_V3_OPD_VISITS`
     """)
 
 
@@ -928,8 +928,8 @@ def q_opd_monthly():
             SUM(coverage_n)                                                     AS timed_n,
             ROUND(MEDIAN(partial_journey_pct), 1)                               AS partial_journey_pct,
             ROUND(MEDIAN(conversion_rate), 2)                                   AS conversion_rate,
-            BOOLOR_AGG(is_partial_month)                                        AS is_partial
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            BOOL_OR(is_partial_month)                                        AS is_partial
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
         WHERE is_settled = TRUE
         GROUP BY 1
         HAVING SUM(visit_count) >= 200
@@ -953,7 +953,7 @@ def q_opd_demographics():
                 ELSE '60+'
             END                                                     AS age_band,
             COUNT(*)                                                AS visit_count
-        FROM HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS
+        FROM `STAGING`.`STG_KSH_V3_OPD_VISITS`
         GROUP BY 1, 2
     """)
 
@@ -973,7 +973,7 @@ def q_opd_patient_segments():
             SUM(visit_count)           AS total_visits
         FROM (
             SELECT patient_id, COUNT(*) AS visit_count
-            FROM HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS
+            FROM `STAGING`.`STG_KSH_V3_OPD_VISITS`
             GROUP BY patient_id
         )
         GROUP BY 1
@@ -986,10 +986,10 @@ def q_opd_visit_timing():
     return run_query("""
         SELECT
             DAYOFWEEK(created_at)   AS day_num,
-            DAYNAME(created_at)     AS day_name,
+            CASE DAYOFWEEK(created_at) WHEN 1 THEN 'Sunday' WHEN 2 THEN 'Monday' WHEN 3 THEN 'Tuesday' WHEN 4 THEN 'Wednesday' WHEN 5 THEN 'Thursday' WHEN 6 THEN 'Friday' WHEN 7 THEN 'Saturday' END AS day_name,
             HOUR(created_at)        AS hour,
             COUNT(*)                AS visit_count
-        FROM HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS
+        FROM `STAGING`.`STG_KSH_V3_OPD_VISITS`
         GROUP BY 1, 2, 3
         ORDER BY 1, 3
     """)
@@ -1005,7 +1005,7 @@ def q_opd_lwbs_gold():
                 SUM(lwbs_count)                                                AS lwbs_count,
                 ROUND(SUM(lwbs_count) * 100.0 / NULLIF(SUM(total), 0), 1)     AS lwbs_pct,
                 ROW_NUMBER() OVER (ORDER BY DATE_TRUNC('month', visit_date) DESC) AS rn
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_LWBS
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             GROUP BY 1
         )
@@ -1024,7 +1024,7 @@ def q_opd_lwbs_homepage():
                 visit_date,
                 SUM(lwbs_count)  AS lwbs_count,
                 SUM(total)       AS total_visits
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_LWBS
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
             WHERE is_settled = TRUE
             GROUP BY visit_date
         ),
@@ -1051,7 +1051,7 @@ def q_opd_lwbs_hourly_gold():
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_LWBS
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1061,7 +1061,7 @@ def q_opd_lwbs_hourly_gold():
             SUM(total)                                                         AS total,
             SUM(lwbs_count)                                                    AS lwbs_count,
             ROUND(SUM(lwbs_count) * 100.0 / NULLIF(SUM(total), 0), 1)         AS lwbs_pct
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_LWBS
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
         WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last3)
           AND arrival_hour BETWEEN 7 AND 20
         GROUP BY 1
@@ -1074,7 +1074,7 @@ def q_opd_lwbs_volume_gold():
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_LWBS
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1090,7 +1090,7 @@ def q_opd_lwbs_volume_gold():
             SUM(total)                                                         AS total,
             SUM(lwbs_count)                                                    AS lwbs_count,
             ROUND(SUM(lwbs_count) * 100.0 / NULLIF(SUM(total), 0), 1)         AS lwbs_pct
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_LWBS
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
         WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last3)
         GROUP BY 1
         ORDER BY band_min
@@ -1104,18 +1104,22 @@ def q_opd_lwbs_dow_gold():
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_LWBS
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
         )
         SELECT
-            dow_num,
-            day_of_week,
+            DAYOFWEEK(visit_date)                                              AS dow_num,
+            CASE DAYOFWEEK(visit_date)
+                WHEN 1 THEN 'Sunday' WHEN 2 THEN 'Monday' WHEN 3 THEN 'Tuesday'
+                WHEN 4 THEN 'Wednesday' WHEN 5 THEN 'Thursday'
+                WHEN 6 THEN 'Friday' WHEN 7 THEN 'Saturday'
+            END                                                                AS day_of_week,
             SUM(total)                                                         AS total,
             SUM(lwbs_count)                                                    AS lwbs_count,
             ROUND(SUM(lwbs_count) * 100.0 / NULLIF(SUM(total), 0), 1)         AS lwbs_pct
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_LWBS
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
         WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last3)
         GROUP BY 1, 2
         ORDER BY 1
@@ -1128,7 +1132,7 @@ def q_opd_lwbs_profile():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1137,7 +1141,7 @@ def q_opd_lwbs_profile():
             SELECT
                 visit_id,
                 MAX(CASE WHEN station = 'Doctor' THEN 1 ELSE 0 END) AS reached_doctor
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE DATE_TRUNC('month', DATE(created_at)) IN (SELECT month FROM last3_months)
             GROUP BY 1
         ),
@@ -1157,7 +1161,7 @@ def q_opd_lwbs_profile():
                     ELSE '60+'
                 END AS age_band
             FROM visit_summary s
-            JOIN HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS v ON v.visit_id = s.visit_id
+            JOIN `STAGING`.`STG_KSH_V3_OPD_VISITS` v ON v.visit_id = s.visit_id
         )
         SELECT 'payment' AS dim, payment_mode AS segment,
             COUNT(*) AS total,
@@ -1185,7 +1189,7 @@ def q_opd_lwbs_hourly():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1201,7 +1205,7 @@ def q_opd_lwbs_hourly():
                 visit_id,
                 MIN(created_at)                                                AS created_at,
                 MAX(CASE WHEN station = 'Doctor' THEN 1 ELSE 0 END)           AS reached_doctor
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE DATE_TRUNC('month', DATE(created_at)) IN (SELECT month FROM last3_months)
             GROUP BY 1
         ) vs
@@ -1216,7 +1220,7 @@ def q_opd_lwbs_volume():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1226,7 +1230,7 @@ def q_opd_lwbs_volume():
                 visit_id,
                 DATE(created_at)                                               AS day,
                 MAX(CASE WHEN station = 'Doctor' THEN 1 ELSE 0 END)           AS reached_doctor
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE DATE_TRUNC('month', DATE(created_at)) IN (SELECT month FROM last3_months)
             GROUP BY 1, 2
         ),
@@ -1260,7 +1264,7 @@ def q_opd_lwbs():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1270,7 +1274,7 @@ def q_opd_lwbs():
                 visit_id,
                 DATE_TRUNC('month', DATE(created_at)) AS month,
                 MAX(CASE WHEN station = 'Doctor' THEN 1 ELSE 0 END) AS reached_doctor
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE DATE_TRUNC('month', DATE(created_at)) IN (SELECT month FROM last3_months)
             GROUP BY 1, 2
         )
@@ -1289,7 +1293,7 @@ def q_opd_lab_conversion():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1297,14 +1301,14 @@ def q_opd_lab_conversion():
         opd_visits AS (
             SELECT visit_id,
                    DATE_TRUNC('month', DATE(created_at)) AS month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS
+            FROM `STAGING`.`STG_KSH_V3_OPD_VISITS`
             WHERE DATE_TRUNC('month', DATE(created_at)) IN (SELECT month FROM last3_months)
         ),
         lab_orders AS (
             SELECT visit_id,
                    COUNT(*)                                                  AS active_orders,
                    SUM(CASE WHEN published_on IS NOT NULL THEN 1 ELSE 0 END) AS fulfilled_orders
-            FROM HOSPITALS.STAGING.STG_KSH_V3_LAB_INVESTIGATIONS
+            FROM `STAGING`.`STG_KSH_V3_LAB_INVESTIGATIONS`
             WHERE type = 'LAB'
             GROUP BY 1
         )
@@ -1330,15 +1334,15 @@ def q_opd_dow_volume():
     return run_query("""
         WITH latest_month AS (
             SELECT MAX(DATE_TRUNC('month', visit_date)) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
         )
         SELECT
             DAYOFWEEK(visit_date)                                       AS dow_num,
-            DAYNAME(visit_date)                                         AS day_name,
+            CASE DAYOFWEEK(visit_date) WHEN 1 THEN 'Sunday' WHEN 2 THEN 'Monday' WHEN 3 THEN 'Tuesday' WHEN 4 THEN 'Wednesday' WHEN 5 THEN 'Thursday' WHEN 6 THEN 'Friday' WHEN 7 THEN 'Saturday' END AS day_name,
             COUNT(DISTINCT visit_date)                                  AS week_count,
             ROUND(SUM(visit_count) / NULLIF(COUNT(DISTINCT visit_date), 0), 0) AS avg_visits
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
         WHERE DATE_TRUNC('month', visit_date) = (SELECT month FROM latest_month)
           AND is_settled = TRUE
         GROUP BY 1, 2
@@ -1351,7 +1355,7 @@ def q_opd_station_visits():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1360,7 +1364,7 @@ def q_opd_station_visits():
             station,
             COUNT(DISTINCT visit_id)                                            AS visit_count,
             ROUND(COUNT(DISTINCT visit_id) / SUM(COUNT(DISTINCT visit_id)) OVER () * 100, 1) AS pct
-        FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+        FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
         WHERE DATE_TRUNC('month', DATE(created_at)) IN (SELECT month FROM last3_months)
         GROUP BY station
         ORDER BY visit_count DESC
@@ -1373,13 +1377,13 @@ def q_opd_door_to_doctor_hourly():
     return run_query("""
         WITH reception AS (
             SELECT visit_id, time_in AS reception_time
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE station = 'Reception' AND time_in IS NOT NULL
             QUALIFY ROW_NUMBER() OVER (PARTITION BY visit_id ORDER BY time_in ASC) = 1
         ),
         doctor_timed AS (
             SELECT visit_id, time_in AS doctor_time
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE station = 'Doctor' AND time_in IS NOT NULL
             QUALIFY ROW_NUMBER() OVER (PARTITION BY visit_id ORDER BY time_in ASC) = 1
         ),
@@ -1395,7 +1399,7 @@ def q_opd_door_to_doctor_hourly():
             JOIN doctor_timed d ON d.visit_id = r.visit_id
             WHERE DATE(r.reception_time) >= '2026-03-01'
               AND HOUR(r.reception_time) BETWEEN 7 AND 16
-              AND DAYNAME(r.reception_time) != 'Sun'
+              AND DAYOFWEEK(r.reception_time) != 1
         )
         SELECT
             time_band,
@@ -1425,12 +1429,12 @@ def q_opd_doc_to_pharmacy_hourly():
                 END                                                      AS time_band,
                 MIN(CASE WHEN se.station = 'Doctor'   THEN se.created_at END) AS doctor_ts,
                 MIN(CASE WHEN se.station = 'Pharmacy' THEN se.created_at END) AS pharmacy_ts
-            FROM HOSPITALS.STAGING.STG_KSH_V3_OPD_VISITS v
-            LEFT JOIN HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS se
+            FROM `STAGING`.`STG_KSH_V3_OPD_VISITS` v
+            LEFT JOIN `STAGING`.`STG_KSH_V3_STATION_EVENTS` se
                 ON se.visit_id = v.visit_id
             WHERE DATE(v.created_at) >= '2026-03-01'
               AND HOUR(v.created_at) BETWEEN 7 AND 16
-              AND DAYNAME(v.created_at) != 'Sun'
+              AND DAYOFWEEK(v.created_at) != 1
             GROUP BY 1, 2
         )
         SELECT
@@ -1467,7 +1471,7 @@ def q_opd_station_tat_dist():
                 ELSE                         '6 · 90+ min'
             END                             AS wait_bucket,
             COUNT(DISTINCT visit_id)        AS visits
-        FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+        FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
         WHERE station IN ('Pharmacy', 'Laboratory', 'Radiology', 'Doctor')
           AND wait_minutes BETWEEN 1 AND 240
         GROUP BY 1, 2
@@ -1485,10 +1489,10 @@ def q_opd_pharmacy_hourly():
             ROUND(MEDIAN(
                 CASE WHEN wait_minutes BETWEEN 1 AND 240 THEN wait_minutes END
             ), 0)                               AS p50_min,
-            ROUND(PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY
+            ROUND(QUANTILE_CONT(0.75)(
                 CASE WHEN wait_minutes BETWEEN 1 AND 240 THEN wait_minutes END
             ), 0)                               AS p75_min
-        FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+        FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
         WHERE station = 'Pharmacy'
           AND DAYOFWEEK(created_at) != 1
         GROUP BY 1
@@ -1507,7 +1511,7 @@ def q_opd_pharmacy_daily():
             ROUND(MEDIAN(
                 CASE WHEN wait_minutes BETWEEN 1 AND 240 THEN wait_minutes END
             ), 0)                                                                  AS p50_min
-        FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+        FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
         WHERE station = 'Pharmacy'
           AND DAYOFWEEK(created_at) != 1
         GROUP BY 1
@@ -1524,7 +1528,7 @@ def q_opd_pharmacy_lockup():
             SELECT
                 DATE(created_at)         AS day,
                 COUNT(DISTINCT visit_id) AS daily_visits
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE station = 'Pharmacy'
               AND DAYOFWEEK(created_at) != 1
             GROUP BY 1
@@ -1540,7 +1544,7 @@ def q_opd_pharmacy_lockup():
                 CASE WHEN se.wait_minutes BETWEEN 1 AND 240
                      THEN se.wait_minutes END
             ), 0)                                      AS p50_min
-        FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS se
+        FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS` se
         JOIN daily_volume dv ON dv.day = DATE(se.created_at)
         WHERE se.station = 'Pharmacy'
           AND DAYOFWEEK(se.created_at) != 1
@@ -1557,13 +1561,13 @@ def q_opd_pharmacy_heatmap():
     return run_query("""
         SELECT
             DAYOFWEEK(created_at)  AS dow,
-            DAYNAME(created_at)    AS day_name,
+            CASE DAYOFWEEK(created_at) WHEN 1 THEN 'Sunday' WHEN 2 THEN 'Monday' WHEN 3 THEN 'Tuesday' WHEN 4 THEN 'Wednesday' WHEN 5 THEN 'Thursday' WHEN 6 THEN 'Friday' WHEN 7 THEN 'Saturday' END AS day_name,
             HOUR(created_at)       AS hour,
             ROUND(MEDIAN(
                 CASE WHEN wait_minutes BETWEEN 1 AND 240 THEN wait_minutes END
             ), 0)                  AS p50_min,
             COUNT(DISTINCT visit_id) AS visits
-        FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+        FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
         WHERE station = 'Pharmacy'
           AND DAYOFWEEK(created_at) != 1
         GROUP BY 1, 2, 3
@@ -1582,11 +1586,11 @@ def q_opd_pharmacy_volume_band():
                 DATE(created_at)                                                       AS day,
                 COUNT(DISTINCT visit_id)                                               AS daily_visits,
                 MEDIAN(CASE WHEN wait_minutes BETWEEN 1 AND 240 THEN wait_minutes END) AS p50,
-                PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY
+                QUANTILE_CONT(0.25)(
                     CASE WHEN wait_minutes BETWEEN 1 AND 240 THEN wait_minutes END)    AS p25,
-                PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY
+                QUANTILE_CONT(0.75)(
                     CASE WHEN wait_minutes BETWEEN 1 AND 240 THEN wait_minutes END)    AS p75
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE station = 'Pharmacy'
             GROUP BY 1
             HAVING p50 IS NOT NULL
@@ -1616,7 +1620,7 @@ def q_opd_station_tat():
         WITH settled_weeks AS (
             -- keep only weeks where all 4 stations have >= 30 visits (filters partial/thin weeks)
             SELECT week_start
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_STATION_TAT
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_STATION_TAT`
             WHERE is_current_week = FALSE
             GROUP BY week_start
             HAVING MIN(visit_n) >= 30
@@ -1634,7 +1638,7 @@ def q_opd_station_tat():
             t.coverage_n,
             t.coverage_pct,
             w.rn AS week_rank
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_STATION_TAT t
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_STATION_TAT` t
         JOIN ranked_weeks w ON w.week_start = t.week_start
         WHERE w.rn <= 8
         ORDER BY t.week_start DESC, t.station
@@ -1650,7 +1654,7 @@ def q_opd_station_tat_monthly():
             station,
             ROUND(MEDIAN(wait_p50), 0)                   AS wait_p50,
             SUM(visit_n)                                 AS visit_n
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_STATION_TAT
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_STATION_TAT`
         WHERE is_current_week = FALSE
           AND visit_n >= 30
         GROUP BY 1, 2
@@ -1668,7 +1672,7 @@ def q_opd_terminal_state_monthly():
                 DATE_TRUNC('month', visit_date)  AS month,
                 terminal_state,
                 COUNT(*)                         AS visit_n
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE
               AND is_partial_month = FALSE
             GROUP BY 1, 2
@@ -1692,7 +1696,7 @@ def q_opd_peak_baseline_summary():
     return run_query("""
         WITH last12 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC LIMIT 12
         ),
@@ -1701,7 +1705,7 @@ def q_opd_peak_baseline_summary():
             FROM (
                 SELECT visit_date, DAYOFWEEKISO(visit_date) AS dow_num,
                        arrival_hour, COUNT(*) AS daily_n
-                FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+                FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
                 WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last12)
                 GROUP BY 1, 2, 3
             ) GROUP BY 1, 2
@@ -1713,7 +1717,7 @@ def q_opd_peak_baseline_summary():
                 CASE WHEN h.avg_visits >= 8 THEN 'peak'
                      WHEN h.avg_visits <= 4 THEN 'baseline'
                      ELSE 'mid' END AS band
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY j
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY` j
             JOIN hourly_avg h
               ON h.dow_num = DAYOFWEEKISO(j.visit_date)
              AND h.arrival_hour = j.arrival_hour
@@ -1738,7 +1742,7 @@ def q_opd_peak_baseline_tat():
     return run_query("""
         WITH last12 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC LIMIT 12
         ),
@@ -1747,7 +1751,7 @@ def q_opd_peak_baseline_tat():
             FROM (
                 SELECT visit_date, DAYOFWEEKISO(visit_date) AS dow_num,
                        arrival_hour, COUNT(*) AS daily_n
-                FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+                FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
                 WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last12)
                 GROUP BY 1, 2, 3
             ) GROUP BY 1, 2
@@ -1758,7 +1762,7 @@ def q_opd_peak_baseline_tat():
                 CASE WHEN h.avg_visits >= 8 THEN 'peak'
                      WHEN h.avg_visits <= 4 THEN 'baseline'
                      ELSE 'mid' END AS band
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY j
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY` j
             JOIN hourly_avg h
               ON h.dow_num = DAYOFWEEKISO(j.visit_date)
              AND h.arrival_hour = j.arrival_hour
@@ -1767,7 +1771,7 @@ def q_opd_peak_baseline_tat():
         ),
         station_waits AS (
             SELECT e.visit_id, LOWER(TRIM(e.station)) AS station, e.wait_minutes
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS e
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS` e
             WHERE DATE_TRUNC('month', DATE(e.time_in)) IN (SELECT month FROM last12)
               AND LOWER(TRIM(e.station)) IN ('doctor','pharmacy','laboratory','radiology')
               AND e.wait_minutes BETWEEN 1 AND 480
@@ -1793,7 +1797,7 @@ def q_opd_peak_hours():
     return run_query("""
         WITH last12 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 12
@@ -1802,10 +1806,14 @@ def q_opd_peak_hours():
             SELECT
                 visit_date,
                 DAYOFWEEKISO(visit_date)   AS dow_num,
-                DAYNAME(visit_date)        AS dow_name,
+                CASE DAYOFWEEK(visit_date)
+                    WHEN 1 THEN 'Sun' WHEN 2 THEN 'Mon' WHEN 3 THEN 'Tue'
+                    WHEN 4 THEN 'Wed' WHEN 5 THEN 'Thu'
+                    WHEN 6 THEN 'Fri' WHEN 7 THEN 'Sat'
+                END                        AS dow_name,
                 arrival_hour,
                 COUNT(*)                   AS visit_n
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
             WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last12)
             GROUP BY 1, 2, 3, 4
         )
@@ -1826,7 +1834,7 @@ def q_opd_arrival_hour():
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1834,7 +1842,7 @@ def q_opd_arrival_hour():
         SELECT
             arrival_hour,
             COUNT(*) AS visit_n
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
         WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last3)
         GROUP BY 1
         ORDER BY 1
@@ -1850,8 +1858,8 @@ def q_opd_journey_duration_monthly():
             DATE_TRUNC('month', visit_date)              AS month,
             ROUND(MEDIAN(journey_duration_min), 0)       AS journey_p50_min,
             COUNT(*)                                     AS visit_n,
-            BOOLOR_AGG(is_partial_month)                 AS is_partial
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+            BOOL_OR(is_partial_month)                 AS is_partial
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
         WHERE is_settled = TRUE
           AND journey_duration_min > 0
           AND journey_duration_min <= 480
@@ -1867,14 +1875,14 @@ def q_opd_triage_routing():
         WITH triage AS (
             SELECT visit_id, created_at AS done_at,
                    ROW_NUMBER() OVER (PARTITION BY visit_id ORDER BY created_at) AS rn
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE station = 'Triage'
         ),
         next_dest AS (
             SELECT t.visit_id, s.station,
                    ROW_NUMBER() OVER (PARTITION BY t.visit_id ORDER BY s.created_at) AS rn
             FROM triage t
-            JOIN HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS s
+            JOIN `STAGING`.`STG_KSH_V3_STATION_EVENTS` s
               ON s.visit_id = t.visit_id AND s.created_at > t.done_at
             WHERE t.rn = 1
         )
@@ -1902,7 +1910,7 @@ def q_lab_monthly():
             opd_p50_minutes, inpatient_p50_minutes,
             opd_coverage_n, inpatient_coverage_n,
             is_partial_month
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_TAT
+        FROM `REPORTING`.`RPT_KSH_V3_LAB_TAT`
         WHERE is_partial_month = FALSE
         QUALIFY ROW_NUMBER() OVER (PARTITION BY test_type ORDER BY month DESC) <= 12
         ORDER BY test_type, month ASC
@@ -1926,7 +1934,7 @@ def q_lab_slow_test_share():
                 'Uecs', 'ESR', 'Liver Panel 1 (Lft)', 'Lipid Profile',
                 'Psa', 'Serum Tsh', 'UECS (Dialysis)', 'Urine Albumine Creat'
             )) * 100.0 / NULLIF(COUNT(*), 0), 1)                       AS slow_pct
-        FROM HOSPITALS.STAGING.STG_KSH_V3_LAB_INVESTIGATIONS
+        FROM `STAGING`.`STG_KSH_V3_LAB_INVESTIGATIONS`
         WHERE type = 'LAB'
           AND COALESCE(cancelled, 0) = 0
           AND ordered_at IS NOT NULL
@@ -1947,7 +1955,7 @@ def q_lab_pharmacy_conversion():
                     WHEN DATE(ordered_at) >= DATEADD('day', -28, CURRENT_DATE) THEN 'current'
                     WHEN DATE(ordered_at) >= DATEADD('day', -56, CURRENT_DATE) THEN 'prior'
                 END AS window
-            FROM HOSPITALS.STAGING.STG_KSH_V3_LAB_INVESTIGATIONS
+            FROM `STAGING`.`STG_KSH_V3_LAB_INVESTIGATIONS`
             WHERE type = 'LAB'
               AND COALESCE(cancelled, 0) = 0
               AND admission_id IS NULL
@@ -1958,7 +1966,7 @@ def q_lab_pharmacy_conversion():
         ),
         pharmacy_visits AS (
             SELECT DISTINCT visit_id
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE station = 'Pharmacy'
               AND DATE(created_at) >= DATEADD('day', -56, CURRENT_DATE)
         )
@@ -1985,7 +1993,7 @@ def q_lab_utilisation():
             MAX(facility_lab_utilization_rate)                          AS lab_utilization_rate,
             ROUND(SUM(lab_orders) * 100.0 / NULLIF(SUM(opd_visits), 0), 1)       AS lab_per_100_opd,
             ROUND(SUM(radiology_orders) * 100.0 / NULLIF(SUM(opd_visits), 0), 1) AS rad_per_100_opd
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_UTILISATION
+        FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION`
         WHERE is_partial_month = FALSE
         GROUP BY month
         QUALIFY ROW_NUMBER() OVER (ORDER BY month DESC) <= 2
@@ -2001,7 +2009,7 @@ def q_lab_utilisation_trend():
             SUM(opd_visits)       AS opd_visits,
             SUM(lab_orders)       AS lab_orders,
             SUM(radiology_orders) AS radiology_orders
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_UTILISATION
+        FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION`
         WHERE is_partial_month = FALSE
         GROUP BY month
         ORDER BY month ASC
@@ -2015,12 +2023,11 @@ def q_lab_modality():
             modality_group                                              AS modality,
             month,
             SUM(orders)                                                 AS orders,
-            ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP
-                (ORDER BY p50_minutes), 0)                             AS median_tat_min,
+            ROUND(MEDIAN(p50_minutes), 0)                              AS median_tat_min,
             SUM(within_60_min)                                         AS within_60_min,
             ROUND(SUM(within_60_min) * 100.0
                   / NULLIF(SUM(resulted_orders), 0), 1)                AS pct_within_60_min
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_MODALITY
+        FROM `REPORTING`.`RPT_KSH_V3_LAB_MODALITY`
         WHERE is_partial_month = FALSE
         GROUP BY modality_group, month
         QUALIFY DENSE_RANK() OVER (ORDER BY month DESC) <= 2
@@ -2032,7 +2039,7 @@ def q_xray_coverage_trend():
     """gold: X-ray orders placed vs results recorded — all complete months."""
     return run_query("""
         SELECT month, orders, resulted_orders
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_MODALITY
+        FROM `REPORTING`.`RPT_KSH_V3_LAB_MODALITY`
         WHERE modality_group = 'X-Ray'
           AND is_partial_month = FALSE
         ORDER BY month ASC
@@ -2047,8 +2054,8 @@ def q_ultrasound_by_doctor():
             d.user_id,
             d.month,
             d.orders
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_MODALITY_DOCTOR d
-        LEFT JOIN HOSPITALS.STAGING.STG_KSH_V3_USERS u ON u.user_id = d.user_id
+        FROM `REPORTING`.`RPT_KSH_V3_LAB_MODALITY_DOCTOR` d
+        LEFT JOIN `STAGING`.`STG_KSH_V3_USERS` u ON u.user_id = d.user_id
         WHERE d.modality_group = 'Ultrasound'
           AND d.is_partial_month = FALSE
         QUALIFY DENSE_RANK() OVER (ORDER BY d.month DESC) <= 2
@@ -2067,7 +2074,7 @@ def q_lab_completion():
                   / NULLIF(SUM(order_count), 0), 1)                    AS completion_rate,
             ROUND((SUM(order_count) - SUM(coverage_n)) * 100.0
                   / NULLIF(SUM(order_count), 0), 1)                    AS without_result_pct
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_TAT
+        FROM `REPORTING`.`RPT_KSH_V3_LAB_TAT`
         WHERE test_type = 'LAB'
           AND is_partial_month = FALSE
     """)
@@ -2082,7 +2089,7 @@ def q_lab_doctor_conversion():
             l.lab_orders,
             l.lab_per_100_opd,
             l.month
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_LAB_UTILISATION l
+        FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION` l
         WHERE l.is_partial_month = FALSE
         QUALIFY DENSE_RANK() OVER (ORDER BY l.month DESC) = 1
         ORDER BY l.lab_orders DESC
@@ -2102,7 +2109,7 @@ def q_theatre_elective_completion():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -2111,9 +2118,9 @@ def q_theatre_elective_completion():
                 booking_id,
                 DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS month,
                 LOWER(MAX(theatre_name))                            AS theatre_name,
-                BOOLOR_AGG(has_operation)                           AS done,
-                BOOLOR_AGG(is_emergency)                            AS is_emergency
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+                BOOL_OR(has_operation)                           AS done,
+                BOOL_OR(is_emergency)                            AS is_emergency
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
             GROUP BY booking_id
         ),
@@ -2150,7 +2157,7 @@ def q_theatre_procedure_exposure():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -2159,10 +2166,10 @@ def q_theatre_procedure_exposure():
                 booking_id,
                 DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS month,
                 LOWER(MAX(theatre_name))                            AS theatre_name,
-                BOOLOR_AGG(has_operation)                           AS done,
+                BOOL_OR(has_operation)                           AS done,
                 MAX(booking_status) = 'approved'                    AS is_approved,
-                BOOLOR_AGG(is_emergency)                            AS is_emergency
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+                BOOL_OR(is_emergency)                            AS is_emergency
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
             GROUP BY booking_id
         ),
@@ -2176,8 +2183,8 @@ def q_theatre_procedure_exposure():
                         COALESCE(b.proc_cash_price, 0), 0))              AS value_approved
             FROM bk
             CROSS JOIN params p
-            JOIN HOSPITALS.BRONZE.BRZ_KSH_V3_THEATRE_BOOKINGS b ON b.id = bk.booking_id
-            LEFT JOIN HOSPITALS.KISUMU_V3_CLEAN.EVALUATION_PROCEDURES ep
+            JOIN `BRONZE`.`BRZ_KSH_V3_THEATRE_BOOKINGS` b ON b.id = bk.booking_id
+            LEFT JOIN `KISUMU_V3_CLEAN`.`EVALUATION_PROCEDURES` ep
                    ON ep.id = b.operation_procedure
             WHERE bk.theatre_name = 'operating theatre'
               AND NOT bk.is_emergency
@@ -2208,7 +2215,7 @@ def q_theatre_completion_trend():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -2217,10 +2224,10 @@ def q_theatre_completion_trend():
                 booking_id,
                 DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS month,
                 LOWER(MAX(theatre_name))                            AS theatre_name,
-                BOOLOR_AGG(has_operation)                           AS done,
+                BOOL_OR(has_operation)                           AS done,
                 MAX(booking_status) = 'approved'                    AS is_approved,
-                BOOLOR_AGG(is_emergency)                            AS is_emergency
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+                BOOL_OR(is_emergency)                            AS is_emergency
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
             GROUP BY booking_id
         )
@@ -2248,7 +2255,7 @@ def q_theatre_emergency_rate_trend():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -2257,8 +2264,8 @@ def q_theatre_emergency_rate_trend():
                 booking_id,
                 DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS month,
                 LOWER(MAX(theatre_name))                            AS theatre_name,
-                BOOLOR_AGG(is_emergency)                            AS is_emergency
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+                BOOL_OR(is_emergency)                            AS is_emergency
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
             GROUP BY booking_id
         )
@@ -2284,7 +2291,7 @@ def q_theatre_emergency_rate():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -2293,8 +2300,8 @@ def q_theatre_emergency_rate():
                 booking_id,
                 DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS month,
                 LOWER(MAX(theatre_name))                            AS theatre_name,
-                BOOLOR_AGG(is_emergency)                            AS is_emergency
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+                BOOL_OR(is_emergency)                            AS is_emergency
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
             GROUP BY booking_id
         ),
@@ -2325,7 +2332,7 @@ def q_theatre_out_of_hours():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -2335,8 +2342,8 @@ def q_theatre_out_of_hours():
                 booking_id,
                 MAX(schedule_start_time)  AS t,
                 LOWER(MAX(theatre_name))  AS theatre_name,
-                BOOLOR_AGG(has_operation) AS done
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+                BOOL_OR(has_operation) AS done
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
             GROUP BY booking_id
         ),
@@ -2376,7 +2383,7 @@ def q_inpatient_c2b_trend():
                    SUM(c2b_over_4h_n)                         AS c2b_over_4h_n,
                    ROUND(SUM(c2b_over_4h_n) * 100.0
                          / NULLIF(SUM(c2b_timed_n_all), 0), 1) AS pct_over_4h
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_SUMMARY
+            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
             GROUP BY week_start
             QUALIFY ROW_NUMBER() OVER (ORDER BY week_start DESC) <= 12
@@ -2395,7 +2402,7 @@ def q_inpatient_discharge_tat_trend():
             SELECT week_start,
                    ROUND(MEDIAN(discharge_processing_p50), 1) AS disch_p50_hrs,
                    SUM(admission_count)                        AS discharge_n
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_INPATIENT_SUMMARY
+            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
               AND discharge_processing_p50 IS NOT NULL
             GROUP BY week_start
@@ -2412,14 +2419,14 @@ def q_inpatient_alos_ward():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month_start) AS m
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_BOR_MONTHLY
+            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
             WHERE ward_id = 0 AND is_partial_month = FALSE
         )
         SELECT w.ward_name,
                COUNT(*)                   AS discharges,
                ROUND(AVG(a.los_days), 1)  AS alos_days
-        FROM HOSPITALS.STAGING.STG_KSH_V3_INPATIENT_ADMISSIONS a
-        JOIN HOSPITALS.STAGING.STG_KSH_V3_WARD_CONFIG w ON w.ward_id = a.ward_id
+        FROM `STAGING`.`STG_KSH_V3_INPATIENT_ADMISSIONS` a
+        JOIN `STAGING`.`STG_KSH_V3_WARD_CONFIG` w ON w.ward_id = a.ward_id
         CROSS JOIN latest l
         WHERE a.is_open_admission = FALSE
           AND a.admission_type_id NOT IN (10, 16)
@@ -2440,7 +2447,7 @@ def q_opd_inter_station_transit():
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_FLOW
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -2452,7 +2459,7 @@ def q_opd_inter_station_transit():
                 LOWER(TRIM(LEAD(station) OVER (PARTITION BY visit_id ORDER BY time_in)))       AS to_station,
                 DATEDIFF('minute', time_in,
                     LEAD(time_in) OVER (PARTITION BY visit_id ORDER BY time_in))               AS transit_min
-            FROM HOSPITALS.STAGING.STG_KSH_V3_STATION_EVENTS
+            FROM `STAGING`.`STG_KSH_V3_STATION_EVENTS`
             WHERE DATE_TRUNC('month', DATE(time_in)) IN (SELECT month FROM last3)
               AND time_in IS NOT NULL
         )
@@ -2461,7 +2468,7 @@ def q_opd_inter_station_transit():
             to_station,
             COUNT(*)                                                                       AS visit_n,
             ROUND(MEDIAN(transit_min), 0)                                                  AS p50_min,
-            ROUND(PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY transit_min), 0)             AS p90_min
+            ROUND(QUANTILE_CONT(0.9)(transit_min), 0)                                      AS p90_min
         FROM pairs
         WHERE to_station IS NOT NULL
           AND transit_min BETWEEN 1 AND 480
@@ -2493,10 +2500,10 @@ def q_opd_journey_sankey():
             SUM(CASE WHEN terminal_state = 'Admitted — Discharged'       THEN 1 ELSE 0 END) AS admitted_discharged_count,
             SUM(CASE WHEN terminal_state = 'OPD Discharge — With Rx'     THEN 1 ELSE 0 END) AS with_rx_count,
             SUM(CASE WHEN terminal_state = 'OPD Discharge — No Rx'       THEN 1 ELSE 0 END) AS no_rx_count
-        FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+        FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
         WHERE visit_month = (
             SELECT MAX(visit_month)
-            FROM HOSPITALS.REPORTING.RPT_KSH_V3_OPD_JOURNEY
+            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
         )
     """)
@@ -2510,7 +2517,7 @@ def q_theatre_value_exposure():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -2520,10 +2527,10 @@ def q_theatre_value_exposure():
                 DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS month,
                 LOWER(MAX(theatre_name))                            AS theatre_name,
                 COALESCE(MAX(proc_cash_price), 0)                   AS cash,
-                BOOLOR_AGG(has_operation)                           AS done,
+                BOOL_OR(has_operation)                           AS done,
                 MAX(booking_status) = 'approved'                    AS is_approved,
-                BOOLOR_AGG(is_emergency)                            AS is_emergency
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+                BOOL_OR(is_emergency)                            AS is_emergency
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
             GROUP BY booking_id
         ),
@@ -2557,7 +2564,7 @@ def q_theatre_revenue_trend():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -2567,10 +2574,10 @@ def q_theatre_revenue_trend():
                 DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS month,
                 LOWER(MAX(theatre_name))                            AS theatre_name,
                 COALESCE(MAX(proc_cash_price), 0)                   AS cash,
-                BOOLOR_AGG(has_operation)                           AS done,
+                BOOL_OR(has_operation)                           AS done,
                 MAX(booking_status) = 'approved'                    AS is_approved,
-                BOOLOR_AGG(is_emergency)                            AS is_emergency
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+                BOOL_OR(is_emergency)                            AS is_emergency
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
             GROUP BY booking_id
         )
@@ -2600,7 +2607,7 @@ def q_theatre_procedure_nc():
     return run_query("""
         WITH params AS (
             SELECT DATE_TRUNC('month', MAX(schedule_start_time))::DATE AS current_month
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES`
             WHERE theatre_id IS NOT NULL
               AND schedule_start_time <= CURRENT_TIMESTAMP()
         ),
@@ -2610,13 +2617,13 @@ def q_theatre_procedure_nc():
                 DATE_TRUNC('month', MAX(t.schedule_start_time))::DATE AS month,
                 LOWER(MAX(t.theatre_name))                            AS theatre_name,
                 COALESCE(TRY_TO_NUMBER(MAX(t.proc_cash_price)), 0)   AS cash,
-                BOOLOR_AGG(t.has_operation)                           AS done,
-                BOOLOR_AGG(t.is_emergency)                            AS is_emergency,
+                BOOL_OR(t.has_operation)                           AS done,
+                BOOL_OR(t.is_emergency)                            AS is_emergency,
                 ep.name                                               AS procedure_name
-            FROM HOSPITALS.STAGING.STG_KSH_V3_THEATRE_CASES t
-            LEFT JOIN HOSPITALS.KISUMU_V3_CLEAN.THEATRE_BOOKINGS tb
+            FROM `STAGING`.`STG_KSH_V3_THEATRE_CASES` t
+            LEFT JOIN `KISUMU_V3_CLEAN`.`THEATRE_BOOKINGS` tb
                    ON t.booking_id = tb.id
-            LEFT JOIN HOSPITALS.KISUMU_V3_CLEAN.EVALUATION_PROCEDURES ep
+            LEFT JOIN `KISUMU_V3_CLEAN`.`EVALUATION_PROCEDURES` ep
                    ON tb.operation_procedure = ep.id
             WHERE t.theatre_id IS NOT NULL
             GROUP BY t.booking_id, ep.name

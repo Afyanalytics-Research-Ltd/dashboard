@@ -1,8 +1,8 @@
-﻿"""
-KSH V3 â€” Pharmacy
+"""
+KSH V3 — Pharmacy
 Source: RPT_KSH_V3_PHARMACY_TAT (gold, PHARMACY store).
-TAT = prescription created â†’ dispensed. Batch entries (â‰¥1,440 min) excluded.
-Signal: Fulfillment Strong Â· TAT Indicative.
+TAT = prescription created → dispensed. Batch entries (≥1,440 min) excluded.
+Signal: Fulfillment Strong · TAT Indicative.
 """
 
 import streamlit as st
@@ -14,14 +14,14 @@ from ksh_operations.dashboard.queries import q_pharmacy_homepage, q_pharmacy_tre
 
 apply_theme()
 render_sidebar(active="pharmacy")
-page_header("Pharmacy", subtitle="Access Â· Speed Â· Volume")
+page_header("Pharmacy", subtitle="Access · Speed · Volume")
 
 C_BLUE  = COLORS["primary"]
 C_NAVY  = COLORS["dark"]
 C_RED   = "#E11D48"
 C_GREEN = "#16A34A"
 
-# â”€â”€ Load â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Load ──────────────────────────────────────────────────────────────────────
 _hd = q_pharmacy_homepage(); _hd.columns = [c.upper() for c in _hd.columns]
 _tr = q_pharmacy_trend();    _tr.columns = [c.upper() for c in _tr.columns]
 _hm = q_pharmacy_heatmap();  _hm.columns = [c.upper() for c in _hm.columns]
@@ -38,7 +38,7 @@ def _delta_html(val, unit="", good="up"):
     if val is None: return ""
     if good == "neutral": color = "#6B8CAE"
     else: color = C_GREEN if ((val > 0) if good == "up" else (val < 0)) else C_RED
-    arrow = "â–²" if val > 0 else "â–¼"
+    arrow = "▲" if val > 0 else "▼"
     sign  = "+" if val > 0 else ""
     return (f'<div style="font-size:11px;font-weight:600;color:{color};margin-top:4px">'
             f'{arrow} {sign}{val}{unit}</div>')
@@ -58,16 +58,16 @@ def _card(col, label, value, sub=None, delta=None):
     )
 
 
-# â”€â”€ Freshness â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Freshness ─────────────────────────────────────────────────────────────────
 _month_lbl = str(_get("MONTH"))[:7] if _get("MONTH") else ""
 _prior_lbl = str(_get("PRIOR_MONTH"))[:7] if _get("PRIOR_MONTH") else "prior month"
 if _month_lbl:
-    st.caption(f"Latest complete month: {_month_lbl} Â· PHARMACY store Â· Prescription â†’ Dispensed TAT")
+    st.caption(f"Latest complete month: {_month_lbl} · PHARMACY store · Prescription → Dispensed TAT")
 
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+# ═══════════════════════════════════════════════════════════════════════════════
 # CARDS
-# â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-section_header("Access Â· Speed Â· Volume", margin_top=8)
+# ═══════════════════════════════════════════════════════════════════════════════
+section_header("Access · Speed · Volume", margin_top=8)
 
 _fulfil      = _get("FULFILLMENT_PCT")
 _fulfil_mom  = _get("FULFILLMENT_MOM_PP")
@@ -87,31 +87,31 @@ _avg_orders  = _get("AVG_ORDERS_12M")
 _c1, _c2, _c3, _c4 = st.columns([1, 1, 1, 1])
 
 _card(_c1, "Drug Lines Dispensed",
-    f"{_fulfil}%" if _fulfil is not None else "â€”",
-    sub=(f"{int(_dispensed):,} of {int(_rx_count):,} drug lines Â· "
-         f"{_month_lbl} Â· prior: {_fulfil_pri}% Â· Strong"),
+    f"{_fulfil}%" if _fulfil is not None else "—",
+    sub=(f"{int(_dispensed):,} of {int(_rx_count):,} drug lines · "
+         f"{_month_lbl} · prior: {_fulfil_pri}% · Strong"),
     delta=_delta_html(_fulfil_mom, "pp vs prior month", good="up"))
 
 _card(_c2, "Median Dispensing Time",
-    f"{int(_tat)} min" if _tat is not None else "â€”",
-    sub=(f"P90: {int(_tat_p90)} min Â· 3-mo baseline: {_tat_base} min Â· "
-         f"change: {_tat_chg:+.1f}% Â· n={int(_coverage):,} Â· {_month_lbl} Â· Indicative")
+    f"{int(_tat)} min" if _tat is not None else "—",
+    sub=(f"P90: {int(_tat_p90)} min · 3-mo baseline: {_tat_base} min · "
+         f"change: {_tat_chg:+.1f}% · n={int(_coverage):,} · {_month_lbl} · Indicative")
     if _tat_p90 is not None and _tat_base is not None else
-         f"n={int(_coverage):,} Â· {_month_lbl} Â· Indicative")
+         f"n={int(_coverage):,} · {_month_lbl} · Indicative")
 
 _opd_visits  = _get("OPD_VISIT_COUNT")
 _orders_pv   = round(_rx_count / _opd_visits, 1) if (_rx_count and _opd_visits) else None
 _card(_c3, "Orders Per Visit",
-    f"{_orders_pv}" if _orders_pv is not None else "â€”",
-    sub=f"drug lines / OPD visit Â· {_month_lbl} Â· Indicative")
+    f"{_orders_pv}" if _orders_pv is not None else "—",
+    sub=f"drug lines / OPD visit · {_month_lbl} · Indicative")
 
 _card(_c4, "Avg Orders / Month",
-    f"{int(_avg_orders):,}" if _avg_orders is not None else "â€”",
-    sub=f"trailing 12 months Â· {_month_lbl} Â· Strong")
+    f"{int(_avg_orders):,}" if _avg_orders is not None else "—",
+    sub=f"trailing 12 months · {_month_lbl} · Strong")
 
 st.markdown("<div style='margin-top:24px'></div>", unsafe_allow_html=True)
 
-# â”€â”€ Fulfillment rate trend + OPD visit volume â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Fulfillment rate trend + OPD visit volume ─────────────────────────────────
 if not _tr.empty and "OPD_VISIT_COUNT" in _tr.columns:
     _months   = _tr["MONTH"].astype(str).str[:7].tolist()
     _visits   = _tr["OPD_VISIT_COUNT"].tolist()
@@ -136,7 +136,7 @@ if not _tr.empty and "OPD_VISIT_COUNT" in _tr.columns:
         hovertemplate="%{x}<br>Fulfillment: %{y}%<extra></extra>",
     ))
     _fig.update_layout(
-        title=dict(text="Fulfillment Rate vs OPD Visit Volume â€” 12-Month Trend",
+        title=dict(text="Fulfillment Rate vs OPD Visit Volume — 12-Month Trend",
                    font=dict(size=13, color=C_NAVY), x=0, xanchor="left"),
         height=260, margin=dict(l=0, r=0, t=36, b=0),
         plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF",
@@ -153,7 +153,7 @@ if not _tr.empty and "OPD_VISIT_COUNT" in _tr.columns:
 
     st.markdown("<div style='margin-top:16px'></div>", unsafe_allow_html=True)
 
-    # Chart 2 â€” Order volume vs median TAT
+    # Chart 2 — Order volume vs median TAT
     _all_lines = _tr["ALL_LINES"].tolist()
     _tat_trend = _tr["TAT_P50"].tolist()
 
@@ -191,14 +191,14 @@ if not _tr.empty and "OPD_VISIT_COUNT" in _tr.columns:
     )
     st.plotly_chart(_fig2, use_container_width=True)
 
-# â”€â”€ TAT heatmap â€” day Ã— hour â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── TAT heatmap — day × hour ──────────────────────────────────────────────────
 if not _hm.empty:
     import numpy as np
 
     _days  = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     _hours = list(range(7, 24))
 
-    # pivot into 7 Ã— 17 matrix; NaN where thin_cell or missing
+    # pivot into 7 × 17 matrix; NaN where thin_cell or missing
     _z = np.full((7, 17), np.nan)
     _text = [[""] * 17 for _ in range(7)]
     for _, row in _hm.iterrows():
@@ -219,7 +219,7 @@ if not _hm.empty:
         colorbar=dict(title="TAT P50 (min)", thickness=14, len=0.8),
     ))
     _fig_hm.update_layout(
-        title=dict(text="Median Dispensing Time by Day & Hour â€” Trailing 12 Months",
+        title=dict(text="Median Dispensing Time by Day & Hour — Trailing 12 Months",
                    font=dict(size=13, color=C_NAVY), x=0, xanchor="left"),
         height=320, margin=dict(l=0, r=0, t=80, b=0),
         plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF",
@@ -227,5 +227,5 @@ if not _hm.empty:
         yaxis=dict(autorange="reversed"),
     )
     st.plotly_chart(_fig_hm, use_container_width=True)
-    st.caption("Grey = fewer than 30 observations Â· Red = slow Â· Green = fast")
+    st.caption("Grey = fewer than 30 observations · Red = slow · Green = fast")
 

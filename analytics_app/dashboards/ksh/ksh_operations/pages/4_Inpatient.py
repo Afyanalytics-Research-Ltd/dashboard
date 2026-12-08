@@ -1,8 +1,8 @@
-﻿"""
-KSH V3 â€” Inpatient & Bed Management
-Gold: RPT_KSH_V3_INPATIENT_FLOW Â· RPT_KSH_V3_BOR_MONTHLY Â· RPT_KSH_V3_INPATIENT_SUMMARY
-Structure: Chapter 1 â€” Patient Flow Â· Chapter 2 â€” Capacity Â· Chapter 3 â€” Financial Impact
-Signal: Indicative throughout â€” BOR from registered bed count (unconfirmed on site).
+"""
+KSH V3 — Inpatient & Bed Management
+Gold: RPT_KSH_V3_INPATIENT_FLOW · RPT_KSH_V3_BOR_MONTHLY · RPT_KSH_V3_INPATIENT_SUMMARY
+Structure: Chapter 1 — Patient Flow · Chapter 2 — Capacity · Chapter 3 — Financial Impact
+Signal: Indicative throughout — BOR from registered bed count (unconfirmed on site).
 Thresholds: facility-calibrated operational thresholds, not clinical standards.
 """
 
@@ -19,7 +19,7 @@ from ksh_operations.dashboard.queries import (
 
 apply_theme()
 render_sidebar(active="inpatient")
-page_header("Inpatient", subtitle="Patient flow Â· Capacity Â· Financial impact")
+page_header("Inpatient", subtitle="Patient flow · Capacity · Financial impact")
 
 C_BLUE  = COLORS["primary"]
 C_NAVY  = COLORS["dark"]
@@ -27,7 +27,7 @@ C_RED   = "#E11D48"
 C_GREEN = "#16A34A"
 C_AMBER = "#F59E0B"
 
-# â”€â”€ Load â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Load ──────────────────────────────────────────────────────────────────────
 _if  = q_inpatient_flow();         _if.columns  = [c.upper() for c in _if.columns]
 _it  = q_inpatient_flow_trend();   _it.columns  = [c.upper() for c in _it.columns]
 _bm  = q_inpatient_bor_monthly();  _bm.columns  = [c.upper() for c in _bm.columns]
@@ -55,7 +55,7 @@ def _delta_html(val, unit="", good="down"):
     if val is None: return ""
     if good == "neutral": color = "#6B8CAE"
     else: color = C_GREEN if ((val < 0) if good == "down" else (val > 0)) else C_RED
-    arrow = "â–¼" if val < 0 else "â–²"
+    arrow = "▼" if val < 0 else "▲"
     sign  = "+" if val > 0 else ""
     return (f'<div style="font-size:11px;font-weight:600;color:{color};margin-top:4px">'
             f'{arrow} {sign}{val}{unit}</div>')
@@ -75,14 +75,14 @@ def _card(col, label, value, sub=None, delta=None):
     )
 
 
-# â”€â”€ Freshness â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Freshness ─────────────────────────────────────────────────────────────────
 _data_as_of = _get(_rbm, "DATA_AS_OF")
 _days_stale = _get(_rbm, "DAYS_SINCE_DATA")
 if _data_as_of:
     st.caption(f"Data as of {str(_data_as_of)[:10]}")
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# CHAPTER 1 â€” PATIENT FLOW
+# CHAPTER 1 — PATIENT FLOW
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 section_header("Patient Flow", margin_top=8)
 
@@ -95,7 +95,7 @@ _prior_opd  = _get(_rf, "PRIOR_OPD_VISIT_COUNT")
 _prior_any  = _get(_rf, "PRIOR_CONVERTED_ANY")
 _month_lbl  = str(_get(_rf, "VISIT_MONTH"))[:7] if _get(_rf, "VISIT_MONTH") else ""
 _prior_lbl  = str(_get(_rf, "PRIOR_MONTH"))[:7] if _get(_rf, "PRIOR_MONTH") else "prior month"
-_prior_line = (f" Â· {_prior_lbl}: {float(_conv_prior):.2f}%"
+_prior_line = (f" · {_prior_lbl}: {float(_conv_prior):.2f}%"
                if _conv_prior else "")
 
 _alos_v     = _get(_ral, "ALOS_DAYS")
@@ -105,7 +105,7 @@ _alos_n     = _get(_ral, "DISCHARGE_N")
 _alos_m     = str(_get(_ral, "DISCHARGE_MONTH"))[:7] if _get(_ral, "DISCHARGE_MONTH") else ""
 _alos_pm    = str(_get(_ral, "PRIOR_MONTH"))[:7]     if _get(_ral, "PRIOR_MONTH")     else "prior month"
 
-# Admission Decision-to-Bed â€” latest week + 12-week aggregate
+# Admission Decision-to-Bed — latest week + 12-week aggregate
 _c2b_breach_latest = None
 _c2b_week_n        = None
 _c2b_week_lbl      = None
@@ -121,28 +121,28 @@ if not _c2b.empty:
 
 _cf1, _cf2, _cf3 = st.columns(3)
 
-_card(_cf1, "OPD â†’ IPD Conversion Rate",
-    f"{float(_conv):.2f}%" if _conv else "â€”",
-    sub=(f"{int(_any_n):,} of {int(_opd_n):,} OPD visits Â· {_month_lbl} Â· Indicative"
-         if _any_n and _opd_n else f"{_month_lbl} Â· Indicative"),
+_card(_cf1, "OPD → IPD Conversion Rate",
+    f"{float(_conv):.2f}%" if _conv else "—",
+    sub=(f"{int(_any_n):,} of {int(_opd_n):,} OPD visits · {_month_lbl} · Indicative"
+         if _any_n and _opd_n else f"{_month_lbl} · Indicative"),
     delta=_delta_html(_conv_delta, "pp vs prior month", good="neutral"))
 
 _card(_cf2, "Avg Length of Stay",
-    f"{_alos_v} days" if _alos_v else "â€”",
-    sub=(f"{int(_alos_n):,} overnight discharges Â· {_alos_m} Â· Indicative"
-         if _alos_n else "overnight discharges Â· Indicative"),
+    f"{_alos_v} days" if _alos_v else "—",
+    sub=(f"{int(_alos_n):,} overnight discharges · {_alos_m} · Indicative"
+         if _alos_n else "overnight discharges · Indicative"),
     delta=_delta_html(_alos_delta, "d vs prior month", good="down"))
 
 _card(_cf3, "Admissions Exceeding 4 Hours",
-    f"{_c2b_agg_pct}%" if _c2b_agg_pct is not None else "â€”",
-    sub=(f"12-wk aggregate Â· latest week {_c2b_breach_latest}% (n={_c2b_week_n}) Â· Indicative"
-         if _c2b_week_lbl else "decision-to-bed > 4 hrs Â· Indicative"))
+    f"{_c2b_agg_pct}%" if _c2b_agg_pct is not None else "—",
+    sub=(f"12-wk aggregate · latest week {_c2b_breach_latest}% (n={_c2b_week_n}) · Indicative"
+         if _c2b_week_lbl else "decision-to-bed > 4 hrs · Indicative"))
 
 st.markdown("<div style='margin-top:16px'></div>", unsafe_allow_html=True)
 
-# â”€â”€ Chart 1 â€” OPD Volume vs Admission Rate â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Chart 1 — OPD Volume vs Admission Rate ───────────────────────────────────
 if not _it.empty:
-    st.markdown('<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">OPD Volume vs Admission Rate â€” 12-Month Trend</div>', unsafe_allow_html=True)
+    st.markdown('<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">OPD Volume vs Admission Rate — 12-Month Trend</div>', unsafe_allow_html=True)
     _months = _it["VISIT_MONTH"].astype(str).str[:7].tolist()
     _fig = go.Figure()
     _fig.add_trace(go.Bar(
@@ -170,7 +170,7 @@ if not _it.empty:
     )
     st.plotly_chart(_fig, use_container_width=True)
 
-# â”€â”€ Chart 2 â€” Admission Decision-to-Bed Time â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Chart 2 — Admission Decision-to-Bed Time ─────────────────────────────────
 if not _c2b.empty:
     _c2b_weeks = _c2b["WEEK_START"].astype(str).str[:10].tolist()
     _c2b_p50   = _c2b["C2B_P50_HRS"].tolist()
@@ -186,9 +186,9 @@ if not _c2b.empty:
         line=dict(color=C_BLUE, width=2),
         marker=dict(size=7, color=C_BLUE),
         customdata=list(zip(_c2b_ns, _c2b_over)),
-        hovertemplate="%{x}<br>P50: %{y} hrs<br>Timed: %{customdata[0]} Â· Over 4 hrs: %{customdata[1]}<extra></extra>",
+        hovertemplate="%{x}<br>P50: %{y} hrs<br>Timed: %{customdata[0]} · Over 4 hrs: %{customdata[1]}<extra></extra>",
     ))
-    st.markdown('<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">Admission Decision-to-Bed Time â€” 12-Week Trend</div>', unsafe_allow_html=True)
+    st.markdown('<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">Admission Decision-to-Bed Time — 12-Week Trend</div>', unsafe_allow_html=True)
     _fig_c2b.update_layout(
         height=260, margin=dict(l=0, r=0, t=8, b=0),
         plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF",
@@ -196,13 +196,13 @@ if not _c2b.empty:
         xaxis=dict(showgrid=False),
     )
     st.plotly_chart(_fig_c2b, use_container_width=True)
-    st.caption("Time from last doctor note to bed assignment Â· Indicative.")
+    st.caption("Time from last doctor note to bed assignment · Indicative.")
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# CHAPTER 2 â€” CAPACITY
+# CHAPTER 2 — CAPACITY
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 if not _bw.empty:
-    section_header(f"Capacity â€” {_cap_month}", margin_top=16)
+    section_header(f"Capacity — {_cap_month}", margin_top=16)
 
     # Facility BOR card
     _bor_pct       = _get(_rbm, "BOR_PCT")
@@ -212,13 +212,13 @@ if not _bw.empty:
     _bor_prior_lbl = str(_get(_rbm, "PRIOR_MONTH"))[:7] if _get(_rbm, "PRIOR_MONTH") else "prior month"
     _, _bc, _, _ = st.columns(4)
     _card(_bc, "Bed Occupancy Rate",
-        f"{_bor_pct}%" if _bor_pct else "â€”",
-        sub=f"facility-wide Â· {_bor_month_lbl} Â· Indicative",
+        f"{_bor_pct}%" if _bor_pct else "—",
+        sub=f"facility-wide · {_bor_month_lbl} · Indicative",
         delta=_delta_html(_bor_delta, "pp vs prior month", good="neutral"))
 
     st.markdown("<div style='margin-top:16px'></div>", unsafe_allow_html=True)
 
-    # â”€â”€ BOR by ward | ALOS by ward â€” side by side â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    # ── BOR by ward | ALOS by ward — side by side ─────────────────────────────
     cap_l, cap_r = st.columns(2)
 
     _bw_sorted = _bw.sort_values("BOR_PCT", ascending=True)
@@ -249,7 +249,7 @@ if not _bw.empty:
         yaxis=dict(showgrid=False), showlegend=False,
     )
     cap_l.plotly_chart(_fig_bor, use_container_width=True)
-    cap_l.caption("Green â‰¥ 60% Â· Amber 50â€“59% Â· Red < 50% Â· facility-calibrated thresholds.")
+    cap_l.caption("Green ≥ 60% · Amber 50–59% · Red < 50% · facility-calibrated thresholds.")
 
     if not _aw.empty:
         _aw_sorted = _aw.sort_values("ALOS_DAYS", ascending=True)
@@ -276,9 +276,9 @@ if not _bw.empty:
             yaxis=dict(showgrid=False), showlegend=False,
         )
         cap_r.plotly_chart(_fig_aw, use_container_width=True)
-        cap_r.caption("Green < 4d Â· Amber 4â€“7d Â· Red > 7d Â· overnight discharges only Â· facility-calibrated thresholds.")
+        cap_r.caption("Green < 4d · Amber 4–7d · Red > 7d · overnight discharges only · facility-calibrated thresholds.")
 
-    # â”€â”€ Chart: Discharge Decision-to-Departure Time â€” weekly trend â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    # ── Chart: Discharge Decision-to-Departure Time — weekly trend ────────────
     if not _dt.empty:
         st.markdown("<div style='margin-top:16px'></div>", unsafe_allow_html=True)
         _disch_weeks    = _dt["WEEK_START"].astype(str).str[:10].tolist()
@@ -300,7 +300,7 @@ if not _bw.empty:
             customdata=_disch_ns,
             hovertemplate="%{x}<br>P50: %{y} hrs<br>Admissions: %{customdata}<extra></extra>",
         ))
-        st.markdown('<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">Discharge Decision-to-Departure Time â€” 12-Week Trend</div>', unsafe_allow_html=True)
+        st.markdown('<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">Discharge Decision-to-Departure Time — 12-Week Trend</div>', unsafe_allow_html=True)
         _fig_dt.update_layout(
             height=260, margin=dict(l=0, r=0, t=8, b=0),
             plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF",
@@ -309,24 +309,24 @@ if not _bw.empty:
         )
         st.plotly_chart(_fig_dt, use_container_width=True)
         st.caption(
-            "Weekly grain Â· monthly ward charts above. "
-            "Time from discharge decision to patient departure Â· Indicative."
+            "Weekly grain · monthly ward charts above. "
+            "Time from discharge decision to patient departure · Indicative."
         )
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# CHAPTER 3 â€” FINANCIAL IMPACT
+# CHAPTER 3 — FINANCIAL IMPACT
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 section_header("Financial Impact", margin_top=16)
 
 st.markdown(
     '<div style="background:#FEF3C7;border-left:4px solid #F59E0B;border-radius:4px;'
     'padding:8px 12px;font-size:11px;color:#92400E;margin-bottom:12px">'
-    'âš  Billed cash rates only â€” KSh 6,000 general wards Â· KSh 12,000 private wards. '
+    '⚠ Billed cash rates only — KSh 6,000 general wards · KSh 12,000 private wards. '
     'Not collected revenue. Ceiling figures. Registered bed count unconfirmed on site.</div>',
     unsafe_allow_html=True,
 )
 
-# â”€â”€ Chart 5 â€” Revenue per registered bed-day â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Chart 5 — Revenue per registered bed-day ──────────────────────────────────
 if not _bw.empty and "REVENUE_PER_BED_DAY" in _bw.columns:
     _bw_rev = _bw.sort_values("REVENUE_PER_BED_DAY", ascending=True)
     _fig_rev = go.Figure()
@@ -346,7 +346,7 @@ if not _bw.empty and "REVENUE_PER_BED_DAY" in _bw.columns:
             "BOR: %{customdata[0]}%<br>Opportunity cost: %{customdata[1]}<extra></extra>"
         ),
     ))
-    st.markdown(f'<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">Revenue per Registered Bed-Day by Ward â€” {_cap_month}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">Revenue per Registered Bed-Day by Ward — {_cap_month}</div>', unsafe_allow_html=True)
     _fig_rev.update_layout(
         height=300, margin=dict(l=0, r=120, t=8, b=0),
         plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF",
@@ -354,9 +354,9 @@ if not _bw.empty and "REVENUE_PER_BED_DAY" in _bw.columns:
         yaxis=dict(showgrid=False), showlegend=False,
     )
     st.plotly_chart(_fig_rev, use_container_width=True)
-    st.caption("Billed ceiling rate per registered bed-day Â· hover for opportunity cost by ward.")
+    st.caption("Billed ceiling rate per registered bed-day · hover for opportunity cost by ward.")
 
-# â”€â”€ Chart 6 â€” Payer mix â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Chart 6 — Payer mix ───────────────────────────────────────────────────────
 if not _bp.empty:
     _bp_month = str(_bp["MONTH_START"].iloc[0])[:7]
     _wtypes = ["general", "private"]
@@ -386,7 +386,7 @@ if not _bp.empty:
         text=[f"{v:,}" for v in _spare], textposition="inside", insidetextanchor="middle",
         textfont=dict(color="#94A3B8"),
     ))
-    st.markdown(f'<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">Bed-Days by Payer Type â€” {_bp_month}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">Bed-Days by Payer Type — {_bp_month}</div>', unsafe_allow_html=True)
     _fig_p.update_layout(
         barmode="stack", height=220, margin=dict(l=0, r=0, t=48, b=0),
         plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF",
@@ -395,5 +395,5 @@ if not _bp.empty:
         yaxis=dict(showgrid=False),
     )
     st.plotly_chart(_fig_p, use_container_width=True)
-    st.caption(f"Bed-days by payer type Â· {_bp_month} Â· grey = unused registered capacity.")
+    st.caption(f"Bed-days by payer type · {_bp_month} · grey = unused registered capacity.")
 

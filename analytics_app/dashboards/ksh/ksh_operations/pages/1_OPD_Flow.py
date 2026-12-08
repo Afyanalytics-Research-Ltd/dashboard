@@ -1,7 +1,7 @@
-﻿"""
-KSH V3 â€” OPD Flow Â· Detail Page
+"""
+KSH V3 — OPD Flow · Detail Page
 Tabs: Overview (demographics) | Deep Analysis
-Deep Analysis: Journey â†’ TAT comparison â†’ Structural proof â†’ Hourly queue â†’ Segments â†’ Volume
+Deep Analysis: Journey → TAT comparison → Structural proof → Hourly queue → Segments → Volume
 Silver: demographics, segments, station TAT dist, pharmacy hourly, volume band.
 Gold: monthly aggregates, 8-week station TAT weekly trend.
 """
@@ -30,7 +30,7 @@ from ksh_operations.dashboard.queries import (
 
 apply_theme()
 render_sidebar(active="opd")
-page_header("OPD Flow", subtitle="Outpatient Department Â· Full history")
+page_header("OPD Flow", subtitle="Outpatient Department · Full history")
 
 
 
@@ -44,7 +44,7 @@ C_TEAL  = COLORS["secondary"]
 C_MUTED = COLORS["muted"]
 C_RED   = "#E11D48"
 
-# â”€â”€ Load data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Load data ─────────────────────────────────────────────────────────────
 monthly        = q_opd_monthly()
 
 lwbs_data      = q_opd_lwbs_gold()
@@ -60,7 +60,7 @@ peak_hrs       = q_opd_peak_hours()
 journey_dur    = q_opd_journey_duration_monthly()
 journey_sk_df  = q_opd_journey_sankey()
 
-# â”€â”€ Derived scalars â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Derived scalars ───────────────────────────────────────────────────────
 monthly_clean = monthly[monthly["IS_PARTIAL"] == False].copy()
 monthly_clean["MONTH_LABEL"] = pd.to_datetime(monthly_clean["MONTH"]).dt.strftime("%b %Y")
 monthly_clean["rolling_3m"]  = monthly_clean["TOTAL_VISITS"].rolling(3, min_periods=2).mean()
@@ -72,15 +72,15 @@ if len(monthly_clean) >= 2:
     v1 = monthly_clean.iloc[-1]["TOTAL_VISITS"]
     vol_growth_pct = round((v1 - v0) / v0 * 100) if v0 > 0 else None
 
-# Pharmacy TAT â€” prescription to dispensing (gold RPT_KSH_V3_PHARMACY_TAT)
+# Pharmacy TAT — prescription to dispensing (gold RPT_KSH_V3_PHARMACY_TAT)
 _pharm = pharm_hp.copy()
 _pharm.columns  = [c.upper() for c in _pharm.columns]
 _pharm_row      = _pharm.iloc[0] if not _pharm.empty else None
 pharm_tat_p50   = float(_pharm_row["TAT_P50"])     if _pharm_row is not None and pd.notna(_pharm_row.get("TAT_P50"))     else None
 pharm_tat_delta = float(_pharm_row["TAT_MOM_PCT"]) if _pharm_row is not None and pd.notna(_pharm_row.get("TAT_MOM_PCT")) else None
-pharm_tat_mon   = pd.to_datetime(_pharm_row["MONTH"]).strftime("%b %Y") if _pharm_row is not None else "â€”"
+pharm_tat_mon   = pd.to_datetime(_pharm_row["MONTH"]).strftime("%b %Y") if _pharm_row is not None else "—"
 
-# Station TAT â€” weekly grain for bottleneck charts
+# Station TAT — weekly grain for bottleneck charts
 tat = station_tat.copy()
 tat.columns = [c.upper() for c in tat.columns]
 
@@ -111,7 +111,7 @@ lab_ful_delta    = round(float(lab_df["FULFILLMENT_PCT"].iloc[-1]) - float(lab_d
 lwbs_delta       = round(float(lwbs_df.iloc[-1]["LWBS_PCT"]) - float(lwbs_df.iloc[-2]["LWBS_PCT"]), 1) \
                    if len(lwbs_df) >= 2 else None
 
-# Card 5 â€” Worst station P50 this week (most recent complete week in tat)
+# Card 5 — Worst station P50 this week (most recent complete week in tat)
 tat.columns = [c.upper() for c in tat.columns]
 _this_wk = tat[tat["WEEK_RANK"] == 1] if not tat.empty else pd.DataFrame()
 _worst_stn_row   = _this_wk.loc[_this_wk["WAIT_P50"].idxmax()] if not _this_wk.empty else None
@@ -121,14 +121,14 @@ worst_stn_base   = int(tat[tat["STATION"] == _worst_stn_row["STATION"]]["WAIT_P5
                    if _worst_stn_row is not None else None
 worst_stn_delta  = (worst_stn_p50 - worst_stn_base) if worst_stn_p50 and worst_stn_base else None
 
-# Card 6 â€” Admission conversion rate (latest complete month)
+# Card 6 — Admission conversion rate (latest complete month)
 conv_latest = round(float(_latest["CONVERSION_RATE"]), 1) \
               if _latest is not None and pd.notna(_latest.get("CONVERSION_RATE")) else None
 conv_prior  = round(float(_prior["CONVERSION_RATE"]),  1) \
               if _prior  is not None and pd.notna(_prior.get("CONVERSION_RATE"))  else None
 conv_delta  = round(conv_latest - conv_prior, 1) if conv_latest and conv_prior else None
 
-# Card 7 â€” Median journey duration (latest complete month)
+# Card 7 — Median journey duration (latest complete month)
 _jd = journey_dur.copy()
 _jd.columns = [c.upper() for c in _jd.columns]
 _jd_clean    = _jd[_jd["IS_PARTIAL"] == False]
@@ -137,7 +137,7 @@ _jd_prior    = int(_jd_clean.iloc[-2]["JOURNEY_P50_MIN"]) if len(_jd_clean) >= 2
 journey_delta = (journey_p50 - _jd_prior)                 if journey_p50 and _jd_prior else None
 
 
-# â”€â”€ Shared components â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Shared components ─────────────────────────────────────────────────────
 def _delta_html(val, unit="", good="down", label="vs prior mo"):
     """Colored arrow delta. good='down': lower is better. good='up': higher is better. good='neutral': grey."""
     if val is None or (isinstance(val, float) and pd.isna(val)):
@@ -147,7 +147,7 @@ def _delta_html(val, unit="", good="down", label="vs prior mo"):
     else:
         is_good = (val < 0) if good == "down" else (val > 0)
         color = "#16A34A" if is_good else "#E11D48"
-    arrow = "â–¼" if val < 0 else "â–²"
+    arrow = "▼" if val < 0 else "▲"
     sign  = "+" if val > 0 else ""
     return (f'<div style="font-size:11px;font-weight:600;color:{color};margin-top:4px">'
             f'{arrow} {sign}{val}{unit} {label}</div>')
@@ -169,48 +169,48 @@ def _journey_card(col, label, value, sub=None, delta=None):
     )
 
 
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-# SECTION 1 â€” Patient Journey
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────
+# SECTION 1 — Patient Journey
+# ─────────────────────────────────────────────────────────────────────────
 section_header("OPD At a Glance", margin_top=8)
 
 jc1, jc3, jc4, jc5 = st.columns(4)
 _journey_card(jc1, "Arrivals / Day",
-    f"~{visits_per_day}" if visits_per_day else "â€”",
+    f"~{visits_per_day}" if visits_per_day else "—",
     "latest complete month",
     delta=_delta_html(arrivals_delta, unit="/day", good="neutral"))
 _journey_card(jc3, "Lab Referral Rate",
-    f"{lab_referral_pct}%" if lab_referral_pct is not None else "â€”",
-    f"referred Â· {lab_fulfillment_pct}% results returned" if lab_fulfillment_pct is not None else "referred",
+    f"{lab_referral_pct}%" if lab_referral_pct is not None else "—",
+    f"referred · {lab_fulfillment_pct}% results returned" if lab_fulfillment_pct is not None else "referred",
     delta=_delta_html(lab_ref_delta, unit="pp", good="neutral"))
 _journey_card(jc4, "Pharmacy Wait",
-    f"{int(pharm_tat_p50)} min" if pharm_tat_p50 else "â€”",
-    f"prescription â†’ dispensing Â· P50 Â· {pharm_tat_mon}",
+    f"{int(pharm_tat_p50)} min" if pharm_tat_p50 else "—",
+    f"prescription → dispensing · P50 · {pharm_tat_mon}",
     delta=_delta_html(pharm_tat_delta, unit="%", good="down"))
 _journey_card(jc5, "Left Without Seen",
-    f"{lwbs_pct_val}%" if lwbs_pct_val is not None else "â€”",
-    "left before doctor Â· latest month",
+    f"{lwbs_pct_val}%" if lwbs_pct_val is not None else "—",
+    "left before doctor · latest month",
     delta=_delta_html(lwbs_delta, unit="pp", good="down"))
 
 nc1, nc2, nc3 = st.columns(3)
 _journey_card(
-    nc1, "Worst Station â€” This Week",
-    worst_stn_name if worst_stn_name else "â€”",
-    f"{worst_stn_p50} min Â· P50 Â· 8-week median: {worst_stn_base} min" if worst_stn_p50 else "P50",
+    nc1, "Worst Station — This Week",
+    worst_stn_name if worst_stn_name else "—",
+    f"{worst_stn_p50} min · P50 · 8-week median: {worst_stn_base} min" if worst_stn_p50 else "P50",
     delta=_delta_html(worst_stn_delta, unit=" min", good="down", label="vs 8-wk median"),
 )
 _journey_card(
     nc2, "Admission Conversion",
-    f"{conv_latest}%" if conv_latest is not None else "â€”",
-    "OPD â†’ admitted Â· latest complete month",
+    f"{conv_latest}%" if conv_latest is not None else "—",
+    "OPD → admitted · latest complete month",
     delta=_delta_html(conv_delta, unit="pp", good="up"),
 )
 _journey_card(
     nc3, "Median Journey Duration",
-    f"{journey_p50} min" if journey_p50 else "â€”",
-    "first station â†’ last station Â· P50 Â· latest complete month",
+    f"{journey_p50} min" if journey_p50 else "—",
+    "first station → last station · P50 · latest complete month",
     delta=_delta_html(journey_delta, unit=" min", good="down"),
 )
 
@@ -236,9 +236,9 @@ fig_vol.update_layout(**cl(
 ))
 st.plotly_chart(fig_vol, use_container_width=True)
 
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-# SECTION 2 â€” Patient Journey Sankey
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─────────────────────────────────────────────────────────────────────────
+# SECTION 2 — Patient Journey Sankey
+# ─────────────────────────────────────────────────────────────────────────
 if not journey_sk_df.empty:
     _sk   = journey_sk_df.iloc[0]
     _tot  = int(_sk["TOTAL_VISITS"])
@@ -272,7 +272,7 @@ if not journey_sk_df.empty:
         _lbl("Doctor Visit",          _doc),
         _lbl("Admitted",              _adm),
         _lbl("Still Inpatient",       _adm_i),
-        _lbl("Admitted â€” Discharged", _adm_d),
+        _lbl("Admitted — Discharged", _adm_d),
         _lbl("With Prescription",     _rxY),
         _lbl("No Prescription",       _rxN),
     ]
@@ -285,7 +285,7 @@ if not journey_sk_df.empty:
         "#0072CE",  # 5 Doctor Visit
         "#7C3AED",  # 6 Admitted
         "#7C3AED",  # 7 Still Inpatient
-        "#117A65",  # 8 Admitted â€” Discharged
+        "#117A65",  # 8 Admitted — Discharged
         "#0E9F6E",  # 9 With Prescription
         "#6B8CAE",  # 10 No Prescription
     ]
@@ -303,16 +303,16 @@ if not journey_sk_df.empty:
     _tgt = [1,     2,     3,    4,    5,    6,    9,    10,   7,      8     ]
     _val = [_lwbs, _svc,  _anc, _inc, _doc, _adm, _rxY, _rxN, _adm_i, _adm_d]
     _link_colors = [
-        "rgba(225,29,72,0.22)",    # â†’ LWBS
-        "rgba(0,114,206,0.15)",    # â†’ Service Contact
-        "rgba(14,159,110,0.22)",   # â†’ Direct Ancillary
-        "rgba(245,158,11,0.22)",   # â†’ Triaged, No Doctor
-        "rgba(0,114,206,0.15)",    # â†’ Doctor Visit
-        "rgba(124,58,237,0.22)",   # â†’ Admitted
-        "rgba(14,159,110,0.22)",   # â†’ With Rx
-        "rgba(107,140,174,0.22)",  # â†’ No Rx
-        "rgba(124,58,237,0.30)",   # â†’ Still Inpatient
-        "rgba(17,122,101,0.22)",   # â†’ Admitted Discharged
+        "rgba(225,29,72,0.22)",    # → LWBS
+        "rgba(0,114,206,0.15)",    # → Service Contact
+        "rgba(14,159,110,0.22)",   # → Direct Ancillary
+        "rgba(245,158,11,0.22)",   # → Triaged, No Doctor
+        "rgba(0,114,206,0.15)",    # → Doctor Visit
+        "rgba(124,58,237,0.22)",   # → Admitted
+        "rgba(14,159,110,0.22)",   # → With Rx
+        "rgba(107,140,174,0.22)",  # → No Rx
+        "rgba(124,58,237,0.30)",   # → Still Inpatient
+        "rgba(17,122,101,0.22)",   # → Admitted Discharged
     ]
 
     fig_sk = go.Figure(go.Sankey(
@@ -329,7 +329,7 @@ if not journey_sk_df.empty:
         link=dict(
             source=_src, target=_tgt, value=_val,
             color=_link_colors,
-            hovertemplate="%{source.label} â†’ %{target.label}<br>%{value:,} visits<extra></extra>",
+            hovertemplate="%{source.label} → %{target.label}<br>%{value:,} visits<extra></extra>",
         ),
     ))
     fig_sk.update_layout(**cl(
@@ -338,11 +338,11 @@ if not journey_sk_df.empty:
         margin=dict(l=10, r=10, t=16, b=10),
     ))
     st.plotly_chart(fig_sk, use_container_width=True)
-    st.caption("All registered visits Â· all outcomes Â· settled months only Â· Descriptive.")
+    st.caption("All registered visits · all outcomes · settled months only · Descriptive.")
 
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-# SECTION 3 â€” Station TAT comparison
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─────────────────────────────────────────────────────────────────────────
+# SECTION 3 — Station TAT comparison
+# ─────────────────────────────────────────────────────────────────────────
 cur4 = tat[tat["WEEK_RANK"] <= 4].groupby("STATION").agg(p50=("WAIT_P50", "median")).reset_index()
 pri4 = tat[tat["WEEK_RANK"] > 4].groupby("STATION").agg(prior_p50=("WAIT_P50", "median")).reset_index()
 ranking = cur4.merge(pri4, on="STATION", how="left")
@@ -353,10 +353,10 @@ ranking = ranking.sort_values("p50", ascending=True)
 
 _worst = ranking.iloc[-1] if not ranking.empty else None
 
-section_header("Station Wait Times â€” Last 28 Days", margin_top=28)
+section_header("Station Wait Times — Last 28 Days", margin_top=28)
 
 bar_colors = [C_RED if s == _worst["STATION"] else C_BLUE for s in ranking["STATION"]] if _worst is not None else [C_BLUE] * len(ranking)
-bar_text   = ranking["p50"].apply(lambda x: f"{int(x)} min" if pd.notna(x) else "â€”")
+bar_text   = ranking["p50"].apply(lambda x: f"{int(x)} min" if pd.notna(x) else "—")
 
 fig_cmp = go.Figure(go.Bar(
     x=ranking["p50"], y=ranking["STATION"],
@@ -372,10 +372,10 @@ fig_cmp.update_layout(**cl(
 ))
 st.plotly_chart(fig_cmp, use_container_width=True)
 
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-# SECTION 3b â€” Bottleneck Analysis
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-section_header("Bottleneck Analysis â€” 34 Weeks", margin_top=28)
+# ─────────────────────────────────────────────────────────────────────────
+# SECTION 3b — Bottleneck Analysis
+# ─────────────────────────────────────────────────────────────────────────
+section_header("Bottleneck Analysis — 34 Weeks", margin_top=28)
 
 _stn_colors = {
     "Doctor":     C_NAVY,
@@ -405,19 +405,19 @@ for _col, _stn in zip([ta1, ta2, ta3, ta4], _stations):
     ))
     _col.plotly_chart(_fig, use_container_width=True)
 
-st.caption("Flat high = chronic bottleneck Â· rising slope = worsening Â· dip then rise = recovered then regressed. 34 settled weeks Â· Indicative.")
+st.caption("Flat high = chronic bottleneck · rising slope = worsening · dip then rise = recovered then regressed. 34 settled weeks · Indicative.")
 
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-# SECTION 5 â€” LWBS (Left Without Being Seen)
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─────────────────────────────────────────────────────────────────────────
+# SECTION 5 — LWBS (Left Without Being Seen)
+# ─────────────────────────────────────────────────────────────────────────
 lh = lwbs_hourly.copy();  lh.columns = [c.upper() for c in lh.columns]
 ld = lwbs_dow.copy();     ld.columns = [c.upper() for c in ld.columns]
 lp = lwbs_profile.copy();  lp.columns = [c.upper() for c in lp.columns]
 pay = lp[lp["DIM"] == "payment"].copy().sort_values("LWBS_PCT", ascending=True)
 
 _lwbs_header = (
-    f"{lwbs_pct_val}% Left Without Being Seen â€” {lwbs_pct_month}"
-    if lwbs_pct_val else "LWBS â€” Left Without Being Seen"
+    f"{lwbs_pct_val}% Left Without Being Seen — {lwbs_pct_month}"
+    if lwbs_pct_val else "LWBS — Left Without Being Seen"
 )
 section_header(_lwbs_header, margin_top=28)
 
@@ -440,7 +440,7 @@ with col_trend:
         textposition="outside",
     ))
     if mom_delta is not None:
-        arrow = "â–²" if mom_delta > 0 else "â–¼"
+        arrow = "▲" if mom_delta > 0 else "▼"
         color = C_RED if mom_delta > 0 else "#16A34A"
         fig_trend.add_annotation(
             x=lwbs_df["MONTH_LABEL"].iloc[-1],
@@ -527,9 +527,9 @@ with col_pay:
     st.plotly_chart(fig_pay, use_container_width=True)
 
 
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-# SECTION 6 â€” Peak Hours Analysis
-# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ─────────────────────────────────────────────────────────────────────────
+# SECTION 6 — Peak Hours Analysis
+# ─────────────────────────────────────────────────────────────────────────
 section_header("When Is OPD Busiest?", margin_top=28)
 
 _ph = peak_hrs.copy()
@@ -567,7 +567,7 @@ if not _ph.empty:
         yaxis=dict(tickfont=dict(size=10, color="#6B8CAE")),
     ))
     st.plotly_chart(fig_ph, use_container_width=True)
-    st.caption(f"Trailing 12 months Â· busiest slot: {_peak_desc} Â· Descriptive.")
+    st.caption(f"Trailing 12 months · busiest slot: {_peak_desc} · Descriptive.")
 
 _ps = peak_summary.copy()
 _ps.columns = [c.upper() for c in _ps.columns]
@@ -635,7 +635,7 @@ if "peak" in _ps.index and "baseline" in _ps.index:
             marker_color="#C7D9EE",
             text=[f"{int(_pt_base[s])} min" for s in _stns],
             textposition="outside",
-            hovertemplate="<b>%{x}</b> Â· Baseline<br>P50: %{y} min<extra></extra>",
+            hovertemplate="<b>%{x}</b> · Baseline<br>P50: %{y} min<extra></extra>",
         ))
         fig_pvb.add_trace(go.Bar(
             name="Peak",
@@ -644,7 +644,7 @@ if "peak" in _ps.index and "baseline" in _ps.index:
             marker_color=C_NAVY,
             text=[f"{int(_pt_peak[s])} min" for s in _stns],
             textposition="outside",
-            hovertemplate="<b>%{x}</b> Â· Peak<br>P50: %{y} min<extra></extra>",
+            hovertemplate="<b>%{x}</b> · Peak<br>P50: %{y} min<extra></extra>",
         ))
         fig_pvb.update_layout(**cl(
             barmode="group",
@@ -655,6 +655,6 @@ if "peak" in _ps.index and "baseline" in _ps.index:
             xaxis=_ax(),
         ))
         st.plotly_chart(fig_pvb, use_container_width=True)
-        st.caption("Peak â‰¥8 arrivals/hr Â· Baseline â‰¤4 Â· trailing 12 months Â· Indicative.")
+        st.caption("Peak ≥8 arrivals/hr · Baseline ≤4 · trailing 12 months · Indicative.")
 
 

@@ -1,9 +1,9 @@
-﻿"""
-KSH V3 â€” Clinician Workload
+"""
+KSH V3 — Clinician Workload
 Scope: workforce availability, load distribution, and the consequence of concentration
        on patient waiting time.
-Signal: Indicative â€” OPD attributed to Doctor station events only.
-        user_id only â€” no name join.
+Signal: Indicative — OPD attributed to Doctor station events only.
+        user_id only — no name join.
 """
 
 import streamlit as st
@@ -21,7 +21,7 @@ apply_theme()
 render_sidebar(active="clinician")
 page_header("Clinician Workload")
 
-# â”€â”€ Load â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Load ──────────────────────────────────────────────────────────────────────
 _ch  = q_clinician_homepage();            _ch.columns  = [c.upper() for c in _ch.columns]
 _cw  = q_clinician_weekly();              _cw.columns  = [c.upper() for c in _cw.columns]
 _cct = q_clinician_concentration_wait();  _cct.columns = [c.upper() for c in _cct.columns]
@@ -51,12 +51,12 @@ def _card(col, label, value, sub=None):
     )
 
 
-# â”€â”€ Freshness â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Freshness ─────────────────────────────────────────────────────────────────
 if _cw_latest_week:
-    _as_of_note = f" Â· Data to {_cw_as_of} (partial week)" if _cw_as_of and _cw_as_of != _cw_latest_week else ""
+    _as_of_note = f" · Data to {_cw_as_of} (partial week)" if _cw_as_of and _cw_as_of != _cw_latest_week else ""
     st.caption(f"Week of {_cw_latest_week}{_as_of_note}")
 
-# â”€â”€ Summary stat line â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Summary stat line ─────────────────────────────────────────────────────────
 _active  = _get(_rh, "ACTIVE_CLINICIANS")
 _opd_tot = _get(_rh, "TOTAL_OPD_VISITS")
 _th_clin = _get(_rh, "THEATRE_ACTIVE_CLINICIANS")
@@ -70,35 +70,35 @@ if _active and _opd_tot:
         _parts.append(f"{int(_th_clin)} in theatre this week")
     st.markdown(
         f'<div style="font-size:13px;color:#003467;margin-bottom:12px">'
-        f'{"  Â·  ".join(_parts)}</div>',
+        f'{"  ·  ".join(_parts)}</div>',
         unsafe_allow_html=True,
     )
 
-# â”€â”€ Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Cards ─────────────────────────────────────────────────────────────────────
 _c1, _c2, _c3, _c4 = st.columns(4)
-_card(_c1, "Active Clinicians",    f"{int(_active):,}"  if _active  else "â€”")
-_card(_c2, "OPD Visits",           f"{int(_opd_tot):,}" if _opd_tot else "â€”")
+_card(_c1, "Active Clinicians",    f"{int(_active):,}"  if _active  else "—")
+_card(_c2, "OPD Visits",           f"{int(_opd_tot):,}" if _opd_tot else "—")
 
 _avg_load_card = round(_opd_tot / _active, 1) if (_active and _opd_tot) else None
-_card(_c3, "Avg Visits / Clinician", f"{_avg_load_card}" if _avg_load_card else "â€”")
+_card(_c3, "Avg Visits / Clinician", f"{_avg_load_card}" if _avg_load_card else "—")
 
 if _conc is not None:
     _conc_color = "#E11D48" if float(_conc) > 75 else "#F59E0B" if float(_conc) > 60 else "#16A34A"
     _conc_val   = f'<span style="color:{_conc_color}">{_conc}%</span>'
 else:
-    _conc_val = "â€”"
+    _conc_val = "—"
 _card(_c4, "Top-3 Concentration", _conc_val, sub="of OPD visits handled by 3 doctors")
 
 st.markdown("<div style='margin-top:24px'></div>", unsafe_allow_html=True)
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# LOAD DISTRIBUTION â€” who is carrying what this week
+# LOAD DISTRIBUTION — who is carrying what this week
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 if not _cw.empty:
     _has_opd = _cw[_cw["OPD_VISITS_SEEN"] > 0].sort_values("OPD_VISITS_SEEN", ascending=True)
 
     if not _has_opd.empty:
-        section_header(f"Load Distribution â€” Week of {_cw_latest_week}", margin_top=0)
+        section_header(f"Load Distribution — Week of {_cw_latest_week}", margin_top=0)
 
         _fig_opd = go.Figure(go.Bar(
             x=_has_opd["OPD_VISITS_SEEN"].tolist(),
@@ -127,13 +127,13 @@ if not _cw.empty:
             yaxis=dict(showgrid=False, type="category"),
         )
         st.plotly_chart(_fig_opd, use_container_width=True)
-        st.caption("Hover for visits/day and avg patient wait Â· user_id only Â· Indicative")
+        st.caption("Hover for visits/day and avg patient wait · user_id only · Indicative")
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# CONSEQUENCE â€” does concentration drive patient waiting time?
+# CONSEQUENCE — does concentration drive patient waiting time?
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 if not _cct.empty:
-    section_header("Does Concentration Drive Waiting Time? â€” 12 Weeks", margin_top=24)
+    section_header("Does Concentration Drive Waiting Time? — 12 Weeks", margin_top=24)
 
     _cct["TOP3_CONCENTRATION_PCT"] = _cct["TOP3_CONCENTRATION_PCT"].astype(float)
     _cct["AVG_WAIT_MIN"]           = _cct["AVG_WAIT_MIN"].astype(float)
@@ -180,6 +180,6 @@ if not _cct.empty:
     st.plotly_chart(_fig_cq, use_container_width=True)
     st.caption(
         "If the red line rises when bars are tall, fewer doctors are absorbing more demand "
-        "and patients wait longer Â· Weighted by visit volume Â· Indicative"
+        "and patients wait longer · Weighted by visit volume · Indicative"
     )
 

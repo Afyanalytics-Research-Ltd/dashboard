@@ -1,7 +1,7 @@
-﻿"""
-KSH V3 â€” Lab TAT Â· Detail Page
+"""
+KSH V3 — Lab TAT · Detail Page
 Gold only: RPT_KSH_V3_LAB_TAT + RPT_KSH_V3_LAB_UTILISATION.
-LAB: Strong (88.2%). RADIOLOGY: 28% timestamp coverage â€” P50 indicative.
+LAB: Strong (88.2%). RADIOLOGY: 28% timestamp coverage — P50 indicative.
 """
 
 import streamlit as st
@@ -13,7 +13,7 @@ from ksh_operations.dashboard.queries import q_lab_monthly, q_lab_utilisation, q
 
 apply_theme()
 render_sidebar(active="lab")
-page_header("Lab & Radiology", subtitle="Order-to-result turnaround Â· monthly grain")
+page_header("Lab & Radiology", subtitle="Order-to-result turnaround · monthly grain")
 
 _AX = dict(gridcolor="#EBF3FB", tickfont=dict(size=10, color="#6B8CAE"))
 def _ax(title="", **kw): return {**_AX, "title": title, **kw}
@@ -22,7 +22,7 @@ C_BLUE  = COLORS["primary"]
 C_NAVY  = COLORS["dark"]
 C_TEAL  = COLORS["secondary"]
 
-# â”€â”€ Load â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Load ──────────────────────────────────────────────────────────────────────
 _lm = q_lab_monthly()
 _lu = q_lab_utilisation()
 _lt = q_lab_utilisation_trend()
@@ -69,7 +69,7 @@ def _delta_html(val, unit="", good="down"):
         color = "#6B8CAE"
     else:
         color = "#16A34A" if ((val < 0) if good == "down" else (val > 0)) else "#E11D48"
-    arrow = "â–¼" if val < 0 else "â–²"
+    arrow = "▼" if val < 0 else "▲"
     sign  = "+" if val > 0 else ""
     return (f'<div style="font-size:11px;font-weight:600;color:{color};margin-top:4px">'
             f'{arrow} {sign}{val}{unit}</div>')
@@ -93,28 +93,28 @@ def _sig(text):
         unsafe_allow_html=True,
     )
 
-def _fmt(v, suffix=""): return f"{v}{suffix}" if v is not None else "â€”"
+def _fmt(v, suffix=""): return f"{v}{suffix}" if v is not None else "—"
 
-# â”€â”€ ROW 1 â€” LAB Baseline â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── ROW 1 — LAB Baseline ──────────────────────────────────────────────────────
 section_header("Lab At a Glance", margin_top=8)
-_sig("Lab coverage 88.2% Â· Radiology 28% Â· monthly grain Â· Strong unless noted")
+_sig("Lab coverage 88.2% · Radiology 28% · monthly grain · Strong unless noted")
 
 c1, c2, c3, c4 = st.columns(4)
 _card(c1, "Median TAT",
-    _fmt(int(_get(_l, "ORDER_TO_PUBLISHED_P50")), " min") if _get(_l, "ORDER_TO_PUBLISHED_P50") else "â€”",
-    "order â†’ result Â· latest month",
+    _fmt(int(_get(_l, "ORDER_TO_PUBLISHED_P50")), " min") if _get(_l, "ORDER_TO_PUBLISHED_P50") else "—",
+    "order → result · latest month",
     delta=_delta_html(_delta(_l, _lp, "ORDER_TO_PUBLISHED_P50", rounding=0), unit=" min vs prior mo", good="down"))
 _card(c2, "Lab Orders",
-    f"{int(_get(_l, 'ORDER_COUNT')):,}" if _get(_l, "ORDER_COUNT") is not None else "â€”",
-    "total orders Â· latest month",
+    f"{int(_get(_l, 'ORDER_COUNT')):,}" if _get(_l, "ORDER_COUNT") is not None else "—",
+    "total orders · latest month",
     delta=_delta_html(_delta(_l, _lp, "ORDER_COUNT"), unit=" orders vs prior mo", good="neutral"))
 _card(c3, "Within 60 Min",
-    _fmt(_get(_l, "PCT_WITHIN_60MIN"), "%") if _get(_l, "PCT_WITHIN_60MIN") else "â€”",
-    "resulted â‰¤60 min Â· latest month",
+    _fmt(_get(_l, "PCT_WITHIN_60MIN"), "%") if _get(_l, "PCT_WITHIN_60MIN") else "—",
+    "resulted ≤60 min · latest month",
     delta=_delta_html(_delta(_l, _lp, "PCT_WITHIN_60MIN", rounding=1), unit="pp vs prior mo", good="up"))
 _card(c4, "Over 1 Day",
-    f"{int(_get(_l, 'OVER_1D_COUNT')):,}" if _get(_l, "OVER_1D_COUNT") is not None else "â€”",
-    "results taking >24 hrs Â· latest month",
+    f"{int(_get(_l, 'OVER_1D_COUNT')):,}" if _get(_l, "OVER_1D_COUNT") is not None else "—",
+    "results taking >24 hrs · latest month",
     delta=_delta_html(_delta(_l, _lp, "OVER_1D_COUNT"), unit=" orders vs prior mo", good="down"))
 
 if _l is not None:
@@ -126,7 +126,7 @@ if _l is not None:
         _f_labels = ["Orders Placed"]
         if _o1d is not None:
             _f_vals.append(int(_o) - int(_o1d))
-            _f_labels.append("Resulted â‰¤24 hrs")
+            _f_labels.append("Resulted ≤24 hrs")
         _f_vals.append(int(round(int(_o) * float(_p60) / 100)))
         _f_labels.append("Within 60 Min")
         fig_funnel = go.Figure(go.Funnel(
@@ -141,7 +141,7 @@ if _l is not None:
         _fc.plotly_chart(fig_funnel, use_container_width=True)
 
 
-# â”€â”€ Ordering rate â€” Lab & Radiology â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Ordering rate — Lab & Radiology ──────────────────────────────────────────
 section_header("Ordering Rate", margin_top=16)
 
 if not _lt.empty:
@@ -162,7 +162,7 @@ if not _lt.empty:
         xaxis=_ax(tickangle=-45, nticks=12),
         showlegend=False,
     ))
-    or1.markdown("**Lab â€” orders per 100 OPD visits**")
+    or1.markdown("**Lab — orders per 100 OPD visits**")
     or1.plotly_chart(fig_lab_r, use_container_width=True)
 
     fig_rad_r = go.Figure(go.Bar(
@@ -176,26 +176,26 @@ if not _lt.empty:
         xaxis=_ax(tickangle=-45, nticks=12),
         showlegend=False,
     ))
-    or2.markdown("**Radiology â€” orders per 100 OPD visits**")
+    or2.markdown("**Radiology — orders per 100 OPD visits**")
     or2.plotly_chart(fig_rad_r, use_container_width=True)
-    st.caption("Rising = more orders per patient Â· falling = fewer Â· flat = stable utilisation Â· Indicative.")
+    st.caption("Rising = more orders per patient · falling = fewer · flat = stable utilisation · Indicative.")
 
-# â”€â”€ Radiology â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Radiology ─────────────────────────────────────────────────────────────────
 section_header("Radiology", margin_top=16)
 zc1, zc2 = st.columns(2)
 _card(zc1, "Radiology / 100 OPD",
-    _fmt(_get(_u, "RAD_PER_100_OPD")) if _get(_u, "RAD_PER_100_OPD") is not None else "â€”",
-    "imaging orders per 100 OPD visits Â· latest complete month Â· Strong",
+    _fmt(_get(_u, "RAD_PER_100_OPD")) if _get(_u, "RAD_PER_100_OPD") is not None else "—",
+    "imaging orders per 100 OPD visits · latest complete month · Strong",
     delta=_delta_html(_delta(_u, _up, "RAD_PER_100_OPD", rounding=1), unit=" vs prior mo", good="neutral"))
 _card(zc2, "Radiology P50",
-    _fmt(int(_get(_r, "ORDER_TO_PUBLISHED_P50")), " min") if _get(_r, "ORDER_TO_PUBLISHED_P50") else "â€”",
-    "order â†’ result Â· ultrasound only Â· Indicative (28% coverage)",
+    _fmt(int(_get(_r, "ORDER_TO_PUBLISHED_P50")), " min") if _get(_r, "ORDER_TO_PUBLISHED_P50") else "—",
+    "order → result · ultrasound only · Indicative (28% coverage)",
     delta=_delta_html(_delta(_r, _rp, "ORDER_TO_PUBLISHED_P50", rounding=0), unit=" min vs prior mo", good="down"))
 
 if not _xray.empty:
     _xray["MONTH_LABEL"] = _xray["MONTH"].astype(str).str[:7]
     _xray["GAP"] = _xray["ORDERS"] - _xray["RESULTED_ORDERS"]
-    st.markdown("**X-Ray â€” Results Gap**")
+    st.markdown("**X-Ray — Results Gap**")
     fig_xray = go.Figure(go.Bar(
         x=_xray["MONTH_LABEL"], y=_xray["GAP"],
         marker_color="#E11D48",
@@ -208,7 +208,7 @@ if not _xray.empty:
         showlegend=False,
     ))
     st.plotly_chart(fig_xray, use_container_width=True)
-    st.caption("X-ray orders placed with no result recorded Â· zero = full coverage Â· a rising bar = widening documentation gap")
+    st.caption("X-ray orders placed with no result recorded · zero = full coverage · a rising bar = widening documentation gap")
 
 if not _lmod.empty:
     st.markdown("**Imaging by Modality**")
@@ -228,7 +228,7 @@ if not _lmod.empty:
             if good == "neutral":   color = "#6B8CAE"
             elif good == "up":      color = "#16A34A" if up else "#E11D48"
             else:                   color = "#E11D48" if up else "#16A34A"
-            arrow = "â–²" if up else "â–¼"
+            arrow = "▲" if up else "▼"
             delta_html = (f'<span style="font-size:10px;color:{color};margin-left:4px">'
                           f'{arrow}{abs(round(d, 1))}</span>')
         return f"<td style='padding:6px 12px'>{fmt(val)}{delta_html}</td>"
@@ -246,9 +246,9 @@ if not _lmod.empty:
             f"<tr style='border-bottom:1px solid #F1F5F9'>"
             f"<td style='padding:6px 12px;font-weight:600'>{mod}</td>"
             + _cell(int(c["ORDERS"]), pv("ORDERS") and int(pv("ORDERS")), lambda v: f"{v:,}", "neutral")
-            + (f"<td style='padding:6px 12px;color:#9CA3AF'>â€”</td>" if _null(tat)
+            + (f"<td style='padding:6px 12px;color:#9CA3AF'>—</td>" if _null(tat)
                else _cell(int(tat), pv("MEDIAN_TAT_MIN") and int(pv("MEDIAN_TAT_MIN")), lambda v: f"{v} min", "down"))
-            + (f"<td style='padding:6px 12px;color:#9CA3AF'>â€”</td>" if _null(pct)
+            + (f"<td style='padding:6px 12px;color:#9CA3AF'>—</td>" if _null(pct)
                else _cell(float(pct), pv("PCT_WITHIN_60_MIN"), lambda v: f"{v}%", "up"))
             + "</tr>"
         )
@@ -256,20 +256,20 @@ if not _lmod.empty:
         f'<table style="width:100%;border-collapse:collapse;font-size:13px">'
         f'<thead><tr>'
         f'<th {_th}>Modality</th><th {_th}>Orders</th>'
-        f'<th {_th}>Median TAT</th><th {_th}>% â‰¤60 Min</th>'
+        f'<th {_th}>Median TAT</th><th {_th}>% ≤60 Min</th>'
         f'</tr></thead><tbody>{html_rows}</tbody></table>',
         unsafe_allow_html=True,
     )
-    st.caption(f"{_mod_label} Â· X-Ray TAT shown as â€” (results not entered in system) Â· coloured arrows = MoM change Â· Indicative (28% radiology coverage)")
+    st.caption(f"{_mod_label} · X-Ray TAT shown as — (results not entered in system) · coloured arrows = MoM change · Indicative (28% radiology coverage)")
 
-# â”€â”€ Data Quality â€” All Time â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-section_header("Data Quality â€” All Time", margin_top=28)
+# ── Data Quality — All Time ───────────────────────────────────────────────────
+section_header("Data Quality — All Time", margin_top=28)
 dq1, dq2 = st.columns(2)
 _card(dq1, "Result Completion Rate",
-    _fmt(_get(_lcr, "COMPLETION_RATE"), "%") if _get(_lcr, "COMPLETION_RATE") is not None else "â€”",
-    f"{int(_get(_lcr, 'WITH_RESULT')):,} orders with a result on file Â· all-time Â· Strong" if _get(_lcr, "WITH_RESULT") else "all-time Â· Strong")
+    _fmt(_get(_lcr, "COMPLETION_RATE"), "%") if _get(_lcr, "COMPLETION_RATE") is not None else "—",
+    f"{int(_get(_lcr, 'WITH_RESULT')):,} orders with a result on file · all-time · Strong" if _get(_lcr, "WITH_RESULT") else "all-time · Strong")
 _card(dq2, "Orders Without Result",
-    _fmt(_get(_lcr, "WITHOUT_RESULT_PCT"), "%") if _get(_lcr, "WITHOUT_RESULT_PCT") is not None else "â€”",
-    f"{int(_get(_lcr, 'WITHOUT_RESULT')):,} orders never resulted Â· all-time Â· Strong" if _get(_lcr, "WITHOUT_RESULT") else "all-time Â· Strong")
-st.caption("All-time counts since system go-live Â· a rising % without result indicates a data entry or workflow gap Â· not comparable to monthly metrics above.")
+    _fmt(_get(_lcr, "WITHOUT_RESULT_PCT"), "%") if _get(_lcr, "WITHOUT_RESULT_PCT") is not None else "—",
+    f"{int(_get(_lcr, 'WITHOUT_RESULT')):,} orders never resulted · all-time · Strong" if _get(_lcr, "WITHOUT_RESULT") else "all-time · Strong")
+st.caption("All-time counts since system go-live · a rising % without result indicates a data entry or workflow gap · not comparable to monthly metrics above.")
 

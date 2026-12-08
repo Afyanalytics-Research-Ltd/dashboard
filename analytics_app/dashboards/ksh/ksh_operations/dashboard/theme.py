@@ -120,7 +120,7 @@ _NAV = [
     (None,        None,                           "Modules",       None),
     ("opd",       "fa-solid fa-user-clock",       "OPD Flow",      "/1_OPD_Flow"),
     ("lab",       "fa-solid fa-flask",            "LAB",           "/2_Lab_TAT"),
-    ("pharmacy",  "fa-solid fa-pills",            "Pharmacy TAT",  "/3_Pharmacy_TAT"),
+    ("pharmacy",  "fa-solid fa-pills",            "Pharmacy",      "/3_Pharmacy_TAT"),
     ("inpatient", "fa-solid fa-bed-pulse",        "Inpatient",     "/4_Inpatient"),
     ("theatre",   "fa-solid fa-scalpel",          "Theatre",       "/5_Theatre"),
     ("clinician", "fa-solid fa-user-doctor",      "Clinician",     "/6_Clinician"),
@@ -142,7 +142,7 @@ def render_sidebar(active: str = "overview", show_notify: bool = False):
             'Kisumu Specialist Hospital</div>'
             '<div style="font-size:17px;font-weight:800;color:#0F6E56;line-height:1.2">'
             'Ops Dashboard</div>'
-            '<div style="font-size:10px;color:#9BAEC8;margin-top:3px">V3 · Operations</div>'
+            ''
             '</div>',
             unsafe_allow_html=True,
         )

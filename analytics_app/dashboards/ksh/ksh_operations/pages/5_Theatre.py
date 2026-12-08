@@ -1,8 +1,8 @@
-﻿"""
-KSH V3 â€” Theatre
+"""
+KSH V3 — Theatre
 Source: STG_KSH_V3_THEATRE_CASES (silver, live) + THEATRE_BOOKINGS / EVALUATION_PROCEDURES (bronze).
-Structure: Bottleneck Â· Driver Â· Consequence
-Signal: Indicative â€” has_operation proxy; planned duration only.
+Structure: Bottleneck · Driver · Consequence
+Signal: Indicative — has_operation proxy; planned duration only.
 """
 
 import streamlit as st
@@ -22,9 +22,9 @@ from ksh_operations.dashboard.queries import (
 
 apply_theme()
 render_sidebar(active="theatre")
-page_header("Theatre", subtitle="Bottleneck Â· Driver Â· Consequence")
+page_header("Theatre", subtitle="Bottleneck · Driver · Consequence")
 
-# â”€â”€ Load â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Load ──────────────────────────────────────────────────────────────────────
 _c1  = q_theatre_elective_completion();  _c1.columns  = [c.upper() for c in _c1.columns]
 _c2  = q_theatre_emergency_rate();       _c2.columns  = [c.upper() for c in _c2.columns]
 _c3  = q_theatre_out_of_hours();         _c3.columns  = [c.upper() for c in _c3.columns]
@@ -49,7 +49,7 @@ def _delta_html(val, unit="", good="up"):
     if val is None: return ""
     if good == "neutral": color = "#6B8CAE"
     else: color = "#16A34A" if ((val > 0) if good == "up" else (val < 0)) else "#E11D48"
-    arrow = "â–²" if val > 0 else "â–¼"
+    arrow = "▲" if val > 0 else "▼"
     sign  = "+" if val > 0 else ""
     return (f'<div style="font-size:11px;font-weight:600;color:{color};margin-top:4px">'
             f'{arrow} {sign}{val}{unit}</div>')
@@ -70,20 +70,20 @@ def _card(col, label, value, sub=None, delta=None):
 
 
 def _fmt_kes(v):
-    if v is None: return "â€”"
+    if v is None: return "—"
     v = int(v)
     return f"KES {v/1_000_000:.2f}M" if v >= 1_000_000 else f"KES {v:,}"
 
 
-# â”€â”€ Freshness â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── Freshness ─────────────────────────────────────────────────────────────────
 _month_lbl = str(_get(_r1, "MONTH"))[:7] if _get(_r1, "MONTH") else ""
 if _month_lbl:
-    st.caption(f"Latest complete month: {_month_lbl} Â· Operating Theatre")
+    st.caption(f"Latest complete month: {_month_lbl} · Operating Theatre")
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# BOTTLENECK â€” Elective Completion
+# BOTTLENECK — Elective Completion
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-section_header("Bottleneck â€” Elective Completion")
+section_header("Bottleneck — Elective Completion")
 
 _rate     = _get(_r1, "COMPLETION_RATE_PCT")
 _prior    = _get(_r1, "PRIOR_RATE_PCT")
@@ -113,38 +113,38 @@ _val_6m_pct = _get(_r4, "EXPOSURE_6M_PCT")
 _col1, _col2, _col3, _col4 = st.columns(4)
 
 _card(_col1, "Elective Completion Rate",
-    f"{_rate}%" if _rate is not None else "â€”",
-    sub=(f"{int(_noncomp):,} of {int(_due):,} not completed (no operation record) Â· "
-         f"prior: {_prior}% Â· Indicative"),
+    f"{_rate}%" if _rate is not None else "—",
+    sub=(f"{int(_noncomp):,} of {int(_due):,} not completed (no operation record) · "
+         f"prior: {_prior}% · Indicative"),
     delta=_delta_c1)
 
 _card(_col2, "Booked Emergency Rate",
-    f"{_emr_rate}%" if _emr_rate is not None else "â€”",
-    sub=(f"{int(_emr_n):,} of {int(_emr_total):,} cases Â· "
-         f"6-mo avg: {_emr_6m}% Â· Descriptive"))
+    f"{_emr_rate}%" if _emr_rate is not None else "—",
+    sub=(f"{int(_emr_n):,} of {int(_emr_total):,} cases · "
+         f"6-mo avg: {_emr_6m}% · Descriptive"))
 
 _card(_col3, "Booked Out-of-Hours",
-    f"{int(_ooh):,}" if _ooh is not None else "â€”",
-    sub=(f"{_ooh_rate}% of {int(_ooh_perf):,} performed Â· "
-         f"6-mo avg: {_ooh_6m}% Â· Descriptive"))
+    f"{int(_ooh):,}" if _ooh is not None else "—",
+    sub=(f"{_ooh_rate}% of {int(_ooh_perf):,} performed · "
+         f"6-mo avg: {_ooh_6m}% · Descriptive"))
 
 _card(_col4, "Revenue Exposure",
     _fmt_kes(_val),
-    sub=(f"{int(_val_cases):,} cases Â· {_val_pct}% of booked value Â· "
-         f"6-mo: {_fmt_kes(_val_6m)} ({_val_6m_pct}%) Â· "
-         f"Quoted at booking, not billed Â· Indicative")
+    sub=(f"{int(_val_cases):,} cases · {_val_pct}% of booked value · "
+         f"6-mo: {_fmt_kes(_val_6m)} ({_val_6m_pct}%) · "
+         f"Quoted at booking, not billed · Indicative")
     if _val_cases is not None else None)
 
 st.markdown("<div style='margin-top:20px'></div>", unsafe_allow_html=True)
 
-# â”€â”€ 12-month completion rate trend â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 12-month completion rate trend ────────────────────────────────────────────
 if not _tt.empty:
     _months     = _tt["MONTH"].astype(str).str[:7].tolist()
     _comp_rates = [round(100 - r, 1) for r in _tt["NON_COMPLETION_RATE_PCT"].tolist()]
 
     st.markdown(
         '<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">'
-        'Elective Completion Rate â€” 12-Month Trend</div>',
+        'Elective Completion Rate — 12-Month Trend</div>',
         unsafe_allow_html=True,
     )
     _fig_tt = go.Figure()
@@ -165,18 +165,18 @@ if not _tt.empty:
     )
     st.plotly_chart(_fig_tt, use_container_width=True)
     st.caption(
-        "Elective cases only Â· "
-        "Emergency demand (0â€“10% of bookings) does not explain non-completion â€” "
-        "pressure is within the elective process itself Â· February 2026 (100%) may be an outlier"
+        "Elective cases only · "
+        "Emergency demand (0–10% of bookings) does not explain non-completion — "
+        "pressure is within the elective process itself · February 2026 (100%) may be an outlier"
     )
 
 st.markdown("<div style='margin-top:20px'></div>", unsafe_allow_html=True)
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# DRIVER â€” Which Procedures Are Not Completing?
+# DRIVER — Which Procedures Are Not Completing?
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 if not _pnc.empty:
-    section_header("Driver â€” Which Procedures Are Not Completing?", margin_top=24)
+    section_header("Driver — Which Procedures Are Not Completing?", margin_top=24)
 
     _pnc_names  = _pnc["PROCEDURE_NAME"].tolist()
     _pnc_nc     = _pnc["TIMES_NOT_COMPLETED"].tolist()
@@ -190,14 +190,14 @@ if not _pnc.empty:
         for r in _pnc_rate
     ]
 
-    # dynamic caption signals â€” computed from data, not hardcoded
+    # dynamic caption signals — computed from data, not hardcoded
     _top_freq = _pnc.iloc[0]
     _top_rate = _pnc.loc[_pnc["NC_RATE_PCT"].idxmax()]
     _top_val  = _pnc.loc[_pnc["NC_VALUE"].idxmax()]
 
     st.markdown(
         '<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">'
-        'Elective Non-Completions by Procedure â€” Last 12 Months</div>',
+        'Elective Non-Completions by Procedure — Last 12 Months</div>',
         unsafe_allow_html=True,
     )
     _fig_pnc = go.Figure(go.Bar(
@@ -223,18 +223,18 @@ if not _pnc.empty:
     )
     st.plotly_chart(_fig_pnc, use_container_width=True)
     st.caption(
-        f"Colour: red = >50% NC rate Â· amber = 25â€“49% Â· navy = <25% Â· "
-        f"Most frequent: {_top_freq['PROCEDURE_NAME']} ({int(_top_freq['TIMES_NOT_COMPLETED'])} cases) Â· "
-        f"Highest rate: {_top_rate['PROCEDURE_NAME']} ({int(_top_rate['NC_RATE_PCT'])}%) Â· "
-        f"Highest value: {_top_val['PROCEDURE_NAME']} ({_fmt_kes(_top_val['NC_VALUE'])}) Â· Indicative"
+        f"Colour: red = >50% NC rate · amber = 25–49% · navy = <25% · "
+        f"Most frequent: {_top_freq['PROCEDURE_NAME']} ({int(_top_freq['TIMES_NOT_COMPLETED'])} cases) · "
+        f"Highest rate: {_top_rate['PROCEDURE_NAME']} ({int(_top_rate['NC_RATE_PCT'])}%) · "
+        f"Highest value: {_top_val['PROCEDURE_NAME']} ({_fmt_kes(_top_val['NC_VALUE'])}) · Indicative"
     )
 
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-# CONSEQUENCE â€” Revenue Exposure
+# CONSEQUENCE — Revenue Exposure
 # â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-section_header("Consequence â€” Revenue Exposure", margin_top=24)
+section_header("Consequence — Revenue Exposure", margin_top=24)
 
-# â”€â”€ 12-month revenue exposure + NC rate trend â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# ── 12-month revenue exposure + NC rate trend ────────────────────────────────
 if not _rt.empty:
     _rt_months  = _rt["MONTH"].astype(str).str[:7].tolist()
     _rt_values  = _rt["NC_VALUE"].tolist()
@@ -247,7 +247,7 @@ if not _rt.empty:
 
     st.markdown(
         '<div style="font-size:13px;font-weight:600;color:#003467;margin-bottom:4px">'
-        'Revenue Exposure &amp; Non-Completion Rate â€” 12-Month Trend</div>',
+        'Revenue Exposure &amp; Non-Completion Rate — 12-Month Trend</div>',
         unsafe_allow_html=True,
     )
     _fig_rt = go.Figure()
@@ -278,5 +278,5 @@ if not _rt.empty:
         xaxis=dict(showgrid=False),
     )
     st.plotly_chart(_fig_rt, use_container_width=True)
-    st.caption("KES = booking price, not billed revenue Â· Indicative")
+    st.caption("KES = booking price, not billed revenue · Indicative")
 

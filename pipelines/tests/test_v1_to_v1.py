@@ -41,7 +41,8 @@ class FakeServer(V.V1Gateway):
                     "final_id": max(self.db[t], default=0)}
         if a == "get" and "table" in body:
             t, after, n = body["table"], int(body.get("after_id", 0)), int(body.get("per_page", 100))
-            ids = sorted(i for i in self.db[t] if i > after)
+            ids = sorted(i for i in self.db[t] if i > after and all(_where_ok(self.db[t][i], w)
+                                                                   for w in body.get("where") or []))
             page = ids[:n]
             return {"success": True, "data": [copy.deepcopy(self.db[t][i]) for i in page],
                     "pagination": {"has_more_pages": len(ids) > n, "next_after_id": page[-1] if page else after}}
@@ -73,6 +74,11 @@ class FakeServer(V.V1Gateway):
             self.posts.append((m, len(data)))
             return {"success": True, "created": len(ids), "ids": ids}
         raise AssertionError(body)
+
+
+def _where_ok(row, w):
+    v, x = str(row.get(w["field"]) or ""), str(w["value"])
+    return {">=": v >= x, "<": v < x, ">": v > x, "<=": v <= x, "=": v == x}[w["op"]]
 
 
 def pat(i, first, last, created, dob="1990-01-01", mobile="0700000000"):
@@ -400,3 +406,106 @@ def test_files_downloaded_only_when_missing_on_target(target, monkeypatch):
     calls.clear()
     rep = V.Run("t", src=src, dst=dst, out_dir=target, files=True).run()
     assert rep["files"]["missing_on_target"] == ["/evaluation/files/a.pdf"] and not [c for c in calls if c[0] == "get"]
+
+
+# ── window mode: a restored backup that forked from the target; only records created in a window are copied ──────
+WIN = ("2025-10-05 00:00:00", "2025-10-19 00:00:00")
+PRE = "2025-10-04 10:00:00"
+
+
+def window_scenario(nov_visits=258):
+    """Shared up to the fork (patients <=10, visits <=100, investigations <=1000). The backup then took patients 11-12
+    and visits 101-102 inside the window, and patient 13 / visit 103 after it; the target (live) gave ids 11 / 101 /
+    1001 to its own 18-Oct-and-later records, then many November visits, and re-registered backup patient 12."""
+    shared = {
+        "reception_patients": [pat(i, f"P{i}", "OLD", PRE) for i in range(9, 11)],
+        "evaluation_visits": [visit(100, 9, PRE)],
+        "evaluation_investigations": [inv(1000, 100, 7, PRE)],
+    }
+    src = copy.deepcopy(shared)
+    src["reception_patients"] += [pat(11, "WANJIRU", "OCT", "2025-10-06 09:00:00", dob="1980-05-05"),
+                                  pat(12, "OTIENO", "OCT", "2025-10-07 09:00:00", dob="1975-01-01"),
+                                  pat(13, "LATE", "OCT", "2025-10-25 09:00:00")]            # after the window
+    src["evaluation_visits"] += [visit(101, 11, "2025-10-06 09:05:00"), visit(102, 9, "2025-10-16 12:00:00"),
+                                 visit(103, 13, "2025-10-25 09:05:00")]
+    src["evaluation_investigations"] += [inv(1001, 101, 7, "2025-10-06 10:00:00"),
+                                         inv(1002, 100, 8, "2025-10-08 10:00:00"),   # on a pre-fork visit
+                                         inv(1003, 103, 7, "2025-10-25 10:00:00")]
+    dst = copy.deepcopy(shared)
+    dst["reception_patients"] += [pat(11, "LIVE", "ONE", "2025-10-18 09:15:00"),
+                                  pat(12, "Otieno", "Oct", "2026-11-02 08:00:00", dob="1975-01-01")]
+    dst["evaluation_visits"] += [visit(101, 11, "2025-10-18 09:15:53")] + \
+        [visit(i, 11, f"2025-11-0{i % 9 + 1} 10:00:00") for i in range(102, 102 + nov_visits)]
+    dst["evaluation_investigations"] += [inv(1001, 101, 7, "2025-10-18 10:00:00")]
+    return FakeServer("src", src), FakeServer("dst", dst)
+
+
+@pytest.fixture
+def wtarget(monkeypatch, tmp_path):
+    clone = dict(CLONE, reception_patients=10, evaluation_visits=100, evaluation_investigations=1000)
+    monkeypatch.setitem(V.TARGETS, "w", {"source_url": "https://src.example", "target_url": "https://dst.example",
+                                         "source_conn": "x", "target_conn": "y", "window": WIN, "golive": WIN[1],
+                                         "clone_ids": clone, "ignore": set()})
+    monkeypatch.setattr(V, "_s3_client", lambda: None)
+    return tmp_path
+
+
+def wrun(src, dst, out, **kw):
+    kw.setdefault("files", False)
+    return V.Run("w", src=src, dst=dst, out_dir=out, **kw).run()
+
+
+def test_window_copies_only_rows_created_inside_it(wtarget):
+    src, dst = window_scenario()
+    src.db["finance_payments"] = {5: {"id": 5, "created_at": "2025-10-06 09:00:00"}}   # unplanned table diverges
+    rep = wrun(src, dst, wtarget, apply=True)
+    assert rep["failures"] == [] and "skipped" in rep["preflight"]
+    t = rep["tables"]
+    assert t["reception_patients"]["source_new"] == 2          # LATE (25 Oct) is outside the window
+    assert rep["reregistered"][0]["source_id"] == 12 and rep["reregistered"][0]["target_id"] == 12
+    new_p = rows_after(dst, "reception_patients", 12)
+    assert [(p["first_name"], p["created_at"]) for p in new_p] == [("WANJIRU", "2025-10-06 09:00:00")]
+    last = max(dst.db["evaluation_visits"]) - 2
+    v = {r["created_at"]: r for r in rows_after(dst, "evaluation_visits", last)}
+    assert set(v) == {"2025-10-06 09:05:00", "2025-10-16 12:00:00"}
+    assert v["2025-10-06 09:05:00"]["patient"] == new_p[0]["id"]      # new patient → its new id
+    assert v["2025-10-16 12:00:00"]["patient"] == 9                   # pre-fork patient → unchanged
+    invs = {r["created_at"]: r for r in rows_after(dst, "evaluation_investigations", 1001)}
+    assert invs["2025-10-06 10:00:00"]["visit"] == v["2025-10-06 09:05:00"]["id"]
+    assert invs["2025-10-08 10:00:00"]["visit"] == 100 and len(invs) == 2
+    # the target's own records are untouched
+    assert dst.db["reception_patients"][11]["first_name"] == "LIVE" and dst.db["evaluation_visits"][101]["patient"] == 11
+
+
+def test_window_rerun_is_idempotent(wtarget):
+    src, dst = window_scenario()
+    wrun(src, dst, wtarget, apply=True)
+    snap = copy.deepcopy(dst.db)
+    rep = wrun(src, dst, wtarget, apply=True)
+    assert dst.db == snap and all(st.get("to_insert", 0) == 0 for st in rep["tables"].values())
+    assert rep["tables"]["evaluation_visits"]["already_on_target"] == 2
+    assert rep["tables"]["evaluation_investigations"]["already_on_target"] == 2
+
+
+def test_window_reads_only_window_rows_from_both_servers(wtarget):
+    src, dst = window_scenario(nov_visits=500)
+    reads = []
+    orig = dst.call
+    dst.call = lambda body, timeout=180: (reads.append(body), orig(body, timeout))[1]
+    wrun(src, dst, wtarget)
+    pages = [b for b in reads if b.get("table") == "evaluation_visits" and b.get("action") == "get"]
+    assert len(pages) == 1 and [w["value"] for w in pages[0]["where"]] == list(WIN)   # not 6 pages of November
+
+
+def test_window_missing_source_table_fails_that_table_only(wtarget):
+    src, dst = window_scenario()
+    orig = src.call
+
+    def call(body, timeout=180):
+        if body.get("table") == "result_files":
+            raise V.GatewayError("Table [result_files] does not exist on this database.", status=404)
+        return orig(body, timeout)
+    src.call = call
+    rep = wrun(src, dst, wtarget, apply=True)
+    assert [f["table"] for f in rep["failures"]] == ["result_files"]
+    assert rep["tables"]["evaluation_visits"]["inserted"] == 2

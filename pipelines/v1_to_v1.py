@@ -21,6 +21,10 @@ same content and (remapped) references. Re-running posts nothing twice; the src�
 every time. Patients are also matched on name + date of birth / phone, so a patient the hospital re-registered on the
 new server is linked, not duplicated.
 
+Window mode (a target with "window": (start, end), e.g. cttm_oct2025): the source is a restored backup that forked
+from the target at clone_ids; only source rows created inside the window are copied, and the target rows that can be
+copies are those created before the window's end. Preflight is skipped (every table diverges after the fork).
+
 Before writing, a preflight checks every other table: if the source has rows past the shared prefix in a table this
 pipeline doesn't copy, it stops (that data would otherwise be silently left behind).
 
@@ -93,6 +97,24 @@ TARGETS: dict[str, dict] = {
         # never copied: the gateway's own login (made on both servers after the clone) and the practice settings row
         "ignore": {"users", "roles", "role_users", "users_user_profiles", "settings_practice", "page_count",
                    "core_notifications", "core_dashboard_widgets"},
+    },
+    # CTTM October 2025 gap: the live server has (almost) nothing for 5–18 Oct 2025; those records survive in a backup
+    # (cttm_17_11_25) restored on the old server. The backup and the live server share every record up to the fork
+    # (4 Oct 2025); after it, the same ids hold different records. Only records created inside the window are copied.
+    "cttm_oct2025": {
+        "source_conn": "afya_v1_cttm_source", "source_url": "https://cttm.afyaanalytics.ai",
+        "target_conn": "afya_v1_cttm_target", "target_url": "https://cttm.collabmed.net",
+        "window": ("2025-10-05 00:00:00", "2025-10-19 00:00:00"),
+        "golive": "2025-10-19 00:00:00",       # = window end: a target row created before it can be a copy
+        # last id created before 5 Oct 2025, identical on both servers (checked 2026-12-09); patients, documents and
+        # result_files are from the target alone — those tables were missing from the restored backup on that day
+        "clone_ids": {
+            "reception_patients": 58874, "reception_patient_documents": 14525, "evaluation_visits": 90921,
+            "evaluation_visit_destinations": 161751, "evaluation_vitals": 25773, "evaluation_doctor_notes": 37201,
+            "evaluation_nursing_notes": 12751, "evaluation_investigations": 279298,
+            "evaluation_investigation_results": 135674, "result_files": 29616, "evaluation_sensitivity": 11276,
+        },
+        "ignore": set(),
     },
 }
 
@@ -182,11 +204,17 @@ class V1Gateway:
     def tables(self) -> list[str]:
         return [t["table"] for t in self.call({"action": "tables"})["tables"] if t.get("exists")]
 
-    def rows_after(self, table: str, after_id: int) -> list[dict]:
-        """Every row with id > after_id (soft-deleted ones too), in id order."""
+    def rows_after(self, table: str, after_id: int, created: tuple[str, str] | None = None) -> list[dict]:
+        """Every row with id > after_id (soft-deleted ones too), in id order. With created = (start, end), only rows
+        created in [start, end) — filtered by the server (`where`), so rows anywhere past after_id are found."""
         out, after = [], int(after_id)
+        where = [{"field": "created_at", "op": ">=", "value": created[0]},
+                 {"field": "created_at", "op": "<", "value": created[1]}] if created else None
         while True:
-            res = self.call({"action": "get", "table": table, "after_id": after, "per_page": PER_PAGE, "with_trashed": True})
+            body = {"action": "get", "table": table, "after_id": after, "per_page": PER_PAGE, "with_trashed": True}
+            if where:
+                body["where"] = where
+            res = self.call(body)
             rows = res.get("data") or []
             out += rows
             pg = res.get("pagination") or {}
@@ -299,6 +327,7 @@ class Run:
         self.out_dir = out_dir or Path(os.getenv("PIPELINES_DIR", Path(__file__).resolve().parent)) / "output" / \
             "v1_to_v1" / target
         self.golive = self.cfg["golive"]
+        self.window = self.cfg.get("window")          # (start, end): copy only source rows created inside it
         self.idmap: dict[str, dict[str, object]] = {p["table"]: {} for p in PLAN}   # table → {src id: dst id}
         self.report: dict = {"target": target, "apply": apply, "limit": self.limit, "tables": {}, "failures": [],
                              "files": {}, "started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
@@ -323,6 +352,12 @@ class Run:
     def preflight(self) -> dict:
         """Every table this pipeline doesn't copy must have nothing new on the source: its last source row must be a
         row the target has too (same id, same created_at / content)."""
+        if self.window:
+            # a restored backup diverges from the target in every table after the fork; only the window is wanted
+            self.report["preflight"] = {"skipped": "window mode — only the planned tables, created in "
+                                                  f"{self.window[0]} .. {self.window[1]}, are copied"}
+            log.info("preflight skipped: window mode (%s .. %s)", *self.window)
+            return self.report["preflight"]
         ignore = self.cfg.get("ignore", set())
         problems, checked = [], 0
         for t in self.src.tables():
@@ -362,6 +397,10 @@ class Run:
             parent = p["refs"][p["key"]]
             ids = sorted(int(i) for i in self.new_source_ids.get(parent, []))
             return self.src.rows_by_ids(p["model"], ids) if ids else []
+        if self.window:
+            start, end = self.window
+            rows = self.src.rows_after(t, self.cfg["clone_ids"][t], created=self.window)
+            return [r for r in rows if r.get("created_at") and norm(start) <= norm(r["created_at"]) < norm(end)]
         return self.src.rows_after(t, self.cfg["clone_ids"][t])
 
     def target_candidates(self, p: dict, src_rows: list[dict]) -> list[dict]:
@@ -370,6 +409,11 @@ class Run:
             mapped = [self.idmap[p["refs"][p["key"]]].get(str(r.get(p["key"]))) for r in src_rows]
             mapped = [m for m in mapped if m is not None]
             return self.dst.rows_by_ids(p["model"], mapped) if mapped else []
+        if self.window and t != "reception_patients":
+            # copies keep their window created_at, wherever their (new, high) ids are; the target's own rows created
+            # after the window can't be copies. Patients are read in full: one the hospital re-registered later is
+            # matched by name + dob / phone.
+            return self.dst.rows_after(t, self.cfg["clone_ids"][t], created=self.window)
         return self.dst.rows_after(t, self.cfg["clone_ids"][t])
 
     def remap(self, p: dict, row: dict) -> tuple[dict, list]:

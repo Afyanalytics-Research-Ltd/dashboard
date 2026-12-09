@@ -3,7 +3,9 @@
 Old Collabmed V1 server → new V1 server: the records the old server took after the new one was cloned from it,
 through pipelines/v1_to_v1.py (Airflow driver; same code as the command line — read its docstring).
 
-  cttm   cttm.afyaanalytics.ai (old, cloned 2026-11-20 morning) → cttm.collabmed.net (live from 2026-11-21)
+  cttm          cttm.afyaanalytics.ai (old, cloned 2026-11-20 morning) → cttm.collabmed.net (live from 2026-11-21)
+  cttm_oct2025  the 2025 backup restored on cttm.afyaanalytics.ai → cttm.collabmed.net: records created 5–18 Oct 2025
+                (window mode: the backup forked from the live server on 4 Oct 2025; preflight is skipped)
 
 Logins: Airflow connections afya_v1_<target>_source / afya_v1_<target>_target (host = server URL, login, password),
 or <TARGET>_V1_SOURCE_* / <TARGET>_V1_TARGET_* in pipelines/.env.
@@ -29,7 +31,7 @@ from pipelines_common import use_pipelines_dir
 
 log = logging.getLogger(__name__)
 
-TARGETS = ["cttm"]
+TARGETS = ["cttm", "cttm_oct2025"]
 TABLES = ["reception_patients", "reception_patients_nok", "reception_patient_documents", "evaluation_visits",
           "evaluation_visit_metas", "evaluation_visit_destinations", "evaluation_vitals", "evaluation_doctor_notes",
           "evaluation_nursing_notes", "evaluation_investigations", "evaluation_investigation_results", "result_files",
@@ -47,7 +49,7 @@ TABLES = ["reception_patients", "reception_patients_nok", "reception_patient_doc
     default_args={"owner": "data-eng", "retries": 0},
     params={
         "target": Param("cttm", type="string", enum=TARGETS, title="Target",
-                        description="cttm = cttm.afyaanalytics.ai → cttm.collabmed.net"),
+                        description="cttm = cttm.afyaanalytics.ai → cttm.collabmed.net (records after the 2026-11-20 clone); cttm_oct2025 = the restored 2025 backup on cttm.afyaanalytics.ai → cttm.collabmed.net, records created 5–18 Oct 2025"),
         "dry_run": Param(True, type="boolean", title="Dry run", description="On: read, match and log the plan; post nothing."),
         "limit": Param(0, type="integer", minimum=0, title="At most N new rows per table (0 = all; 1 = canary)"),
         "tables": Param([], type="array", title="Only insert into these tables (empty = all)",

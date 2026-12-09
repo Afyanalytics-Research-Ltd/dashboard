@@ -296,7 +296,9 @@ def _facility_options(schemas: list) -> list:
         df = run_query(sql)
         df.columns = [c.lower() for c in df.columns]
         return df["clinic"].tolist() if not df.empty else []
-    except:
+    except Exception as _e:
+        import streamlit as _st
+        _st.warning(f"Facility filter could not load options: {_e}")
         return []
 
 # ── NAV OPTIONS ───────────────────────────────────────────────────────────────
@@ -379,7 +381,8 @@ def render_sidebar():
         # ── Facility filter ───────────────────────────────────────────────
         with st.expander("🏢 Facility", expanded=False):
             facility_opts = _facility_options(selected_schemas)
-            _fac_default = ["1"] if "1" in facility_opts else (facility_opts[:1] if facility_opts else [])
+            # Default to all facilities so users see complete data before narrowing down
+            _fac_default = facility_opts if facility_opts else []
             selected_facilities = st.multiselect(
                 "Select facilities", options=facility_opts,
                 default=_fac_default,

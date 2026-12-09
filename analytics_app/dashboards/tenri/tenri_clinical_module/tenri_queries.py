@@ -1937,7 +1937,7 @@ def load_outreach_list(filters: dict, run_query) -> pd.DataFrame:
     wsa = _wsa(filters)
     mo = _mo(filters)
     # Build raw WHERE for the last_visit CTE which lacks a join alias
-    schema_raw = f"AND source_schema = '{filters['schema']}'" if filters.get("schema") else ""
+    wh_nv = _w(filters, alias="lv")
     sql = f"""
 WITH schema_anchor AS (
     SELECT source_schema, MAX(created_at) AS max_date
@@ -1945,9 +1945,10 @@ WITH schema_anchor AS (
     GROUP BY source_schema
 ),
 lv AS (
-    SELECT source_schema, patient, MAX(created_at) AS last_visit_date
-    FROM HOSPITALS.STAGING.STG_EVALUATION_VISITS
-    WHERE 1=1 {schema_raw}
+    SELECT lv.source_schema, lv.patient, MAX(lv.created_at) AS last_visit_date
+    FROM HOSPITALS.STAGING.STG_EVALUATION_VISITS lv
+    INNER JOIN schema_anchor sa ON lv.source_schema = sa.source_schema
+    WHERE 1=1 {wh_nv}
     GROUP BY 1, 2
 ),
 chronic AS (
@@ -10714,6 +10715,7 @@ INNER JOIN HOSPITALS.STAGING.STG_EVALUATION_VISITS v
     AND DATEDIFF('hour', v.created_at, a.admitted_at) <= 72
 WHERE 1=1
 {wh_a}
+{wh}
 GROUP BY ALL
 ORDER BY month DESC, median_hours_opd_to_admission DESC
 """

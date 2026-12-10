@@ -1,7 +1,11 @@
 """
 queries.py
 ----------
-Snowflake SQL queries for the PharmaPlus Revenue Intelligence dashboard.
+Snowflake-dialect SQL queries for the KSH Revenue dashboard (run on Databend via the platform translator).
+
+NOTE on numbers: in KISUMU_CLEAN several money columns (AMOUNT, DISCOUNT, BALANCE, CREDIT_AMOUNT,
+EXEMPTION_AMOUNT, consumables PRICE) are stored as text. Databend will not SUM or compare text, so they are
+wrapped in TRY_CAST(... AS DECIMAL(18, 2)) - a value that is not a number becomes NULL instead of failing.
 
 NOTE on date types
 ~~~~~~~~~~~~~~~~~~
@@ -133,9 +137,9 @@ PAYER_PERFORMANCE = dedent("""
             COALESCE(s.NAME, 'Cash / Out-of-pocket')   AS payer_name,
             i.ID                                       AS invoice_id,
             i.INVOICE_DATE               AS invoice_date,
-            i.AMOUNT                                   AS invoice_amount,
+            TRY_CAST(i.AMOUNT AS DECIMAL(18, 2))                                   AS invoice_amount,
             i.PAID                                     AS paid_amount,
-            i.BALANCE                                  AS outstanding_amount,
+            TRY_CAST(i.BALANCE AS DECIMAL(18, 2))                                  AS outstanding_amount,
             DATEDIFF('day', TRY_TO_DATE(i.INVOICE_DATE), CURRENT_DATE) AS age_days
         FROM FINANCE_INVOICES   i
         LEFT JOIN SETTINGS_INSURANCE s ON s.ID = i.SCHEME_ID
@@ -166,8 +170,8 @@ PATIENT_RFM = dedent("""
         MAX(TRY_TO_TIMESTAMP(p.CREATED_AT))::DATE                              AS last_receipt,
         DATEDIFF('day', MAX(TRY_TO_TIMESTAMP(p.CREATED_AT)), CURRENT_DATE)     AS recency_days,
         COUNT(DISTINCT p.RECEIPT)                                              AS frequency,
-        SUM(p.AMOUNT)                                                          AS monetary,
-        AVG(p.AMOUNT)                                                          AS avg_ticket,
+        SUM(TRY_CAST(p.AMOUNT AS DECIMAL(18, 2)))                                                          AS monetary,
+        AVG(TRY_CAST(p.AMOUNT AS DECIMAL(18, 2)))                                                          AS avg_ticket,
         MIN(TRY_TO_TIMESTAMP(p.CREATED_AT))                                    AS first_receipt,
         DATEDIFF('day',
                  MIN(TRY_TO_TIMESTAMP(p.CREATED_AT)),
@@ -185,7 +189,7 @@ HOURLY_HEATMAP = dedent("""
         DAYOFWEEK(TRY_TO_TIMESTAMP(p.CREATED_AT))   AS day_idx,
         HOUR(TRY_TO_TIMESTAMP(p.CREATED_AT))        AS hour_of_day,
         COUNT(*)                                    AS receipts,
-        SUM(p.AMOUNT)                               AS revenue
+        SUM(TRY_CAST(p.AMOUNT AS DECIMAL(18, 2)))                               AS revenue
     FROM FINANCE_EVALUATION_PAYMENTS p
     GROUP BY 1, 2, 3
     HAVING day_idx IS NOT NULL AND hour_of_day IS NOT NULL
@@ -208,7 +212,7 @@ COHORT_RETENTION = dedent("""
                      f.cohort_month,
                      DATE_TRUNC('MONTH', TRY_TO_TIMESTAMP(p.CREATED_AT)))      AS month_offset,
             COUNT(DISTINCT p.PATIENT)                                          AS active_patients,
-            SUM(p.AMOUNT)                                                      AS revenue
+            SUM(TRY_CAST(p.AMOUNT AS DECIMAL(18, 2)))                                                      AS revenue
         FROM FINANCE_EVALUATION_PAYMENTS p
         JOIN first_visit f ON f.PATIENT = p.PATIENT
         GROUP BY 1, 2, 3
@@ -224,8 +228,8 @@ DOCTOR_PRODUCTIVITY = dedent("""
         u.USERNAME                                                        AS doctor_name,
         COUNT(DISTINCT v.ID)                                              AS visits,
         COUNT(DISTINCT v.PATIENT)                                         AS unique_patients,
-        SUM(p.AMOUNT)                                                     AS revenue_attributed,
-        SUM(p.AMOUNT) / NULLIF(COUNT(DISTINCT v.ID), 0)                   AS arpv,
+        SUM(TRY_CAST(p.AMOUNT AS DECIMAL(18, 2)))                                                     AS revenue_attributed,
+        SUM(TRY_CAST(p.AMOUNT AS DECIMAL(18, 2))) / NULLIF(COUNT(DISTINCT v.ID), 0)                   AS arpv,
         COUNT(DISTINCT v.ID)
           / NULLIF(COUNT(DISTINCT TRY_TO_TIMESTAMP(v.CREATED_AT)::DATE), 0) AS visits_per_active_day
     FROM EVALUATION_VISITS                v
@@ -241,12 +245,12 @@ DOCTOR_PRODUCTIVITY = dedent("""
 LEAKAGE = dedent("""
     SELECT
         DATE_TRUNC('MONTH', TRY_TO_TIMESTAMP(CREATED_AT))::DATE   AS revenue_month,
-        SUM(AMOUNT)                                               AS net_received,
-        SUM(DISCOUNT)                                             AS discount,
+        SUM(TRY_CAST(AMOUNT AS DECIMAL(18, 2)))                                               AS net_received,
+        SUM(TRY_CAST(DISCOUNT AS DECIMAL(18, 2)))                                             AS discount,
         0                                                         AS waiver,
-        SUM(DISCOUNT)                                             AS leakage_total,
-        100.0 * SUM(DISCOUNT)
-              / NULLIF(SUM(AMOUNT) + SUM(DISCOUNT), 0)            AS leakage_pct
+        SUM(TRY_CAST(DISCOUNT AS DECIMAL(18, 2)))                                             AS leakage_total,
+        100.0 * SUM(TRY_CAST(DISCOUNT AS DECIMAL(18, 2)))
+              / NULLIF(SUM(TRY_CAST(AMOUNT AS DECIMAL(18, 2))) + SUM(TRY_CAST(DISCOUNT AS DECIMAL(18, 2))), 0)            AS leakage_pct
     FROM FINANCE_EVALUATION_PAYMENTS
     GROUP BY 1
     HAVING revenue_month IS NOT NULL
@@ -258,12 +262,12 @@ CLAIM_REJECTION = dedent("""
         DATE_TRUNC('MONTH', TRY_TO_TIMESTAMP(i.CREATED_AT))::DATE  AS revenue_month,
         s.NAME                                                     AS payer_name,
         COUNT(*)                                                   AS claims,
-        SUM(i.AMOUNT)                                              AS billed,
+        SUM(TRY_CAST(i.AMOUNT AS DECIMAL(18, 2)))                                              AS billed,
         SUM(i.PAID)                                                AS collected,
-        SUM(i.BALANCE)                                             AS outstanding,
-        SUM(CASE WHEN i.BALANCE > 0 THEN 1 ELSE 0 END)             AS rejected,
-        SUM(CASE WHEN i.BALANCE > 0 THEN i.BALANCE ELSE 0 END)     AS rejected_value,
-        100.0 * SUM(CASE WHEN i.BALANCE > 0 THEN 1 ELSE 0 END)
+        SUM(TRY_CAST(i.BALANCE AS DECIMAL(18, 2)))                                             AS outstanding,
+        SUM(CASE WHEN TRY_CAST(i.BALANCE AS DECIMAL(18, 2)) > 0 THEN 1 ELSE 0 END)             AS rejected,
+        SUM(CASE WHEN TRY_CAST(i.BALANCE AS DECIMAL(18, 2)) > 0 THEN TRY_CAST(i.BALANCE AS DECIMAL(18, 2)) ELSE 0 END)     AS rejected_value,
+        100.0 * SUM(CASE WHEN TRY_CAST(i.BALANCE AS DECIMAL(18, 2)) > 0 THEN 1 ELSE 0 END)
               / NULLIF(COUNT(*), 0)                                AS rejection_rate_pct
     FROM FINANCE_INVOICES   i
     JOIN SETTINGS_INSURANCE s ON s.ID = i.SCHEME_ID
@@ -278,7 +282,7 @@ ARPV_TREND = dedent("""
     WITH daily AS (
         SELECT
             TRY_TO_TIMESTAMP(p.CREATED_AT)::DATE   AS d,
-            SUM(p.AMOUNT)                          AS revenue,
+            SUM(TRY_CAST(p.AMOUNT AS DECIMAL(18, 2)))                          AS revenue,
             COUNT(DISTINCT p.PATIENT)              AS visits
         FROM FINANCE_EVALUATION_PAYMENTS p
         WHERE p.PATIENT IS NOT NULL
@@ -299,12 +303,12 @@ ARPV_TREND = dedent("""
 REVENUE_AT_RISK = dedent("""
     WITH ageing AS (
         SELECT
-            i.BALANCE,
+            TRY_CAST(i.BALANCE AS DECIMAL(18, 2)) AS BALANCE,
             DATEDIFF('day',
                      TRY_TO_TIMESTAMP(i.CREATED_AT)::DATE,
                      CURRENT_DATE)                              AS age_days
         FROM FINANCE_INVOICES i
-        WHERE i.BALANCE > 0
+        WHERE TRY_CAST(i.BALANCE AS DECIMAL(18, 2)) > 0
           AND i.DELETED_AT IS NULL
           AND i.STATUS NOT IN (3, 4)
           AND TRY_TO_TIMESTAMP(i.CREATED_AT) IS NOT NULL
@@ -350,9 +354,9 @@ REVENUE_CONCENTRATION = dedent("""
     WITH per_payer AS (
         SELECT
             COALESCE(s.NAME, 'Cash')           AS payer,
-            SUM(i.AMOUNT)                      AS amt,
-            SUM(i.AMOUNT) /
-              SUM(SUM(i.AMOUNT)) OVER ()       AS share
+            SUM(TRY_CAST(i.AMOUNT AS DECIMAL(18, 2)))                      AS amt,
+            SUM(TRY_CAST(i.AMOUNT AS DECIMAL(18, 2))) /
+              SUM(SUM(TRY_CAST(i.AMOUNT AS DECIMAL(18, 2)))) OVER ()       AS share
         FROM FINANCE_INVOICES        i
         LEFT JOIN SETTINGS_INSURANCE s ON s.ID = i.SCHEME_ID
         WHERE TRY_TO_TIMESTAMP(i.CREATED_AT) >= DATEADD('month', -12, CURRENT_DATE)
@@ -405,8 +409,8 @@ UNBILLED_CONSUMABLES = dedent("""
             v.payment_mode,
             ip.name                           AS product,
             ec.quantity,
-            ec.price,
-            ec.amount,
+            TRY_CAST(ec.price AS DECIMAL(18, 2)) AS price,
+            TRY_CAST(ec.amount AS DECIMAL(18, 2)) AS amount,
             u.username                        AS added_by
         FROM EVALUATION_CONSUMABLES ec
         JOIN EVALUATION_VISITS v      ON v.id   = ec.visit_id
@@ -463,14 +467,14 @@ INVOICE_EXEMPTIONS = dedent("""
     SELECT
         COALESCE(u.username, 'Unknown') AS user_name,
         COUNT(fi.id)                    AS invoice_count,
-        SUM(fi.exemption_amount)        AS total_exemptions,
-        SUM(fi.credit_amount)           AS total_credits,
+        SUM(TRY_CAST(fi.exemption_amount AS DECIMAL(18, 2)))        AS total_exemptions,
+        SUM(TRY_CAST(fi.credit_amount AS DECIMAL(18, 2)))           AS total_credits,
         MIN(fi.invoice_date)            AS earliest,
         MAX(fi.invoice_date)            AS latest
     FROM FINANCE_INVOICES fi
     LEFT JOIN USERS u ON u.id = fi.user_id
     WHERE fi.deleted_at IS NULL
-      AND (fi.exemption_amount > 0 OR fi.credit_amount > 0)
+      AND (TRY_CAST(fi.exemption_amount AS DECIMAL(18, 2)) > 0 OR TRY_CAST(fi.credit_amount AS DECIMAL(18, 2)) > 0)
     GROUP BY 1
     ORDER BY total_credits DESC
     LIMIT 20
@@ -488,8 +492,8 @@ CREDIT_NOTES_DETAIL = dedent("""
         fi.credit_note_reason
     FROM FINANCE_INVOICES fi
     WHERE fi.deleted_at IS NULL
-      AND (fi.exemption_amount > 0 OR fi.credit_amount > 0)
-    ORDER BY fi.credit_amount DESC
+      AND (TRY_CAST(fi.exemption_amount AS DECIMAL(18, 2)) > 0 OR TRY_CAST(fi.credit_amount AS DECIMAL(18, 2)) > 0)
+    ORDER BY TRY_CAST(fi.credit_amount AS DECIMAL(18, 2)) DESC
     LIMIT 200
 """)
 
@@ -511,7 +515,7 @@ PRICE_DISCREPANCY = dedent("""
     JOIN EVALUATION_PROCEDURE_PRICES epp
         ON epp.evaluation_procedure_id = ep.id
     WHERE fepd.deleted_at IS NULL
-      AND epp.status = 1
+      AND CAST(epp.status AS VARCHAR) IN ('1', 'true')
 """)
 
 # Map used by the data layer's _run_static helper.

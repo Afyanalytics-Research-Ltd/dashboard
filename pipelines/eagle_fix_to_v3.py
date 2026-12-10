@@ -18,6 +18,10 @@ duplicate items show in searches, and asked for a branch suffix on inpatient num
                     reset only zeroed other batches of reported products) → 0, as a stock take with movements.
   inpatient_suffix  admission_number / inpatient_no + "-KWG" (Kawangware 328), "-KNG" (Kangemi 329),
                     "-KBR" (Kibra 330); numbers already carrying the suffix are left alone (re-runs are safe).
+  inpatient_unsuffix  REVERTS inpatient_suffix (client 2026-12-10 afternoon: the branch suffix is for NEW admissions
+                    only): a trailing "-KWG" / "-KNG" / "-KBR" matching the admission's facility is removed from
+                    admission_number / inpatient_no. No number carried a suffix before the 12-10 run (it skipped 0),
+                    so this restores the old numbers exactly (also in ~/eagle_fix_undo_20261210_081031.json).
   lab_rates         (client files 2026-12-10, "lab_rates_data_cash_kibra" / "-cash-kawangware") the cash lab rate of
                     each row → cash_charge of the service's price row at THAT branch only (Kibra 330 / Kawangware
                     328). Services stay global (client: a list with no suffix is for all branches). Each row names
@@ -53,8 +57,9 @@ TARGET = "eagle_prod"
 ORG = 199
 DATA = "eagle_fix_20261210.json"
 LAB_DATA = "eagle_lab_rates_20261210.json"
-STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "lab_rates", "verify"]
-NO_INVENTORY = {"inpatient_suffix", "lab_rates"}   # steps that don't need the inventory read
+STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "inpatient_unsuffix", "lab_rates",
+         "verify"]
+NO_INVENTORY = {"inpatient_suffix", "inpatient_unsuffix", "lab_rates"}   # steps that don't need the inventory read
 SUFFIX = {328: "KWG", 329: "KNG", 330: "KBR"}
 KAWANGWARE = {"store": 833, "facility": 328}
 LOAD_DONE = "2026-12-06"          # the branch loads finished 2026-12-05 21:14 UTC: rows changed later are left alone
@@ -439,7 +444,11 @@ class Fix:
         self.report["result"]["kawangware_zero"] = dict(res)
         log.info("kawangware_zero: %s", dict(res))
 
-    def run_inpatient_suffix(self):
+    def run_inpatient_unsuffix(self):
+        self.run_inpatient_suffix(remove=True)
+
+    def run_inpatient_suffix(self, remove: bool = False):
+        kind = "inpatient_unsuffix" if remove else "inpatient_suffix"
         adms = [a for a in self.keyset("inpatient", "admission") if not a.get("deleted_at")]
         ch, skip, undo = [], Counter(), []
         for a in adms:
@@ -450,17 +459,20 @@ class Fix:
             d = {}
             for fld in ("admission_number", "inpatient_no"):
                 v = (a.get(fld) or "").strip()
-                if v and not v.upper().endswith(f"-{sfx}"):
+                has = v.upper().endswith(f"-{sfx}")
+                if v and remove and has:
+                    d[fld] = v[:-len(sfx) - 1]
+                elif v and not remove and not has:
                     d[fld] = f"{v}-{sfx}"
             if d:
                 ch.append((a, d))
                 undo.append({"id": a["id"], **{k: a.get(k) for k in d}})
             else:
-                skip["already suffixed / empty"] += 1
-        self.report["plan"]["inpatient_suffix"] = {"admissions": len(adms), "to_update": len(ch), "skipped": dict(skip),
+                skip["nothing to change"] += 1
+        self.report["plan"][kind] = {"admissions": len(adms), "to_update": len(ch), "skipped": dict(skip),
                                                    "by_facility": dict(Counter(i(a["facility_id"]) for a, _ in ch))}
         self.report["undo"]["admission_numbers_before"] = undo
-        log.info("inpatient_suffix: %s", self.report["plan"]["inpatient_suffix"])
+        log.info("%s: %s", kind, self.report["plan"][kind])
         if self.dry_run:
             for a, d in ch[:6]:
                 log.info("  dry-run admission %s (facility %s): %s → %s", a["id"], a.get("facility_id"),
@@ -477,17 +489,17 @@ class Fix:
             return ok, None if ok else f"{r.status_code} {r.text[:200]}"
         ok, err = one(ch[0]) if ch else (True, None)
         if not ok:
-            raise SystemExit(f"inpatient_suffix canary failed: {err}")
+            raise SystemExit(f"{kind} canary failed: {err}")
         res = Counter({"ok": 1 if ch else 0})
         with ThreadPoolExecutor(self.workers) as ex:
             for n, (x, (ok, err)) in enumerate(zip(ch[1:], ex.map(one, ch[1:])), 1):
                 res["ok" if ok else "failed"] += 1
                 if not ok:
-                    self.report["failures"].append({"kind": "inpatient_suffix", "key": x[0]["id"], "error": err})
+                    self.report["failures"].append({"kind": kind, "key": x[0]["id"], "error": err})
                 if n % 1000 == 0:
-                    log.info("  inpatient_suffix: %d / %d (%s)", n, len(ch), dict(res))
-        self.report["result"]["inpatient_suffix"] = dict(res)
-        log.info("inpatient_suffix: %s", dict(res))
+                    log.info("  %s: %d / %d (%s)", kind, n, len(ch), dict(res))
+        self.report["result"][kind] = dict(res)
+        log.info("%s: %s", kind, dict(res))
 
     def lab_only(self) -> bool:
         """steps touch no inventory (lab rates / inpatient numbers, with or without verify) → skip the ~10-min
@@ -553,11 +565,14 @@ class Fix:
     def run_verify(self):
         """Fresh reads; counts what still differs from the files / decisions."""
         if self.lab_only():                           # no inventory read: lab_rates verifies itself
-            if "inpatient_suffix" in self.steps:
+            if {"inpatient_suffix", "inpatient_unsuffix"} & set(self.steps):
                 adms = [a for a in self.keyset("inpatient", "admission") if not a.get("deleted_at")]
-                self.report["verify"] = {"admissions": len(adms), "admissions without branch suffix": sum(
-                    1 for a in adms if SUFFIX.get(i(a.get("facility_id"))) and a.get("admission_number")
-                    and not str(a["admission_number"]).upper().endswith("-" + SUFFIX[i(a["facility_id"])]))}
+                sfx = lambda a, fld: SUFFIX.get(i(a.get("facility_id"))) and str(a.get(fld) or "").upper().endswith(
+                    "-" + SUFFIX[i(a["facility_id"])])
+                self.report["verify"] = {"admissions": len(adms),
+                                         "admission_number with branch suffix": sum(1 for a in adms if sfx(a, "admission_number")),
+                                         "inpatient_no with branch suffix": sum(1 for a in adms if sfx(a, "inpatient_no"))}
+                log.info("verify: %s", self.report["verify"])
             return
         if not self.dry_run:
             self.read()

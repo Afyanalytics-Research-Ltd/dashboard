@@ -36,7 +36,7 @@ def q_opd_homepage():
                 wait_over_b_n,
                 station_gap_count,
                 ROW_NUMBER() OVER (ORDER BY visit_date DESC) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+            FROM `REPORTING`.`RPT_V3_OPD_FLOW`
             WHERE is_settled = TRUE
         )
         SELECT
@@ -77,7 +77,7 @@ def q_lab_homepage():
                 pct_within_60min,
                 over_1d_count,
                 ROW_NUMBER() OVER (ORDER BY month DESC) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_LAB_TAT`
+            FROM `REPORTING`.`RPT_V3_LAB_TAT`
             WHERE test_type = 'LAB'
               AND is_partial_month = FALSE
         )
@@ -124,7 +124,7 @@ def q_pharmacy_homepage():
                 ROUND(pct_within_60min * 100, 1)        AS pct_within_60min,
                 coverage_n,
                 ROW_NUMBER() OVER (ORDER BY month DESC) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_PHARMACY_TAT`
+            FROM `REPORTING`.`RPT_V3_PHARMACY_TAT`
             WHERE store_code = 'PHARMACY'
               AND is_partial_month = FALSE
         ),
@@ -182,7 +182,7 @@ def q_pharmacy_trend():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month) AS last_complete
-            FROM `REPORTING`.`RPT_KSH_V3_PHARMACY_TAT`
+            FROM `REPORTING`.`RPT_V3_PHARMACY_TAT`
             WHERE store_code = 'PHARMACY'
               AND is_partial_month = FALSE
         ),
@@ -231,7 +231,7 @@ def q_pharmacy_trend():
             ROUND(rx.opd_dispensed / NULLIF(rx.opd_lines, 0) * 100, 1)    AS opd_fulfillment_pct,
             ROUND(rx.opd_lines    / NULLIF(ov.opd_visit_count, 0), 2)      AS lines_per_opd_visit,
             ROUND(rx.opd_dispensed / NULLIF(ov.opd_visit_count, 0), 2)     AS dispensed_per_opd_visit
-        FROM `REPORTING`.`RPT_KSH_V3_PHARMACY_TAT` t
+        FROM `REPORTING`.`RPT_V3_PHARMACY_TAT` t
         CROSS JOIN latest
         LEFT JOIN opd_visits_monthly ov ON ov.month = t.month
         LEFT JOIN opd_rx_monthly     rx ON rx.month = t.month
@@ -290,7 +290,7 @@ def q_inpatient_homepage():
         WITH week_ranks AS (
             SELECT week_start,
                    ROW_NUMBER() OVER (ORDER BY week_start DESC) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
+            FROM `REPORTING`.`RPT_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
             GROUP BY week_start
         ),
@@ -315,7 +315,7 @@ def q_inpatient_homepage():
                 SUM(i.latent_capacity_bed_days)                   AS latent_capacity_bed_days,
                 SUM(i.estimated_bed_revenue)                      AS estimated_bed_revenue,
                 MAX(i.as_of_date)                                 AS as_of_date
-            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY` i
+            FROM `REPORTING`.`RPT_V3_INPATIENT_SUMMARY` i
             JOIN week_ranks w ON w.week_start = i.week_start
             WHERE w.rn IN (1, 2)
             GROUP BY i.week_start, w.rn
@@ -357,13 +357,13 @@ def q_inpatient_bor():
         WITH week_ranks AS (
             SELECT week_start,
                    ROW_NUMBER() OVER (ORDER BY week_start DESC) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
+            FROM `REPORTING`.`RPT_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
             GROUP BY week_start
         ),
         worst_ward AS (
             SELECT i.ward_name, i.week_start, ROUND(i.bor_pct, 1) AS bor_pct
-            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY` i
+            FROM `REPORTING`.`RPT_V3_INPATIENT_SUMMARY` i
             JOIN week_ranks w ON w.week_start = i.week_start AND w.rn = 1
             WHERE i.bor_pct IS NOT NULL
             ORDER BY i.bor_pct DESC
@@ -371,7 +371,7 @@ def q_inpatient_bor():
         ),
         prior_week AS (
             SELECT i.ward_name, ROUND(i.bor_pct, 1) AS prior_bor_pct
-            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY` i
+            FROM `REPORTING`.`RPT_V3_INPATIENT_SUMMARY` i
             JOIN week_ranks w ON w.week_start = i.week_start AND w.rn = 2
         )
         SELECT
@@ -390,7 +390,7 @@ def q_inpatient_breach():
         WITH week_ranks AS (
             SELECT week_start,
                    ROW_NUMBER() OVER (ORDER BY week_start DESC) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
+            FROM `REPORTING`.`RPT_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
             GROUP BY week_start
         )
@@ -401,21 +401,21 @@ def q_inpatient_breach():
             SUM(i.discharge_over_4h_n)   AS discharge_over_4h_n,
             MIN(w.week_start)                           AS period_from,
             DATEADD('day', 6, MAX(w.week_start))        AS period_to
-        FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY` i
+        FROM `REPORTING`.`RPT_V3_INPATIENT_SUMMARY` i
         JOIN week_ranks w ON w.week_start = i.week_start
         WHERE w.rn <= 4
     """)
 
 
 def q_inpatient_bor_monthly():
-    """Last 2 complete facility months from RPT_KSH_V3_BOR_MONTHLY. 1 row (current + prior)."""
+    """Last 2 complete facility months from RPT_V3_BOR_MONTHLY. 1 row (current + prior)."""
     return run_query("""
         WITH months AS (
             SELECT month_start, bor_pct, mom_delta_pp,
                    bed_days AS occupied_bed_days, capacity_bed_days AS available_bed_days,
                    data_as_of,
                    ROW_NUMBER() OVER (ORDER BY month_start DESC) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
+            FROM `REPORTING`.`RPT_V3_BOR_MONTHLY`
             WHERE ward_id = 0
               AND is_partial_month = FALSE
         )
@@ -436,10 +436,10 @@ def q_inpatient_bor_monthly():
 
 
 def q_inpatient_flow_trend():
-    """Last 6 complete months from RPT_KSH_V3_INPATIENT_FLOW for trend chart."""
+    """Last 6 complete months from RPT_V3_INPATIENT_FLOW for trend chart."""
     return run_query("""
         SELECT visit_month, opd_visit_count, converted_any, any_conversion_pct
-        FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_FLOW`
+        FROM `REPORTING`.`RPT_V3_INPATIENT_FLOW`
         WHERE is_partial_month = FALSE
         ORDER BY visit_month DESC
         LIMIT 12
@@ -451,7 +451,7 @@ def q_inpatient_bor_payer():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month_start) AS m
-            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
+            FROM `REPORTING`.`RPT_V3_BOR_MONTHLY`
             WHERE ward_id = 0 AND is_partial_month = FALSE
         ),
         mw AS (SELECT m AS ms, DATEADD('month', 1, m) AS me FROM latest),
@@ -505,14 +505,14 @@ def q_inpatient_bti_ward():
         WITH latest AS (
             SELECT MAX(month_start) AS m,
                    DATEADD('month', 1, MAX(month_start)) AS m_end
-            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
+            FROM `REPORTING`.`RPT_V3_BOR_MONTHLY`
             WHERE ward_id != 0 AND is_partial_month = FALSE
         ),
         bor AS (
             SELECT b.ward_id, b.ward_name, b.month_start,
                    b.bed_days AS occupied_bed_days,
                    b.capacity_bed_days
-            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY` b
+            FROM `REPORTING`.`RPT_V3_BOR_MONTHLY` b
             JOIN latest l ON l.m = b.month_start
             WHERE b.ward_id != 0
         ),
@@ -544,7 +544,7 @@ def q_inpatient_alos_monthly():
         WITH latest AS (
             SELECT MAX(month_start) AS m,
                    DATEADD('month', -1, MAX(month_start)) AS m_prior
-            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
+            FROM `REPORTING`.`RPT_V3_BOR_MONTHLY`
             WHERE ward_id = 0 AND is_partial_month = FALSE
         ),
         monthly_alos AS (
@@ -575,7 +575,7 @@ def q_inpatient_bor_ward():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month_start) AS m
-            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
+            FROM `REPORTING`.`RPT_V3_BOR_MONTHLY`
             WHERE ward_id != 0 AND is_partial_month = FALSE
         )
         SELECT
@@ -591,7 +591,7 @@ def q_inpatient_bor_ward():
             (b.capacity_bed_days - b.bed_days) * c.bed_rate_cash_ksh     AS opportunity_cost_ksh,
             ROUND(b.bed_days * c.bed_rate_cash_ksh
                   / NULLIF(b.capacity_bed_days, 0), 0)                   AS revenue_per_bed_day
-        FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY` b
+        FROM `REPORTING`.`RPT_V3_BOR_MONTHLY` b
         JOIN latest l ON l.m = b.month_start
         JOIN `STAGING`.`STG_KSH_V3_WARD_CONFIG` c ON c.ward_id = b.ward_id
         WHERE b.ward_id != 0
@@ -601,12 +601,12 @@ def q_inpatient_bor_ward():
 
 
 def q_inpatient_flow():
-    """Last 2 complete months from RPT_KSH_V3_INPATIENT_FLOW. 1 row (current) with prior-month deltas."""
+    """Last 2 complete months from RPT_V3_INPATIENT_FLOW. 1 row (current) with prior-month deltas."""
     return run_query("""
         WITH ranked AS (
             SELECT *,
                    ROW_NUMBER() OVER (ORDER BY visit_month DESC) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_FLOW`
+            FROM `REPORTING`.`RPT_V3_INPATIENT_FLOW`
             WHERE is_partial_month = FALSE
         )
         SELECT
@@ -728,12 +728,12 @@ def q_clinician_homepage():
     return run_query("""
         WITH latest AS (
             SELECT MAX(week_start) AS latest_week
-            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD`
+            FROM `REPORTING`.`RPT_V3_CLINICIAN_WORKLOAD`
             WHERE NOT is_partial_week
         ),
         week_data AS (
             SELECT c.user_id, c.opd_visits_seen, c.theatre_procedures, c.days_active
-            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD` c
+            FROM `REPORTING`.`RPT_V3_CLINICIAN_WORKLOAD` c
             CROSS JOIN latest l
             WHERE c.week_start = l.latest_week
         ),
@@ -771,7 +771,7 @@ def q_clinician_weekly():
             SELECT
                 MAX(CASE WHEN NOT is_partial_week THEN week_start END) AS latest_week,
                 MAX(CASE WHEN is_partial_week     THEN week_start END) AS partial_week_start
-            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD`
+            FROM `REPORTING`.`RPT_V3_CLINICIAN_WORKLOAD`
         )
         SELECT
             c.user_id,
@@ -782,7 +782,7 @@ def q_clinician_weekly():
             c.opd_visits_per_opd_day,
             p.latest_week,
             p.partial_week_start                                        AS data_as_of
-        FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD` c
+        FROM `REPORTING`.`RPT_V3_CLINICIAN_WORKLOAD` c
         CROSS JOIN params p
         WHERE c.week_start = p.latest_week
         ORDER BY c.opd_visits_seen DESC
@@ -796,7 +796,7 @@ def q_clinician_concentration_wait():
     return run_query("""
         WITH params AS (
             SELECT MAX(week_start) AS latest_week
-            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD`
+            FROM `REPORTING`.`RPT_V3_CLINICIAN_WORKLOAD`
             WHERE NOT is_partial_week
         ),
         ranked AS (
@@ -808,7 +808,7 @@ def q_clinician_concentration_wait():
                     PARTITION BY c.week_start
                     ORDER BY c.opd_visits_seen DESC
                 ) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_CLINICIAN_WORKLOAD` c
+            FROM `REPORTING`.`RPT_V3_CLINICIAN_WORKLOAD` c
             CROSS JOIN params p
             WHERE c.week_start >= DATEADD('week', -12, p.latest_week)
               AND c.week_start <= p.latest_week
@@ -878,7 +878,7 @@ def q_clinician_lab_per_doctor():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month) AS latest_month
-            FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION`
+            FROM `REPORTING`.`RPT_V3_LAB_UTILISATION`
             WHERE is_partial_month = FALSE
         )
         SELECT
@@ -889,7 +889,7 @@ def q_clinician_lab_per_doctor():
             ROUND(SUM(u.lab_orders) * 100.0 / NULLIF(SUM(u.opd_visits), 0), 1)       AS lab_per_100_opd,
             ROUND(SUM(u.radiology_orders) * 100.0 / NULLIF(SUM(u.opd_visits), 0), 1) AS rad_per_100_opd,
             l.latest_month
-        FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION` u
+        FROM `REPORTING`.`RPT_V3_LAB_UTILISATION` u
         CROSS JOIN latest l
         WHERE u.month = l.latest_month
           AND u.is_partial_month = FALSE
@@ -929,7 +929,7 @@ def q_opd_monthly():
             ROUND(MEDIAN(partial_journey_pct), 1)                               AS partial_journey_pct,
             ROUND(MEDIAN(conversion_rate), 2)                                   AS conversion_rate,
             BOOL_OR(is_partial_month)                                        AS is_partial
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+        FROM `REPORTING`.`RPT_V3_OPD_FLOW`
         WHERE is_settled = TRUE
         GROUP BY 1
         HAVING SUM(visit_count) >= 200
@@ -1005,7 +1005,7 @@ def q_opd_lwbs_gold():
                 SUM(lwbs_count)                                                AS lwbs_count,
                 ROUND(SUM(lwbs_count) * 100.0 / NULLIF(SUM(total), 0), 1)     AS lwbs_pct,
                 ROW_NUMBER() OVER (ORDER BY DATE_TRUNC('month', visit_date) DESC) AS rn
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
+            FROM `REPORTING`.`RPT_V3_OPD_LWBS`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             GROUP BY 1
         )
@@ -1017,14 +1017,14 @@ def q_opd_lwbs_gold():
 
 
 def q_opd_lwbs_homepage():
-    """gold: LWBS rate last 7 settled days + prior 7 for delta. 1 row. RPT_KSH_V3_OPD_LWBS."""
+    """gold: LWBS rate last 7 settled days + prior 7 for delta. 1 row. RPT_V3_OPD_LWBS."""
     return run_query("""
         WITH daily AS (
             SELECT
                 visit_date,
                 SUM(lwbs_count)  AS lwbs_count,
                 SUM(total)       AS total_visits
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
+            FROM `REPORTING`.`RPT_V3_OPD_LWBS`
             WHERE is_settled = TRUE
             GROUP BY visit_date
         ),
@@ -1047,11 +1047,11 @@ def q_opd_lwbs_homepage():
 
 
 def q_opd_lwbs_hourly_gold():
-    """gold: LWBS rate by arrival hour — last 3 complete months. From RPT_KSH_V3_OPD_LWBS."""
+    """gold: LWBS rate by arrival hour — last 3 complete months. From RPT_V3_OPD_LWBS."""
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
+            FROM `REPORTING`.`RPT_V3_OPD_LWBS`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1061,7 +1061,7 @@ def q_opd_lwbs_hourly_gold():
             SUM(total)                                                         AS total,
             SUM(lwbs_count)                                                    AS lwbs_count,
             ROUND(SUM(lwbs_count) * 100.0 / NULLIF(SUM(total), 0), 1)         AS lwbs_pct
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
+        FROM `REPORTING`.`RPT_V3_OPD_LWBS`
         WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last3)
           AND arrival_hour BETWEEN 7 AND 20
         GROUP BY 1
@@ -1070,11 +1070,11 @@ def q_opd_lwbs_hourly_gold():
 
 
 def q_opd_lwbs_volume_gold():
-    """gold: LWBS rate by daily volume band — last 3 complete months. From RPT_KSH_V3_OPD_LWBS."""
+    """gold: LWBS rate by daily volume band — last 3 complete months. From RPT_V3_OPD_LWBS."""
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
+            FROM `REPORTING`.`RPT_V3_OPD_LWBS`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1090,7 +1090,7 @@ def q_opd_lwbs_volume_gold():
             SUM(total)                                                         AS total,
             SUM(lwbs_count)                                                    AS lwbs_count,
             ROUND(SUM(lwbs_count) * 100.0 / NULLIF(SUM(total), 0), 1)         AS lwbs_pct
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
+        FROM `REPORTING`.`RPT_V3_OPD_LWBS`
         WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last3)
         GROUP BY 1
         ORDER BY band_min
@@ -1098,13 +1098,13 @@ def q_opd_lwbs_volume_gold():
 
 
 def q_opd_lwbs_dow_gold():
-    """gold: LWBS rate by day of week — last 3 complete months. From RPT_KSH_V3_OPD_LWBS.
+    """gold: LWBS rate by day of week — last 3 complete months. From RPT_V3_OPD_LWBS.
     Sunday 38.4% vs Friday 13.3% — 25pp spread (probe Y6). Returns 7 rows ordered Mon–Sun.
     """
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
+            FROM `REPORTING`.`RPT_V3_OPD_LWBS`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1119,7 +1119,7 @@ def q_opd_lwbs_dow_gold():
             SUM(total)                                                         AS total,
             SUM(lwbs_count)                                                    AS lwbs_count,
             ROUND(SUM(lwbs_count) * 100.0 / NULLIF(SUM(total), 0), 1)         AS lwbs_pct
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_LWBS`
+        FROM `REPORTING`.`RPT_V3_OPD_LWBS`
         WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last3)
         GROUP BY 1, 2
         ORDER BY 1
@@ -1132,7 +1132,7 @@ def q_opd_lwbs_profile():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+            FROM `REPORTING`.`RPT_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1189,7 +1189,7 @@ def q_opd_lwbs_hourly():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+            FROM `REPORTING`.`RPT_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1220,7 +1220,7 @@ def q_opd_lwbs_volume():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+            FROM `REPORTING`.`RPT_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1264,7 +1264,7 @@ def q_opd_lwbs():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+            FROM `REPORTING`.`RPT_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1293,7 +1293,7 @@ def q_opd_lab_conversion():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+            FROM `REPORTING`.`RPT_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1334,7 +1334,7 @@ def q_opd_dow_volume():
     return run_query("""
         WITH latest_month AS (
             SELECT MAX(DATE_TRUNC('month', visit_date)) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+            FROM `REPORTING`.`RPT_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
         )
         SELECT
@@ -1342,7 +1342,7 @@ def q_opd_dow_volume():
             CASE DAYOFWEEK(visit_date) WHEN 1 THEN 'Sunday' WHEN 2 THEN 'Monday' WHEN 3 THEN 'Tuesday' WHEN 4 THEN 'Wednesday' WHEN 5 THEN 'Thursday' WHEN 6 THEN 'Friday' WHEN 7 THEN 'Saturday' END AS day_name,
             COUNT(DISTINCT visit_date)                                  AS week_count,
             ROUND(SUM(visit_count) / NULLIF(COUNT(DISTINCT visit_date), 0), 0) AS avg_visits
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+        FROM `REPORTING`.`RPT_V3_OPD_FLOW`
         WHERE DATE_TRUNC('month', visit_date) = (SELECT month FROM latest_month)
           AND is_settled = TRUE
         GROUP BY 1, 2
@@ -1355,7 +1355,7 @@ def q_opd_station_visits():
     return run_query("""
         WITH last3_months AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+            FROM `REPORTING`.`RPT_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1620,7 +1620,7 @@ def q_opd_station_tat():
         WITH settled_weeks AS (
             -- keep only weeks where all 4 stations have >= 30 visits (filters partial/thin weeks)
             SELECT week_start
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_STATION_TAT`
+            FROM `REPORTING`.`RPT_V3_OPD_STATION_TAT`
             WHERE is_current_week = FALSE
             GROUP BY week_start
             HAVING MIN(visit_n) >= 30
@@ -1638,7 +1638,7 @@ def q_opd_station_tat():
             t.coverage_n,
             t.coverage_pct,
             w.rn AS week_rank
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_STATION_TAT` t
+        FROM `REPORTING`.`RPT_V3_OPD_STATION_TAT` t
         JOIN ranked_weeks w ON w.week_start = t.week_start
         WHERE w.rn <= 8
         ORDER BY t.week_start DESC, t.station
@@ -1654,7 +1654,7 @@ def q_opd_station_tat_monthly():
             station,
             ROUND(MEDIAN(wait_p50), 0)                   AS wait_p50,
             SUM(visit_n)                                 AS visit_n
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_STATION_TAT`
+        FROM `REPORTING`.`RPT_V3_OPD_STATION_TAT`
         WHERE is_current_week = FALSE
           AND visit_n >= 30
         GROUP BY 1, 2
@@ -1672,7 +1672,7 @@ def q_opd_terminal_state_monthly():
                 DATE_TRUNC('month', visit_date)  AS month,
                 terminal_state,
                 COUNT(*)                         AS visit_n
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+            FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE
               AND is_partial_month = FALSE
             GROUP BY 1, 2
@@ -1696,7 +1696,7 @@ def q_opd_peak_baseline_summary():
     return run_query("""
         WITH last12 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+            FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC LIMIT 12
         ),
@@ -1705,7 +1705,7 @@ def q_opd_peak_baseline_summary():
             FROM (
                 SELECT visit_date, DAYOFWEEKISO(visit_date) AS dow_num,
                        arrival_hour, COUNT(*) AS daily_n
-                FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+                FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
                 WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last12)
                 GROUP BY 1, 2, 3
             ) GROUP BY 1, 2
@@ -1717,7 +1717,7 @@ def q_opd_peak_baseline_summary():
                 CASE WHEN h.avg_visits >= 8 THEN 'peak'
                      WHEN h.avg_visits <= 4 THEN 'baseline'
                      ELSE 'mid' END AS band
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY` j
+            FROM `REPORTING`.`RPT_V3_OPD_JOURNEY` j
             JOIN hourly_avg h
               ON h.dow_num = DAYOFWEEKISO(j.visit_date)
              AND h.arrival_hour = j.arrival_hour
@@ -1742,7 +1742,7 @@ def q_opd_peak_baseline_tat():
     return run_query("""
         WITH last12 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+            FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC LIMIT 12
         ),
@@ -1751,7 +1751,7 @@ def q_opd_peak_baseline_tat():
             FROM (
                 SELECT visit_date, DAYOFWEEKISO(visit_date) AS dow_num,
                        arrival_hour, COUNT(*) AS daily_n
-                FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+                FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
                 WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last12)
                 GROUP BY 1, 2, 3
             ) GROUP BY 1, 2
@@ -1762,7 +1762,7 @@ def q_opd_peak_baseline_tat():
                 CASE WHEN h.avg_visits >= 8 THEN 'peak'
                      WHEN h.avg_visits <= 4 THEN 'baseline'
                      ELSE 'mid' END AS band
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY` j
+            FROM `REPORTING`.`RPT_V3_OPD_JOURNEY` j
             JOIN hourly_avg h
               ON h.dow_num = DAYOFWEEKISO(j.visit_date)
              AND h.arrival_hour = j.arrival_hour
@@ -1797,7 +1797,7 @@ def q_opd_peak_hours():
     return run_query("""
         WITH last12 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+            FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 12
@@ -1813,7 +1813,7 @@ def q_opd_peak_hours():
                 END                        AS dow_name,
                 arrival_hour,
                 COUNT(*)                   AS visit_n
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+            FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
             WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last12)
             GROUP BY 1, 2, 3, 4
         )
@@ -1834,7 +1834,7 @@ def q_opd_arrival_hour():
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+            FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -1842,7 +1842,7 @@ def q_opd_arrival_hour():
         SELECT
             arrival_hour,
             COUNT(*) AS visit_n
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+        FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
         WHERE DATE_TRUNC('month', visit_date) IN (SELECT month FROM last3)
         GROUP BY 1
         ORDER BY 1
@@ -1859,7 +1859,7 @@ def q_opd_journey_duration_monthly():
             ROUND(MEDIAN(journey_duration_min), 0)       AS journey_p50_min,
             COUNT(*)                                     AS visit_n,
             BOOL_OR(is_partial_month)                 AS is_partial
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+        FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
         WHERE is_settled = TRUE
           AND journey_duration_min > 0
           AND journey_duration_min <= 480
@@ -1910,7 +1910,7 @@ def q_lab_monthly():
             opd_p50_minutes, inpatient_p50_minutes,
             opd_coverage_n, inpatient_coverage_n,
             is_partial_month
-        FROM `REPORTING`.`RPT_KSH_V3_LAB_TAT`
+        FROM `REPORTING`.`RPT_V3_LAB_TAT`
         WHERE is_partial_month = FALSE
         QUALIFY ROW_NUMBER() OVER (PARTITION BY test_type ORDER BY month DESC) <= 12
         ORDER BY test_type, month ASC
@@ -1993,7 +1993,7 @@ def q_lab_utilisation():
             MAX(facility_lab_utilization_rate)                          AS lab_utilization_rate,
             ROUND(SUM(lab_orders) * 100.0 / NULLIF(SUM(opd_visits), 0), 1)       AS lab_per_100_opd,
             ROUND(SUM(radiology_orders) * 100.0 / NULLIF(SUM(opd_visits), 0), 1) AS rad_per_100_opd
-        FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION`
+        FROM `REPORTING`.`RPT_V3_LAB_UTILISATION`
         WHERE is_partial_month = FALSE
         GROUP BY month
         QUALIFY ROW_NUMBER() OVER (ORDER BY month DESC) <= 2
@@ -2009,7 +2009,7 @@ def q_lab_utilisation_trend():
             SUM(opd_visits)       AS opd_visits,
             SUM(lab_orders)       AS lab_orders,
             SUM(radiology_orders) AS radiology_orders
-        FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION`
+        FROM `REPORTING`.`RPT_V3_LAB_UTILISATION`
         WHERE is_partial_month = FALSE
         GROUP BY month
         ORDER BY month ASC
@@ -2027,7 +2027,7 @@ def q_lab_modality():
             SUM(within_60_min)                                         AS within_60_min,
             ROUND(SUM(within_60_min) * 100.0
                   / NULLIF(SUM(resulted_orders), 0), 1)                AS pct_within_60_min
-        FROM `REPORTING`.`RPT_KSH_V3_LAB_MODALITY`
+        FROM `REPORTING`.`RPT_V3_LAB_MODALITY`
         WHERE is_partial_month = FALSE
         GROUP BY modality_group, month
         QUALIFY DENSE_RANK() OVER (ORDER BY month DESC) <= 2
@@ -2039,7 +2039,7 @@ def q_xray_coverage_trend():
     """gold: X-ray orders placed vs results recorded — all complete months."""
     return run_query("""
         SELECT month, orders, resulted_orders
-        FROM `REPORTING`.`RPT_KSH_V3_LAB_MODALITY`
+        FROM `REPORTING`.`RPT_V3_LAB_MODALITY`
         WHERE modality_group = 'X-Ray'
           AND is_partial_month = FALSE
         ORDER BY month ASC
@@ -2054,7 +2054,7 @@ def q_ultrasound_by_doctor():
             d.user_id,
             d.month,
             d.orders
-        FROM `REPORTING`.`RPT_KSH_V3_LAB_MODALITY_DOCTOR` d
+        FROM `REPORTING`.`RPT_V3_LAB_MODALITY_DOCTOR` d
         LEFT JOIN `STAGING`.`STG_KSH_V3_USERS` u ON u.user_id = d.user_id
         WHERE d.modality_group = 'Ultrasound'
           AND d.is_partial_month = FALSE
@@ -2074,7 +2074,7 @@ def q_lab_completion():
                   / NULLIF(SUM(order_count), 0), 1)                    AS completion_rate,
             ROUND((SUM(order_count) - SUM(coverage_n)) * 100.0
                   / NULLIF(SUM(order_count), 0), 1)                    AS without_result_pct
-        FROM `REPORTING`.`RPT_KSH_V3_LAB_TAT`
+        FROM `REPORTING`.`RPT_V3_LAB_TAT`
         WHERE test_type = 'LAB'
           AND is_partial_month = FALSE
     """)
@@ -2089,7 +2089,7 @@ def q_lab_doctor_conversion():
             l.lab_orders,
             l.lab_per_100_opd,
             l.month
-        FROM `REPORTING`.`RPT_KSH_V3_LAB_UTILISATION` l
+        FROM `REPORTING`.`RPT_V3_LAB_UTILISATION` l
         WHERE l.is_partial_month = FALSE
         QUALIFY DENSE_RANK() OVER (ORDER BY l.month DESC) = 1
         ORDER BY l.lab_orders DESC
@@ -2383,7 +2383,7 @@ def q_inpatient_c2b_trend():
                    SUM(c2b_over_4h_n)                         AS c2b_over_4h_n,
                    ROUND(SUM(c2b_over_4h_n) * 100.0
                          / NULLIF(SUM(c2b_timed_n_all), 0), 1) AS pct_over_4h
-            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
+            FROM `REPORTING`.`RPT_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
             GROUP BY week_start
             QUALIFY ROW_NUMBER() OVER (ORDER BY week_start DESC) <= 12
@@ -2402,7 +2402,7 @@ def q_inpatient_discharge_tat_trend():
             SELECT week_start,
                    ROUND(MEDIAN(discharge_processing_p50), 1) AS disch_p50_hrs,
                    SUM(admission_count)                        AS discharge_n
-            FROM `REPORTING`.`RPT_KSH_V3_INPATIENT_SUMMARY`
+            FROM `REPORTING`.`RPT_V3_INPATIENT_SUMMARY`
             WHERE is_trailing_week = FALSE
               AND discharge_processing_p50 IS NOT NULL
             GROUP BY week_start
@@ -2419,7 +2419,7 @@ def q_inpatient_alos_ward():
     return run_query("""
         WITH latest AS (
             SELECT MAX(month_start) AS m
-            FROM `REPORTING`.`RPT_KSH_V3_BOR_MONTHLY`
+            FROM `REPORTING`.`RPT_V3_BOR_MONTHLY`
             WHERE ward_id = 0 AND is_partial_month = FALSE
         )
         SELECT w.ward_name,
@@ -2447,7 +2447,7 @@ def q_opd_inter_station_transit():
     return run_query("""
         WITH last3 AS (
             SELECT DISTINCT DATE_TRUNC('month', visit_date) AS month
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_FLOW`
+            FROM `REPORTING`.`RPT_V3_OPD_FLOW`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
             ORDER BY 1 DESC
             LIMIT 3
@@ -2482,7 +2482,7 @@ def q_opd_inter_station_transit():
 
 def q_opd_journey_sankey():
     """gold: pre-aggregated patient journey counts for Sankey chart.
-    Driving table: RPT_KSH_V3_OPD_JOURNEY (all OPD visits, is_settled = TRUE).
+    Driving table: RPT_V3_OPD_JOURNEY (all OPD visits, is_settled = TRUE).
     Returns 1 row. terminal_state drives buckets; intermediate counts derived.
     doctor_visit_count = service_count - direct_ancillary_count - incomplete_opd_count.
     Verification: admitted_count + with_rx_count + no_rx_count = doctor_visit_count.
@@ -2500,10 +2500,10 @@ def q_opd_journey_sankey():
             SUM(CASE WHEN terminal_state = 'Admitted — Discharged'       THEN 1 ELSE 0 END) AS admitted_discharged_count,
             SUM(CASE WHEN terminal_state = 'OPD Discharge — With Rx'     THEN 1 ELSE 0 END) AS with_rx_count,
             SUM(CASE WHEN terminal_state = 'OPD Discharge — No Rx'       THEN 1 ELSE 0 END) AS no_rx_count
-        FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+        FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
         WHERE visit_month = (
             SELECT MAX(visit_month)
-            FROM `REPORTING`.`RPT_KSH_V3_OPD_JOURNEY`
+            FROM `REPORTING`.`RPT_V3_OPD_JOURNEY`
             WHERE is_settled = TRUE AND is_partial_month = FALSE
         )
     """)

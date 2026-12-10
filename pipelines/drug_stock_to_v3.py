@@ -93,6 +93,33 @@ TARGETS = {
     # "Treated" price where a row has "120 - Buyer / 150 - Treated" (else the one number); the number of a text price
     # ("15 per tab") is the unit price, the text is kept in the product description; blank insurance → none set; match
     # existing products by name (rename + prices), create the rest. Products step only (steps=["products"]).
+    # Eagle Nursing Home, production org 199 — Pharmacy-Kibra (store 847, facility 330), 2026-12-04. Two HMIS exports:
+    # "Pharmacutical Item List.csv" (an .xls: Itemname | Units | Selling Price | Cost Price, 1,315 items; "false" /
+    # 0.00 selling = none) and "Stock Report.csv" (an .xls: Expiry status | Item Code | Item Name | Store Name | Batch
+    # No | Cost Price | Current stock | Amount, 1,050 batches, all Pharmacy-Kibra). User decision: reset the store's
+    # stock to the report as a stock take (each batch its own quantity); prices from the item list.
+    "eagle_prod": {
+        "label": "Eagle Pharmacy-Kibra stock report 2026-12-04",
+        "file": "Pharmacutical Item List.csv",
+        "stock_file": "Stock Report.csv",
+        "format": "item_list_stock",
+        "columns": {"name": "itemname", "units": "units", "sell": "selling price", "cost": "cost price"},
+        "stock_columns": {"expiry": "expiry status", "code": "item code", "name": "item name", "store": "store name",
+                          "batch": "batch no", "cost": "cost price", "qty": "current stock"},
+        "zero_is_no_price": True,
+        "expiry_day_first": False,               # "08/26/2027": the report writes month/day/year
+        "keyset_reads": True,                    # ~30 stores' stock rows: page-number reads stall
+        "warehouse_models": ["stock"],           # the gateway 504s on every stock page (71k rows): Databend copy + delta
+        "count_date": "2026-12-04",
+        "prefix": "EGL-KIB",
+        "code_prefix": "EGL",
+        "facility": 330,
+        "store_id": 847,                        # Pharmacy-Kibra
+        "base_row_stores": [847],
+        "unit": "PCS",
+        "drug_category": "Drugs",
+        "other_category": "Medical Supplies",
+    },
     "inaya_prod": {
         "label": "Inaya Afia drug price list 2025 (loaded 2026-11-30)",
         "file": "Inaya_Afia_Drug_Stock_2025.xlsx",
@@ -229,16 +256,23 @@ def convert_price_list(xlsx: str, target: str) -> Path:
             continue
         raw_price = r[idx["price"]] if "price" in idx else None
         raw_ins = r[idx["insurance"]] if "insurance" in idx else None
+        raw_cost = r[idx["cost"]] if "cost" in idx else None
         sell = price_text(raw_price, cfg.get("prefer_price"))
         ins = price_text(raw_ins)
+        cost = price_text(raw_cost)
+        if cfg.get("zero_is_no_price"):             # "false" / 0.00 in an export = no price, not a free item
+            sell, ins = (sell or None), (ins or None)
         notes = [f"{label}: {clean(v)}" for label, v in (("Price", raw_price), ("Insurance", raw_ins))
                  if v not in (None, "") and not isinstance(v, (int, float)) and not re.fullmatch(r"\s*[\d,.]+\s*", str(v))]
         items.append({"row": n, "no": clean(r[idx["no"]]) if "no" in idx else None, "sheet_name": name, "name": name,
-                      "strength": None, "cost": None, "sell": sell, "ins": ins, "qty": None,
+                      "strength": None, "cost": cost, "sell": sell, "ins": ins, "qty": None,
                       "notes": "; ".join(notes) or None, "batches": []})
-    # never invent a price: a row without one is listed for the client, not loaded at 0
-    unpriced = [{"row": i["row"], "name": i["name"]} for i in items if i["sell"] is None]
-    items = [i for i in items if i["sell"] is not None]
+    # never invent a price: a row without any price is listed for the client, not loaded at 0. With
+    # keep_cost_only, a row that has only a cost price is still loaded (cost set, no selling price).
+    has_price = (lambda i: i["sell"] is not None or i["cost"] is not None) if cfg.get("keep_cost_only") \
+        else (lambda i: i["sell"] is not None)
+    unpriced = [{"row": i["row"], "name": i["name"]} for i in items if not has_price(i)]
+    items = [i for i in items if has_price(i)]
     out = {"count_date": cfg["count_date"], "file": Path(xlsx).name, "items": items, "not_loaded_no_price": unpriced}
     path = DATA_DIRS[0] / f"{target}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -248,11 +282,123 @@ def convert_price_list(xlsx: str, target: str) -> Path:
     return path
 
 
+def _read_any(path: str):
+    """Rows of the first sheet of .xlsx / .xls (also an .xls saved with a .csv name) / real CSV."""
+    p = Path(path)
+    head = p.read_bytes()[:8]
+    if head.startswith(b"\xd0\xcf\x11\xe0"):            # OLE2 = old .xls, whatever the extension says
+        import xlrd
+        sh = xlrd.open_workbook(path).sheet_by_index(0)
+        return [sh.row_values(i) for i in range(sh.nrows)]
+    if head.startswith(b"PK"):
+        import openpyxl
+        return [list(r) for r in openpyxl.load_workbook(path, data_only=True).worksheets[0].iter_rows(values_only=True)]
+    import csv
+    return list(csv.reader(p.read_text(encoding="utf-8-sig", errors="replace").splitlines()))
+
+
+def _header(rows, wanted: str):
+    norm = lambda v: " ".join(str(v or "").replace("\xa0", " ").split()).lower()
+    at = next((i for i, r in enumerate(rows[:40]) if wanted in {norm(v) for v in r}), None)
+    if at is None:
+        raise SystemExit(f"no header row with a {wanted!r} column")
+    return at, [norm(v) for v in rows[at]]
+
+
+def _expiry_any(v, day_first: bool) -> tuple[str | None, str | None]:
+    """ISO / d-m-y or m-d-y text / Excel date number → YYYY-MM-DD."""
+    if v in (None, ""):
+        return None, "no expiry"
+    if isinstance(v, dt.datetime):
+        return v.date().isoformat(), None
+    s = str(v).strip()
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T].*)?", s)
+    if m:
+        return dt.date(int(m[1]), int(m[2]), int(m[3])).isoformat(), None
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{2,4})", s)
+    if m:
+        a, b, y = int(m[1]), int(m[2]), int(m[3])
+        y = y if y > 99 else 2000 + y
+        d, mo = (a, b) if day_first else (b, a)
+        try:
+            return dt.date(y, mo, d).isoformat(), None
+        except ValueError:
+            return None, f"expiry {s!r} not a date"
+    try:
+        return (dt.date(1899, 12, 30) + dt.timedelta(days=float(s))).isoformat(), None
+    except ValueError:
+        return None, f"expiry {s!r} not readable"
+
+
+def convert_item_list_stock(item_list: str, target: str, stock_report: str) -> Path:
+    """An HMIS export pair (Eagle): an item list (name, units, selling, cost) + a stock report (expiry, item code,
+    item name, store, batch no., cost, current stock). Items join by name; each report row is one batch with its own
+    quantity. Items without stock rows load as products only; "false" / 0 selling = no price."""
+    cfg = TARGETS[target]
+    ci, cs = cfg["columns"], cfg["stock_columns"]
+    rows = _read_any(item_list)
+    h, head = _header(rows, ci["name"])
+    ix = {k: head.index(v) for k, v in ci.items() if v in head}
+    srows = _read_any(stock_report)
+    sh, shead = _header(srows, cs["name"])
+    sx = {k: shead.index(v) for k, v in cs.items() if v in shead}
+    stock = defaultdict(list)
+    stores = Counter()
+    for n, r in enumerate(srows[sh + 1:], start=sh + 2):
+        r = list(r) + [None] * len(shead)
+        name = clean(r[sx["name"]])
+        if not name or key(name) in ("totals", "total"):
+            continue
+        stores[clean(r[sx["store"]])] += 1
+        e, eprob = _expiry_any(r[sx["expiry"]], cfg.get("expiry_day_first", True))
+        q = price_text(r[sx["qty"]])
+        stock[key(name)].append({"row": n, "batch_no": clean(r[sx["batch"]]) or None, "expiry": e,
+                                 "expiry_sheet": clean(r[sx["expiry"]]) or None, "expiry_problem": eprob,
+                                 "notes": f"item code {clean(r[sx['code']])}" if "code" in sx else None,
+                                 "qty": int(q) if q is not None else 0, "cost": price_text(r[sx["cost"]])})
+    items, seen = [], set()
+    for n, r in enumerate(rows[h + 1:], start=h + 2):
+        r = list(r) + [None] * len(head)
+        name = clean(r[ix["name"]])
+        if not name or key(name) in seen:
+            continue
+        seen.add(key(name))
+        sell, cost = price_text(r[ix["sell"]]), price_text(r[ix["cost"]])
+        sell = sell or None                           # "false" / 0.00 = no selling price
+        batches = stock.pop(key(name), [])
+        items.append({"row": n, "no": None, "sheet_name": name, "name": name, "strength": None,
+                      "cost": cost if cost is not None else next((b["cost"] for b in batches if b["cost"]), None),
+                      "sell": sell, "ins": None, "notes": None, "batches": batches,
+                      "qty": sum(b["qty"] for b in batches) if batches else None})
+    orphans = [{"row": b["row"], "name": k} for k, bs in stock.items() for b in bs]
+    if cfg.get("load_stock_only_items"):           # a branch report can hold items the item list lacks: load them
+        names = {key(b_name): b_name for b_name in
+                 (clean(r[sx["name"]]) for r in srows[sh + 1:] if r and len(r) > sx["name"])}
+        for k, bs in stock.items():
+            nm = names.get(k, k)
+            items.append({"row": bs[0]["row"], "no": None, "sheet_name": nm, "name": nm, "strength": None,
+                          "cost": next((b["cost"] for b in bs if b["cost"]), None), "sell": None, "ins": None,
+                          "notes": "not on the item list", "batches": bs, "qty": sum(b["qty"] for b in bs)})
+        orphans = []
+    out = {"count_date": cfg["count_date"], "file": f"{Path(item_list).name} + {Path(stock_report).name}",
+           "items": items, "stock_rows_without_item": orphans, "stores_in_report": dict(stores)}
+    path = DATA_DIRS[0] / f"{target}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    log.info("%d items (%d with stock, %d batches, %d units; %d without selling price); %d stock rows without an "
+             "item; stores %s → %s", len(items), sum(1 for i in items if i["batches"]),
+             sum(len(i["batches"]) for i in items), sum(i["qty"] or 0 for i in items),
+             sum(i["sell"] is None for i in items), len(orphans), dict(stores), path)
+    return path
+
+
 def convert(xlsx: str, target: str) -> Path:
     import openpyxl
     cfg = TARGETS[target]
     if cfg.get("format") == "price_list":
         return convert_price_list(xlsx, target)
+    if cfg.get("format") == "item_list_stock":
+        return convert_item_list_stock(xlsx, target, cfg["stock_file"])
     ws = openpyxl.load_workbook(xlsx, data_only=True).worksheets[0]
     items, cur = [], None
     for n, r in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
@@ -337,7 +483,91 @@ class Run:
 
     # ── gateway helpers (as stock_take_to_v3) ──
     def live(self, alias, workers=8, svc="inventory"):
+        if alias in self.cfg.get("warehouse_models", ()):
+            return self._warehouse_plus_delta(svc, alias)
+        if self.cfg.get("keyset_reads"):
+            return self._keyset(svc, alias)
         return [r for r in self.c.read_all(svc, alias, workers=workers) if not r.get("deleted_at")]
+
+    def _warehouse_plus_delta(self, svc, alias):
+        """A model the gateway cannot read in full (Eagle stock: every page 504s) = the Databend copy V3_SYNC.<SVC>__<ALIAS>
+        for this tenant, then every row the gateway reports as updated since that copy's newest updated_at (a small,
+        fast read), applied on top by id. Soft-deleted rows drop out."""
+        import os
+        os.environ["AFYA_WAREHOUSE_BACKEND"] = "databend"
+        from facility_to_snowflake_fast_resume import SnowflakeClient
+        tab = f"{svc}__{alias}".upper()
+        with SnowflakeClient() as sf:
+            t = sf._conn._t
+            cols = [r[0] for r in t.run(f'SHOW COLUMNS FROM "{tab}" FROM "V3_SYNC"').rows if not r[0].startswith("_")]
+            res = t.run(f'SELECT {", ".join(chr(34) + c + chr(34) for c in cols)} FROM "V3_SYNC"."{tab}" '
+                        f'WHERE "_TENANT_ID" = {int(self.org)} AND NOT "_IS_DELETED"')
+            newest = t.run(f'SELECT MAX("UPDATED_AT") FROM "V3_SYNC"."{tab}" WHERE "_TENANT_ID" = {int(self.org)}').rows[0][0]
+
+        def conv(c, v):
+            if v is None or v == "NULL":
+                return None
+            if c == "ID" or c.endswith("_ID") or c in ("QUANTITY", "AVAILABLE_QUANTITY", "RESERVED_QUANTITY"):
+                try:
+                    return int(float(v))
+                except (TypeError, ValueError):
+                    return v
+            if c.endswith(("_COST", "_PRICE", "_VALUE")):
+                try:
+                    return float(v)
+                except (TypeError, ValueError):
+                    return v
+            return v
+        rows = {}
+        for r in res.rows:
+            d = {c.lower(): conv(c, v) for c, v in zip(cols, r)}
+            rows[d["id"]] = d
+        base = len(rows)
+        since = str(newest)[:10] + " 00:00:00" if newest else "1970-01-01 00:00:00"
+        after, delta = 0, 0
+        while True:
+            resp = self.c.post(svc, {"action": "read", "model": alias, "source_tenant_id": self.org, "per_page": 500,
+                                     "page": 1, "after_id": after, "updated_since": since}, timeout=150, retry_500=True,
+                               retries=8)
+            if not resp.ok:
+                raise SystemExit(f"{svc}/{alias} delta since {since}: {resp.status_code} {resp.text[:200]}")
+            j = resp.json()
+            got = j.get("data") or []
+            if isinstance(got, dict):
+                got = got.get("data") or list(got.values())
+            for x in got:
+                delta += 1
+                if x.get("deleted_at"):
+                    rows.pop(x["id"], None)
+                else:
+                    rows[x["id"]] = x
+            nxt = (j.get("meta") or {}).get("next_after_id")
+            if not nxt or not got:
+                break
+            after = nxt
+        log.info("  %s/%s: %d rows from the Databend copy (newest %s) + %d updated since → %d live", svc, alias, base,
+                 newest, delta, len(rows))
+        return list(rows.values())
+
+    def _keyset(self, svc, alias):
+        """Every live row via after_id / next_after_id: page-number reads of a big table (an org with ~30 stores'
+        stock rows) get slower with each page until they time out; an id cursor stays fast at any depth."""
+        out, after = [], 0
+        while True:
+            r = self.c.post(svc, {"action": "read", "model": alias, "source_tenant_id": self.org, "per_page": 500,
+                                  "page": 1, "after_id": after}, timeout=120, retry_500=True, retries=8)
+            if not r.ok:
+                raise SystemExit(f"{svc}/{alias} read after id {after}: {r.status_code} {r.text[:200]}")
+            j = r.json()
+            rows = j.get("data") or []
+            if isinstance(rows, dict):
+                rows = rows.get("data") or list(rows.values())
+            out += [x for x in rows if not x.get("deleted_at")]
+            nxt = (j.get("meta") or {}).get("next_after_id")
+            if not nxt or not rows:
+                log.info("  %s/%s: %d rows (id cursor)", svc, alias, len(out))
+                return out
+            after = nxt
 
     def _ok(self, r):
         body = (r.json() if r.content else {}) if r.ok else {}
@@ -419,7 +649,11 @@ class Run:
             p = self.pid.get(b["product_id"])
             if p and p.get("facility_id") in (None, self.fac) and len(nb(b["batch_no"])) >= 4:
                 bmap[nb(b["batch_no"])].add(b["product_id"])
-        fac_tok, stocked_tok = defaultdict(list), defaultdict(list)
+        fac_tok, stocked_tok, org_tok = defaultdict(list), defaultdict(list), defaultdict(list)
+        # org-wide name match prefers products a sibling branch run of this loader made (EGL-… codes), then any
+        for p in sorted(self.products, key=lambda p: (not str(p.get("code") or "").startswith(cfg["code_prefix"]), p["id"])):
+            if p.get("is_active", True) and p.get("facility_id") is None:
+                org_tok[tokens(p.get("generic_name"))].append(p)
         for p in sorted(self.products, key=lambda p: p["id"]):
             if not p.get("is_active", True):
                 continue
@@ -460,6 +694,10 @@ class Run:
                 hit = stocked_tok.get(tokens(it0["name"])) or stocked_tok.get(tokens(it0["sheet_name"]))
                 if hit:
                     p, kind = hit[0], "stocked product, same name"
+            if not p and cfg.get("match_org_name"):  # any active org-wide product of that name (multi-branch org)
+                hit = org_tok.get(tokens(it0["name"])) or org_tok.get(tokens(it0["sheet_name"]))
+                if hit:
+                    p, kind = hit[0], "org-wide product, same name"
             if p and p["id"] in claimed and kind != "ours (earlier run)":
                 how[f"{kind} — already taken by row {claimed[p['id']]} → new"] += 1
                 p = None
@@ -495,7 +733,9 @@ class Run:
                 self.new_products.append({
                     "_key": k, "uuid": gid(self.target, "product", k), "generic_name": it["name"][:255], "code": code,
                     "item_no": code, "unit_id": self.unit, "pack_size": 1, "strength": (it["strength"] or None),
-                    "selling_price": sell or 0, "insurance_price": ins or sell or 0, "cost_price": cost or 0,
+                    **({"selling_price": sell, "insurance_price": ins or sell, "cost_price": cost}
+                       if cfg.get("zero_is_no_price") else
+                       {"selling_price": sell or 0, "insurance_price": ins or sell or 0, "cost_price": cost or 0}),
                     "trade_price": cost, "is_active": 1, "track_batch": 1, "track_expiry": 1 if (drug or has_exp) else 0,
                     "category_id": drug_cat if drug else (other_cat or drug_cat),
                     "description": f"Added from {self.data['file']} row {it['row']} ({cfg['label']})"
@@ -585,7 +825,10 @@ class Run:
                           for it in its for b in it["batches"]}
             for it in its:
                 for j, b in enumerate(it["batches"]):
-                    qty = (it["qty"] or 0) if j == 0 else 0
+                    # a sheet with a quantity per batch (stock report) puts each on its own batch; otherwise the
+                    # item's one total goes on its first batch (hand-counted sheets)
+                    per_batch = b.get("qty") is not None
+                    qty = b["qty"] if per_batch else ((it["qty"] or 0) if j == 0 else 0)
                     bno = b["batch_no"] or f"{cfg['prefix']}-{date.replace('-', '')}-R{b['row']}"
                     have = store_batches.get(pid, {}).get(nb(bno)) if pid else None
                     if not have and pid and b["batch_no"]:
@@ -601,7 +844,7 @@ class Run:
                     note = (f"{cfg['label']} ({self.data['file']} row {b['row']})"
                             + ("" if b["batch_no"] else "; no batch no. on the sheet")
                             + (f"; {b['expiry_problem']}" if b["expiry_problem"] else "")
-                            + ("; the item's total is on its first batch — recount this one" if j else "")
+                            + ("; the item's total is on its first batch — recount this one" if j and not per_batch else "")
                             + (f"; sheet note: {b['notes']}" if b["notes"] else ""))
                     x = {"_key": f"{k}|{nb(bno)}", "p": p, "qty": qty, "bno": bno, "expiry": b["expiry"],
                          "cost": cost or 0, "sell": sell, "ins": ins, "note": note, "before": held if have else 0,

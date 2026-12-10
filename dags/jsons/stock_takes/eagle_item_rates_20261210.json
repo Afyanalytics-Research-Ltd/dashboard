@@ -1,0 +1,6580 @@
+{
+"source": "pharmacy_item.xlsx from Eagle, 2026-12-10 (pharmacyitem_id, itemname, cashFixedRate) \u2014 1:1",
+"items": [
+{
+"id": 1,
+"name": "2-WAY SILICONE FOLEY CATHETER",
+"rate": 2000.0
+},
+{
+"id": 2,
+"name": "STERILIZATION ROLLS",
+"rate": 5000.0
+},
+{
+"id": 3,
+"name": "DISPOSABLE SPECULUM",
+"rate": 500.0
+},
+{
+"id": 4,
+"name": "A5 ENVELOPES",
+"rate": 10.0
+},
+{
+"id": 5,
+"name": "ACECLOFENAC 100MG TABS",
+"rate": 20.0
+},
+{
+"id": 6,
+"name": "ACECLOFENAC 100MG/PARACETAMOL 325MG/CHLORZOXAZONE 250MG (ACETAL MR) TABS",
+"rate": 40.0
+},
+{
+"id": 7,
+"name": "ACECLOFENAC 200MG TABS",
+"rate": 20.0
+},
+{
+"id": 8,
+"name": "PHENYTOIN 100MG TABLETS",
+"rate": 50.0
+},
+{
+"id": 9,
+"name": "ANDOLEX C SPRAY 30ML",
+"rate": 2500.0
+},
+{
+"id": 10,
+"name": "INFACOL DROPS",
+"rate": 1200.0
+},
+{
+"id": 11,
+"name": "ACETONE 500ML",
+"rate": 1000.0
+},
+{
+"id": 12,
+"name": "ACICLOVIR 800MG",
+"rate": 0.0
+},
+{
+"id": 13,
+"name": "ACTIVATED CHARCOAL 300MG TABS",
+"rate": 500.0
+},
+{
+"id": 14,
+"name": "ACTRAPID INSULIN PER 0.5ML DOSE INJ",
+"rate": 250.0
+},
+{
+"id": 15,
+"name": "ACYCLOVIR 200MG TABS",
+"rate": 70.0
+},
+{
+"id": 16,
+"name": "ACYCLOVIR 400MG TABS",
+"rate": 80.0
+},
+{
+"id": 17,
+"name": "ACYCLOVIR CREAM 10MG",
+"rate": 500.0
+},
+{
+"id": 18,
+"name": "ADENO ROTA",
+"rate": 0.0
+},
+{
+"id": 19,
+"name": "ADMISSION FILES",
+"rate": 250.0
+},
+{
+"id": 20,
+"name": "ADMISSION FILES WITH TREASURY TAGS",
+"rate": 250.0
+},
+{
+"id": 21,
+"name": "ADRENALINE (EPINEPHRINE) HYDROCHLORIDE 30MG/1ML INJECTION",
+"rate": 250.0
+},
+{
+"id": 22,
+"name": "ADRENALINE (EPINEPHRINE) INJECTION BP 1MG/ML",
+"rate": 300.0
+},
+{
+"id": 23,
+"name": "ADULT DIAPERS",
+"rate": 400.0
+},
+{
+"id": 24,
+"name": "ADULT NECK COLLAR",
+"rate": 7000.0
+},
+{
+"id": 25,
+"name": "AL ARTEMETHER/LUMEFANTRINE 20MG/120MG DISPERSIBLE TABS 1X12S",
+"rate": 20.0
+},
+{
+"id": 26,
+"name": "AL ARTEMETHER/LUMEFANTRINE 80MG/480MG DS TABS",
+"rate": 60.0
+},
+{
+"id": 27,
+"name": "GP CUTTER",
+"rate": 2000.0
+},
+{
+"id": 28,
+"name": "OLANZAPINE 10MG TABLETS",
+"rate": 50.0
+},
+{
+"id": 29,
+"name": "ALBENDAZOLE 400MG (ZENTEL) SUSP",
+"rate": 300.0
+},
+{
+"id": 30,
+"name": "ALBENDAZOLE 400MG (ZENTEL) TABS",
+"rate": 300.0
+},
+{
+"id": 31,
+"name": "MEBENDAZOLE SUSP",
+"rate": 200.0
+},
+{
+"id": 32,
+"name": "ALBENDAZOLE 400MG 10ML SYRUP",
+"rate": 150.0
+},
+{
+"id": 33,
+"name": "ALBENDAZOLE 400MG TABS",
+"rate": 100.0
+},
+{
+"id": 34,
+"name": "ALLOPURINOL 100MG TABS",
+"rate": 30.0
+},
+{
+"id": 35,
+"name": "ALLUCID 100ML SUSPENSION",
+"rate": 150.0
+},
+{
+"id": 36,
+"name": "FloraNorm sachets",
+"rate": 150.0
+},
+{
+"id": 37,
+"name": "DENTAL POUCHES",
+"rate": 2500.0
+},
+{
+"id": 38,
+"name": "ALUGEL 100ML SUSP",
+"rate": 350.0
+},
+{
+"id": 39,
+"name": "ALVOCURE",
+"rate": 3000.0
+},
+{
+"id": 40,
+"name": "AMBROXOL 15MG/5ML SYRUP 100ML",
+"rate": 500.0
+},
+{
+"id": 41,
+"name": "AMIKACIN 500MG/2ML INJ",
+"rate": 500.0
+},
+{
+"id": 42,
+"name": "AMIKACIN 100MG INJ",
+"rate": 250.0
+},
+{
+"id": 43,
+"name": "AMINOPHYLLINE 250mg/10ML INJ",
+"rate": 500.0
+},
+{
+"id": 44,
+"name": "AMINOSIDINE 125MG/5ML (UNIBROL) 60ML SYRUP",
+"rate": 600.0
+},
+{
+"id": 45,
+"name": "AMINOSIDINE 250MG TABLETS",
+"rate": 100.0
+},
+{
+"id": 46,
+"name": "AMITRIPTYLINE 25MG TABS",
+"rate": 10.0
+},
+{
+"id": 47,
+"name": "AMLODIPINE 10MG TABS",
+"rate": 60.0
+},
+{
+"id": 48,
+"name": "AMLODIPINE 5MG TABS",
+"rate": 40.0
+},
+{
+"id": 49,
+"name": "AMLODIPINE 5MG/ LORSARTAN 50MG/HYDROCHLOROTHIAZIDE 12.5MG (AMLOZAAR-H) TABS",
+"rate": 100.0
+},
+{
+"id": 50,
+"name": "HANDPIECE LUBRICANT",
+"rate": 5000.0
+},
+{
+"id": 51,
+"name": "AMOXICILLIN 250MG DISPERSIBLE TABS",
+"rate": 15.0
+},
+{
+"id": 52,
+"name": "AMOXICILLIN + CLAVULANATE (AMOXICLAV) 228.5 DRY POWDER",
+"rate": 500.0
+},
+{
+"id": 53,
+"name": "AMOXICILLIN + CLAVULANIC ACID (AMOXICLAV) 1.2G INJ",
+"rate": 1000.0
+},
+{
+"id": 54,
+"name": "AMOXICILLIN + CLAVULANIC ACID (AMOXICLAV) 1G TABS",
+"rate": 50.0
+},
+{
+"id": 55,
+"name": "AMOXICILLIN + CLAVULANIC ACID (AMOXICLAV) 375MG TABS",
+"rate": 50.0
+},
+{
+"id": 56,
+"name": "AMOXICILLIN + CLAVULANIC ACID (AUGMENTIN) 457MG SSP",
+"rate": 1600.0
+},
+{
+"id": 57,
+"name": "AMOXICILLIN + CLAVULANIC ACID (AUGMENTIN) 228.5 SYRUP",
+"rate": 1600.0
+},
+{
+"id": 58,
+"name": "AMOXICILLIN + CLAVULANIC ACID (AUGMENTIN) 625 TABS",
+"rate": 115.0
+},
+{
+"id": 59,
+"name": "AMOXICILLIN + CLAVULANIC ACID (BACTOCLAV)1G",
+"rate": 50.0
+},
+{
+"id": 60,
+"name": "AMOXICILLIN 125/5ML 100ML DRY POWDER SUSP",
+"rate": 300.0
+},
+{
+"id": 61,
+"name": "AMOXICILLIN 125MG/5ML",
+"rate": 250.0
+},
+{
+"id": 62,
+"name": "AMOXICILLIN 250MG CAPS",
+"rate": 10.0
+},
+{
+"id": 63,
+"name": "AMOXICILLIN 500MG CAPSULES",
+"rate": 10.0
+},
+{
+"id": 64,
+"name": "AMOXICILLIN/CLAVULATE 625MG",
+"rate": 50.0
+},
+{
+"id": 65,
+"name": "AMOXYCLAV 228.5MG/5ML SYRUP",
+"rate": 500.0
+},
+{
+"id": 66,
+"name": "AMOXYCLAV 457MG/5ML SUSP",
+"rate": 800.0
+},
+{
+"id": 67,
+"name": "AMOXYCLAV 625 TABS",
+"rate": 50.0
+},
+{
+"id": 68,
+"name": "AMPHOTERICIN B 50MG/VIAL",
+"rate": 1000.0
+},
+{
+"id": 69,
+"name": "AMPICILLIN/CLOXACILLIN 125MG/5ML 100ML SUSP",
+"rate": 300.0
+},
+{
+"id": 70,
+"name": "AMPICILLIN/CLOXACILLIN 125MG/5ML 60ML SUSP",
+"rate": 150.0
+},
+{
+"id": 71,
+"name": "AMPICILLIN/CLOXACILLIN 500MG CAPS",
+"rate": 15.0
+},
+{
+"id": 72,
+"name": "AMPICLOX 90MG/0.6ML NEONATAL DROPS",
+"rate": 150.0
+},
+{
+"id": 73,
+"name": "ANC BOOKLET",
+"rate": 150.0
+},
+{
+"id": 74,
+"name": "ANKLE SUPPORT LARGE",
+"rate": 2000.0
+},
+{
+"id": 75,
+"name": "ANKLE SUPPORT MEDIUM",
+"rate": 2000.0
+},
+{
+"id": 76,
+"name": "ANOMEX PLUS SUPPOSITORIES",
+"rate": 120.0
+},
+{
+"id": 77,
+"name": "ANTAGIT DS 170ML",
+"rate": 350.0
+},
+{
+"id": 78,
+"name": "ANTAGIT -DS 90ML",
+"rate": 200.0
+},
+{
+"id": 79,
+"name": "ANTENATAL & POSTNATAL CHILD WELFARE BOOKLET",
+"rate": 100.0
+},
+{
+"id": 80,
+"name": "ANTI-D IMMUNOGLOBULIN 300MCG INJ",
+"rate": 9000.0
+},
+{
+"id": 81,
+"name": "ANTIHUMAN GLOBULIN REAGENT",
+"rate": 1500.0
+},
+{
+"id": 82,
+"name": "ANTI-RABIES 150 IU/ML VACCINE",
+"rate": 1800.0
+},
+{
+"id": 83,
+"name": "ANTIVENOM INJ",
+"rate": 7000.0
+},
+{
+"id": 84,
+"name": "ANUSOL OINTMENT 15G",
+"rate": 600.0
+},
+{
+"id": 85,
+"name": "ANUSOL OINTMENT 25G",
+"rate": 1500.0
+},
+{
+"id": 86,
+"name": "ANUSOL SUPPOSITORY",
+"rate": 100.0
+},
+{
+"id": 87,
+"name": "ANUSTAT OINTMENT 15MG",
+"rate": 500.0
+},
+{
+"id": 88,
+"name": "APPLICATOR STICKS",
+"rate": 0.0
+},
+{
+"id": 89,
+"name": "APTIZOOM SYRUP",
+"rate": 700.0
+},
+{
+"id": 90,
+"name": "AQUAFIBER EXTRA AG (SILVER GELLING DRESSING)",
+"rate": 250.0
+},
+{
+"id": 91,
+"name": "ARM SLING LARGE",
+"rate": 2500.0
+},
+{
+"id": 92,
+"name": "ARM SLING MEDIUM",
+"rate": 2500.0
+},
+{
+"id": 93,
+"name": "ARM SLING SMALL",
+"rate": 2500.0
+},
+{
+"id": 94,
+"name": "ARTEMETHER 180MG/60ML SYRUP",
+"rate": 200.0
+},
+{
+"id": 95,
+"name": "ARTEMETHER 300MG/100ML SYRUP",
+"rate": 300.0
+},
+{
+"id": 96,
+"name": "TRACTION KIT",
+"rate": 5000.0
+},
+{
+"id": 97,
+"name": "ARTEMETHER 80MG LUMEFANTRINE 480MG TABLETS (MALBETA)",
+"rate": 50.0
+},
+{
+"id": 98,
+"name": "ARTEMETHER 80MG/ML INJ",
+"rate": 200.0
+},
+{
+"id": 99,
+"name": "ARTEMETHER/LUMEFANTRIN 20MG+120MG TABS",
+"rate": 15.0
+},
+{
+"id": 100,
+"name": "ARTESUNATE 60MG INJ",
+"rate": 600.0
+},
+{
+"id": 101,
+"name": "ASCARD 75MG TABS",
+"rate": 20.0
+},
+{
+"id": 102,
+"name": "ASCORIL 100ML SYRUP",
+"rate": 500.0
+},
+{
+"id": 103,
+"name": "ASOT",
+"rate": 1500.0
+},
+{
+"id": 104,
+"name": "ASPIRIN(CARDISPRIN) 75MG TABS",
+"rate": 20.0
+},
+{
+"id": 105,
+"name": "ATENOLOL 50MG TABS",
+"rate": 20.0
+},
+{
+"id": 106,
+"name": "ATORVASTATIN CALCIUM 20MG TABS",
+"rate": 20.0
+},
+{
+"id": 107,
+"name": "ATORVASTATIN TABS 40MG",
+"rate": 25.0
+},
+{
+"id": 108,
+"name": "ATRACURIUM 10MG/ML (BESYLATE) INJ",
+"rate": 1000.0
+},
+{
+"id": 109,
+"name": "ATROPINE 0.6MG/ML INJ",
+"rate": 200.0
+},
+{
+"id": 110,
+"name": "ATROPINE 1MG INJ",
+"rate": 300.0
+},
+{
+"id": 111,
+"name": "AUTO-CLAVING TAPE 3/4",
+"rate": 600.0
+},
+{
+"id": 112,
+"name": "AZITHROMYCIN 200MG/5ML 15ML ORAL SUSP",
+"rate": 150.0
+},
+{
+"id": 113,
+"name": "AZITHROMYCIN 250MG TABS",
+"rate": 30.0
+},
+{
+"id": 114,
+"name": "AZITHROMYCIN 500MG TABLETS",
+"rate": 80.0
+},
+{
+"id": 115,
+"name": "MACROGOL PLUS ELECTROLYTES SACHET 13.72G",
+"rate": 200.0
+},
+{
+"id": 116,
+"name": "BABYMOL SUSPENSION 100ML",
+"rate": 500.0
+},
+{
+"id": 117,
+"name": "BACTERIA FILTER",
+"rate": 400.0
+},
+{
+"id": 118,
+"name": "BACTIGRASS",
+"rate": 500.0
+},
+{
+"id": 119,
+"name": "COLOSTOMY BAG",
+"rate": 3000.0
+},
+{
+"id": 120,
+"name": "BD INSULIN SYRINGES 1ML",
+"rate": 25.0
+},
+{
+"id": 121,
+"name": "BD NEEDLES",
+"rate": 500.0
+},
+{
+"id": 122,
+"name": "BECLOMIN OINTMENT 15GM",
+"rate": 400.0
+},
+{
+"id": 123,
+"name": "BENACOFF 100ML PEADS",
+"rate": 350.0
+},
+{
+"id": 124,
+"name": "BENACOFF EXPECTORANT 100ML",
+"rate": 200.0
+},
+{
+"id": 125,
+"name": "BENACOFF LINCTUS 100ML",
+"rate": 200.0
+},
+{
+"id": 126,
+"name": "BENYLIN CHESTY 100ML",
+"rate": 800.0
+},
+{
+"id": 127,
+"name": "BENYLIN CODEINE 100ML",
+"rate": 1200.0
+},
+{
+"id": 128,
+"name": "BENYLIN DRY COUGH 100ML",
+"rate": 1000.0
+},
+{
+"id": 129,
+"name": "BENYLIN ORIGINAL 100ML COUGH SYRUP",
+"rate": 1000.0
+},
+{
+"id": 130,
+"name": "BENYLIN PAEDIATRIC SYRUP",
+"rate": 1000.0
+},
+{
+"id": 131,
+"name": "BENYLIN WET COUGH 100ML SYRUP",
+"rate": 1000.0
+},
+{
+"id": 132,
+"name": "BENZATHINE BENZYLPENICILLIN 2.4 MEGA INJ",
+"rate": 500.0
+},
+{
+"id": 133,
+"name": "BENZHEXOL 5MG TABS",
+"rate": 100.0
+},
+{
+"id": 134,
+"name": "BENZYL BENZOATE 25% APPLICATION",
+"rate": 300.0
+},
+{
+"id": 135,
+"name": "BENZYLPENICILLIN 1 MEGA INJ(XPEN)",
+"rate": 200.0
+},
+{
+"id": 136,
+"name": "BETADINE 125ML MOUTHWASH",
+"rate": 800.0
+},
+{
+"id": 137,
+"name": "BETAMETHASONE AND DEXCHLORPHENIRAMINE TABS",
+"rate": 60.0
+},
+{
+"id": 138,
+"name": "BETAMETHASONE CREAM 20G",
+"rate": 600.0
+},
+{
+"id": 139,
+"name": "BETAMETHASONE DIPROPIONATE GENTAMYCIN AND CLOTRIMAZOLE CREAM",
+"rate": 450.0
+},
+{
+"id": 140,
+"name": "BETAPYNE TABS",
+"rate": 55.0
+},
+{
+"id": 141,
+"name": "BIN LINERS 18*36",
+"rate": 50.0
+},
+{
+"id": 142,
+"name": "BIN LINERS 24*38",
+"rate": 50.0
+},
+{
+"id": 143,
+"name": "BIN LINERS 90CM*100CM",
+"rate": 60.0
+},
+{
+"id": 144,
+"name": "BIO CHEMISTRY ROLL PAPERS",
+"rate": 200.0
+},
+{
+"id": 145,
+"name": "BIOPSY NEEDLE G16",
+"rate": 7000.0
+},
+{
+"id": 146,
+"name": "BISACODYL 5MG TABS",
+"rate": 20.0
+},
+{
+"id": 147,
+"name": "BISACODYL SUPPOSITORY 10MG",
+"rate": 200.0
+},
+{
+"id": 148,
+"name": "BISACODYL SUPPOSITORY 2MG",
+"rate": 150.0
+},
+{
+"id": 149,
+"name": "BLACK BRAIDED SILK 4.0",
+"rate": 1000.0
+},
+{
+"id": 150,
+"name": "BLOOD COLLECTION NEEDLES",
+"rate": 0.0
+},
+{
+"id": 151,
+"name": "BLOOD GIVING SET",
+"rate": 100.0
+},
+{
+"id": 152,
+"name": "BLOOD GROUPING A,B & D",
+"rate": 900.0
+},
+{
+"id": 153,
+"name": "BLOOD GROUPING ANTISERAS A B D",
+"rate": 0.0
+},
+{
+"id": 154,
+"name": "BLUE TIPS",
+"rate": 0.0
+},
+{
+"id": 155,
+"name": "BLUE TOP VACUTAINERS",
+"rate": 0.0
+},
+{
+"id": 156,
+"name": "BONNISAN SYRUP",
+"rate": 550.0
+},
+{
+"id": 157,
+"name": "BP MACHINE CUFFS",
+"rate": 3000.0
+},
+{
+"id": 158,
+"name": "BROMELAIN/CHYMOTRIPSIN2MG/PAPAIN/SERRATIOPEPTIDASE (TAVENZA) CAPS",
+"rate": 85.0
+},
+{
+"id": 159,
+"name": "BROMOCRIPTINE 1 DOSE",
+"rate": 100.0
+},
+{
+"id": 160,
+"name": "BROMOCRIPTINE 2.5MG TABS",
+"rate": 80.0
+},
+{
+"id": 161,
+"name": "BROXOL 100ML SYRUP",
+"rate": 350.0
+},
+{
+"id": 162,
+"name": "BRUCELLA KIT",
+"rate": 850.0
+},
+{
+"id": 163,
+"name": "BRUSTAN 100ML SUSP",
+"rate": 600.0
+},
+{
+"id": 164,
+"name": "BRUSTAN TABS",
+"rate": 25.0
+},
+{
+"id": 165,
+"name": "BULB SUCKER",
+"rate": 500.0
+},
+{
+"id": 166,
+"name": "BUPIVACAINE (MARCAINE HEAVY) 0.25% HCL INJ",
+"rate": 1500.0
+},
+{
+"id": 167,
+"name": "BUPIVACAINE (MARCAINE HEAVY) 0.5% IN 4ML AMPOULE SPINAL",
+"rate": 1000.0
+},
+{
+"id": 168,
+"name": "BUPIVACAINE 0.5% HCL INJ 20ML",
+"rate": 1000.0
+},
+{
+"id": 169,
+"name": "FERICOVIT SYRUP 250ML",
+"rate": 500.0
+},
+{
+"id": 170,
+"name": "BYOFER SYRUP 200ML",
+"rate": 800.0
+},
+{
+"id": 171,
+"name": "CACHNERVE CAPS",
+"rate": 90.0
+},
+{
+"id": 172,
+"name": "CADISTIN SYRUP 100ML",
+"rate": 500.0
+},
+{
+"id": 173,
+"name": "CALAMINE LOTION 100ML",
+"rate": 250.0
+},
+{
+"id": 174,
+"name": "CALCANEAL SOLES",
+"rate": 5000.0
+},
+{
+"id": 175,
+"name": "CALCIUM GLUCONATE 100MG/ML INJ",
+"rate": 1500.0
+},
+{
+"id": 176,
+"name": "CALCIUM HYDROXIDE",
+"rate": 4500.0
+},
+{
+"id": 177,
+"name": "CALCIUM SUPPLMENTS",
+"rate": 35.0
+},
+{
+"id": 178,
+"name": "CALPOL 100ML SUSP",
+"rate": 600.0
+},
+{
+"id": 179,
+"name": "CANDID MOUTH PAINT",
+"rate": 400.0
+},
+{
+"id": 180,
+"name": "CANDID V3 200MG TABS",
+"rate": 300.0
+},
+{
+"id": 181,
+"name": "CANNULAR PURPLE",
+"rate": 150.0
+},
+{
+"id": 182,
+"name": "CARBAMAZEPINE 200MG TABS",
+"rate": 30.0
+},
+{
+"id": 183,
+"name": "CARBOCISTEINE + PROMETHAZINE (RHINATHIOL) 125ML SYRUP",
+"rate": 550.0
+},
+{
+"id": 184,
+"name": "CARBONYL IRON CAPS",
+"rate": 0.0
+},
+{
+"id": 185,
+"name": "CARVEDILOL 6.25MG TABS",
+"rate": 50.0
+},
+{
+"id": 186,
+"name": "CATAFLAM 120ML SUSP",
+"rate": 1500.0
+},
+{
+"id": 187,
+"name": "CATAFLAM TABS",
+"rate": 100.0
+},
+{
+"id": 188,
+"name": "CATHETER MOUNT",
+"rate": 1000.0
+},
+{
+"id": 189,
+"name": "CAUSTIC PENCIL",
+"rate": 1500.0
+},
+{
+"id": 190,
+"name": "CEFADROXIL 125MG/5ML DRY SYRUP",
+"rate": 300.0
+},
+{
+"id": 191,
+"name": "CEFADROXIL 250MG/5ML DRY SYRUP",
+"rate": 450.0
+},
+{
+"id": 192,
+"name": "CEFADROXIL 500MG",
+"rate": 50.0
+},
+{
+"id": 193,
+"name": "NITROUS GAS 8.5M",
+"rate": 70000.0
+},
+{
+"id": 194,
+"name": "CEFALEXIN 125MG/5ML 100ML SUSP",
+"rate": 300.0
+},
+{
+"id": 195,
+"name": "CEFALEXIN 500MG CAPS",
+"rate": 40.0
+},
+{
+"id": 196,
+"name": "CEFIXIME 100ML SUSP",
+"rate": 350.0
+},
+{
+"id": 197,
+"name": "CEFIXIME 200MG CAPS",
+"rate": 30.0
+},
+{
+"id": 198,
+"name": "CEFIXIME 400MG TABS",
+"rate": 70.0
+},
+{
+"id": 199,
+"name": "CEFIXIME 60ML SUSP",
+"rate": 300.0
+},
+{
+"id": 200,
+"name": "CEFIXIME/CLAVULONATE 200MG/125MG (C-CLAV) TABS",
+"rate": 100.0
+},
+{
+"id": 201,
+"name": "CEFIXIME/CLAVULONATE 50MG/31.25MG (C-CLAV) SUSP",
+"rate": 800.0
+},
+{
+"id": 202,
+"name": "CEFOTAZIME SODIUM 1G INJ",
+"rate": 800.0
+},
+{
+"id": 203,
+"name": "CEFTAZIDIME 1.0G INJ",
+"rate": 1000.0
+},
+{
+"id": 204,
+"name": "CEFTRIAXONE 1G INJ",
+"rate": 350.0
+},
+{
+"id": 205,
+"name": "CEFTRIAXONE SALBACTAM 1.5MG INJ",
+"rate": 1000.0
+},
+{
+"id": 206,
+"name": "CEFUROXIME 1.5G (ZINACEF-1.5G) INJ",
+"rate": 700.0
+},
+{
+"id": 207,
+"name": "CEFUROXIME 125MG/5ML SUSPENSION",
+"rate": 500.0
+},
+{
+"id": 208,
+"name": "ETORICOXIB AND PARACETAMOL TABS (ETOXPAR)",
+"rate": 50.0
+},
+{
+"id": 209,
+"name": "CEFUROXIME 250MG TABLETS",
+"rate": 30.0
+},
+{
+"id": 210,
+"name": "CEFUROXIME 250MG/5ML SUSPENSION",
+"rate": 700.0
+},
+{
+"id": 211,
+"name": "DENTAL ALGINATE",
+"rate": 5000.0
+},
+{
+"id": 212,
+"name": "CEFUROXIME 750MG (ZINACEF 750MG) INJ",
+"rate": 700.0
+},
+{
+"id": 213,
+"name": "CEFUROXIME 750MG INJ",
+"rate": 500.0
+},
+{
+"id": 214,
+"name": "CEFUROXIME AXETIL 500MG TABS",
+"rate": 50.0
+},
+{
+"id": 215,
+"name": "DENTAL STONE",
+"rate": 6000.0
+},
+{
+"id": 216,
+"name": "CELECOXIB (COX-B) 200MG TABS",
+"rate": 70.0
+},
+{
+"id": 217,
+"name": "CEPHALEXIN 250MG CAPS",
+"rate": 10.0
+},
+{
+"id": 218,
+"name": "CEREBROPROTEIN 90MG TABS",
+"rate": 60.0
+},
+{
+"id": 219,
+"name": "CERVICAL COLLAR",
+"rate": 7000.0
+},
+{
+"id": 220,
+"name": "CETRIZINE 10MG TABS",
+"rate": 20.0
+},
+{
+"id": 221,
+"name": "CETRIZINE 60ML SYRUP",
+"rate": 250.0
+},
+{
+"id": 222,
+"name": "CHAGUO LANGU",
+"rate": 200.0
+},
+{
+"id": 223,
+"name": "CHLORAMPHENICOL 100ML SUSP",
+"rate": 250.0
+},
+{
+"id": 224,
+"name": "CHLORHEXIDINE GAUZE",
+"rate": 500.0
+},
+{
+"id": 225,
+"name": "CHLORHEXIDINE GLUCONATE GEL",
+"rate": 250.0
+},
+{
+"id": 226,
+"name": "CHLORHEXIDINE SOLUTION 10ML",
+"rate": 250.0
+},
+{
+"id": 227,
+"name": "CHLORPHENAMINE 10MG/ML INJ",
+"rate": 200.0
+},
+{
+"id": 228,
+"name": "CHLORPHENIRAMINE 4MG TABS",
+"rate": 5.0
+},
+{
+"id": 229,
+"name": "CHLORPHENIRAMINE 60ML SYRUP",
+"rate": 200.0
+},
+{
+"id": 230,
+"name": "CHLORPROMAZINE 100MG TABS",
+"rate": 30.0
+},
+{
+"id": 231,
+"name": "CHLORPROMAZINE 12.5MG/ML INJ",
+"rate": 500.0
+},
+{
+"id": 232,
+"name": "CHLORZOXAZONE AND PARACETAMOL 250MG/325MG (MYOCOR) TABLETS",
+"rate": 50.0
+},
+{
+"id": 233,
+"name": "CHLORZOXAZONE/ PARACETAMOL 250MG/325MG (MYOSPAZ) TABS",
+"rate": 50.0
+},
+{
+"id": 234,
+"name": "CHLORAMPHENICAL SODIUM INJ 1G",
+"rate": 500.0
+},
+{
+"id": 235,
+"name": "CHOLERA ANTIGEN TEST KITS",
+"rate": 2500.0
+},
+{
+"id": 236,
+"name": "CHROMIC CATGUT 1RB",
+"rate": 150.0
+},
+{
+"id": 237,
+"name": "CHROMIC CATGUT 2.0 RB",
+"rate": 100.0
+},
+{
+"id": 238,
+"name": "CHROMIC CATGUT 3.0 RB",
+"rate": 0.0
+},
+{
+"id": 239,
+"name": "CIDEX 5LTR",
+"rate": 5000.0
+},
+{
+"id": 240,
+"name": "CIPLADON 1000MG TABS",
+"rate": 70.0
+},
+{
+"id": 241,
+"name": "CIPLADON 500MG TABS",
+"rate": 50.0
+},
+{
+"id": 242,
+"name": "CIPROFLOXACIN 100ML INFUSION",
+"rate": 500.0
+},
+{
+"id": 243,
+"name": "CIPROFLOXACIN 500MG (CIPROINTA) TABS",
+"rate": 20.0
+},
+{
+"id": 244,
+"name": "CIPROFLOXACIN 500MG TABS",
+"rate": 20.0
+},
+{
+"id": 245,
+"name": "CITAL 100ML SYRUP",
+"rate": 600.0
+},
+{
+"id": 246,
+"name": "CLARITHROMYCIN 250MG TABS",
+"rate": 40.0
+},
+{
+"id": 247,
+"name": "CLARITHROMYCIN 500MG TABS",
+"rate": 60.0
+},
+{
+"id": 248,
+"name": "CLEXANE 40MG INJ",
+"rate": 2500.0
+},
+{
+"id": 249,
+"name": "CLEXANE 80MG INJ",
+"rate": 3500.0
+},
+{
+"id": 250,
+"name": "URALIME ALKALINIZER SATCHET 4G",
+"rate": 50.0
+},
+{
+"id": 251,
+"name": "CLINDAMYCIN 300MG CAPSULES (DALACIN C)",
+"rate": 150.0
+},
+{
+"id": 252,
+"name": "CLINDAMYCIN 300MG/4ML INJ",
+"rate": 500.0
+},
+{
+"id": 253,
+"name": "DAFETY SM 100MG",
+"rate": 150.0
+},
+{
+"id": 254,
+"name": "CLINDAMYCIN HYDROCHLORIDE 300MG CAPS",
+"rate": 40.0
+},
+{
+"id": 255,
+"name": "CLINICAL THERMOMETER",
+"rate": 500.0
+},
+{
+"id": 256,
+"name": "CLOBETASOL CREAM",
+"rate": 800.0
+},
+{
+"id": 257,
+"name": "CLOMIPHENE CITRATE TABLETS 50MG",
+"rate": 200.0
+},
+{
+"id": 258,
+"name": "CLOTRIMAZOLE 100MG VAGINAL PESSARIES",
+"rate": 75.0
+},
+{
+"id": 259,
+"name": "CLOTRIMAZOLE CREAM 1% 20MG",
+"rate": 150.0
+},
+{
+"id": 260,
+"name": "CLOTRIMAZOLE PESSARIES 200MG",
+"rate": 90.0
+},
+{
+"id": 261,
+"name": "CLOTRIMAZOLE PESSARIES 500MG",
+"rate": 300.0
+},
+{
+"id": 262,
+"name": "CANDID POWDER 30G",
+"rate": 600.0
+},
+{
+"id": 263,
+"name": "CLOTRIMAZOLE VAGINAL CREAM",
+"rate": 500.0
+},
+{
+"id": 264,
+"name": "SOLUBLE INSULIN PER UNIT (ACTRAPID)",
+"rate": 20.0
+},
+{
+"id": 265,
+"name": "CLOZOLE B CREAM",
+"rate": 250.0
+},
+{
+"id": 266,
+"name": "CO-AMOXICLAV INJ",
+"rate": 1200.0
+},
+{
+"id": 267,
+"name": "COFZIT SYRUP (CHLORPHENIRAMINE/AMMONIUM CHLORIDE/SODIUM CITRATE/MENTHOL 2MG/150MG/5MG/1.1MG)) 100ML",
+"rate": 250.0
+},
+{
+"id": 268,
+"name": "COFZIT SYRUP (CHLORPHENIRAMINE/AMMONIUM CHLORIDE/SODIUM CITRATE/MENTHOL 2MG/150MG/5MG/1.1MG)) 60ML",
+"rate": 150.0
+},
+{
+"id": 269,
+"name": "COLDAMOL-P CAPSULES",
+"rate": 20.0
+},
+{
+"id": 270,
+"name": "GAVISCON SYRUP DOUBLE ACTION",
+"rate": 1500.0
+},
+{
+"id": 271,
+"name": "COLECAL D3 60K CAPS",
+"rate": 80.0
+},
+{
+"id": 272,
+"name": "COMBID TABS 50MG",
+"rate": 50.0
+},
+{
+"id": 273,
+"name": "COMPOSITE KIT",
+"rate": 50000.0
+},
+{
+"id": 274,
+"name": "CONSED ADULTS 100ML",
+"rate": 150.0
+},
+{
+"id": 275,
+"name": "CONSED PEADS 60ML",
+"rate": 150.0
+},
+{
+"id": 276,
+"name": "CO-TRIMOXAZOLE 100ML SUSP",
+"rate": 200.0
+},
+{
+"id": 277,
+"name": "CO-TRIMOXAZOLE 480MG TABS",
+"rate": 15.0
+},
+{
+"id": 278,
+"name": "CO-TRIMOXAZOLE 50ML ORAL SUSP",
+"rate": 150.0
+},
+{
+"id": 279,
+"name": "COTRIMOXAZOLE 50ML SSP",
+"rate": 200.0
+},
+{
+"id": 280,
+"name": "CO-TRIMOXAZOLE 50ML SUSPENSION",
+"rate": 100.0
+},
+{
+"id": 281,
+"name": "CO-TRIMOXAZOLE 60ML 240MG",
+"rate": 200.0
+},
+{
+"id": 282,
+"name": "CO-TRIMOXAZOLE 960MG TABS",
+"rate": 30.0
+},
+{
+"id": 283,
+"name": "COTTON WOOL 200GMS",
+"rate": 300.0
+},
+{
+"id": 284,
+"name": "COTTON WOOL 400MG",
+"rate": 500.0
+},
+{
+"id": 285,
+"name": "COVERSLIPS",
+"rate": 100.0
+},
+{
+"id": 286,
+"name": "CPAB MASK",
+"rate": 15000.0
+},
+{
+"id": 287,
+"name": "PCR BOOKLETS (AMBULANCE)",
+"rate": 1000.0
+},
+{
+"id": 288,
+"name": "CREPE BADAGE 2 INCH",
+"rate": 200.0
+},
+{
+"id": 289,
+"name": "CREPE BANDAGE 2",
+"rate": 200.0
+},
+{
+"id": 290,
+"name": "CREPE BANDAGE 4 INCH",
+"rate": 200.0
+},
+{
+"id": 291,
+"name": "CREPE BANDAGE 6 INCH",
+"rate": 300.0
+},
+{
+"id": 292,
+"name": "CRUTCHES LARGE",
+"rate": 3500.0
+},
+{
+"id": 293,
+"name": "CRYSTAL VIOLET",
+"rate": 0.0
+},
+{
+"id": 294,
+"name": "CURVED ELEVATORS",
+"rate": 1500.0
+},
+{
+"id": 295,
+"name": "CYCLE TONE TABLETS",
+"rate": 80.0
+},
+{
+"id": 296,
+"name": "CYPROHEPTADINE (CYPON) SYRUP 100ML",
+"rate": 800.0
+},
+{
+"id": 297,
+"name": "CYPROHEPTADINE (TRIMETABOL) 150ML SYRUP",
+"rate": 1000.0
+},
+{
+"id": 298,
+"name": "CYPROHEPTADINE HCL WITH VITAMIN B-COMPLEX (CYPROACTIN) 100ML",
+"rate": 400.0
+},
+{
+"id": 299,
+"name": "CYPROHEPTADINE HCL WITH VITAMIN B-COMPLEX (CYPROACTIN) 200ML",
+"rate": 650.0
+},
+{
+"id": 300,
+"name": "CYTOTEC 200MG TABS",
+"rate": 500.0
+},
+{
+"id": 301,
+"name": "D50 100ML",
+"rate": 200.0
+},
+{
+"id": 302,
+"name": "DAFLON (DIOSMIN/HESPERIDIN 450MG/50MG) TAB",
+"rate": 80.0
+},
+{
+"id": 303,
+"name": "DEEP FREEZE SPRAY 150ML",
+"rate": 2000.0
+},
+{
+"id": 304,
+"name": "DEEP HEAT 35GM",
+"rate": 600.0
+},
+{
+"id": 305,
+"name": "DEEP HEAT RUB 15MG",
+"rate": 500.0
+},
+{
+"id": 306,
+"name": "DEEP HEAT SPRAY 150ML",
+"rate": 800.0
+},
+{
+"id": 307,
+"name": "DELASED DRY COUGH 100ML SYRUP",
+"rate": 500.0
+},
+{
+"id": 308,
+"name": "DELASED PAEDIATRIC 100ML SYRUP",
+"rate": 500.0
+},
+{
+"id": 309,
+"name": "DENTAL BIPS",
+"rate": 5000.0
+},
+{
+"id": 310,
+"name": "DENTAL BOND",
+"rate": 5000.0
+},
+{
+"id": 311,
+"name": "DENTAL K FILE",
+"rate": 1500.0
+},
+{
+"id": 312,
+"name": "DENTAL MEDICAINE",
+"rate": 10000.0
+},
+{
+"id": 313,
+"name": "DENTAL ROUNDED BAR",
+"rate": 500.0
+},
+{
+"id": 314,
+"name": "DENTAL STRAIGHT BUR",
+"rate": 500.0
+},
+{
+"id": 315,
+"name": "DENTAL SUCTION TIP",
+"rate": 1000.0
+},
+{
+"id": 316,
+"name": "DENTAL TRAY",
+"rate": 5000.0
+},
+{
+"id": 317,
+"name": "DEPO - MEDROL (METHYL PREDNISOLONE 40MG) INJ",
+"rate": 1200.0
+},
+{
+"id": 318,
+"name": "DERMA CALM 20G CREAM",
+"rate": 500.0
+},
+{
+"id": 319,
+"name": "DESLORADINE (AERIUS) SYRUP 150ML",
+"rate": 1500.0
+},
+{
+"id": 320,
+"name": "DENTAL BITE BLOCK",
+"rate": 1200.0
+},
+{
+"id": 321,
+"name": "DESLORATADINE (AERIUS) TABS",
+"rate": 100.0
+},
+{
+"id": 322,
+"name": "DESLORATADINE 2.5MG/5ML SYRUP",
+"rate": 500.0
+},
+{
+"id": 323,
+"name": "DESLORATADINE 5MG TABS",
+"rate": 70.0
+},
+{
+"id": 324,
+"name": "DEXAMETHASONE 4MG TABS",
+"rate": 10.0
+},
+{
+"id": 325,
+"name": "DEXAMETHASONE 4MG INJ",
+"rate": 250.0
+},
+{
+"id": 326,
+"name": "DEXAMETHASONE 4MG/1ML INJ",
+"rate": 200.0
+},
+{
+"id": 327,
+"name": "DEXAMETHASONE EYE DROPS",
+"rate": 400.0
+},
+{
+"id": 328,
+"name": "DEXTROSE 10% SOLUTION",
+"rate": 500.0
+},
+{
+"id": 329,
+"name": "DEXTROSE 5% SOLUTION",
+"rate": 600.0
+},
+{
+"id": 330,
+"name": "DEXTROSE 50% 100ML SOLUTION",
+"rate": 500.0
+},
+{
+"id": 331,
+"name": "DEXTROSE IN NORMAL SALINE",
+"rate": 700.0
+},
+{
+"id": 332,
+"name": "DEXTROSE IN NORMAL SALINE(DNS)",
+"rate": 700.0
+},
+{
+"id": 333,
+"name": "DIAZEPAM 5MG TABS",
+"rate": 30.0
+},
+{
+"id": 334,
+"name": "DIAZEPAM 5MG/ML INJ",
+"rate": 500.0
+},
+{
+"id": 335,
+"name": "ANTI-COLIC DROPS",
+"rate": 400.0
+},
+{
+"id": 336,
+"name": "DICLOFENAC 100MG -CR (DOLAR-CR) TABS",
+"rate": 50.0
+},
+{
+"id": 337,
+"name": "DICLOFENAC 100MG SR TABS",
+"rate": 30.0
+},
+{
+"id": 338,
+"name": "DICLOFENAC 100MG SUPPOSITORIES",
+"rate": 100.0
+},
+{
+"id": 339,
+"name": "DICLOFENAC 50MG TABS",
+"rate": 20.0
+},
+{
+"id": 340,
+"name": "DICLOFENAC GEL 20G",
+"rate": 200.0
+},
+{
+"id": 341,
+"name": "DICLOFENAC SODIUM 75MG/3ML INJ",
+"rate": 200.0
+},
+{
+"id": 342,
+"name": "DICLOFENAC/PARACETAMOL/CHLORZPXAZONE 5OMG/325MG/250MG TAB",
+"rate": 30.0
+},
+{
+"id": 343,
+"name": "DICLOFENAC/PARACETAMOL/SERRATIOPEPTIDASE 50MG/500MG/10MG (ENZOFLAM) TABS",
+"rate": 70.0
+},
+{
+"id": 344,
+"name": "DIGEVA 170ML SUSP",
+"rate": 500.0
+},
+{
+"id": 345,
+"name": "DIHYDROARTEMISININ/PIPERAQUINE 40MG/320MG TABS",
+"rate": 50.0
+},
+{
+"id": 346,
+"name": "DIHYDROARTEMISININ/PIPERAQUINE 40MG/320MG TABS (P-ALAXIN ) TABS",
+"rate": 50.0
+},
+{
+"id": 347,
+"name": "DIHYDROARTEMISININ/PIPERAQUINE 80MG/640MG 80ML (P-ALAXIN) ORAL POWDER SYRUP",
+"rate": 350.0
+},
+{
+"id": 348,
+"name": "DIOSMIN/HESPERIDIN 450MG/50MG TABLETS",
+"rate": 50.0
+},
+{
+"id": 349,
+"name": "DIPIFER 200ML SYRUP",
+"rate": 800.0
+},
+{
+"id": 350,
+"name": "DIPIFER 5ML INJ",
+"rate": 2000.0
+},
+{
+"id": 351,
+"name": "DIPROFOS INJ",
+"rate": 2000.0
+},
+{
+"id": 352,
+"name": "DIPROFOS-GENERIC (BETAMETHASONE DIPROPIONATE & BETAMETHASONE NA PHOSPHATE) INJ)",
+"rate": 2000.0
+},
+{
+"id": 353,
+"name": "DIRACIP M 100ML SUSP",
+"rate": 500.0
+},
+{
+"id": 354,
+"name": "DIRACIP M TABS",
+"rate": 20.0
+},
+{
+"id": 355,
+"name": "DOBESIL CAPSULES 500MG",
+"rate": 60.0
+},
+{
+"id": 356,
+"name": "DOLOWIN - SR TABS",
+"rate": 75.0
+},
+{
+"id": 357,
+"name": "CARBIMAZOLE 5MG TABLETS",
+"rate": 15.0
+},
+{
+"id": 358,
+"name": "ORENT SACHETS",
+"rate": 160.0
+},
+{
+"id": 359,
+"name": "DOMPERIDONE 10MG TABS",
+"rate": 40.0
+},
+{
+"id": 360,
+"name": "DOMPERIDONE SUSP",
+"rate": 300.0
+},
+{
+"id": 361,
+"name": "DOXYCYCLINE 100MG CAPS",
+"rate": 15.0
+},
+{
+"id": 362,
+"name": "DOXYLAMINE/PYRIDOXINE (NOSIC) TABLETS",
+"rate": 30.0
+},
+{
+"id": 363,
+"name": "DRUGS",
+"rate": 200.0
+},
+{
+"id": 364,
+"name": "DUPHASTON 10MG TABS",
+"rate": 150.0
+},
+{
+"id": 365,
+"name": "ELASTIC CREPE BANDAGE 4",
+"rate": 200.0
+},
+{
+"id": 366,
+"name": "ELASTOPLAST",
+"rate": 5.0
+},
+{
+"id": 367,
+"name": "ENALAPRIL 10MG TABS",
+"rate": 20.0
+},
+{
+"id": 368,
+"name": "ENALAPRIL 20MG TABS",
+"rate": 20.0
+},
+{
+"id": 369,
+"name": "ENALAPRIL 5MG TABS",
+"rate": 15.0
+},
+{
+"id": 370,
+"name": "ENDOPROST FOR PPH INJ",
+"rate": 2500.0
+},
+{
+"id": 371,
+"name": "ENDOTRACHEAL TUBE",
+"rate": 600.0
+},
+{
+"id": 372,
+"name": "ENOXAPARIN 60MG/0.6ML (LOW MOLECULAR WEIGHT HEPARIN) INJ",
+"rate": 2000.0
+},
+{
+"id": 373,
+"name": "ENTAMAXIN",
+"rate": 300.0
+},
+{
+"id": 374,
+"name": "ENTEROGERMINA VIAL 5ML",
+"rate": 150.0
+},
+{
+"id": 375,
+"name": "EPHEDRINE 0.5% PAEDS NOSAL DROPS 10ML",
+"rate": 200.0
+},
+{
+"id": 376,
+"name": "EPHEDRINE 1% ADULT 10ML NASAL DROP",
+"rate": 250.0
+},
+{
+"id": 377,
+"name": "EPHEDRINE HCL 30MG/1ML INJ",
+"rate": 1000.0
+},
+{
+"id": 378,
+"name": "EPILIM CHRONO 300MG TAB",
+"rate": 70.0
+},
+{
+"id": 379,
+"name": "EROSTIN 60ML SUSPENSION",
+"rate": 350.0
+},
+{
+"id": 380,
+"name": "ERYTHROMYCIN 125MG 100ML SUSP",
+"rate": 350.0
+},
+{
+"id": 381,
+"name": "ERYTHROMYCIN 125MG/5ML 100ML SUSP",
+"rate": 250.0
+},
+{
+"id": 382,
+"name": "ERYTHROMYCIN 250MG",
+"rate": 20.0
+},
+{
+"id": 383,
+"name": "ERYTHROMYCIN 250MG TABS",
+"rate": 20.0
+},
+{
+"id": 384,
+"name": "ERYTHROMYCIN 500MG TABS",
+"rate": 30.0
+},
+{
+"id": 385,
+"name": "ESOMEPRAZOLE 20MG CAPS",
+"rate": 20.0
+},
+{
+"id": 386,
+"name": "ESOMEPRAZOLE 40MG CAPS",
+"rate": 30.0
+},
+{
+"id": 387,
+"name": "ESOMEPRAZOLE 40MG INJ",
+"rate": 450.0
+},
+{
+"id": 388,
+"name": "ESOMEPRAZOLE 40MG TABS (ESONEA-40)",
+"rate": 50.0
+},
+{
+"id": 389,
+"name": "ESSENTIAL PACK",
+"rate": 500.0
+},
+{
+"id": 390,
+"name": "ETCHANTS",
+"rate": 2000.0
+},
+{
+"id": 391,
+"name": "ETHAMSYLATE 250MG/2ML (SYLATE) INJ",
+"rate": 500.0
+},
+{
+"id": 392,
+"name": "ETHYLENEDIAMIDE TETRAACETIC ACID (EDTA)",
+"rate": 4500.0
+},
+{
+"id": 393,
+"name": "ETONOGESTREL 68MG (IMPLANON) IMPLANT",
+"rate": 2000.0
+},
+{
+"id": 394,
+"name": "ETORICOXIB 120MG TABS",
+"rate": 100.0
+},
+{
+"id": 395,
+"name": "ETORICOXIB 60MG TABS",
+"rate": 40.0
+},
+{
+"id": 396,
+"name": "ETORICOXIB 90MG TABS",
+"rate": 90.0
+},
+{
+"id": 397,
+"name": "FACID HC 2% OINTMENT 15G",
+"rate": 250.0
+},
+{
+"id": 398,
+"name": "FD LIGNOCAINE",
+"rate": 20000.0
+},
+{
+"id": 399,
+"name": "FEBICO 200ML SYRUP",
+"rate": 450.0
+},
+{
+"id": 400,
+"name": "FEEDING TUBE S18",
+"rate": 200.0
+},
+{
+"id": 401,
+"name": "FEEDING TUBE S4",
+"rate": 200.0
+},
+{
+"id": 402,
+"name": "FENTANYL CITRATE INJ 100MG",
+"rate": 1000.0
+},
+{
+"id": 403,
+"name": "FERROUS 150MG/FOLIC ACID/ZINC/VIT B1/B2/B3/B6/B12 (ZENGLOBIN) SYRUP 200ML",
+"rate": 500.0
+},
+{
+"id": 404,
+"name": "FERTILADY TABS",
+"rate": 100.0
+},
+{
+"id": 405,
+"name": "FEXOFENADINE 180MG TABS",
+"rate": 50.0
+},
+{
+"id": 406,
+"name": "FEXOFENADINE-180 (XONADINE-180) TABS",
+"rate": 50.0
+},
+{
+"id": 407,
+"name": "FIELD STAIN A",
+"rate": 0.0
+},
+{
+"id": 408,
+"name": "FIELD STAIN B",
+"rate": 0.0
+},
+{
+"id": 409,
+"name": "FINASTERIDE,TAMSULOSIN HYDROCHLORIDE TABS",
+"rate": 100.0
+},
+{
+"id": 410,
+"name": "FINECARE CRP",
+"rate": 2000.0
+},
+{
+"id": 411,
+"name": "FINECARE ESTROGEN STRIPS",
+"rate": 2500.0
+},
+{
+"id": 412,
+"name": "FINECARE HBA1C",
+"rate": 2000.0
+},
+{
+"id": 413,
+"name": "FINECARE PROGESTERON STRIPS",
+"rate": 2500.0
+},
+{
+"id": 414,
+"name": "FINECARE T3",
+"rate": 2000.0
+},
+{
+"id": 415,
+"name": "FINECARE T4",
+"rate": 2000.0
+},
+{
+"id": 416,
+"name": "FINECARE TSH",
+"rate": 2000.0
+},
+{
+"id": 417,
+"name": "FLAMORYL S (CHLORZOXAZONE/DICLOFENAC/PARACETAMOL)",
+"rate": 30.0
+},
+{
+"id": 418,
+"name": "FLATAMEAL-DS 200ML",
+"rate": 800.0
+},
+{
+"id": 419,
+"name": "MOUTH MIRROR",
+"rate": 800.0
+},
+{
+"id": 420,
+"name": "FLOGERMINA 5ML SUSP",
+"rate": 150.0
+},
+{
+"id": 421,
+"name": "FLORASTAR KIDS",
+"rate": 100.0
+},
+{
+"id": 422,
+"name": "FLOW METER",
+"rate": 7000.0
+},
+{
+"id": 423,
+"name": "FLOXAPEN 500MG INJ",
+"rate": 500.0
+},
+{
+"id": 424,
+"name": "FLUCLOXACILIN 250MG CAPS",
+"rate": 20.0
+},
+{
+"id": 425,
+"name": "FLUCLOXACILIN 500MG CAPS",
+"rate": 30.0
+},
+{
+"id": 426,
+"name": "FLUCLOXACILLIN 125MG/5ML 0RAL SOLUTION (100ML)",
+"rate": 350.0
+},
+{
+"id": 427,
+"name": "FLUCLOXACILLIN 500MG INJ",
+"rate": 500.0
+},
+{
+"id": 428,
+"name": "FLUCONAZOLE 150MG CAPS",
+"rate": 20.0
+},
+{
+"id": 429,
+"name": "FLUCONAZOLE 150MG/AZITHROMYCIN 1G/SECNIDAZOLE 1G (COMBIKIT)",
+"rate": 600.0
+},
+{
+"id": 430,
+"name": "FLUCONAZOLE 200MG CAPS",
+"rate": 100.0
+},
+{
+"id": 431,
+"name": "FLUCONAZOLE 200MG TABS",
+"rate": 100.0
+},
+{
+"id": 432,
+"name": "FLUCONAZOLE 50MG/5ML 35ML SUSP",
+"rate": 600.0
+},
+{
+"id": 433,
+"name": "FLUCONAZOLE I.V INJ",
+"rate": 800.0
+},
+{
+"id": 434,
+"name": "FLUGONE-P+ 120ML SUSP",
+"rate": 400.0
+},
+{
+"id": 435,
+"name": "FLUNARIZINE 10MG TABLETS",
+"rate": 100.0
+},
+{
+"id": 436,
+"name": "FLUNITRAZEPAM 1MG TABLETS",
+"rate": 200.0
+},
+{
+"id": 437,
+"name": "FLUOXETINE 20MG CAPS",
+"rate": 70.0
+},
+{
+"id": 438,
+"name": "FLUTICASONE PROPIONATE BP 50MICROGRAM/SPRAY (FLONASPRAY)",
+"rate": 1000.0
+},
+{
+"id": 439,
+"name": "FOLIC ACID 5MG TABS",
+"rate": 5.0
+},
+{
+"id": 440,
+"name": "FOLLEY CATHETER SIZE 16",
+"rate": 500.0
+},
+{
+"id": 441,
+"name": "FOLLEY CATHETER SIZE 18",
+"rate": 500.0
+},
+{
+"id": 442,
+"name": "FOPYN GEL",
+"rate": 400.0
+},
+{
+"id": 443,
+"name": "FORMACRESAL",
+"rate": 5000.0
+},
+{
+"id": 444,
+"name": "FORMALINE 3LTR",
+"rate": 3000.0
+},
+{
+"id": 445,
+"name": "FORTIFIED BLENDED FOOD (NARISHA) ADULTS 300GMS",
+"rate": 120.0
+},
+{
+"id": 446,
+"name": "FORTIFIED BLENDED FOOD (NARISHA) CHILDREN 200GMS",
+"rate": 100.0
+},
+{
+"id": 447,
+"name": "FUROSEMIDE 10MG/ML IN 2ML INJ",
+"rate": 200.0
+},
+{
+"id": 448,
+"name": "FUROSEMIDE 20MG (LASIX) INJ",
+"rate": 200.0
+},
+{
+"id": 449,
+"name": "FUROSEMIDE 20MG (LASIX) TABS",
+"rate": 40.0
+},
+{
+"id": 450,
+"name": "FUROSEMIDE 40MG TABS",
+"rate": 30.0
+},
+{
+"id": 451,
+"name": "GABAPENTIN 300MG TABS",
+"rate": 60.0
+},
+{
+"id": 452,
+"name": "GACET 125MG SUPPOSITORIES",
+"rate": 150.0
+},
+{
+"id": 453,
+"name": "GACET 250MG SUPPOSITORIES",
+"rate": 200.0
+},
+{
+"id": 454,
+"name": "GASTID 200ML SUSP",
+"rate": 600.0
+},
+{
+"id": 455,
+"name": "GAUZE 1.5KG",
+"rate": 2500.0
+},
+{
+"id": 456,
+"name": "GAUZE 750MG",
+"rate": 1000.0
+},
+{
+"id": 457,
+"name": "GAUZE BANDAGE",
+"rate": 500.0
+},
+{
+"id": 458,
+"name": "GAUZE BANDAGES 4\"",
+"rate": 163.0
+},
+{
+"id": 459,
+"name": "GAUZE DRUM 9X6",
+"rate": 4000.0
+},
+{
+"id": 460,
+"name": "GAUZE ROLLS 1.5KG X-RAYS",
+"rate": 2500.0
+},
+{
+"id": 461,
+"name": "GENERAL KITS",
+"rate": 2500.0
+},
+{
+"id": 462,
+"name": "GENTAMYCIN 80MG/2ML INJ",
+"rate": 200.0
+},
+{
+"id": 463,
+"name": "GENTAMYCIN EYE/EAR DROPS 10ML",
+"rate": 200.0
+},
+{
+"id": 464,
+"name": "GENTAMYCIN EYE/EAR DROPS 5ML",
+"rate": 150.0
+},
+{
+"id": 465,
+"name": "GERMIDINE MOUTHWASH 125ML",
+"rate": 300.0
+},
+{
+"id": 466,
+"name": "GIC FUJI GOLD LABEL",
+"rate": 30000.0
+},
+{
+"id": 467,
+"name": "GIEMSA STOCK SOLUTION",
+"rate": 0.0
+},
+{
+"id": 468,
+"name": "GINSENG,MULTIVITAMINS & MULTIMINERALS SOFTGEL CAPS(REJUKEN)",
+"rate": 60.0
+},
+{
+"id": 469,
+"name": "GLASS IONOMER CEMENT",
+"rate": 3600.0
+},
+{
+"id": 470,
+"name": "GLASS IONOMER CEMENT (FUJI)",
+"rate": 7500.0
+},
+{
+"id": 471,
+"name": "GLIBENCLAMIDE 5MG TABS",
+"rate": 10.0
+},
+{
+"id": 472,
+"name": "GLICLAZIDE 60MG",
+"rate": 50.0
+},
+{
+"id": 473,
+"name": "GLIMEPIRIDE 4MG TABS",
+"rate": 30.0
+},
+{
+"id": 474,
+"name": "GLUCOMET-N TABS",
+"rate": 30.0
+},
+{
+"id": 475,
+"name": "GLUCOSAMINE HCL,CHONDROITIN SULPHATE,MSM,OMEGA 3 TABS (CARTIKEN)",
+"rate": 60.0
+},
+{
+"id": 476,
+"name": "GRAMOCEF-CV (CEFIXIME 200MG/CLAVULANIC ACID 125MG) TABS",
+"rate": 150.0
+},
+{
+"id": 477,
+"name": "GRISEOFULVIN 125MG TABS",
+"rate": 20.0
+},
+{
+"id": 478,
+"name": "GRISEOFULVIN 250MG TABS",
+"rate": 20.0
+},
+{
+"id": 479,
+"name": "GRISEOFULVIN 500MG TABS",
+"rate": 20.0
+},
+{
+"id": 480,
+"name": "GTN (GLYCERYL TRINITRATE 0.4MG/DOSE) SPRAY",
+"rate": 1500.0
+},
+{
+"id": 481,
+"name": "GUTTA PARCHA 25,30",
+"rate": 2000.0
+},
+{
+"id": 482,
+"name": "GUTTA PERCHA POINTS (GP)",
+"rate": 1500.0
+},
+{
+"id": 483,
+"name": "GYNAECOLOGICAL GLOVES",
+"rate": 50.0
+},
+{
+"id": 484,
+"name": "GYNAECOSID TABS (METHYLOESTRADIOL 0.3MG/METHYLOESTRENOLONE 5MG) TABS)",
+"rate": 400.0
+},
+{
+"id": 485,
+"name": "SURE KIT",
+"rate": 2500.0
+},
+{
+"id": 486,
+"name": "H.T.N & DIABETES CHECK UP",
+"rate": 200.0
+},
+{
+"id": 487,
+"name": "HAEMOCELL SOLUTION",
+"rate": 2500.0
+},
+{
+"id": 488,
+"name": "HALOTHANE 250ML INHALATION",
+"rate": 0.0
+},
+{
+"id": 489,
+"name": "HCG (PDT) SERUM TEST KIT",
+"rate": 0.0
+},
+{
+"id": 490,
+"name": "HCG (PDT) URINE TEST KIT",
+"rate": 100.0
+},
+{
+"id": 491,
+"name": "HEAVY CLEAR GOGGLES",
+"rate": 500.0
+},
+{
+"id": 492,
+"name": "HEMFER 200ML SYRUP",
+"rate": 500.0
+},
+{
+"id": 493,
+"name": "HEMFER CAPS",
+"rate": 30.0
+},
+{
+"id": 494,
+"name": "HEMOTON S 250ML",
+"rate": 500.0
+},
+{
+"id": 495,
+"name": "HEPARIN SODIUM 1000 IU/ML INJ",
+"rate": 800.0
+},
+{
+"id": 496,
+"name": "HEPARIN SODIUM INJECTION 5000IU",
+"rate": 1000.0
+},
+{
+"id": 497,
+"name": "HEPATITIS B ANTIGEN (HBsAG TEST KIT)",
+"rate": 0.0
+},
+{
+"id": 498,
+"name": "HERNIA WIRE (WIREMESH) 15*15",
+"rate": 20000.0
+},
+{
+"id": 499,
+"name": "HILFERTIL (PREGMED) TABS",
+"rate": 25.0
+},
+{
+"id": 500,
+"name": "HITCH MOISTURE EXCHANGE (H.M.E) ADULT",
+"rate": 1000.0
+},
+{
+"id": 501,
+"name": "HITCH MOISTURE EXCHANGE (H.M.E) NEONATE",
+"rate": 1000.0
+},
+{
+"id": 502,
+"name": "HITCH MOISTURE EXCHANGE (H.M.E) PAED",
+"rate": 1000.0
+},
+{
+"id": 503,
+"name": "HIV TEST KITS",
+"rate": 0.0
+},
+{
+"id": 504,
+"name": "HIV/SYPHILIS DUO TEST KIT",
+"rate": 800.0
+},
+{
+"id": 505,
+"name": "H-PYLORI ANTIBODY STRIPS",
+"rate": 0.0
+},
+{
+"id": 506,
+"name": "H-PYLORI ANTIGEN STRIPS",
+"rate": 0.0
+},
+{
+"id": 507,
+"name": "HVS SWABS",
+"rate": 0.0
+},
+{
+"id": 508,
+"name": "HYDRALAZINE HCL 20MG INJ (APRESOLINE)",
+"rate": 800.0
+},
+{
+"id": 509,
+"name": "HYDRALAZINE HCL 25MG TABS",
+"rate": 10.0
+},
+{
+"id": 510,
+"name": "HYDROCHLOROTHIAZIDE 25MG TABS",
+"rate": 20.0
+},
+{
+"id": 511,
+"name": "HYDROCHLOROTHIAZIDE 50MG TABS",
+"rate": 30.0
+},
+{
+"id": 512,
+"name": "HYDROCORTISONE 1% CREAM 15G",
+"rate": 200.0
+},
+{
+"id": 513,
+"name": "HYDROCORTISONE 100MG INJ",
+"rate": 200.0
+},
+{
+"id": 514,
+"name": "HYDROCORTISONE EYE DROPS",
+"rate": 300.0
+},
+{
+"id": 515,
+"name": "HYDROGEN PEROXIDE 200ML",
+"rate": 300.0
+},
+{
+"id": 516,
+"name": "HYDROXYCARBAMIDE (HYDROXYUREA) 500MG",
+"rate": 50.0
+},
+{
+"id": 517,
+"name": "HYOSCINE BUTYL BROMIDE (CYCLOPAM) 30ML SUSP",
+"rate": 600.0
+},
+{
+"id": 518,
+"name": "HYOSCINE BUTYL BROMIDE (CYCLOPAM) TABS",
+"rate": 20.0
+},
+{
+"id": 519,
+"name": "HYOSCINE BUTYLBROMIDE 10MG TABS",
+"rate": 10.0
+},
+{
+"id": 520,
+"name": "HYOSCINE BUTYLBROMIDE 20MG/ML INJ",
+"rate": 500.0
+},
+{
+"id": 521,
+"name": "HYPOR DRESS BWT 5X7.2CM (POST OP ADHESIVE DRESSING)",
+"rate": 200.0
+},
+{
+"id": 522,
+"name": "I MOM TABLETS",
+"rate": 80.0
+},
+{
+"id": 523,
+"name": "IBUPROFEN + PARACETAMOL 325MG/400MG (FINMOL) TABS",
+"rate": 15.0
+},
+{
+"id": 524,
+"name": "IBUPROFEN 125MG/5ML 100ML SUSP",
+"rate": 150.0
+},
+{
+"id": 525,
+"name": "IBUPROFEN 200/5ML SUSP 60ML",
+"rate": 200.0
+},
+{
+"id": 526,
+"name": "IBUPROFEN 200MG TABS",
+"rate": 10.0
+},
+{
+"id": 527,
+"name": "IBUPROFEN 400MG TABS",
+"rate": 15.0
+},
+{
+"id": 528,
+"name": "IBUPROFEN 60ML SYRUP",
+"rate": 150.0
+},
+{
+"id": 529,
+"name": "IBUPROFEN AND PARACETAMOL 200MG/325MG SYRUP (POWERDOL)",
+"rate": 500.0
+},
+{
+"id": 530,
+"name": "IBUPROFEN/PARACETAMOL 200MG/325MG SYRUP",
+"rate": 400.0
+},
+{
+"id": 531,
+"name": "IBUPROFEN/PARACETAMOL/CAFFEINE (IBUCAP)TABS",
+"rate": 20.0
+},
+{
+"id": 532,
+"name": "IFAS (GENERIC) TABLETS",
+"rate": 5.0
+},
+{
+"id": 533,
+"name": "IFAS TABS",
+"rate": 15.0
+},
+{
+"id": 534,
+"name": "IMGRAN 100MG (SUMATRIPTAN) TABS",
+"rate": 1230.0
+},
+{
+"id": 535,
+"name": "IMIPENEM 500MG AND CILASTATIN 500MG INJ",
+"rate": 1000.0
+},
+{
+"id": 536,
+"name": "IMIQUIMOD 5% (ALDARA) CREAM",
+"rate": 1000.0
+},
+{
+"id": 537,
+"name": "IMMERSION OIL",
+"rate": 0.0
+},
+{
+"id": 538,
+"name": "INDAPAMIDE 1.5MG TABS",
+"rate": 40.0
+},
+{
+"id": 539,
+"name": "INFUSION CANNULA BLUE",
+"rate": 150.0
+},
+{
+"id": 540,
+"name": "INFUSION CANNULA GREEN",
+"rate": 150.0
+},
+{
+"id": 541,
+"name": "INFUSION CANNULA PINK",
+"rate": 150.0
+},
+{
+"id": 542,
+"name": "INFUSION CANNULA YELLOW",
+"rate": 150.0
+},
+{
+"id": 543,
+"name": "INFUSION GIVING SET",
+"rate": 200.0
+},
+{
+"id": 544,
+"name": "INPATIENT FILES",
+"rate": 0.0
+},
+{
+"id": 545,
+"name": "INSULIN SYRINGE 0.5ML",
+"rate": 200.0
+},
+{
+"id": 546,
+"name": "INTRAUTERINE CONTRACEPTIVE DEVICE-375",
+"rate": 1500.0
+},
+{
+"id": 547,
+"name": "INTRAUTERINE CONTRACEPTIVE DEVICE-380A",
+"rate": 1500.0
+},
+{
+"id": 548,
+"name": "INTRODUCER",
+"rate": 1800.0
+},
+{
+"id": 549,
+"name": "IOPA DEVELOPER LIQUID",
+"rate": 3600.0
+},
+{
+"id": 550,
+"name": "IOPA FIXER LIQUID",
+"rate": 3600.0
+},
+{
+"id": 551,
+"name": "IRON SUCROSE INJ",
+"rate": 1000.0
+},
+{
+"id": 552,
+"name": "ISOFLURANE 250 ML INHALATION",
+"rate": 8000.0
+},
+{
+"id": 553,
+"name": "ISORYN (EPHEDRINE 0.5%) PAED NASAL DROP (ANTICONGESTANT)",
+"rate": 100.0
+},
+{
+"id": 554,
+"name": "ITRACONAZOLE 100MG CAPSULE",
+"rate": 50.0
+},
+{
+"id": 555,
+"name": "IUCD",
+"rate": 1500.0
+},
+{
+"id": 556,
+"name": "IVERMECTIN TABLETS USP 12MG",
+"rate": 20.0
+},
+{
+"id": 557,
+"name": "JADELLE",
+"rate": 2000.0
+},
+{
+"id": 558,
+"name": "JIK",
+"rate": 700.0
+},
+{
+"id": 559,
+"name": "JOINTFIX CAPS",
+"rate": 100.0
+},
+{
+"id": 560,
+"name": "JOINTCOMPLEX (CHONDROITIN/MSM/GLUCOSAMINE/CA) TABS",
+"rate": 80.0
+},
+{
+"id": 561,
+"name": "JOINTSOLS CAPS",
+"rate": 60.0
+},
+{
+"id": 562,
+"name": "KETAMINE (KETAMAX) 50MG/ML IN 10ML VIAL",
+"rate": 500.0
+},
+{
+"id": 563,
+"name": "KETOCONAZOLE 200MG TABS",
+"rate": 20.0
+},
+{
+"id": 564,
+"name": "KLEEN ENEMA",
+"rate": 1000.0
+},
+{
+"id": 565,
+"name": "KLY LUBRICATING JELLY",
+"rate": 400.0
+},
+{
+"id": 566,
+"name": "KNEE BRACES (EXTRA LARGE)",
+"rate": 7000.0
+},
+{
+"id": 567,
+"name": "KNEE BRACES (LARGE)",
+"rate": 7000.0
+},
+{
+"id": 568,
+"name": "KNEE BRACES (MEDIUM)",
+"rate": 3500.0
+},
+{
+"id": 569,
+"name": "KOFGON 100ML SYRUP",
+"rate": 250.0
+},
+{
+"id": 570,
+"name": "KOFGON 60ML SYRUP",
+"rate": 100.0
+},
+{
+"id": 571,
+"name": "LABETALOL 100MG TAB",
+"rate": 40.0
+},
+{
+"id": 572,
+"name": "LABETALOL 200MG TAB",
+"rate": 80.0
+},
+{
+"id": 573,
+"name": "LACTIC ACID 50MG,TEA TREE OIL (SHEWASH)",
+"rate": 800.0
+},
+{
+"id": 574,
+"name": "LACTULOSE SOLUTION 100ML",
+"rate": 700.0
+},
+{
+"id": 575,
+"name": "LANCETS",
+"rate": 0.0
+},
+{
+"id": 576,
+"name": "LATEX GLOVES",
+"rate": 10.0
+},
+{
+"id": 577,
+"name": "LATEX POWDER FREE GLOVES",
+"rate": 10.0
+},
+{
+"id": 578,
+"name": "LEVOCETRIZINE DIHYDROCHLORIDE TABS",
+"rate": 50.0
+},
+{
+"id": 579,
+"name": "LEVODOPA/CARDIDOPA 10MG/100MG TAB",
+"rate": 50.0
+},
+{
+"id": 580,
+"name": "LEVODOPA/CARDIDOPA 25MG/100MG TAB",
+"rate": 80.0
+},
+{
+"id": 581,
+"name": "LEVODOPA/CARDIDOPA 25MG/250MG TAB",
+"rate": 100.0
+},
+{
+"id": 582,
+"name": "LEVOFLOXACIN 100ML INFUSION",
+"rate": 400.0
+},
+{
+"id": 583,
+"name": "LEVOFLOXACIN 500MG TABS",
+"rate": 50.0
+},
+{
+"id": 584,
+"name": "LEVOFLOXACIN 750MG TABS",
+"rate": 75.0
+},
+{
+"id": 585,
+"name": "LEVONORGESTRAL TABS (3 CYCLE)",
+"rate": 200.0
+},
+{
+"id": 586,
+"name": "LEVOTHYROXINE 25MG TABLETS",
+"rate": 20.0
+},
+{
+"id": 587,
+"name": "LFT`S CASSETTES 10`S (SEAMTRY)",
+"rate": 3500.0
+},
+{
+"id": 588,
+"name": "LIDOCAINE (LIGNOCAINE) 30ML INJECTION",
+"rate": 250.0
+},
+{
+"id": 589,
+"name": "LIDOCAINE WITH ADRENALINE 30ML",
+"rate": 300.0
+},
+{
+"id": 590,
+"name": "LIGHT CURE MACHINE",
+"rate": 7200.0
+},
+{
+"id": 591,
+"name": "LIPID PROFILE CASSETTES",
+"rate": 3000.0
+},
+{
+"id": 592,
+"name": "LIQUID PARAFFIN 5L",
+"rate": 6000.0
+},
+{
+"id": 593,
+"name": "LOFNAC ROLL-ON 50ML",
+"rate": 500.0
+},
+{
+"id": 594,
+"name": "LONART TABS",
+"rate": 15.0
+},
+{
+"id": 595,
+"name": "LONG DENTAL NEEDLE",
+"rate": 5000.0
+},
+{
+"id": 596,
+"name": "LOOBID 200MG TABS",
+"rate": 50.0
+},
+{
+"id": 597,
+"name": "LOPERAMIDE 2MG CAPS",
+"rate": 50.0
+},
+{
+"id": 598,
+"name": "LOPERAMIDE TABS",
+"rate": 20.0
+},
+{
+"id": 599,
+"name": "LORATADINE 10MG TABS",
+"rate": 20.0
+},
+{
+"id": 600,
+"name": "LORNOXIAM 8MG + PARACETAMOL 500MG TABLETS (LOXIAM PLUS)",
+"rate": 52.0
+},
+{
+"id": 601,
+"name": "LORNOXICAM 8MG (LOXIAM) TAB",
+"rate": 50.0
+},
+{
+"id": 602,
+"name": "LOSARTAN H TABS",
+"rate": 35.0
+},
+{
+"id": 603,
+"name": "LOSARTAN HT TABS",
+"rate": 35.0
+},
+{
+"id": 604,
+"name": "LOSARTAN POTASSIUM & HYDROCHLOROTHIAZIDE 50/12.5MG TABS",
+"rate": 20.0
+},
+{
+"id": 605,
+"name": "LOSARTAN POTASSIUM PLAIN 50MG TABS",
+"rate": 21.43
+},
+{
+"id": 606,
+"name": "LUGOLS IODINE 500ML",
+"rate": 0.0
+},
+{
+"id": 607,
+"name": "M2-TONE TABLETS",
+"rate": 150.0
+},
+{
+"id": 608,
+"name": "MAGIL FORCEP",
+"rate": 4960.0
+},
+{
+"id": 609,
+"name": "MAGNESIUM SULPHATE 10ML INJ",
+"rate": 1000.0
+},
+{
+"id": 610,
+"name": "MAGNOCID 100ML ML",
+"rate": 200.0
+},
+{
+"id": 611,
+"name": "MALARIA RDT KIT",
+"rate": 0.0
+},
+{
+"id": 612,
+"name": "MAMALAIT GRANULES",
+"rate": 2700.0
+},
+{
+"id": 613,
+"name": "MANNITOL INFUSION",
+"rate": 2000.0
+},
+{
+"id": 614,
+"name": "MATERNITY FILE",
+"rate": 200.0
+},
+{
+"id": 615,
+"name": "MATERNITY PADS",
+"rate": 100.0
+},
+{
+"id": 616,
+"name": "MEBENDAZOLE 100MG TABS",
+"rate": 15.0
+},
+{
+"id": 617,
+"name": "MEDICAL ENVELOPES",
+"rate": 5.0
+},
+{
+"id": 618,
+"name": "Medication Name",
+"rate": 0.0
+},
+{
+"id": 619,
+"name": "MEDROXYPROGESTERONE 150MG (DEPO PROVERA)",
+"rate": 300.0
+},
+{
+"id": 620,
+"name": "MEFENAMIC ACID 250MG CAPS",
+"rate": 25.0
+},
+{
+"id": 621,
+"name": "MEFENAMIC ACID 500MG CAPS",
+"rate": 20.0
+},
+{
+"id": 622,
+"name": "MEFENAMIC ACID/DICYCLOMINE 250MG/10MG (MEFTAL-SPAS)",
+"rate": 50.0
+},
+{
+"id": 623,
+"name": "MEFENAMIC ACID/PARACETAMOL (MEFTAL-FORTE)",
+"rate": 50.0
+},
+{
+"id": 624,
+"name": "MEFENAMIC SUSP 50MG/5ML",
+"rate": 100.0
+},
+{
+"id": 625,
+"name": "MELOXICAM 15MG TABS",
+"rate": 20.0
+},
+{
+"id": 626,
+"name": "MELOXICAM 7.5MG TABS",
+"rate": 15.0
+},
+{
+"id": 627,
+"name": "MEROPENEM 1GM I.V",
+"rate": 1000.0
+},
+{
+"id": 628,
+"name": "MEROPENEM 500MG I.V",
+"rate": 500.0
+},
+{
+"id": 629,
+"name": "METALIC SYRINGES",
+"rate": 2000.0
+},
+{
+"id": 630,
+"name": "METERNITY FILE",
+"rate": 0.0
+},
+{
+"id": 631,
+"name": "METFORMIN 500MG TABS",
+"rate": 20.0
+},
+{
+"id": 632,
+"name": "METFORMIN HYDROCHLORIDE 1000MG TABS",
+"rate": 50.0
+},
+{
+"id": 633,
+"name": "METFORMIN HYDROCHLORIDE 850MG TABS",
+"rate": 20.0
+},
+{
+"id": 634,
+"name": "METHYLDOPA 250MG TABS",
+"rate": 20.0
+},
+{
+"id": 635,
+"name": "METOCLOPRAMIDE 10MG TABS",
+"rate": 10.0
+},
+{
+"id": 636,
+"name": "METOCLOPRAMIDE 10MG/2ML INJ",
+"rate": 200.0
+},
+{
+"id": 637,
+"name": "METRONIDAZOLE 100ML SUSP",
+"rate": 300.0
+},
+{
+"id": 638,
+"name": "METRONIDAZOLE 200MG TABS",
+"rate": 10.0
+},
+{
+"id": 639,
+"name": "METRONIDAZOLE 400MG TABS",
+"rate": 15.0
+},
+{
+"id": 640,
+"name": "METRONIDAZOLE 60ML SUSP",
+"rate": 150.0
+},
+{
+"id": 641,
+"name": "METRONIDAZOLE I.V 100ML",
+"rate": 500.0
+},
+{
+"id": 642,
+"name": "METRONIDAZOLE/DILOXANIDE 200MG/250MG TABS",
+"rate": 30.0
+},
+{
+"id": 643,
+"name": "METRONIDAZOLE/DILOXANIDE/DICYCLOMINE 100MG/125MG/12.5MG/ML (ENTAMAXIN) 100ML SUSP",
+"rate": 450.0
+},
+{
+"id": 644,
+"name": "METRONIDAZOLE/DILOXANIDE/DICYCLOMINE 100MG/125MG/12.5MG/ML (ENTAMAXIN) 60ML SUSP",
+"rate": 300.0
+},
+{
+"id": 645,
+"name": "METRONIDAZOLE/DILOXANIDE/DICYCLOMINE 200MG/250MG/10MG (ENTAMAXIN) CAPS",
+"rate": 65.0
+},
+{
+"id": 646,
+"name": "MICROSCOPE SLIDES",
+"rate": 0.0
+},
+{
+"id": 647,
+"name": "MIDAZOLAM 15MG (DORMICUM) INJ",
+"rate": 1000.0
+},
+{
+"id": 648,
+"name": "MIDAZOLAM 15MG (MILAM) TABS",
+"rate": 80.0
+},
+{
+"id": 649,
+"name": "MISSION PLUS",
+"rate": 0.0
+},
+{
+"id": 650,
+"name": "MIXTARD INSULIN 10ML",
+"rate": 2000.0
+},
+{
+"id": 651,
+"name": "MOMETASONE 0.1% W/W 15G",
+"rate": 700.0
+},
+{
+"id": 652,
+"name": "MOMETASONE 0.1% W/W 30G CREAM",
+"rate": 900.0
+},
+{
+"id": 653,
+"name": "MONOCRYL 2.0 REVERSE CUTTING",
+"rate": 2500.0
+},
+{
+"id": 654,
+"name": "MONOCRYL 4.0 REVERSE CUTTING",
+"rate": 2500.0
+},
+{
+"id": 655,
+"name": "MONTECOR-PLUS TABS",
+"rate": 55.0
+},
+{
+"id": 656,
+"name": "MONTELUKAST TABS",
+"rate": 40.0
+},
+{
+"id": 657,
+"name": "MORPHINE 10MG/ML INJ",
+"rate": 1000.0
+},
+{
+"id": 658,
+"name": "MOXIFLOXACIN 400MG (MICROMOX) TABS",
+"rate": 300.0
+},
+{
+"id": 659,
+"name": "MOXIFLOXACIN 400MG TABS",
+"rate": 150.0
+},
+{
+"id": 660,
+"name": "MULTIVITAMIN 100ML SYRUP",
+"rate": 300.0
+},
+{
+"id": 661,
+"name": "MULTIVITAMIN 60ML SYRUP",
+"rate": 100.0
+},
+{
+"id": 662,
+"name": "MULTIVITAMIN SYRUP WITH COD LIVER OLI 100ML",
+"rate": 400.0
+},
+{
+"id": 663,
+"name": "MULTIVITAMIN TABS",
+"rate": 5.0
+},
+{
+"id": 664,
+"name": "MUPIROCIN 2% 15G CREAM",
+"rate": 400.0
+},
+{
+"id": 665,
+"name": "NALOXONE 400MCG/ML AMPOULE",
+"rate": 900.0
+},
+{
+"id": 666,
+"name": "NASAL CANNULAR NEONATE",
+"rate": 200.0
+},
+{
+"id": 667,
+"name": "NASAL CANNUNAR ADULT",
+"rate": 300.0
+},
+{
+"id": 668,
+"name": "NASAL CANNULAR PAEDS",
+"rate": 300.0
+},
+{
+"id": 669,
+"name": "NAT-B CAPS",
+"rate": 60.0
+},
+{
+"id": 670,
+"name": "NAZOMED TABS",
+"rate": 50.0
+},
+{
+"id": 671,
+"name": "NEBULIZATION MASK PEADS",
+"rate": 500.0
+},
+{
+"id": 672,
+"name": "NEBULIZER MASK ADULTS",
+"rate": 500.0
+},
+{
+"id": 673,
+"name": "NEEDLES G21",
+"rate": 5.0
+},
+{
+"id": 674,
+"name": "NEEDLES G23",
+"rate": 5.0
+},
+{
+"id": 675,
+"name": "NEONATAL AMPICILLIN CLOXACILLIN 10ML",
+"rate": 150.0
+},
+{
+"id": 676,
+"name": "NEOPEPTINE DROPS 15ML",
+"rate": 500.0
+},
+{
+"id": 677,
+"name": "NEOSTIGMINE 2.5MG/ML INJ",
+"rate": 300.0
+},
+{
+"id": 678,
+"name": "NERVESOLS CAPS",
+"rate": 50.0
+},
+{
+"id": 679,
+"name": "NEURO-B",
+"rate": 50.0
+},
+{
+"id": 680,
+"name": "NEUROBION FORTE TABS",
+"rate": 45.0
+},
+{
+"id": 681,
+"name": "NEURO-GAME (GABENTIN/METHYLCOBALAMINE 300MG/500MG) TABS",
+"rate": 60.0
+},
+{
+"id": 682,
+"name": "NEUTRAL RED REAGENT",
+"rate": 0.0
+},
+{
+"id": 683,
+"name": "NEXIUM 20MG (ESOMEPRAZOLE 20MG) TABS",
+"rate": 100.0
+},
+{
+"id": 684,
+"name": "NEXIUM 40MG (ESOMEPRAZOLE 40MG) TABS",
+"rate": 150.0
+},
+{
+"id": 685,
+"name": "NHIF INVOICE BOOKS",
+"rate": 0.0
+},
+{
+"id": 686,
+"name": "NICOF 100ML SYRUP",
+"rate": 200.0
+},
+{
+"id": 687,
+"name": "NIFEDIPINE 20MG TABS",
+"rate": 30.0
+},
+{
+"id": 688,
+"name": "NITAZOXANIDE 30ML SUSP",
+"rate": 1000.0
+},
+{
+"id": 689,
+"name": "NITRILE POWDER FREE GLOVES",
+"rate": 20.0
+},
+{
+"id": 690,
+"name": "NITROFURANTOIN 100MG TABS",
+"rate": 20.0
+},
+{
+"id": 691,
+"name": "NOGLUC 5MG TABS",
+"rate": 20.0
+},
+{
+"id": 692,
+"name": "NON REBREATHER OXYGEN MASK ADULTS",
+"rate": 2500.0
+},
+{
+"id": 693,
+"name": "NON REBREATHER OXYGEN MASK NEONATES",
+"rate": 300.0
+},
+{
+"id": 694,
+"name": "NON REBREATHER OXYGEN MASK PAEDIATRIC",
+"rate": 300.0
+},
+{
+"id": 695,
+"name": "NORETHISTERONE 5.0MG TABS",
+"rate": 100.0
+},
+{
+"id": 696,
+"name": "NORFLOXACIN 400MG TABS",
+"rate": 15.0
+},
+{
+"id": 697,
+"name": "NORFLOXACIN AND TINIDAZOLE 400MG/600MG TABLETS (NORZOLE)",
+"rate": 30.0
+},
+{
+"id": 698,
+"name": "NORMAL CONTROL FOR SD1 SEAMATY DRY CHEMISTRY",
+"rate": 10000.0
+},
+{
+"id": 699,
+"name": "SALIVARY EJECTORS",
+"rate": 600.0
+},
+{
+"id": 700,
+"name": "NORMAL SALINE NASAL DROPS 10ML",
+"rate": 150.0
+},
+{
+"id": 701,
+"name": "NORMAL SALINE SOLUTION",
+"rate": 600.0
+},
+{
+"id": 702,
+"name": "NOVOGOLD FOR MEN CAPS",
+"rate": 60.0
+},
+{
+"id": 703,
+"name": "NOVOGOLD FOR WOMEN CAPS",
+"rate": 60.0
+},
+{
+"id": 704,
+"name": "BENZYLPENICILLIN 5 MEGA INJ (XPEN 5MEGA)",
+"rate": 500.0
+},
+{
+"id": 705,
+"name": "NURSES CAPS",
+"rate": 620.0
+},
+{
+"id": 706,
+"name": "NYLON 1 REVERSE CUTTING",
+"rate": 500.0
+},
+{
+"id": 707,
+"name": "NYLON 2 REVERSE CUTTING",
+"rate": 500.0
+},
+{
+"id": 708,
+"name": "NYLON 2.0 REVERSE CUTTING",
+"rate": 500.0
+},
+{
+"id": 709,
+"name": "NYLON 2.0 ROUND BODIED",
+"rate": 500.0
+},
+{
+"id": 710,
+"name": "NYLON 3.0 REVERSE CUTING",
+"rate": 0.0
+},
+{
+"id": 711,
+"name": "NYSTATIN 12ML ORAL SUSP",
+"rate": 150.0
+},
+{
+"id": 712,
+"name": "NYSTATIN 30ML ORAL SUSP",
+"rate": 250.0
+},
+{
+"id": 713,
+"name": "NYSTATIN ORAL DROPS 10ML",
+"rate": 250.0
+},
+{
+"id": 714,
+"name": "O.R.S",
+"rate": 30.0
+},
+{
+"id": 715,
+"name": "O.R.S ELECTROLITE SYRUP",
+"rate": 200.0
+},
+{
+"id": 716,
+"name": "OCCULT BLOOD",
+"rate": 0.0
+},
+{
+"id": 717,
+"name": "OFLOXACIN & ORNIDAZOLE 200MG/500MG TABS",
+"rate": 60.0
+},
+{
+"id": 718,
+"name": "OMEGA-3 CAPSULES",
+"rate": 50.0
+},
+{
+"id": 719,
+"name": "OMEPRAZOLE 20MG CAPS",
+"rate": 20.0
+},
+{
+"id": 720,
+"name": "ON CALL PLUS",
+"rate": 0.0
+},
+{
+"id": 721,
+"name": "ONDANSENTRON SYRUP",
+"rate": 700.0
+},
+{
+"id": 722,
+"name": "ONDANSETRON 2MG/ML IN 2ML INJ",
+"rate": 600.0
+},
+{
+"id": 723,
+"name": "ONDANSETRON 4MG ORALLY DISPERSIBLE TAB",
+"rate": 80.0
+},
+{
+"id": 724,
+"name": "ONDANSETRON INJECTION 4MG/2ML",
+"rate": 250.0
+},
+{
+"id": 725,
+"name": "ONDANSETRON INJECTION 8MG/4ML",
+"rate": 500.0
+},
+{
+"id": 726,
+"name": "OPSITE SPRAY",
+"rate": 1500.0
+},
+{
+"id": 727,
+"name": "OPTICID GEL (SUCRALFATE & OXETACAINE) SUSPENSION",
+"rate": 1000.0
+},
+{
+"id": 728,
+"name": "ORAL REHYDRATION SALT (O.R.S) SATCHETS",
+"rate": 30.0
+},
+{
+"id": 729,
+"name": "ORAL QUICK HIV TEST KITS",
+"rate": 0.0
+},
+{
+"id": 730,
+"name": "ORBIDEX T EYE DROPS",
+"rate": 1000.0
+},
+{
+"id": 731,
+"name": "ORDER BOOK",
+"rate": 0.0
+},
+{
+"id": 732,
+"name": "ORTHOPAEDIC CASTING TAPE",
+"rate": 300.0
+},
+{
+"id": 733,
+"name": "OSTEOCAL TABS",
+"rate": 35.0
+},
+{
+"id": 734,
+"name": "OSTEOCARE PLUS TABS",
+"rate": 35.0
+},
+{
+"id": 735,
+"name": "CALCIUM SYRUP 100ML",
+"rate": 1000.0
+},
+{
+"id": 736,
+"name": "OTOREX EAR DROPS",
+"rate": 500.0
+},
+{
+"id": 737,
+"name": "OXYGEN 1.36",
+"rate": 6000.0
+},
+{
+"id": 738,
+"name": "OXYGEN 1.3M3",
+"rate": 6000.0
+},
+{
+"id": 739,
+"name": "OXYGEN 3.4M3",
+"rate": 6000.0
+},
+{
+"id": 740,
+"name": "OXYGEN 6.8M3",
+"rate": 6000.0
+},
+{
+"id": 741,
+"name": "OXYGEN 8.5M3",
+"rate": 6000.0
+},
+{
+"id": 742,
+"name": "OXYGEN MASKS ADULTS",
+"rate": 300.0
+},
+{
+"id": 743,
+"name": "OXYGEN CANNULAR (PEADS)",
+"rate": 200.0
+},
+{
+"id": 744,
+"name": "OXYGEN KEY",
+"rate": 2400.0
+},
+{
+"id": 745,
+"name": "OXYGEN MASKS NEONATE",
+"rate": 1000.0
+},
+{
+"id": 746,
+"name": "OXYGEN MASKS PAEDS",
+"rate": 1000.0
+},
+{
+"id": 747,
+"name": "OXYTOCIN 10IU/ML INJ",
+"rate": 300.0
+},
+{
+"id": 748,
+"name": "P.A.C (ASPIRIN,CAFFEINE) TABS",
+"rate": 0.0
+},
+{
+"id": 749,
+"name": "PABRINEX (VIT B1,B2,B3,B6 & C,) I.V INJ",
+"rate": 2000.0
+},
+{
+"id": 750,
+"name": "PANTOPRAZOLE 20MG CAPS",
+"rate": 30.0
+},
+{
+"id": 751,
+"name": "PANTOPRAZOLE 40MG (PANTOZED-40) INJ",
+"rate": 1000.0
+},
+{
+"id": 752,
+"name": "PANTOPRAZOLE 40MG TABS",
+"rate": 30.0
+},
+{
+"id": 753,
+"name": "DIAMOND BURS TR21",
+"rate": 1000.0
+},
+{
+"id": 754,
+"name": "PAPER POINT 30",
+"rate": 1000.0
+},
+{
+"id": 755,
+"name": "PAPER POINT 35",
+"rate": 1000.0
+},
+{
+"id": 756,
+"name": "PAPERPOINTS",
+"rate": 1000.0
+},
+{
+"id": 757,
+"name": "PAPSMEAR KITS",
+"rate": 0.0
+},
+{
+"id": 758,
+"name": "PARACETAMOL 1% (10MG/ML) INFUSION",
+"rate": 600.0
+},
+{
+"id": 759,
+"name": "PARACETAMOL 1000MG PROGRAMMED TAB (PA 12)",
+"rate": 70.0
+},
+{
+"id": 760,
+"name": "PARACETAMOL 125MG/5ML SUSP 100ML",
+"rate": 250.0
+},
+{
+"id": 761,
+"name": "PARACETAMOL 2ML INJ",
+"rate": 400.0
+},
+{
+"id": 762,
+"name": "PARACETAMOL 325MG AND TRAMADOL HYDROCHLORIDE 37.50MG EFFERVESCENT TABS",
+"rate": 80.0
+},
+{
+"id": 763,
+"name": "PARACETAMOL 450MG/CODEINE 10MG/DOXYLAMINE 5MG/CAFFEINE 50MG (TAMEPYN) TABS",
+"rate": 50.0
+},
+{
+"id": 764,
+"name": "PARACETAMOL 500MG TABS",
+"rate": 5.0
+},
+{
+"id": 765,
+"name": "PARACETAMOL 60ML SYRUP",
+"rate": 150.0
+},
+{
+"id": 766,
+"name": "PARACETAMOL,PHENYLEPHRINE HCL,CHLORPHENIRAMINE MALEATE SYRUP 120ML(SURDEX)",
+"rate": 500.0
+},
+{
+"id": 767,
+"name": "PARACETAMOL/IBUFROFEN 325MG/400MG TABS",
+"rate": 10.0
+},
+{
+"id": 768,
+"name": "PARAFFIN GAUZE",
+"rate": 200.0
+},
+{
+"id": 769,
+"name": "PEADIATRIC NECK COLLAR",
+"rate": 7000.0
+},
+{
+"id": 770,
+"name": "PECTACOF EXPECTORANT (AMBROXOL, SALBUTAMOL & GUAIFENESIN) 100ML",
+"rate": 400.0
+},
+{
+"id": 771,
+"name": "PETHIDINE 100MG/2ML INJ",
+"rate": 1000.0
+},
+{
+"id": 772,
+"name": "PHENOBARBITAL 200MG/ML INJ",
+"rate": 500.0
+},
+{
+"id": 773,
+"name": "PHENOBARBITAL 30MG TABS",
+"rate": 50.0
+},
+{
+"id": 774,
+"name": "PHENYTOIN 250MG/5ML INJ",
+"rate": 800.0
+},
+{
+"id": 775,
+"name": "PIPERACILLIN/TAZOBACTAM 4GM/500MG INJ",
+"rate": 500.0
+},
+{
+"id": 776,
+"name": "PIROXICAM 20MG CAPS",
+"rate": 10.0
+},
+{
+"id": 777,
+"name": "PLASTER OF PARIS 4 INCH (GYPSONA)",
+"rate": 2500.0
+},
+{
+"id": 778,
+"name": "PLASTER OF PARIS 6``",
+"rate": 500.0
+},
+{
+"id": 779,
+"name": "POLYGYNAX PESSARIES",
+"rate": 200.0
+},
+{
+"id": 780,
+"name": "POST EXPOSURE PROPHYLAXIS",
+"rate": 50.0
+},
+{
+"id": 781,
+"name": "POTASSIUM CHLORIDE 15% INJECTION",
+"rate": 1000.0
+},
+{
+"id": 782,
+"name": "POVIDONE IODINE 100ML",
+"rate": 200.0
+},
+{
+"id": 783,
+"name": "POVIDONE-IODINE 200ML SOLUTION",
+"rate": 500.0
+},
+{
+"id": 784,
+"name": "POVIDONE-IODINE 25MG (POVIN) SPRAY",
+"rate": 800.0
+},
+{
+"id": 785,
+"name": "POVIDONE-IODINE 500ML ANTISEPTIC",
+"rate": 500.0
+},
+{
+"id": 786,
+"name": "POVIDONE-IODINE 5LTRS ANTISEPTIC",
+"rate": 1500.0
+},
+{
+"id": 787,
+"name": "POVIDONE-IODINE MOUTHWASH 100ML",
+"rate": 350.0
+},
+{
+"id": 788,
+"name": "POVIDONE-IODINE OINTMENT",
+"rate": 200.0
+},
+{
+"id": 789,
+"name": "PRAZOMED CAPS",
+"rate": 0.0
+},
+{
+"id": 790,
+"name": "PREDNISOLONE 5MG TABS",
+"rate": 10.0
+},
+{
+"id": 791,
+"name": "PREDNISOLONE 5MG/5ML 50ML SYRUP (PREDSOL)",
+"rate": 1000.0
+},
+{
+"id": 792,
+"name": "PREDNISOLONE 5MG/ML SYRUP",
+"rate": 400.0
+},
+{
+"id": 793,
+"name": "PREGABALIN 75MG TABS",
+"rate": 50.0
+},
+{
+"id": 794,
+"name": "MUM FIT DHA TABLETS",
+"rate": 40.0
+},
+{
+"id": 795,
+"name": "PREGA-9 CAPSULES",
+"rate": 60.0
+},
+{
+"id": 796,
+"name": "PRESCRIPTION PADS",
+"rate": 0.0
+},
+{
+"id": 797,
+"name": "PRIMOLUT N TABS",
+"rate": 80.0
+},
+{
+"id": 798,
+"name": "PRINTING PAPERS",
+"rate": 0.0
+},
+{
+"id": 799,
+"name": "PROBETA-N ENT DROPS 7.5ML",
+"rate": 300.0
+},
+{
+"id": 800,
+"name": "PROGESTERONE SOFT GELATIN CAPS 400MG (SUSTEN)",
+"rate": 150.0
+},
+{
+"id": 801,
+"name": "PROMETHAZINE 25MG TABS",
+"rate": 5.0
+},
+{
+"id": 802,
+"name": "PROMETHAZINE 25ML INJ",
+"rate": 200.0
+},
+{
+"id": 803,
+"name": "PROMETHAZINE 60ML SYRUP",
+"rate": 150.0
+},
+{
+"id": 804,
+"name": "PROPHY BRUSHES",
+"rate": 150.0
+},
+{
+"id": 805,
+"name": "PROPOFOL I.V 1% (10MG/ML) W/V BP INJ",
+"rate": 2000.0
+},
+{
+"id": 806,
+"name": "PROTOKEN 200ML SYRUP",
+"rate": 800.0
+},
+{
+"id": 807,
+"name": "FINECARE PSA CASSETTES 25`S",
+"rate": 3000.0
+},
+{
+"id": 808,
+"name": "PSA STRIPS 25`S",
+"rate": 3000.0
+},
+{
+"id": 809,
+"name": "NEWTENDON TABLETS",
+"rate": 100.0
+},
+{
+"id": 810,
+"name": "PURPLE VACCUTAINERS(BD)",
+"rate": 0.0
+},
+{
+"id": 811,
+"name": "PYLOTRIP KIT",
+"rate": 3000.0
+},
+{
+"id": 812,
+"name": "PYRIDOXINE 50MG TABS",
+"rate": 20.0
+},
+{
+"id": 813,
+"name": "QUICK SEAL NOSEBLEED KIT",
+"rate": 2500.0
+},
+{
+"id": 814,
+"name": "QUININE 300MG TABS",
+"rate": 20.0
+},
+{
+"id": 815,
+"name": "QUININE 300MG/ML 60ML SYRUP",
+"rate": 500.0
+},
+{
+"id": 816,
+"name": "QUININE 300ML INJECTION",
+"rate": 300.0
+},
+{
+"id": 817,
+"name": "QUININE 600MG/2ML",
+"rate": 500.0
+},
+{
+"id": 818,
+"name": "QUININE 60ML SYRUP",
+"rate": 250.0
+},
+{
+"id": 819,
+"name": "QUININE SYRUP 100ML",
+"rate": 300.0
+},
+{
+"id": 820,
+"name": "R.N.S RINGERS SOLUTION 1L",
+"rate": 1200.0
+},
+{
+"id": 821,
+"name": "RABEPRAZOLE 20MG CAPS",
+"rate": 50.0
+},
+{
+"id": 822,
+"name": "RABEPRAZOLE/DOMPERIDONE TABS",
+"rate": 60.0
+},
+{
+"id": 823,
+"name": "RADIOPAQUE CALCIUM HYDROXIDE COMPOSITION",
+"rate": 6000.0
+},
+{
+"id": 824,
+"name": "RANFERON 200ML SYRUP",
+"rate": 650.0
+},
+{
+"id": 825,
+"name": "RAPID INSULIN INJ (BD MICRO-FINE PLUS)",
+"rate": 200.0
+},
+{
+"id": 826,
+"name": "ZEFCOLIN SYRUP",
+"rate": 500.0
+},
+{
+"id": 827,
+"name": "TRIOFLEX CAPSULES",
+"rate": 80.0
+},
+{
+"id": 828,
+"name": "RECEIPT BOOK",
+"rate": 0.0
+},
+{
+"id": 829,
+"name": "RED VACCUTAINERS",
+"rate": 0.0
+},
+{
+"id": 830,
+"name": "RELCER GEL 100ML",
+"rate": 400.0
+},
+{
+"id": 831,
+"name": "RELCER GEL 180ML",
+"rate": 800.0
+},
+{
+"id": 832,
+"name": "REMIDINE MOUTHWASH 100ML",
+"rate": 700.0
+},
+{
+"id": 833,
+"name": "RF REAGENT",
+"rate": 0.0
+},
+{
+"id": 834,
+"name": "RHEUMATOID FACTOR",
+"rate": 0.0
+},
+{
+"id": 835,
+"name": "RHINATHOIL ADULT 100ML SYRUP",
+"rate": 800.0
+},
+{
+"id": 836,
+"name": "RILIF MR 500MG TABS",
+"rate": 50.0
+},
+{
+"id": 837,
+"name": "RINGERS LACTATE SOLUTION",
+"rate": 600.0
+},
+{
+"id": 838,
+"name": "ROOT CANAL SEALANT",
+"rate": 6000.0
+},
+{
+"id": 839,
+"name": "ROSUVASTATIN 10MG TABS",
+"rate": 50.0
+},
+{
+"id": 840,
+"name": "SAFETY BOXES",
+"rate": 100.0
+},
+{
+"id": 841,
+"name": "SABVIT CAPS 200MG",
+"rate": 60.0
+},
+{
+"id": 842,
+"name": "SALBUTAMOL 100MCG INHALATION (AEROSOL) BP",
+"rate": 800.0
+},
+{
+"id": 843,
+"name": "SALBUTAMOL 100ML SYRUP",
+"rate": 200.0
+},
+{
+"id": 844,
+"name": "SALBUTAMOL 4MG TABS",
+"rate": 5.0
+},
+{
+"id": 845,
+"name": "SALBUTAMOL 60ML SYRUP",
+"rate": 200.0
+},
+{
+"id": 846,
+"name": "SAMPLE",
+"rate": 0.0
+},
+{
+"id": 847,
+"name": "SAT ANTIBODY KIT",
+"rate": 500.0
+},
+{
+"id": 848,
+"name": "SAT ANTIGEN KIT",
+"rate": 500.0
+},
+{
+"id": 849,
+"name": "SAT STRIPS",
+"rate": 0.0
+},
+{
+"id": 850,
+"name": "SAVLON 5LTR",
+"rate": 1000.0
+},
+{
+"id": 851,
+"name": "SAYANA (FP)",
+"rate": 300.0
+},
+{
+"id": 852,
+"name": "SCALER OPENER",
+"rate": 4000.0
+},
+{
+"id": 853,
+"name": "SCOTTS EMULSION",
+"rate": 1000.0
+},
+{
+"id": 854,
+"name": "SECNIDAZOLE 1G TABS",
+"rate": 50.0
+},
+{
+"id": 855,
+"name": "SEVEN SEAS SYRUP",
+"rate": 800.0
+},
+{
+"id": 856,
+"name": "SHAKERS",
+"rate": 10000.0
+},
+{
+"id": 857,
+"name": "SHORT DENTAL NEEDLE",
+"rate": 1500.0
+},
+{
+"id": 858,
+"name": "SIGN KIT",
+"rate": 500.0
+},
+{
+"id": 859,
+"name": "SILDENAFIL CITRATE 100MG TABS",
+"rate": 100.0
+},
+{
+"id": 860,
+"name": "SILDENAFIL CITRATE 50MG TABS",
+"rate": 50.0
+},
+{
+"id": 861,
+"name": "SILVER SULPHADIAZINE 1% CREAM",
+"rate": 300.0
+},
+{
+"id": 862,
+"name": "SILVER SULPHADIAZINE CREAM 250G",
+"rate": 300.0
+},
+{
+"id": 863,
+"name": "SILYMARIN 140MG TABS (SILYBON-140)",
+"rate": 50.0
+},
+{
+"id": 864,
+"name": "SITAGLIPTIN 50MG TABS",
+"rate": 50.0
+},
+{
+"id": 865,
+"name": "SITAGLIPTIN/METFORMIN 50MG/500MG TABS",
+"rate": 80.0
+},
+{
+"id": 866,
+"name": "SODA LIME",
+"rate": 0.0
+},
+{
+"id": 867,
+"name": "SODIUM BICARBONATE INJ",
+"rate": 2000.0
+},
+{
+"id": 868,
+"name": "SODIUM CHLORIDE 0.9% INJ",
+"rate": 1500.0
+},
+{
+"id": 869,
+"name": "SOLUCET",
+"rate": 250.0
+},
+{
+"id": 870,
+"name": "SPECTINOMYCIN 2G INJ",
+"rate": 400.0
+},
+{
+"id": 871,
+"name": "SPINAL NEEDLES G22",
+"rate": 2000.0
+},
+{
+"id": 872,
+"name": "SPIRONOLACTONE 25MG",
+"rate": 30.0
+},
+{
+"id": 873,
+"name": "SPIRONOLACTONE 25MG (ALDACTONE) TABS",
+"rate": 70.0
+},
+{
+"id": 874,
+"name": "STERANIOS 2% SOLUTION 5 LITRES",
+"rate": 5000.0
+},
+{
+"id": 875,
+"name": "STOCKINETTE THIGH LENGTH XL",
+"rate": 5000.0
+},
+{
+"id": 876,
+"name": "STOOL CONTAINERS",
+"rate": 0.0
+},
+{
+"id": 877,
+"name": "STRAPPING 4 INCH",
+"rate": 200.0
+},
+{
+"id": 878,
+"name": "STREPTOMYCIN 1GM INJ",
+"rate": 300.0
+},
+{
+"id": 879,
+"name": "SUCTION CATHETER SIZE 10",
+"rate": 0.0
+},
+{
+"id": 880,
+"name": "SUCTION CATHETER SIZE 12",
+"rate": 0.0
+},
+{
+"id": 881,
+"name": "SUCTION CATHETER SIZE 14",
+"rate": 0.0
+},
+{
+"id": 882,
+"name": "SUCTION CATHETER SIZE 6",
+"rate": 250.0
+},
+{
+"id": 883,
+"name": "SUCTION CATHETER SIZE 8",
+"rate": 0.0
+},
+{
+"id": 884,
+"name": "SUCTION CATHETERS SIZE 16",
+"rate": 100.0
+},
+{
+"id": 885,
+"name": "SUCTION CATHETERS SIZE 18",
+"rate": 100.0
+},
+{
+"id": 886,
+"name": "SULPHAMETHOXYPYRIDAZINE/PYRIMETHAMINE (SP) 500MG/25MG TABS",
+"rate": 150.0
+},
+{
+"id": 887,
+"name": "BIOGRASS",
+"rate": 500.0
+},
+{
+"id": 888,
+"name": "SURGCELL 10CM*20CM",
+"rate": 5000.0
+},
+{
+"id": 889,
+"name": "SURGICAL BLADES",
+"rate": 20.0
+},
+{
+"id": 890,
+"name": "SURGICAL BLADES NO.10",
+"rate": 0.0
+},
+{
+"id": 891,
+"name": "SURGICAL BLADES NO.24",
+"rate": 0.0
+},
+{
+"id": 892,
+"name": "SURGICAL FACE MASKS",
+"rate": 0.0
+},
+{
+"id": 893,
+"name": "SURGICAL GLOVES 7.5",
+"rate": 30.0
+},
+{
+"id": 894,
+"name": "SURGICAL SPIRIT 5LTRS",
+"rate": 1500.0
+},
+{
+"id": 895,
+"name": "SUXAMETHONIUM 50MG/ML IN 2ML INJ",
+"rate": 200.0
+},
+{
+"id": 896,
+"name": "SALBUTAMOL,BROMHEXIDINE HCL,GUAIFENESIN AND MENTHOL 100ML SYRUP(SALOREX)",
+"rate": 500.0
+},
+{
+"id": 897,
+"name": "3 WAY DENTAL SYRINGE",
+"rate": 1500.0
+},
+{
+"id": 898,
+"name": "SYRINGES 10CC",
+"rate": 20.0
+},
+{
+"id": 899,
+"name": "SYRINGES 20CC",
+"rate": 50.0
+},
+{
+"id": 900,
+"name": "SYRINGES 2CC",
+"rate": 10.0
+},
+{
+"id": 901,
+"name": "SYRINGES 5CC",
+"rate": 10.0
+},
+{
+"id": 902,
+"name": "SYRINGES 60CC",
+"rate": 100.0
+},
+{
+"id": 903,
+"name": "TAMSULOSIN 0.4MG TABS",
+"rate": 100.0
+},
+{
+"id": 904,
+"name": "TELMI-40 (TELMISARTAN 40MG) TAB",
+"rate": 65.0
+},
+{
+"id": 905,
+"name": "TELMISARTAN 80MG TABS",
+"rate": 150.0
+},
+{
+"id": 906,
+"name": "TEMPORALY FILLING",
+"rate": 1500.0
+},
+{
+"id": 907,
+"name": "TENELIGLIPTIN 20MG TABS",
+"rate": 50.0
+},
+{
+"id": 908,
+"name": "TERBINAFINE 250MG TABS",
+"rate": 50.0
+},
+{
+"id": 909,
+"name": "TERBINAFINE CREAM",
+"rate": 550.0
+},
+{
+"id": 910,
+"name": "TESTOBOOST TAB",
+"rate": 80.0
+},
+{
+"id": 911,
+"name": "TESTOBOOST TABLETS",
+"rate": 100.0
+},
+{
+"id": 912,
+"name": "TETANUS VACCINE",
+"rate": 200.0
+},
+{
+"id": 913,
+"name": "TETANUS VACCINE PER INJ",
+"rate": 250.0
+},
+{
+"id": 914,
+"name": "TETRACYCLIN SKIN OINTMENT",
+"rate": 200.0
+},
+{
+"id": 915,
+"name": "TETRACYCLINE EYE OINTMENT (T.E.O)",
+"rate": 200.0
+},
+{
+"id": 916,
+"name": "THERMAL BLANKETS",
+"rate": 7000.0
+},
+{
+"id": 917,
+"name": "THERMO ROLL SCAN",
+"rate": 3500.0
+},
+{
+"id": 918,
+"name": "TINIDAZOLE 500MG TABS",
+"rate": 30.0
+},
+{
+"id": 919,
+"name": "TINIDAZOLE/DILOXANIDE/SIMETHICONE 75MG/62.5MG/12.5MG SUSP",
+"rate": 200.0
+},
+{
+"id": 920,
+"name": "TISSUE LENSE",
+"rate": 500.0
+},
+{
+"id": 921,
+"name": "TOBRADEX EYE OINTMENT",
+"rate": 1050.0
+},
+{
+"id": 922,
+"name": "TONGUE DEPRESSOR",
+"rate": 0.0
+},
+{
+"id": 923,
+"name": "TOPICAL SPRAY NUMMIT",
+"rate": 2500.0
+},
+{
+"id": 924,
+"name": "TRAMADOL 100MG/2ML INJ",
+"rate": 500.0
+},
+{
+"id": 925,
+"name": "TRAMADOL 50MG TABS",
+"rate": 20.0
+},
+{
+"id": 926,
+"name": "TRAMADOL 50MG/1ML INJ",
+"rate": 500.0
+},
+{
+"id": 927,
+"name": "TRANEXAMIC 500MG TABS",
+"rate": 70.0
+},
+{
+"id": 928,
+"name": "TRANEXAMIC ACID 250MG INJ",
+"rate": 350.0
+},
+{
+"id": 929,
+"name": "TRANEXAMIC ACID 500MG INJ",
+"rate": 500.0
+},
+{
+"id": 930,
+"name": "TRANSPARENT WOUND ISLAND DRESSING (LEUKOPLAST)",
+"rate": 200.0
+},
+{
+"id": 931,
+"name": "TREASURY TAGS",
+"rate": 0.0
+},
+{
+"id": 932,
+"name": "TREVIAMET 100MG TABS",
+"rate": 150.0
+},
+{
+"id": 933,
+"name": "TREVIAMET 50/500MG TABS",
+"rate": 100.0
+},
+{
+"id": 934,
+"name": "TREVIAMET 50MG TABS",
+"rate": 75.0
+},
+{
+"id": 935,
+"name": "TREVIAMET 50MG/1000MG TABS",
+"rate": 100.0
+},
+{
+"id": 936,
+"name": "TREVIAMET 50MG/850MG TAB",
+"rate": 100.0
+},
+{
+"id": 937,
+"name": "TRIAMCINOLONE ACETONIDE 40MG INJ",
+"rate": 1000.0
+},
+{
+"id": 938,
+"name": "TRIANGULAR CALICO BANDAGE",
+"rate": 700.0
+},
+{
+"id": 939,
+"name": "TRICOFF 100ML SYRUP",
+"rate": 200.0
+},
+{
+"id": 940,
+"name": "TRICOFF SYRUP 60ML",
+"rate": 150.0
+},
+{
+"id": 941,
+"name": "TRICOHIST 100ML SYRUP",
+"rate": 400.0
+},
+{
+"id": 942,
+"name": "TRIDEX 100ML SYRUP",
+"rate": 350.0
+},
+{
+"id": 943,
+"name": "TRIDEX 60ML SYRUP",
+"rate": 150.0
+},
+{
+"id": 944,
+"name": "TRIMETABOL 150ML",
+"rate": 1000.0
+},
+{
+"id": 945,
+"name": "TULAC SOLUTION 100ML",
+"rate": 350.0
+},
+{
+"id": 946,
+"name": "TYPHOID STRIPS",
+"rate": 0.0
+},
+{
+"id": 947,
+"name": "UEC`S CASSETTES 10`S",
+"rate": 2500.0
+},
+{
+"id": 948,
+"name": "ULCERID 100ML SYRUP",
+"rate": 200.0
+},
+{
+"id": 949,
+"name": "ULGICID SUSPENSION 200ML",
+"rate": 700.0
+},
+{
+"id": 950,
+"name": "ULTRA FLEX",
+"rate": 0.0
+},
+{
+"id": 951,
+"name": "ULTRASOUND FILM",
+"rate": 0.0
+},
+{
+"id": 952,
+"name": "ULTRASOUND GEL 5LTR",
+"rate": 200.0
+},
+{
+"id": 953,
+"name": "UMBILICAL CORD CLAMPS",
+"rate": 50.0
+},
+{
+"id": 954,
+"name": "UNDERWATER SEAL DRAINAGE SET",
+"rate": 7500.0
+},
+{
+"id": 955,
+"name": "URINE BAGS",
+"rate": 500.0
+},
+{
+"id": 956,
+"name": "URINE CONTAINERS",
+"rate": 0.0
+},
+{
+"id": 957,
+"name": "URISTICKS",
+"rate": 0.0
+},
+{
+"id": 958,
+"name": "URSODEOXYCHOLIC ACID TABS",
+"rate": 0.0
+},
+{
+"id": 959,
+"name": "UTERINE BALLOON TAMPONADE(U.B.T)",
+"rate": 7500.0
+},
+{
+"id": 960,
+"name": "VAGINAL PESSARIES",
+"rate": 75.0
+},
+{
+"id": 961,
+"name": "VANCOMYCIN 500MG INJ",
+"rate": 1000.0
+},
+{
+"id": 962,
+"name": "VASOPRESSIN INJ",
+"rate": 3500.0
+},
+{
+"id": 963,
+"name": "VDRL KITS",
+"rate": 0.0
+},
+{
+"id": 964,
+"name": "VENTOLIN INHALER",
+"rate": 1000.0
+},
+{
+"id": 965,
+"name": "SALBUTAMOL RESPIRATOR SOLUTION",
+"rate": 300.0
+},
+{
+"id": 966,
+"name": "VICRYL 1 RB",
+"rate": 500.0
+},
+{
+"id": 967,
+"name": "VICRYL 1 REVERSE CUTTING",
+"rate": 500.0
+},
+{
+"id": 968,
+"name": "VICRYL 2 REVERSE CUTTING",
+"rate": 500.0
+},
+{
+"id": 969,
+"name": "VICRYL 2 ROUND BODIED",
+"rate": 535.0
+},
+{
+"id": 970,
+"name": "VICRYL 2.0 RB",
+"rate": 500.0
+},
+{
+"id": 971,
+"name": "VICRYL 2.0 REVERSE CUTTING",
+"rate": 535.0
+},
+{
+"id": 972,
+"name": "VICRYL 2.0 ROUND BODIED",
+"rate": 535.0
+},
+{
+"id": 973,
+"name": "VICRYL 3.0 RB",
+"rate": 500.0
+},
+{
+"id": 974,
+"name": "VICRYL 3.0 REVERSE CUTTING",
+"rate": 535.0
+},
+{
+"id": 975,
+"name": "VICRYL 4.0",
+"rate": 500.0
+},
+{
+"id": 976,
+"name": "VIT B1+VIT B6+ VIT B12 CAPSULES (NEUTREV)",
+"rate": 50.0
+},
+{
+"id": 977,
+"name": "VITAMIN B COMPLEX 10ML INJECTION",
+"rate": 250.0
+},
+{
+"id": 978,
+"name": "VITAMIN B COMPLEX TABS",
+"rate": 20.0
+},
+{
+"id": 979,
+"name": "VITAMIN C 1000MG EFFERVESCENT TABS",
+"rate": 100.0
+},
+{
+"id": 980,
+"name": "ASCOBIC ACID 100MG",
+"rate": 30.0
+},
+{
+"id": 981,
+"name": "VITAMIN C 250MG TAB",
+"rate": 10.0
+},
+{
+"id": 982,
+"name": "VITAMIN C 500MG TABS CHEWABLE",
+"rate": 50.0
+},
+{
+"id": 983,
+"name": "VITAMIN K 10MG INJ",
+"rate": 500.0
+},
+{
+"id": 984,
+"name": "VITAMIN K 2MG/0.2ML INJ (PAEDIATRIC)",
+"rate": 300.0
+},
+{
+"id": 985,
+"name": "VITAMIN-B COMPLEX SYRUP",
+"rate": 300.0
+},
+{
+"id": 986,
+"name": "VOLIN GEL 30G",
+"rate": 500.0
+},
+{
+"id": 987,
+"name": "WATER FOR INJECTION 10ML",
+"rate": 5.0
+},
+{
+"id": 988,
+"name": "WELLMAN 50 PLUS TABS",
+"rate": 70.0
+},
+{
+"id": 989,
+"name": "WESTERGREN DISPOSABLE TUBES",
+"rate": 0.0
+},
+{
+"id": 990,
+"name": "WESTERGREN STAND (ESR)",
+"rate": 5000.0
+},
+{
+"id": 991,
+"name": "XRAY FILM INKJET",
+"rate": 0.0
+},
+{
+"id": 992,
+"name": "YELLOW TIPS",
+"rate": 0.0
+},
+{
+"id": 993,
+"name": "YELLOW VACCUTAINERS",
+"rate": 0.0
+},
+{
+"id": 994,
+"name": "ZINC ACETATE 60ML SYRUP",
+"rate": 200.0
+},
+{
+"id": 995,
+"name": "ZINC OXIDE EUGENAL CEMENT",
+"rate": 5000.0
+},
+{
+"id": 996,
+"name": "ZINC SULFATE SYRUP 100ML",
+"rate": 300.0
+},
+{
+"id": 997,
+"name": "ZINC SULPHATE 20MG DISPERSIBLE TABS",
+"rate": 20.0
+},
+{
+"id": 998,
+"name": "ZINC SULPHATE MONOHYDRATE TABS",
+"rate": 20.0
+},
+{
+"id": 999,
+"name": "ZINNAT 250MG SUSPENSION",
+"rate": 2500.0
+},
+{
+"id": 1000,
+"name": "ZINNAT 125/5ML SUSP",
+"rate": 1600.0
+},
+{
+"id": 1001,
+"name": "ZINNAT TABS",
+"rate": 200.0
+},
+{
+"id": 1002,
+"name": "ZOFEN-P (ACECLOFENAC 100MG/PARACETAMOL 500MG) TABS",
+"rate": 10.0
+},
+{
+"id": 1003,
+"name": "ZOFRA ODT TABS 4MG",
+"rate": 400.0
+},
+{
+"id": 1004,
+"name": "ZULU MR TABS",
+"rate": 60.0
+},
+{
+"id": 1005,
+"name": "PARACETAMOL & CAFFEINE TABS(CAFTAMOL)",
+"rate": 80.0
+},
+{
+"id": 1006,
+"name": "XYLOMETAZOLINE NASAL DROPS PAEDS",
+"rate": 700.0
+},
+{
+"id": 1007,
+"name": "ROCEPHIN 1G INJ",
+"rate": 3500.0
+},
+{
+"id": 1008,
+"name": "VOLINI GEL",
+"rate": 0.0
+},
+{
+"id": 1009,
+"name": "TEGRETOL 200MG TABS",
+"rate": 50.0
+},
+{
+"id": 1010,
+"name": "XYLOMETAZOLINE NASAL DROPS ADULTS",
+"rate": 700.0
+},
+{
+"id": 1011,
+"name": "GYNOVAST KIT",
+"rate": 1000.0
+},
+{
+"id": 1012,
+"name": "EPILIM 300ML SYRUP",
+"rate": 4000.0
+},
+{
+"id": 1013,
+"name": "YASMIN TABLETS",
+"rate": 1800.0
+},
+{
+"id": 1014,
+"name": "LEVOCETRIZINE 100ML",
+"rate": 500.0
+},
+{
+"id": 1015,
+"name": "BETAMETHASONE DEXCHLORPHENIRAMINE SYRUP 60ML",
+"rate": 500.0
+},
+{
+"id": 1016,
+"name": "ELIXIR NEOGADINE 150ML",
+"rate": 500.0
+},
+{
+"id": 1017,
+"name": "MICRO ENEMA",
+"rate": 500.0
+},
+{
+"id": 1018,
+"name": "GASTRO GEL 100ML",
+"rate": 350.0
+},
+{
+"id": 1019,
+"name": "VITAMIN D3 DROPS",
+"rate": 300.0
+},
+{
+"id": 1020,
+"name": "DELITE TABLETS",
+"rate": 150.0
+},
+{
+"id": 1021,
+"name": "LIBBY FM CAPSULES",
+"rate": 80.0
+},
+{
+"id": 1022,
+"name": "Pilocarpine 2% Eye Drop",
+"rate": 1600.0
+},
+{
+"id": 1023,
+"name": "MOXIFLOXACIN 0.5% EYE DROPS",
+"rate": 600.0
+},
+{
+"id": 1024,
+"name": "Pharmasolone ophthalmic drops",
+"rate": 700.0
+},
+{
+"id": 1025,
+"name": "Pharmatimol 0.5% Eye Drops",
+"rate": 1200.0
+},
+{
+"id": 1026,
+"name": "COMBIGAN EYE DROPS",
+"rate": 4500.0
+},
+{
+"id": 1027,
+"name": "LUMIGAN 0.03% EYE DROPS 3ML",
+"rate": 5000.0
+},
+{
+"id": 1028,
+"name": "Sodium Chromoglycate Eye Drops 10ml",
+"rate": 600.0
+},
+{
+"id": 1029,
+"name": "OLOPATADINE HYDROCHLORIDE 0.1% EYE DROPS",
+"rate": 1500.0
+},
+{
+"id": 1030,
+"name": "AMOXICLAV 228.5MG DT TABS",
+"rate": 50.0
+},
+{
+"id": 1031,
+"name": "AZELASTINE HYDROCHLORIDE EYE DROPS(OCULAST)",
+"rate": 500.0
+},
+{
+"id": 1032,
+"name": "HEMOFORCE 200ML",
+"rate": 600.0
+},
+{
+"id": 1033,
+"name": "FEMIPLAN PILLS",
+"rate": 300.0
+},
+{
+"id": 1034,
+"name": "CANDID-B CREAM 15G",
+"rate": 600.0
+},
+{
+"id": 1035,
+"name": "CIPROFLOXACIN EYE DROPS",
+"rate": 300.0
+},
+{
+"id": 1036,
+"name": "GRIPE WATER",
+"rate": 200.0
+},
+{
+"id": 1037,
+"name": "BONJELA SOOTHING TEETHING GEL 15ML",
+"rate": 1500.0
+},
+{
+"id": 1038,
+"name": "CEFALEXIN 250MG CAPS",
+"rate": 30.0
+},
+{
+"id": 1039,
+"name": "AMBUBAG",
+"rate": 2000.0
+},
+{
+"id": 1040,
+"name": "PREGABALIN NORTRIPTYLINE 75MG/10MG TABS(NORBALIN)",
+"rate": 100.0
+},
+{
+"id": 1041,
+"name": "LUMBAR CORSET BELT MEDIUM",
+"rate": 6000.0
+},
+{
+"id": 1042,
+"name": "CARBAMAZEPINE 100MG/5ML ORAL SSP 150ML (TEGRETAL)",
+"rate": 2800.0
+},
+{
+"id": 1043,
+"name": "OMEPRAZOLE 40MG INJECTION",
+"rate": 450.0
+},
+{
+"id": 1044,
+"name": "IMACOFF 100ML",
+"rate": 800.0
+},
+{
+"id": 1045,
+"name": "BISOPROLOL 5MG TABS",
+"rate": 40.0
+},
+{
+"id": 1046,
+"name": "DICARD 200MG TABLETS",
+"rate": 110.0
+},
+{
+"id": 1047,
+"name": "ISODEX DRY SYRUP 100ML",
+"rate": 350.0
+},
+{
+"id": 1048,
+"name": "ISODEX EXPECTORANT 100ML SYRUP",
+"rate": 350.0
+},
+{
+"id": 1049,
+"name": "INDOMETHACIN 25MG CAPSULES",
+"rate": 20.0
+},
+{
+"id": 1050,
+"name": "MISOPROSTOL TABS",
+"rate": 300.0
+},
+{
+"id": 1051,
+"name": "TRUBLISS PAIN RELIEF ROLL ON 10ML",
+"rate": 2000.0
+},
+{
+"id": 1052,
+"name": "TRUBLISS GEL 30G",
+"rate": 1500.0
+},
+{
+"id": 1053,
+"name": "FERTLAID-F",
+"rate": 61.666666
+},
+{
+"id": 1054,
+"name": "ACEPAR MR(PARACETAMOL,ACECLOFENAC & CHLORZOXAZONE)",
+"rate": 35.0
+},
+{
+"id": 1055,
+"name": "RIVAROXABAN 20MG",
+"rate": 150.0
+},
+{
+"id": 1056,
+"name": "THERAPEUTIC PEANUT - RUTF",
+"rate": 150.0
+},
+{
+"id": 1057,
+"name": "NILHEAT GEL 30G",
+"rate": 500.0
+},
+{
+"id": 1058,
+"name": "CONCEPTA TABLETS",
+"rate": 90.0
+},
+{
+"id": 1059,
+"name": "NILBACT CREAM 30G",
+"rate": 500.0
+},
+{
+"id": 1060,
+"name": "PENICILLIN V TABLETS",
+"rate": 20.0
+},
+{
+"id": 1061,
+"name": "LOFNAC GEL",
+"rate": 500.0
+},
+{
+"id": 1062,
+"name": "SOFT BANN",
+"rate": 300.0
+},
+{
+"id": 1063,
+"name": "BIOACTIVE SILVER GEL",
+"rate": 600.0
+},
+{
+"id": 1064,
+"name": "COLLOIDAL SILVER SOLUTION 100ML",
+"rate": 2500.0
+},
+{
+"id": 1065,
+"name": "COLLOIDAL SILVER SOLUTION 236ML",
+"rate": 4500.0
+},
+{
+"id": 1066,
+"name": "COLLOIDAL SILVER SOLUTION 500ML",
+"rate": 5000.0
+},
+{
+"id": 1067,
+"name": "NEUROCARE PLUS CAPS",
+"rate": 150.0
+},
+{
+"id": 1068,
+"name": "ROHYPNOL 1MG",
+"rate": 200.0
+},
+{
+"id": 1069,
+"name": "MEURI ORAL PILLS",
+"rate": 22.5
+},
+{
+"id": 1070,
+"name": "CLARITHROMYCIN 250MG/5ML SSP",
+"rate": 1500.0
+},
+{
+"id": 1071,
+"name": "CLARIE OD 500MG",
+"rate": 100.0
+},
+{
+"id": 1072,
+"name": "HAND SANITIZER 20LTRS GEL",
+"rate": 5500.0
+},
+{
+"id": 1073,
+"name": "NETAZOX 100ML",
+"rate": 1000.0
+},
+{
+"id": 1074,
+"name": "COZEPAM TABS",
+"rate": 5.0
+},
+{
+"id": 1075,
+"name": "PROGESTERONE ONLY PILLS",
+"rate": 500.0
+},
+{
+"id": 1076,
+"name": "ADULT SPECTACLES",
+"rate": 9000.0
+},
+{
+"id": 1077,
+"name": "PAEDIATRIC SPECTACLES",
+"rate": 8000.0
+},
+{
+"id": 1078,
+"name": "NATURAL TEARS",
+"rate": 700.0
+},
+{
+"id": 1079,
+"name": "TEAR DEW",
+"rate": 1000.0
+},
+{
+"id": 1080,
+"name": "LUB TEAR",
+"rate": 550.0
+},
+{
+"id": 1081,
+"name": "FEMSMART-XT 200ML SYRUP",
+"rate": 500.0
+},
+{
+"id": 1082,
+"name": "WRIST SUPPORT",
+"rate": 2500.0
+},
+{
+"id": 1083,
+"name": "GUTT DICLOGENTA",
+"rate": 450.0
+},
+{
+"id": 1084,
+"name": "GUTT MAXTROL DROPS",
+"rate": 500.0
+},
+{
+"id": 1085,
+"name": "SILICONE INNER SOLE",
+"rate": 5000.0
+},
+{
+"id": 1086,
+"name": "SILICONE HEEL CAP",
+"rate": 4500.0
+},
+{
+"id": 1087,
+"name": "HILDERM 30gms",
+"rate": 500.0
+},
+{
+"id": 1088,
+"name": "GRABACIN POWDER",
+"rate": 500.0
+},
+{
+"id": 1089,
+"name": "NEBULIZER MASK NEONATE",
+"rate": 300.0
+},
+{
+"id": 1090,
+"name": "DICLOFENAC POTASSIUM & ACETAMINOPHEN TABS 50/325MG (PARADYM)",
+"rate": 15.0
+},
+{
+"id": 1091,
+"name": "DOPAMINE 200MG/5ML INJ",
+"rate": 600.0
+},
+{
+"id": 1092,
+"name": "BACLOFEN TABS",
+"rate": 15.0
+},
+{
+"id": 1093,
+"name": "OXYBUTYNIN HYDROCHLORIDE TABS 5MG",
+"rate": 20.0
+},
+{
+"id": 1094,
+"name": "VITAMIN C 100MG/5ML SYRUP",
+"rate": 600.0
+},
+{
+"id": 1095,
+"name": "PROGESTERONE SOFTGEL CAPS 200MG",
+"rate": 100.0
+},
+{
+"id": 1096,
+"name": "PROGESTERONE SOFTGEL CAPS 400MG",
+"rate": 150.0
+},
+{
+"id": 1097,
+"name": "HEMOGLOBIN MICROCUVETTES",
+"rate": 7500.0
+},
+{
+"id": 1098,
+"name": "NILHEAT 30GM",
+"rate": 300.0
+},
+{
+"id": 1099,
+"name": "COMBIVENT 2.5ML",
+"rate": 300.0
+},
+{
+"id": 1100,
+"name": "DUPLAZIN 100ML SYRUP",
+"rate": 500.0
+},
+{
+"id": 1101,
+"name": "LUPRODEX 3.75MG INJECTION",
+"rate": 8000.0
+},
+{
+"id": 1102,
+"name": "PREDNISOLONE EYE DROPS",
+"rate": 350.0
+},
+{
+"id": 1103,
+"name": "SOFT DROPS",
+"rate": 1000.0
+},
+{
+"id": 1104,
+"name": "CIPROFLOXACIN AND DEXAMETHASONE DROPS",
+"rate": 800.0
+},
+{
+"id": 1105,
+"name": "LOFNAC MR",
+"rate": 50.0
+},
+{
+"id": 1106,
+"name": "VIGORNEED CAPS",
+"rate": 30.0
+},
+{
+"id": 1107,
+"name": "KLOVINAL PESSARIES(METRONIDAZOLE+CLOTRIMAZOLE+LACTOBACILLUS)",
+"rate": 100.0
+},
+{
+"id": 1108,
+"name": "A4 ENVELOPES",
+"rate": 10.0
+},
+{
+"id": 1109,
+"name": "FUROXICLAV 625MG(CEFUROXIME 500MG + POTASSIUM CLAVULANATE 125MG)",
+"rate": 150.0
+},
+{
+"id": 1110,
+"name": "FUROXICLAV 156.25MG/5ML(CEFUROXIME 125 + POTASSIUM CLAVULANATE 31.25MG)",
+"rate": 1000.0
+},
+{
+"id": 1111,
+"name": "SONATEC MOUTHWASH",
+"rate": 600.0
+},
+{
+"id": 1112,
+"name": "CROWN REMOVER",
+"rate": 5000.0
+},
+{
+"id": 1113,
+"name": "DENTAL PROPHY PASTE",
+"rate": 2000.0
+},
+{
+"id": 1114,
+"name": "CHEEK RETRACTOR",
+"rate": 500.0
+},
+{
+"id": 1115,
+"name": "SPINAL NEEDLE G25",
+"rate": 500.0
+},
+{
+"id": 1116,
+"name": "DENTAL LIDOCAINE WITH ADRENALINE",
+"rate": 5000.0
+},
+{
+"id": 1117,
+"name": "CYPROHEPTADINE WITH MULTIVITAMINS 200ML SYRUP(GUDAPET)",
+"rate": 800.0
+},
+{
+"id": 1118,
+"name": "NEUROBIONE 3ML INJ",
+"rate": 1000.0
+},
+{
+"id": 1119,
+"name": "ARTICULATING PAPERS",
+"rate": 1500.0
+},
+{
+"id": 1120,
+"name": "POLISHING STRIPS",
+"rate": 2500.0
+},
+{
+"id": 1121,
+"name": "PUMICE",
+"rate": 1000.0
+},
+{
+"id": 1122,
+"name": "BOND APPLICATOR",
+"rate": 1000.0
+},
+{
+"id": 1123,
+"name": "NANO HYBRID OPAQUE",
+"rate": 2500.0
+},
+{
+"id": 1124,
+"name": "COMPOSITE A1",
+"rate": 2500.0
+},
+{
+"id": 1125,
+"name": "COMPOSITE A2",
+"rate": 2500.0
+},
+{
+"id": 1126,
+"name": "COMPOSITE A3",
+"rate": 2500.0
+},
+{
+"id": 1127,
+"name": "ORTHODONTIC KIT",
+"rate": 8000.0
+},
+{
+"id": 1128,
+"name": "DENTAL BRACKETS",
+"rate": 2500.0
+},
+{
+"id": 1129,
+"name": "ORTHO WIRE 0.12",
+"rate": 1500.0
+},
+{
+"id": 1130,
+"name": "ORTHO WIRE 0.14",
+"rate": 1500.0
+},
+{
+"id": 1131,
+"name": "ORTHO WIRE 0.16",
+"rate": 1500.0
+},
+{
+"id": 1132,
+"name": "ORTHO WIRE 0.18",
+"rate": 1500.0
+},
+{
+"id": 1133,
+"name": "DENTAL ORTHO TIES",
+"rate": 2000.0
+},
+{
+"id": 1134,
+"name": "CARDITAN H 50/12.5MG",
+"rate": 80.0
+},
+{
+"id": 1135,
+"name": "FERTLAID-M",
+"rate": 80.0
+},
+{
+"id": 1136,
+"name": "SURGICAL SPIRIT 250ML",
+"rate": 200.0
+},
+{
+"id": 1137,
+"name": "COTTON WOOL 100GMS",
+"rate": 200.0
+},
+{
+"id": 1138,
+"name": "EXPENSE BOOKS",
+"rate": 1000.0
+},
+{
+"id": 1139,
+"name": "ORTHODONTIC RETAINERS",
+"rate": 2500.0
+},
+{
+"id": 1140,
+"name": "CLOSED WOUND DRAINAGE S18",
+"rate": 3000.0
+},
+{
+"id": 1141,
+"name": "STOMA BAG",
+"rate": 3000.0
+},
+{
+"id": 1142,
+"name": "LIVOLIN CAPS",
+"rate": 150.0
+},
+{
+"id": 1143,
+"name": "ZALAC SP 15MG",
+"rate": 80.0
+},
+{
+"id": 1144,
+"name": "GLYCERIN SUPPOSITORY",
+"rate": 120.0
+},
+{
+"id": 1145,
+"name": "DEXNEO DROPS 5ML",
+"rate": 350.0
+},
+{
+"id": 1146,
+"name": "TIMOLOL 0.5% EYE DROPS",
+"rate": 350.0
+},
+{
+"id": 1147,
+"name": "ACYCLOVIR EYE OINTMENT",
+"rate": 650.0
+},
+{
+"id": 1148,
+"name": "COFZIT 100ML",
+"rate": 250.0
+},
+{
+"id": 1149,
+"name": "ID BRACELETS PINK",
+"rate": 50.0
+},
+{
+"id": 1150,
+"name": "ID BRACELETS BLUE",
+"rate": 50.0
+},
+{
+"id": 1151,
+"name": "LAB REQUEST BOOKS",
+"rate": 150.0
+},
+{
+"id": 1152,
+"name": "MICRO EDTA",
+"rate": 150.0
+},
+{
+"id": 1153,
+"name": "FINECARE TESTOSTERONE",
+"rate": 15000.0
+},
+{
+"id": 1154,
+"name": "ESR PIPETTE",
+"rate": 2000.0
+},
+{
+"id": 1155,
+"name": "XRAY FILM HUQ",
+"rate": 1000.0
+},
+{
+"id": 1156,
+"name": "DENTAL FLOWABLE COMPOSITE",
+"rate": 3500.0
+},
+{
+"id": 1157,
+"name": "DENTAL ANAESTHETIC SYRINGE",
+"rate": 0.0
+},
+{
+"id": 1158,
+"name": "STOCKINETTE KNEE LENGTH LARGE",
+"rate": 5000.0
+},
+{
+"id": 1159,
+"name": "PELVIC BINDER",
+"rate": 8000.0
+},
+{
+"id": 1160,
+"name": "TOTOWELL SUSPENSION 100ML",
+"rate": 500.0
+},
+{
+"id": 1161,
+"name": "FEPSY-12(FERRIC AMMONIUM CITRATE,FOLIC ACIDE & VITAMIN B12 SYRUP) 200ML",
+"rate": 500.0
+},
+{
+"id": 1162,
+"name": "TINACIP TABS(CIPROFLOXACIN AND TINIDAZOLE)",
+"rate": 50.0
+},
+{
+"id": 1163,
+"name": "LABETALOL INJECTION 5MG/2ML",
+"rate": 2500.0
+},
+{
+"id": 1164,
+"name": "INVERTED CONE BURS (S1-47)",
+"rate": 1000.0
+},
+{
+"id": 1165,
+"name": "FLAT ENDED BURS (S1-31)",
+"rate": 1000.0
+},
+{
+"id": 1166,
+"name": "DYCAL",
+"rate": 7000.0
+},
+{
+"id": 1167,
+"name": "VOMISTOP TABS",
+"rate": 30.0
+},
+{
+"id": 1168,
+"name": "CLOTRINE-BG",
+"rate": 250.0
+},
+{
+"id": 1169,
+"name": "ECG FILM",
+"rate": 3500.0
+},
+{
+"id": 1170,
+"name": "GLYCOPYROLATE INJECTION",
+"rate": 500.0
+},
+{
+"id": 1171,
+"name": "ISODEX PAEDIATRIC SYRUP 100ML",
+"rate": 350.0
+},
+{
+"id": 1172,
+"name": "VITANERVE(METHYLCOBALAMIN & PREGABALIN CAPS)",
+"rate": 50.0
+},
+{
+"id": 1173,
+"name": "ESODOME(ESOMEPRAZOLE MAGNESIUM & DOMPERIDONE TABS 20/10MG)",
+"rate": 50.0
+},
+{
+"id": 1174,
+"name": "TINACIP TABS(CIPROFLOXACIN & TINIDAZOLE)",
+"rate": 30.0
+},
+{
+"id": 1175,
+"name": "OSTEOCALCIUM TABS",
+"rate": 40.0
+},
+{
+"id": 1176,
+"name": "EROVITA PREGNA PLUS",
+"rate": 70.0
+},
+{
+"id": 1177,
+"name": "EROVITA PREGNA GUMMIES",
+"rate": 60.0
+},
+{
+"id": 1178,
+"name": "DACOF PAEDIATRIC 100ML",
+"rate": 350.0
+},
+{
+"id": 1179,
+"name": "DACOF EXPECTORANT 100ML",
+"rate": 350.0
+},
+{
+"id": 1180,
+"name": "DACOF DRY COUGH 100ML",
+"rate": 350.0
+},
+{
+"id": 1181,
+"name": "HEXICORD 10ML",
+"rate": 250.0
+},
+{
+"id": 1182,
+"name": "CEFEPIME 1G INJECTION",
+"rate": 1000.0
+},
+{
+"id": 1183,
+"name": "FERMOFERT TABS",
+"rate": 31.0
+},
+{
+"id": 1184,
+"name": "ACTINAC PLUS(ACECLOFENAC 100MG,PARACETAMOL 500MG & SERRATIOPEPTIDASE 15MG TABS)",
+"rate": 20.0
+},
+{
+"id": 1185,
+"name": "XRAY FILM FUJI",
+"rate": 300.0
+},
+{
+"id": 1186,
+"name": "WARFARIN 5MG TABS",
+"rate": 30.0
+},
+{
+"id": 1187,
+"name": "KETOCONAZOLE CREAM 20GM",
+"rate": 200.0
+},
+{
+"id": 1188,
+"name": "IONACE TABS",
+"rate": 15.0
+},
+{
+"id": 1189,
+"name": "ORTHODART TABS",
+"rate": 35.0
+},
+{
+"id": 1190,
+"name": "CEFAZOLIN INJ 1GM",
+"rate": 1000.0
+},
+{
+"id": 1191,
+"name": "CANNULAR GRAY",
+"rate": 50.0
+},
+{
+"id": 1192,
+"name": "FOLLEY CATHETER SIZE 14",
+"rate": 500.0
+},
+{
+"id": 1193,
+"name": "MORNIZ TABS",
+"rate": 13.0
+},
+{
+"id": 1194,
+"name": "BABY INCUBATOR",
+"rate": 300000.0
+},
+{
+"id": 1195,
+"name": "WHITE STONE POLISHING BURS",
+"rate": 600.0
+},
+{
+"id": 1196,
+"name": "DENTAL CHECK RETRACTOR",
+"rate": 800.0
+},
+{
+"id": 1197,
+"name": "DENTAL FLOSS",
+"rate": 700.0
+},
+{
+"id": 1198,
+"name": "DENTAL POWER CHAIN",
+"rate": 1500.0
+},
+{
+"id": 1199,
+"name": "OPEN SPRING ARCH WIRE",
+"rate": 1800.0
+},
+{
+"id": 1200,
+"name": "DENTAL ENDO ROTARY FILE",
+"rate": 3000.0
+},
+{
+"id": 1201,
+"name": "TOPICAL FLUORIDE GEL",
+"rate": 4000.0
+},
+{
+"id": 1202,
+"name": "STRAIGHT ELEVATORS",
+"rate": 1500.0
+},
+{
+"id": 1203,
+"name": "CARBETOCIN INJECTION",
+"rate": 3500.0
+},
+{
+"id": 1204,
+"name": "BECLOMETHASONE DIPROPIONATE INHALER",
+"rate": 1500.0
+},
+{
+"id": 1205,
+"name": "APDROPS",
+"rate": 450.0
+},
+{
+"id": 1206,
+"name": "TRIFOZED 100ML",
+"rate": 250.0
+},
+{
+"id": 1207,
+"name": "TRIPOZED 100ML",
+"rate": 250.0
+},
+{
+"id": 1208,
+"name": "MAXIDEX OINTMENT",
+"rate": 450.0
+},
+{
+"id": 1209,
+"name": "SKIN STAPLER",
+"rate": 3000.0
+},
+{
+"id": 1210,
+"name": "SKIN STAPLER REMOVER",
+"rate": 1500.0
+},
+{
+"id": 1211,
+"name": "KNEE SUPPORT MEDIUM",
+"rate": 2500.0
+},
+{
+"id": 1212,
+"name": "TRIBEES FORTE",
+"rate": 30.0
+},
+{
+"id": 1213,
+"name": "RIVAROXABAN 10MG TABS",
+"rate": 70.0
+},
+{
+"id": 1214,
+"name": "PROBE CLEANSER",
+"rate": 2500.0
+},
+{
+"id": 1215,
+"name": "5-DIFF HEMATOLOGY LB LYSE",
+"rate": 12500.0
+},
+{
+"id": 1216,
+"name": "5-DIFF HEMATOLOGY LD LYSE",
+"rate": 12500.0
+},
+{
+"id": 1217,
+"name": "5-DIFF HEMATOLOGY DILLUENT",
+"rate": 12800.0
+},
+{
+"id": 1218,
+"name": "MIRROR HANDLE",
+"rate": 700.0
+},
+{
+"id": 1219,
+"name": "DENTAL SONIC ACTIVATOR",
+"rate": 30000.0
+},
+{
+"id": 1220,
+"name": "PROSTATE COMPLEX TABS",
+"rate": 40.0
+},
+{
+"id": 1221,
+"name": "FINECARE FSH",
+"rate": 11000.0
+},
+{
+"id": 1222,
+"name": "EXECUTIVE CHAIR MESH FOR DOCTORS",
+"rate": 14400.0
+},
+{
+"id": 1223,
+"name": "CHAIRS VISITORS LEATHER",
+"rate": 9200.0
+},
+{
+"id": 1224,
+"name": "CHAIR LEATHER EXECUTIVE 1",
+"rate": 12800.0
+},
+{
+"id": 1225,
+"name": "BOARD ROOM TABLE 1600x1200x750mm",
+"rate": 31500.0
+},
+{
+"id": 1226,
+"name": "TABLE EXECUTIVE 1.4mtr FOR DOCTOR",
+"rate": 17500.0
+},
+{
+"id": 1227,
+"name": "CHAIR FOR CUSTOMER CARE",
+"rate": 15750.0
+},
+{
+"id": 1228,
+"name": "CHAIR LEATHER EXECUTIVE 2",
+"rate": 14400.0
+},
+{
+"id": 1229,
+"name": "KETOROLAC TROMETHAMINE 30MG INJ",
+"rate": 500.0
+},
+{
+"id": 1230,
+"name": "SHALTOUX HERBAL COUGH SYRUP 100ML",
+"rate": 450.0
+},
+{
+"id": 1231,
+"name": "Clopilet 75 MG Tablet",
+"rate": 50.0
+},
+{
+"id": 1232,
+"name": "LEVOCETRIZINE MONTELUKAST SYRUP",
+"rate": 550.0
+},
+{
+"id": 1233,
+"name": "TADALAFIL 5MG TABLETS",
+"rate": 120.0
+},
+{
+"id": 1234,
+"name": "VAGID CL",
+"rate": 250.0
+},
+{
+"id": 1235,
+"name": "LIPTOMAMA PLUS 400G",
+"rate": 300.0
+},
+{
+"id": 1236,
+"name": "MICONAZOLE CREAM",
+"rate": 200.0
+},
+{
+"id": 1237,
+"name": "AMOXICILLIN + CLAVULANATE (AUGMENTIN 1G)",
+"rate": 200.0
+},
+{
+"id": 1238,
+"name": "HEPA MERZ GRANULE 5G",
+"rate": 2633.4
+},
+{
+"id": 1239,
+"name": "DEXLANSOPRAZOLE 60MG CAPS",
+"rate": 50.0
+},
+{
+"id": 1240,
+"name": "LIDOCAINE PLAIN 10ML PER INJECTION",
+"rate": 100.0
+},
+{
+"id": 1241,
+"name": "VITAMIN B12 INJECTION",
+"rate": 3500.0
+},
+{
+"id": 1242,
+"name": "NEBILONG 5MG TABLET",
+"rate": 70.0
+},
+{
+"id": 1243,
+"name": "ADALAT 30MG",
+"rate": 110.0
+},
+{
+"id": 1244,
+"name": "COLOPREP SOLUTION",
+"rate": 2500.0
+},
+{
+"id": 1245,
+"name": "CABERGOLINE 0.5MG TABS",
+"rate": 700.0
+},
+{
+"id": 1246,
+"name": "DEXKETOPROFEN 25MG (KETESSE)",
+"rate": 80.0
+},
+{
+"id": 1247,
+"name": "CHOLESTYRAMINE SATCHETS",
+"rate": 250.0
+},
+{
+"id": 1248,
+"name": "AUGMENTIN 1GM TABLETS",
+"rate": 150.0
+},
+{
+"id": 1249,
+"name": "AMLOZAAR TABLETS",
+"rate": 80.0
+},
+{
+"id": 1250,
+"name": "FOSFOMYCIN 250MG/5ML SUSPENSION 60ML",
+"rate": 800.0
+},
+{
+"id": 1251,
+"name": "FOSFOMYCIN 500MG CAPS",
+"rate": 80.0
+},
+{
+"id": 1252,
+"name": "CRUTCHES SMALL",
+"rate": 3500.0
+},
+{
+"id": 1253,
+"name": "CRUTCHES MEDIUM",
+"rate": 3500.0
+},
+{
+"id": 1254,
+"name": "STOCKINETTE THIGH LENGTH LARGE",
+"rate": 5000.0
+},
+{
+"id": 1255,
+"name": "STOCKINETTE KNEE LENGTH MEDIUM",
+"rate": 5000.0
+},
+{
+"id": 1256,
+"name": "KNEE SUPPORT LARGE",
+"rate": 2500.0
+},
+{
+"id": 1257,
+"name": "SOLUBLE INSULIN",
+"rate": 20.0
+},
+{
+"id": 1258,
+"name": "MIXTARD INSULIN PER UNIT",
+"rate": 20.0
+},
+{
+"id": 1259,
+"name": "DIPROSON CREAM",
+"rate": 350.0
+},
+{
+"id": 1260,
+"name": "LEVOCETRIZINE MONTELUKAST TABS",
+"rate": 55.0
+},
+{
+"id": 1261,
+"name": "COLIMOV SATCHETS",
+"rate": 350.0
+},
+{
+"id": 1262,
+"name": "DELASED CHESTY 100ML",
+"rate": 500.0
+},
+{
+"id": 1263,
+"name": "CELECOXIB 100MG TABS",
+"rate": 50.0
+},
+{
+"id": 1264,
+"name": "GAVISCON SYRUP PAPERMINT",
+"rate": 1500.0
+},
+{
+"id": 1265,
+"name": "PURPLE VACCUTAINER",
+"rate": 15.0
+},
+{
+"id": 1266,
+"name": "FEEDING TUBE S6",
+"rate": 200.0
+},
+{
+"id": 1267,
+"name": "FEEDING TUBE S16",
+"rate": 200.0
+},
+{
+"id": 1268,
+"name": "INVOICE BOOKS",
+"rate": 350.0
+},
+{
+"id": 1269,
+"name": "CHAIR LEATHER EXECUTIVE",
+"rate": 15200.0
+},
+{
+"id": 1270,
+"name": "DENTAL TWEEZERS",
+"rate": 600.0
+},
+{
+"id": 1271,
+"name": "FEEDING TUBE S8",
+"rate": 200.0
+},
+{
+"id": 1272,
+"name": "FEEDING TUBE S12",
+"rate": 200.0
+},
+{
+"id": 1273,
+"name": "FEEDING TUBE S14",
+"rate": 200.0
+},
+{
+"id": 1274,
+"name": "LONART SUSPENSION",
+"rate": 450.0
+},
+{
+"id": 1275,
+"name": "IVERMECTIN & ALBENDAZOLE TABLETS 6/400MG (ALVER)",
+"rate": 300.0
+},
+{
+"id": 1276,
+"name": "IVERMECTIN & ALBENDAZOLE SUSPENSION 1.5/200MG (ALVER)",
+"rate": 300.0
+},
+{
+"id": 1277,
+"name": "SUCTION CATHETER SZ 4",
+"rate": 250.0
+},
+{
+"id": 1278,
+"name": "RIVAROXABAN 2.5MG TABLETS",
+"rate": 40.0
+},
+{
+"id": 1279,
+"name": "VITACORT ORAL SPRAY 240/50ML",
+"rate": 1500.0
+},
+{
+"id": 1280,
+"name": "FERODOL 1000MG (CIPLADON 1G)",
+"rate": 50.0
+},
+{
+"id": 1281,
+"name": "METRONIDAZOLE/NEOMYCIN SULFATE/NYSTATIN PESSARIES(GYNANFORT)",
+"rate": 120.0
+},
+{
+"id": 1282,
+"name": "FUNBACT CREAM",
+"rate": 250.0
+},
+{
+"id": 1283,
+"name": "LEVOCETRIZINE MONTELUKAST 4MG/2.5MG PAEDS",
+"rate": 20.0
+},
+{
+"id": 1284,
+"name": "MUPIROCIN & BETAMETHASONE 15G (BACTOVIN PLUS)",
+"rate": 500.0
+},
+{
+"id": 1285,
+"name": "ALCOHOL SWAB",
+"rate": 5.0
+},
+{
+"id": 1286,
+"name": "AMIODARONE 150MG/3ML INJ",
+"rate": 1000.0
+},
+{
+"id": 1287,
+"name": "CALCIUM CHLORIDE INJ",
+"rate": 1000.0
+},
+{
+"id": 1288,
+"name": "OROPHARYNGEAL AIRWAYS",
+"rate": 1500.0
+},
+{
+"id": 1289,
+"name": "BONE MARROW NEEDLES",
+"rate": 12000.0
+},
+{
+"id": 1290,
+"name": "UMBLICAL VESSEL CATHETER",
+"rate": 5500.0
+},
+{
+"id": 1291,
+"name": "SWAB STICKS",
+"rate": 1000.0
+},
+{
+"id": 1292,
+"name": "ANGIOCATHETER 14 GA",
+"rate": 6000.0
+},
+{
+"id": 1293,
+"name": "ANGIOCATHETER 16 GA",
+"rate": 6000.0
+},
+{
+"id": 1294,
+"name": "TOURNIQUET TUBING",
+"rate": 4500.0
+},
+{
+"id": 1295,
+"name": "GREEN TOP VACUTAINER",
+"rate": 750.0
+},
+{
+"id": 1296,
+"name": "3 WAY STOP COCK",
+"rate": 700.0
+},
+{
+"id": 1297,
+"name": "ARMBOARD",
+"rate": 2500.0
+},
+{
+"id": 1298,
+"name": "Arterial Blood Gas (ABG) syringes",
+"rate": 3500.0
+},
+{
+"id": 1299,
+"name": "FEEDING CUPS",
+"rate": 500.0
+},
+{
+"id": 1300,
+"name": "HYPERTONIC SALINE 3%",
+"rate": 1500.0
+},
+{
+"id": 1301,
+"name": "DERMAZINE CREAM 250MG",
+"rate": 600.0
+},
+{
+"id": 1302,
+"name": "BENZOYL PEROXIDE GEL",
+"rate": 350.0
+},
+{
+"id": 1303,
+"name": "TRIAMCINOLONE ORAL PASTE",
+"rate": 800.0
+},
+{
+"id": 1304,
+"name": "Tres-Orix Forte Syrup",
+"rate": 1200.0
+},
+{
+"id": 1305,
+"name": "PANADOL BABY & INFANT SYRUP 100ML",
+"rate": 800.0
+},
+{
+"id": 1306,
+"name": "ZYRTEC SYRUP",
+"rate": 1000.0
+},
+{
+"id": 1307,
+"name": "BUSCOPAN PLUS",
+"rate": 100.0
+},
+{
+"id": 1308,
+"name": "SPINAL NEEDLES G21",
+"rate": 1000.0
+},
+{
+"id": 1309,
+"name": "VENTILATOR TUBING (PAEDS) DISPOSABLE",
+"rate": 2500.0
+},
+{
+"id": 1310,
+"name": "LEVOTHYROXINE 50MG",
+"rate": 30.0
+},
+{
+"id": 1311,
+"name": "LEVOTHYROXINE 100MG",
+"rate": 50.0
+},
+{
+"id": 1312,
+"name": "PARACETAMOL & CAFFEINE EFFERVESCENT TABLETS(FERODOL FORTE)",
+"rate": 50.0
+},
+{
+"id": 1313,
+"name": "HEPATITIS B PAEDS VACCINE SINGLE DOSE",
+"rate": 2500.0
+},
+{
+"id": 1314,
+"name": "HALOPERIDOL 5MG",
+"rate": 20.0
+},
+{
+"id": 1315,
+"name": "MEDICAL UNDERPADS",
+"rate": 400.0
+}
+]
+}

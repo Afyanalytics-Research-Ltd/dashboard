@@ -3,7 +3,8 @@
 Eagle Nursing Home (V3 production org 199) clean-up of 2026-12-10, through pipelines/eagle_fix_to_v3.py:
 duplicate products off (stocked copy kept), rates = the client's item list (insurance = cash), batch costs = the
 stock reports, Pharmacy-Kawangware products not on its report → 0 (stock take), inpatient numbers + branch suffix
-(-KWG Kawangware / -KNG Kangemi / -KBR Kibra). Run dry_run first; re-runs are safe (only differences are written).
+(-KWG Kawangware / -KNG Kangemi / -KBR Kibra), and lab_rates: the client's cash lab rate files for Kibra and
+Kawangware → those branches' service prices (services stay global). Run dry_run first; re-runs are safe (only differences are written).
 """
 from __future__ import annotations
 
@@ -21,7 +22,8 @@ from pipelines_common import use_pipelines_dir
 
 log = logging.getLogger(__name__)
 
-STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "verify"]
+STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "lab_rates", "verify"]
+DEFAULT_STEPS = ["lab_rates"]   # the 12-10 inventory / inpatient steps are done; lab rates (12-10 files) is the open one
 
 
 @dag(
@@ -35,7 +37,7 @@ STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix
     default_args={"owner": "data-eng", "retries": 0},
     params={
         "dry_run": Param(True, type="boolean", title="Dry run", description="On: read and log the plan, post nothing."),
-        "steps": Param(STEPS, type="array", items={"type": "string", "enum": STEPS}, title="Steps"),
+        "steps": Param(DEFAULT_STEPS, type="array", items={"type": "string", "enum": STEPS}, title="Steps"),
         "workers": Param(6, type="integer", minimum=1, maximum=16, title="Parallel V3 posts"),
     },
 )
@@ -47,7 +49,7 @@ def eagle_fix_to_v3():
         use_pipelines_dir(["eagle_prod"])
         import eagle_fix_to_v3 as E
         report = E.Fix(bool(p["dry_run"]), list(p["steps"]), int(p["workers"])).load()
-        out = {k: report.get(k) for k in ("plan", "result", "verify", "undo_counts")}
+        out = {k: report.get(k) for k in ("plan", "result", "verify", "verify_lab", "undo_counts")}
         log.info("dedupe sample: %s", json.dumps(report.get("detail_dedupe", [])[:50]))
         log.info("result: %s", json.dumps(out, default=str, indent=1))
         if report.get("failures"):

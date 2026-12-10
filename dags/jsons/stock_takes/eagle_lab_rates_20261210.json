@@ -1,0 +1,1674 @@
+{
+ "source": "Eagle lab rates (cash), files from the client 2026-12-10",
+ "price_field": "cash_charge",
+ "files": [
+  {
+   "facility_id": 330,
+   "facility": "Kibra",
+   "file": "lab_rates_data_cash_kibra.csv",
+   "rows": [
+    {
+     "sn": 1,
+     "code": "LAB-000004",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "VDRL Test",
+     "cash": 400.0,
+     "targets": [
+      {
+       "procedure_id": 561115,
+       "code": "ENH-LAB-000004",
+       "name": "VDRL Test",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 2,
+     "code": "LAB-000084",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "ROTA/ADENO VIRUS",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561194,
+       "code": "ENH-LAB-000084",
+       "name": "ROTA/ADENO VIRUS",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 3,
+     "code": "LAB-000017",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "Alkaline phosphatase",
+     "cash": 1500.0,
+     "targets": [
+      {
+       "procedure_id": 561137,
+       "code": "ENH-LAB-000017",
+       "name": "Alkaline phosphatase",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 4,
+     "code": "LAB-000050",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "ASOT",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561161,
+       "code": "ENH-LAB-000050",
+       "name": "ASOT",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 5,
+     "code": "LAB-000050",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "ASOT",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561161,
+       "code": "ENH-LAB-000050",
+       "name": "ASOT",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 6,
+     "code": "LAB-000028",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "ANC PROFILE",
+     "cash": 1600.0,
+     "targets": [
+      {
+       "procedure_id": 561139,
+       "code": "ENH-LAB-000028",
+       "name": "ANC PROFILE",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 7,
+     "code": "LAB-000084",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "ROTA/ADENO VIRUS",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561194,
+       "code": "ENH-LAB-000084",
+       "name": "ROTA/ADENO VIRUS",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 8,
+     "code": "LAB-000071",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "Blood Grouping",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561181,
+       "code": "ENH-LAB-000071",
+       "name": "Blood Grouping",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 9,
+     "code": "LAB-000065",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "POTASSIUM",
+     "cash": 2000.0,
+     "targets": [
+      {
+       "procedure_id": 561177,
+       "code": "ENH-LAB-000065",
+       "name": "POTASSIUM",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 10,
+     "code": "LAB-000088",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "BS FOR MPS",
+     "cash": 250.0,
+     "targets": [
+      {
+       "procedure_id": 561256,
+       "code": "ENH-LAB-000088",
+       "name": "BS FOR MPS",
+       "why": "client code"
+      },
+      {
+       "procedure_id": 5311044,
+       "code": "BFM",
+       "name": "bs for Mps",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 11,
+     "code": "LAB-000021",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "Calcium",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561122,
+       "code": "ENH-LAB-000021",
+       "name": "Calcium",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 12,
+     "code": "LAB-000043",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "TOTAL CHOLESTROL",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561154,
+       "code": "ENH-LAB-000043",
+       "name": "TOTAL CHOLESTROL",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 13,
+     "code": "LAB-000076",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "COVID 19",
+     "cash": 4000.0,
+     "targets": [
+      {
+       "procedure_id": 561188,
+       "code": "ENH-LAB-000076",
+       "name": "COVID 19",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 14,
+     "code": "LAB-000051",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "CRP SERUM",
+     "cash": 2000.0,
+     "targets": [
+      {
+       "procedure_id": 561162,
+       "code": "ENH-LAB-000051",
+       "name": "CRP SERUM",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 15,
+     "code": "LAB-000033",
+     "category": "HEMATOLOGY",
+     "template": "Cash-Lab",
+     "name": "ESR",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561145,
+       "code": "ENH-LAB-000033",
+       "name": "ESR",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 16,
+     "code": "LAB-000090",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "GENE XPERT",
+     "cash": 2000.0,
+     "targets": [
+      {
+       "procedure_id": 325061,
+       "code": "LAB-0204",
+       "name": "Sputum Gene Xpert",
+       "why": "same service (no exact-name V3 service)"
+      }
+     ]
+    },
+    {
+     "sn": 17,
+     "code": "LAB-000003",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "H.Pylori Ab",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 561116,
+       "code": "ENH-LAB-000003",
+       "name": "H.Pylori Ab",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 18,
+     "code": "LAB-000002",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "H.Pylori Antigen- Stool",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 561114,
+       "code": "ENH-LAB-000002",
+       "name": "H.Pylori Antigen- Stool",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 19,
+     "code": "LAB-000039",
+     "category": "HEMATOLOGY",
+     "template": "Cash-Lab",
+     "name": "HB",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561148,
+       "code": "ENH-LAB-000039",
+       "name": "HB",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 20,
+     "code": "LAB-000022",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "HbA1C",
+     "cash": 3500.0,
+     "targets": [
+      {
+       "procedure_id": 561120,
+       "code": "ENH-LAB-000022",
+       "name": "HbA1C",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 21,
+     "code": "LAB-000005",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "HEP A sAg ELISA",
+     "cash": 5000.0,
+     "targets": [
+      {
+       "procedure_id": 561119,
+       "code": "ENH-LAB-000005",
+       "name": "HEP A sAg ELISA",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 22,
+     "code": "LAB-000085",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "Hep B",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 561195,
+       "code": "ENH-LAB-000085",
+       "name": "Hep B",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 23,
+     "code": "LAB-000086",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "Hep C",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561202,
+       "code": "ENH-LAB-000086",
+       "name": "Hep C",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 24,
+     "code": "LAB-000049",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "HIV SCREENING",
+     "cash": 200.0,
+     "targets": [
+      {
+       "procedure_id": 561160,
+       "code": "ENH-LAB-000049",
+       "name": "HIV SCREENING",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 25,
+     "code": "LAB-000009",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "HVS Microscopy,wet preparation & Gram stain",
+     "cash": 800.0,
+     "targets": [
+      {
+       "procedure_id": 561129,
+       "code": "ENH-LAB-000009",
+       "name": "HVS Microscopy,wet preparation & Gram stain",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 26,
+     "code": "LAB-000023",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "LIVER FUNCTION TEST",
+     "cash": 3500.0,
+     "targets": [
+      {
+       "procedure_id": 561121,
+       "code": "ENH-LAB-000023",
+       "name": "LIVER FUNCTION (excluding enzymes)",
+       "why": "client code"
+      },
+      {
+       "procedure_id": 2896439,
+       "code": "LP31397-0",
+       "name": "LIVER FUNCTION TEST",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 27,
+     "code": "LAB-000064",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "MAGNESIUM",
+     "cash": 1500.0,
+     "targets": [
+      {
+       "procedure_id": 561175,
+       "code": "ENH-LAB-000064",
+       "name": "MAGNESSIUM",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 28,
+     "code": "LAB-000027",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "PSA(TOTAL)",
+     "cash": 3500.0,
+     "targets": [
+      {
+       "procedure_id": 561140,
+       "code": "ENH-LAB-000027",
+       "name": "PSA(TOTAL)",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 29,
+     "code": "LAB-000034",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "RHEUMATOID  FACTOR",
+     "cash": 400.0,
+     "targets": [
+      {
+       "procedure_id": 561144,
+       "code": "ENH-LAB-000034",
+       "name": "RHEUMATOID  FACTOR",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 30,
+     "code": "LAB-000089",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "SALMONELLA  ANTIGEN",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 4796845,
+       "code": "SA",
+       "name": "SALMONELLA ANTIGEN",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 31,
+     "code": "LAB-000047",
+     "category": "HEMATOLOGY",
+     "template": "Cash-Lab",
+     "name": "SICKLE CELL TEST",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561158,
+       "code": "ENH-LAB-000047",
+       "name": "SICKLE CELL TEST",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 32,
+     "code": "LAB-000030",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "STOOL C&S",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561141,
+       "code": "ENH-LAB-000030",
+       "name": "STOOL C&S",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 33,
+     "code": "LAB-000007",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "Stool For O/C",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561117,
+       "code": "ENH-LAB-000007",
+       "name": "Stool For O/C",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 34,
+     "code": "LAB-000070",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "Thyroid Function Test",
+     "cash": 4500.0,
+     "targets": [
+      {
+       "procedure_id": 561184,
+       "code": "ENH-LAB-000070",
+       "name": "Thyroid Function Test",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 35,
+     "code": "LAB-000024",
+     "category": "ELECTROLYTES",
+     "template": "Cash-Lab",
+     "name": "U/E/C",
+     "cash": 3500.0,
+     "targets": [
+      {
+       "procedure_id": 561123,
+       "code": "ENH-LAB-000024",
+       "name": "U/E/C",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 36,
+     "code": "LAB-000020",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "Uric Acid",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561136,
+       "code": "ENH-LAB-000020",
+       "name": "Uric Acid",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 37,
+     "code": "LAB-000008",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "Urinalysis",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561133,
+       "code": "ENH-LAB-000008",
+       "name": "Urinalysis",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 38,
+     "code": "LAB-000049",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "HIV SCREENING",
+     "cash": 200.0,
+     "targets": [
+      {
+       "procedure_id": 561160,
+       "code": "ENH-LAB-000049",
+       "name": "HIV SCREENING",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 39,
+     "code": "LAB-000037",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "Pregnancy Test",
+     "cash": 200.0,
+     "targets": [
+      {
+       "procedure_id": 561146,
+       "code": "ENH-LAB-000037",
+       "name": "PDT",
+       "why": "client code"
+      },
+      {
+       "procedure_id": 324894,
+       "code": "LAB-0028",
+       "name": "Pregnancy Test",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 40,
+     "code": "LAB-000092",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Urethral swab Microscopy",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561197,
+       "code": "ENH-LAB-000092",
+       "name": "Urethral swab Microscopy",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 41,
+     "code": "LAB-000092",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Urethral swab Microscopy",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561197,
+       "code": "ENH-LAB-000092",
+       "name": "Urethral swab Microscopy",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 42,
+     "code": "LAB-000093",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Throat swab Microscopy",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 561198,
+       "code": "ENH-LAB-000093",
+       "name": "Throat swab Microscopy",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 43,
+     "code": "LAB-000094",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "TESTOSTERONE",
+     "cash": 3000.0,
+     "targets": [
+      {
+       "procedure_id": 561200,
+       "code": "ENH-LAB-000094",
+       "name": "TESTOSTERONE",
+       "why": "client code"
+      },
+      {
+       "procedure_id": 561248,
+       "code": "ENH-LAB-000143",
+       "name": "TESTOSTERONE",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 44,
+     "code": "LAB-000094",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "TESTOSTERONE",
+     "cash": 3000.0,
+     "targets": [
+      {
+       "procedure_id": 561200,
+       "code": "ENH-LAB-000094",
+       "name": "TESTOSTERONE",
+       "why": "client code"
+      },
+      {
+       "procedure_id": 561248,
+       "code": "ENH-LAB-000143",
+       "name": "TESTOSTERONE",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 45,
+     "code": "LAB-000095",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Stool OCCULT BLOOD",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561203,
+       "code": "ENH-LAB-000095",
+       "name": "Stool OCCULT BLOOD",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 46,
+     "code": "LAB-000095",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Stool OCCULT BLOOD",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561203,
+       "code": "ENH-LAB-000095",
+       "name": "Stool OCCULT BLOOD",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 47,
+     "code": "LAB-000096",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Stool Culture & Sensitivity",
+     "cash": 4000.0,
+     "targets": [
+      {
+       "procedure_id": 561205,
+       "code": "ENH-LAB-000096",
+       "name": "Stool Culture & Sensitivity",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 48,
+     "code": "LAB-000096",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Stool Culture & Sensitivity",
+     "cash": 4000.0,
+     "targets": [
+      {
+       "procedure_id": 561205,
+       "code": "ENH-LAB-000096",
+       "name": "Stool Culture & Sensitivity",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 49,
+     "code": "LAB-000097",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Semen analysis",
+     "cash": 7000.0,
+     "targets": [
+      {
+       "procedure_id": 561204,
+       "code": "ENH-LAB-000097",
+       "name": "Semen analysis",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 50,
+     "code": "LAB-000097",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Semen analysis",
+     "cash": 7000.0,
+     "targets": [
+      {
+       "procedure_id": 561204,
+       "code": "ENH-LAB-000097",
+       "name": "Semen analysis",
+       "why": "client code"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "facility_id": 328,
+   "facility": "Kawangware",
+   "file": "lab_rates_data-cash-kawangware.csv",
+   "rows": [
+    {
+     "sn": 1,
+     "code": "LAB-000004",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "VDRL Test",
+     "cash": 400.0,
+     "targets": [
+      {
+       "procedure_id": 561115,
+       "code": "ENH-LAB-000004",
+       "name": "VDRL Test",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 2,
+     "code": "LAB-000050",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "ASOT",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561161,
+       "code": "ENH-LAB-000050",
+       "name": "ASOT",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 3,
+     "code": "LAB-000028",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "ANC PROFILE",
+     "cash": 1600.0,
+     "targets": [
+      {
+       "procedure_id": 561139,
+       "code": "ENH-LAB-000028",
+       "name": "ANC PROFILE",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 4,
+     "code": "LAB-000084",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "ROTA/ADENO VIRUS",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561194,
+       "code": "ENH-LAB-000084",
+       "name": "ROTA/ADENO VIRUS",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 5,
+     "code": "LAB-000071",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "Blood Grouping",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561181,
+       "code": "ENH-LAB-000071",
+       "name": "Blood Grouping",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 6,
+     "code": "LAB-000065",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "POTASSIUM",
+     "cash": 2000.0,
+     "targets": [
+      {
+       "procedure_id": 561177,
+       "code": "ENH-LAB-000065",
+       "name": "POTASSIUM",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 7,
+     "code": "LAB-000088",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "BS FOR MPS",
+     "cash": 250.0,
+     "targets": [
+      {
+       "procedure_id": 561256,
+       "code": "ENH-LAB-000088",
+       "name": "BS FOR MPS",
+       "why": "client code"
+      },
+      {
+       "procedure_id": 5311044,
+       "code": "BFM",
+       "name": "bs for Mps",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 8,
+     "code": "LAB-000021",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "Calcium",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561122,
+       "code": "ENH-LAB-000021",
+       "name": "Calcium",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 9,
+     "code": "LAB-000043",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "TOTAL CHOLESTROL",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561154,
+       "code": "ENH-LAB-000043",
+       "name": "TOTAL CHOLESTROL",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 10,
+     "code": "LAB-000076",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "COVID 19",
+     "cash": 4000.0,
+     "targets": [
+      {
+       "procedure_id": 561188,
+       "code": "ENH-LAB-000076",
+       "name": "COVID 19",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 11,
+     "code": "LAB-000051",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "CRP SERUM",
+     "cash": 2000.0,
+     "targets": [
+      {
+       "procedure_id": 561162,
+       "code": "ENH-LAB-000051",
+       "name": "CRP SERUM",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 12,
+     "code": "LAB-000033",
+     "category": "HEMATOLOGY",
+     "template": "Cash-Lab",
+     "name": "ESR",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561145,
+       "code": "ENH-LAB-000033",
+       "name": "ESR",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 13,
+     "code": "LAB-000090",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "GENE XPERT",
+     "cash": 2000.0,
+     "targets": [
+      {
+       "procedure_id": 325061,
+       "code": "LAB-0204",
+       "name": "Sputum Gene Xpert",
+       "why": "same service (no exact-name V3 service)"
+      }
+     ]
+    },
+    {
+     "sn": 14,
+     "code": "LAB-000003",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "H.Pylori Ab",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 561116,
+       "code": "ENH-LAB-000003",
+       "name": "H.Pylori Ab",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 15,
+     "code": "LAB-000002",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "H.Pylori Antigen- Stool",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 561114,
+       "code": "ENH-LAB-000002",
+       "name": "H.Pylori Antigen- Stool",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 16,
+     "code": "LAB-000039",
+     "category": "HEMATOLOGY",
+     "template": "Cash-Lab",
+     "name": "HB",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561148,
+       "code": "ENH-LAB-000039",
+       "name": "HB",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 17,
+     "code": "LAB-000022",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "HbA1C",
+     "cash": 3500.0,
+     "targets": [
+      {
+       "procedure_id": 561120,
+       "code": "ENH-LAB-000022",
+       "name": "HbA1C",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 18,
+     "code": "LAB-000005",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "HEP A sAg ELISA",
+     "cash": 5000.0,
+     "targets": [
+      {
+       "procedure_id": 561119,
+       "code": "ENH-LAB-000005",
+       "name": "HEP A sAg ELISA",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 19,
+     "code": "LAB-000085",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "Hep B",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 561195,
+       "code": "ENH-LAB-000085",
+       "name": "Hep B",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 20,
+     "code": "LAB-000086",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "Hep C",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561202,
+       "code": "ENH-LAB-000086",
+       "name": "Hep C",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 21,
+     "code": "LAB-000049",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "HIV SCREENING",
+     "cash": 200.0,
+     "targets": [
+      {
+       "procedure_id": 561160,
+       "code": "ENH-LAB-000049",
+       "name": "HIV SCREENING",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 22,
+     "code": "LAB-000009",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "HVS Microscopy,wet preparation & Gram stain",
+     "cash": 800.0,
+     "targets": [
+      {
+       "procedure_id": 561129,
+       "code": "ENH-LAB-000009",
+       "name": "HVS Microscopy,wet preparation & Gram stain",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 23,
+     "code": "LAB-000023",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "LIVER FUNCTION TEST",
+     "cash": 4000.0,
+     "targets": [
+      {
+       "procedure_id": 561121,
+       "code": "ENH-LAB-000023",
+       "name": "LIVER FUNCTION (excluding enzymes)",
+       "why": "client code"
+      },
+      {
+       "procedure_id": 2896439,
+       "code": "LP31397-0",
+       "name": "LIVER FUNCTION TEST",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 24,
+     "code": "LAB-000064",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "MAGNESIUM",
+     "cash": 1500.0,
+     "targets": [
+      {
+       "procedure_id": 561175,
+       "code": "ENH-LAB-000064",
+       "name": "MAGNESSIUM",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 25,
+     "code": "LAB-000027",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "PSA(TOTAL)",
+     "cash": 3500.0,
+     "targets": [
+      {
+       "procedure_id": 561140,
+       "code": "ENH-LAB-000027",
+       "name": "PSA(TOTAL)",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 26,
+     "code": "LAB-000034",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "RHEUMATOID  FACTOR",
+     "cash": 400.0,
+     "targets": [
+      {
+       "procedure_id": 561144,
+       "code": "ENH-LAB-000034",
+       "name": "RHEUMATOID  FACTOR",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 27,
+     "code": "LAB-000089",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "SALMONELLA  ANTIGEN",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 4796845,
+       "code": "SA",
+       "name": "SALMONELLA ANTIGEN",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 28,
+     "code": "LAB-000047",
+     "category": "HEMATOLOGY",
+     "template": "Cash-Lab",
+     "name": "SICKLE CELL TEST",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561158,
+       "code": "ENH-LAB-000047",
+       "name": "SICKLE CELL TEST",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 29,
+     "code": "LAB-000030",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "STOOL C&S",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561141,
+       "code": "ENH-LAB-000030",
+       "name": "STOOL C&S",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 30,
+     "code": "LAB-000007",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "Stool For O/C",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561117,
+       "code": "ENH-LAB-000007",
+       "name": "Stool For O/C",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 31,
+     "code": "LAB-000070",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "Thyroid Function Test",
+     "cash": 4500.0,
+     "targets": [
+      {
+       "procedure_id": 561184,
+       "code": "ENH-LAB-000070",
+       "name": "Thyroid Function Test",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 32,
+     "code": "LAB-000024",
+     "category": "ELECTROLYTES",
+     "template": "Cash-Lab",
+     "name": "U/E/C",
+     "cash": 3500.0,
+     "targets": [
+      {
+       "procedure_id": 561123,
+       "code": "ENH-LAB-000024",
+       "name": "U/E/C",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 33,
+     "code": "LAB-000020",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "Uric Acid",
+     "cash": 2000.0,
+     "targets": [
+      {
+       "procedure_id": 561136,
+       "code": "ENH-LAB-000020",
+       "name": "Uric Acid",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 34,
+     "code": "LAB-000008",
+     "category": "MICROBIOLOGY",
+     "template": "Cash-Lab",
+     "name": "Urinalysis",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561133,
+       "code": "ENH-LAB-000008",
+       "name": "Urinalysis",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 35,
+     "code": "LAB-000037",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "Pregnancy Test",
+     "cash": 200.0,
+     "targets": [
+      {
+       "procedure_id": 561146,
+       "code": "ENH-LAB-000037",
+       "name": "PDT",
+       "why": "client code"
+      },
+      {
+       "procedure_id": 324894,
+       "code": "LAB-0028",
+       "name": "Pregnancy Test",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 36,
+     "code": "LAB-000092",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Urethral swab Microscopy",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561197,
+       "code": "ENH-LAB-000092",
+       "name": "Urethral swab Microscopy",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 37,
+     "code": "LAB-000093",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Throat swab Microscopy",
+     "cash": 500.0,
+     "targets": [
+      {
+       "procedure_id": 561198,
+       "code": "ENH-LAB-000093",
+       "name": "Throat swab Microscopy",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 38,
+     "code": "LAB-000094",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "TESTOSTERONE",
+     "cash": 3000.0,
+     "targets": [
+      {
+       "procedure_id": 561200,
+       "code": "ENH-LAB-000094",
+       "name": "TESTOSTERONE",
+       "why": "client code"
+      },
+      {
+       "procedure_id": 561248,
+       "code": "ENH-LAB-000143",
+       "name": "TESTOSTERONE",
+       "why": "same name"
+      }
+     ]
+    },
+    {
+     "sn": 39,
+     "code": "LAB-000095",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Stool OCCULT BLOOD",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561203,
+       "code": "ENH-LAB-000095",
+       "name": "Stool OCCULT BLOOD",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 40,
+     "code": "LAB-000096",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Stool Culture & Sensitivity",
+     "cash": 4000.0,
+     "targets": [
+      {
+       "procedure_id": 561205,
+       "code": "ENH-LAB-000096",
+       "name": "Stool Culture & Sensitivity",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 41,
+     "code": "LAB-000097",
+     "category": "microbiology",
+     "template": "Cash-Lab",
+     "name": "Semen analysis",
+     "cash": 7000.0,
+     "targets": [
+      {
+       "procedure_id": 561204,
+       "code": "ENH-LAB-000097",
+       "name": "Semen analysis",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 42,
+     "code": "LAB-000099",
+     "category": "IMMUNOLOGY/BLOOD TRANSFUSION",
+     "template": "Cash-Lab",
+     "name": "PROGESTERONE",
+     "cash": 3000.0,
+     "targets": [
+      {
+       "procedure_id": 561207,
+       "code": "ENH-LAB-000099",
+       "name": "PROGESTERONE",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 43,
+     "code": "LAB-000098",
+     "category": "hematology",
+     "template": "Cash-Lab",
+     "name": "Prothrombin Time (PT) and INR",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561206,
+       "code": "ENH-LAB-000098",
+       "name": "Prothrombin Time (PT) and INR",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 44,
+     "code": "LAB-000100",
+     "category": "SEROLOGY",
+     "template": "Cash-Lab",
+     "name": "PREGNANCY TEST SERUM",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561208,
+       "code": "ENH-LAB-000100",
+       "name": "PREGNANCY TEST SERUM",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 45,
+     "code": "LAB-000101",
+     "category": "biochemistry",
+     "template": "Cash-Lab",
+     "name": "PRE-THEATRE LAB TEST",
+     "cash": 2500.0,
+     "targets": [
+      {
+       "procedure_id": 561210,
+       "code": "ENH-LAB-000101",
+       "name": "PRE-THEATRE LAB TEST",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 46,
+     "code": "LAB-000102",
+     "category": "biochemistry",
+     "template": "Cash-Lab",
+     "name": "PLEURAL EFFUSION",
+     "cash": 5000.0,
+     "targets": [
+      {
+       "procedure_id": 561209,
+       "code": "ENH-LAB-000102",
+       "name": "PLEURAL EFFUSION",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 47,
+     "code": "LAB-000041",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "PHOSPHOROUS TEST",
+     "cash": 1000.0,
+     "targets": [
+      {
+       "procedure_id": 561150,
+       "code": "ENH-LAB-000041",
+       "name": "PHOSPHOROUS TEST",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 48,
+     "code": "LAB-000103",
+     "category": "CYTOLOGY",
+     "template": "Cash-Lab",
+     "name": "Cyto-Cervival Smear/PAP Smear",
+     "cash": 3000.0,
+     "targets": [
+      {
+       "procedure_id": 561211,
+       "code": "ENH-LAB-000103",
+       "name": "Cyto-Cervival Smear/PAP Smear",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 49,
+     "code": "LAB-000104",
+     "category": "",
+     "template": "Cash-Lab",
+     "name": "Malaria Antigen (RDT)",
+     "cash": 300.0,
+     "targets": [
+      {
+       "procedure_id": 561212,
+       "code": "ENH-LAB-000104",
+       "name": "Malaria Antigen (RDT)",
+       "why": "client code"
+      }
+     ]
+    },
+    {
+     "sn": 50,
+     "code": "LAB-000072",
+     "category": "BIOCHEMISTRY",
+     "template": "Cash-Lab",
+     "name": "Lipid Profile",
+     "cash": 3500.0,
+     "targets": [
+      {
+       "procedure_id": 561180,
+       "code": "ENH-LAB-000072",
+       "name": "Lipid Profile",
+       "why": "client code"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

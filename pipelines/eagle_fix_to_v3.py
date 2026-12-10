@@ -18,9 +18,15 @@ duplicate items show in searches, and asked for a branch suffix on inpatient num
                     reset only zeroed other batches of reported products) → 0, as a stock take with movements.
   inpatient_suffix  admission_number / inpatient_no + "-KWG" (Kawangware 328), "-KNG" (Kangemi 329),
                     "-KBR" (Kibra 330); numbers already carrying the suffix are left alone (re-runs are safe).
+  lab_rates         (client files 2026-12-10, "lab_rates_data_cash_kibra" / "-cash-kawangware") the cash lab rate of
+                    each row → cash_charge of the service's price row at THAT branch only (Kibra 330 / Kawangware
+                    328). Services stay global (client: a list with no suffix is for all branches). Each row names
+                    its V3 services in the data file (client code ENH-LAB-…, active services with the same name,
+                    one hand-checked alias); a service renamed since is skipped and reported. Insurance untouched.
+                    Re-reads the prices afterwards and counts rows still ≠ file.
   verify            read everything back and count what still differs.
 
-Data: dags/jsons/stock_takes/eagle_fix_20261210.json (the five files, parsed). V3 login: AFYA_EAGLE_PROD_* /
+Data: dags/jsons/stock_takes/eagle_fix_20261210.json (the five files, parsed), eagle_lab_rates_20261210.json. V3 login: AFYA_EAGLE_PROD_* /
 Airflow connection afya_v3_eagle_prod. DAG: eagle_fix_to_v3. Always dry_run first.
 """
 from __future__ import annotations
@@ -46,7 +52,9 @@ log = logging.getLogger("eagle_fix_to_v3")
 TARGET = "eagle_prod"
 ORG = 199
 DATA = "eagle_fix_20261210.json"
-STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "verify"]
+LAB_DATA = "eagle_lab_rates_20261210.json"
+STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "lab_rates", "verify"]
+NO_INVENTORY = {"inpatient_suffix", "lab_rates"}   # steps that don't need the inventory read
 SUFFIX = {328: "KWG", 329: "KNG", 330: "KBR"}
 KAWANGWARE = {"store": 833, "facility": 328}
 LOAD_DONE = "2026-12-06"          # the branch loads finished 2026-12-05 21:14 UTC: rows changed later are left alone
@@ -481,8 +489,76 @@ class Fix:
         self.report["result"]["inpatient_suffix"] = dict(res)
         log.info("inpatient_suffix: %s", dict(res))
 
+    def lab_only(self) -> bool:
+        """steps touch no inventory (lab rates / inpatient numbers, with or without verify) → skip the ~10-min
+        inventory read and the inventory verify."""
+        return not (set(self.steps) - NO_INVENTORY - {"verify"})
+
+    def lab_prices(self):
+        live = defaultdict(list)
+        for x in self.c.read_all("evaluation", "procedure_prices", workers=4):
+            if not x.get("deleted_at"):
+                live[(i(x["evaluation_procedure_id"]), i(x["facility_id"]))].append(x)
+        return live
+
+    def lab_targets(self, data, procs, live):
+        """→ ({price_id: (facility, cash, label)}, issues)"""
+        want, issues = {}, []
+        for fl in data["files"]:
+            fac = fl["facility_id"]
+            for r in fl["rows"]:
+                for t in r["targets"]:
+                    p = procs.get(t["procedure_id"])
+                    lbl = f"{fl['facility']} #{r['sn']} {r['code']} {r['name']} → {t['procedure_id']} {t['code']} {t['name']}"
+                    if not p or p["name"] != t["name"]:
+                        issues.append(f"{lbl}: service now {p and p['name']!r} — skipped")
+                        continue
+                    rows = live.get((t["procedure_id"], fac), [])
+                    if len(rows) != 1:
+                        issues.append(f"{lbl}: {len(rows)} price rows at facility {fac} — skipped")
+                        continue
+                    pid = rows[0]["id"]
+                    if pid in want and want[pid][1] != r["cash"]:
+                        raise SystemExit(f"lab_rates: price {pid} wanted at {want[pid][1]} and {r['cash']} ({lbl})")
+                    want[pid] = (fac, r["cash"], lbl)
+        return want, issues
+
+    def run_lab_rates(self):
+        data = json.loads(find(DATA_DIRS, LAB_DATA).read_text(encoding="utf-8"))
+        procs = {i(p["id"]): p for p in self.c.read_all("evaluation", "procedures", workers=4) if not p.get("deleted_at")}
+        live = self.lab_prices()
+        want, issues = self.lab_targets(data, procs, live)
+        by_id = {x["id"]: x for rows in live.values() for x in rows}
+        ch, undo = [], []
+        for pid, (fac, cash, lbl) in sorted(want.items()):
+            x = by_id[pid]
+            if f(x.get("cash_charge")) != round(cash, 2):
+                ch.append((pid, {"cash_charge": cash}))
+                undo.append({"id": pid, "facility_id": fac, "cash_charge": x.get("cash_charge")})
+                log.info("  lab rate %s: cash %s → %g%s", lbl, x.get("cash_charge"), cash, "" if x.get("status") else " (price row off)")
+        self.report["plan"]["lab_rates"] = {"file_rows": sum(len(fl["rows"]) for fl in data["files"]),
+                                            "price_rows_targeted": len(want), "to_change": len(ch),
+                                            "by_facility": dict(Counter(want[p][0] for p, _ in ch)), "issues": issues}
+        self.report["undo"]["lab_cash_before"] = undo
+        log.info("lab_rates: %s", self.report["plan"]["lab_rates"])
+        if ch:
+            self.grouped("lab_prices", "evaluation", "procedure_prices", ch, fac_of=lambda rid: want[rid][0])
+        if not self.dry_run:
+            live = self.lab_prices()
+            after = {x["id"]: x for rows in live.values() for x in rows}
+            self.report["verify_lab"] = {"price rows targeted": len(want), "cash ≠ file": sum(
+                1 for pid, (_, cash, _) in want.items() if f(after.get(pid, {}).get("cash_charge")) != round(cash, 2))}
+            log.info("lab_rates verify: %s", self.report["verify_lab"])
+
     def run_verify(self):
         """Fresh reads; counts what still differs from the files / decisions."""
+        if self.lab_only():                           # no inventory read: lab_rates verifies itself
+            if "inpatient_suffix" in self.steps:
+                adms = [a for a in self.keyset("inpatient", "admission") if not a.get("deleted_at")]
+                self.report["verify"] = {"admissions": len(adms), "admissions without branch suffix": sum(
+                    1 for a in adms if SUFFIX.get(i(a.get("facility_id"))) and a.get("admission_number")
+                    and not str(a["admission_number"]).upper().endswith("-" + SUFFIX[i(a["facility_id"])]))}
+            return
         if not self.dry_run:
             self.read()
         v = Counter()
@@ -526,7 +602,8 @@ class Fix:
         log.info("verify: %s", json.dumps(dict(v), indent=1))
 
     def load(self) -> dict:
-        self.read()
+        if not self.lab_only():
+            self.read()
         for s in self.steps:
             log.info("──── %s%s", s, " (dry run)" if self.dry_run else "")
             getattr(self, f"run_{s}")()

@@ -6,6 +6,10 @@ Signal: Indicative throughout — BOR from registered bed count (unconfirmed on 
 Thresholds: facility-calibrated operational thresholds, not clinical standards.
 """
 
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # .../ksh
+
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go

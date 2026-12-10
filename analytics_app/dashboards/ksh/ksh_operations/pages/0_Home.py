@@ -5,6 +5,10 @@ Sections:
   2. Operational Status (unified — 🔴 Alert / 🟡 Watch / 🟢 Stable / ⬜ No Status)
 """
 
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # .../ksh
+
 import streamlit as st
 import pandas as pd
 

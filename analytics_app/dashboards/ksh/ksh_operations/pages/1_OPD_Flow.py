@@ -6,6 +6,10 @@ Silver: demographics, segments, station TAT dist, pharmacy hourly, volume band.
 Gold: monthly aggregates, 8-week station TAT weekly trend.
 """
 
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # .../ksh
+
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
@@ -554,8 +558,8 @@ if not _ph.empty:
         colorscale=[[0, "#EBF3FB"], [0.5, "#0072CE"], [1, "#003467"]],
         hovertemplate="<b>%{y} %{x}</b><br>Avg visits: %{z:.1f}<extra></extra>",
         showscale=True,
-        colorbar=dict(title="Avg visits", tickfont=dict(size=9, color="#6B8CAE"),
-                      titlefont=dict(size=9, color="#6B8CAE")),
+        colorbar=dict(title=dict(text="Avg visits", font=dict(size=9, color="#6B8CAE")),
+                      tickfont=dict(size=9, color="#6B8CAE")),
     ))
     fig_ph.update_layout(**cl(
         height=280,

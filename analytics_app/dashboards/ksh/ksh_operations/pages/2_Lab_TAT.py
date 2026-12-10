@@ -4,6 +4,10 @@ Gold only: RPT_KSH_V3_LAB_TAT + RPT_KSH_V3_LAB_UTILISATION.
 LAB: Strong (88.2%). RADIOLOGY: 28% timestamp coverage — P50 indicative.
 """
 
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # .../ksh
+
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go

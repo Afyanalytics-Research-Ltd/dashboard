@@ -22,7 +22,7 @@ from pipelines_common import use_pipelines_dir
 
 log = logging.getLogger(__name__)
 
-STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "inpatient_unsuffix", "stores", "item_rates", "lab_rates", "verify"]
+STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "inpatient_unsuffix", "stores", "item_rates", "lab_rates", "deactivate", "verify"]
 DEFAULT_STEPS = ["lab_rates"]   # the 12-10 inventory / inpatient steps are done; lab rates (12-10 files) is the open one
 
 
@@ -49,7 +49,7 @@ def eagle_fix_to_v3():
         use_pipelines_dir(["eagle_prod"])
         import eagle_fix_to_v3 as E
         report = E.Fix(bool(p["dry_run"]), list(p["steps"]), int(p["workers"])).load()
-        out = {k: report.get(k) for k in ("plan", "result", "verify", "verify_lab", "verify_stores", "undo_counts")}
+        out = {k: report.get(k) for k in ("plan", "result", "verify", "verify_lab", "verify_stores", "verify_deactivate", "undo_counts")}
         log.info("dedupe sample: %s", json.dumps(report.get("detail_dedupe", [])[:50]))
         log.info("result: %s", json.dumps(out, default=str, indent=1))
         if report.get("failures"):

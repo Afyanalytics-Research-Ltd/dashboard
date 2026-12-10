@@ -22,6 +22,16 @@ duplicate items show in searches, and asked for a branch suffix on inpatient num
                     only): a trailing "-KWG" / "-KNG" / "-KBR" matching the admission's facility is removed from
                     admission_number / inpatient_no. No number carried a suffix before the 12-10 run (it skipped 0),
                     so this restores the old numbers exactly (also in ~/eagle_fix_undo_20261210_081031.json).
+  stores            (client 2026-12-10: a branch sees another branch's stores) every branch POS config (Pharmacy /
+                    Shop / Optical / Clinical) pointed at the V3-seeded org-wide stores 511 "Main" / 512 "Pharmacy"
+                    (facility_id null), so Kawangware and Kibra dispensed from one shared store. → each branch POS →
+                    that branch's pharmacy (Kawangware 833, Kangemi 832, Kibra 847); stock left in 511 / 512 → the
+                    pharmacy of the branch the row belongs to (row moved with its batch, quantity and prices; a
+                    transfer out / in movement pair); 511 / 512 → facility 196 (the head facility, whose POS keep
+                    them). Re-reads 511 / 512 stock after the POS switch.
+  item_rates        (client file pharmacy_item.xlsx 2026-12-10, "cashFixedRate" — replaces the item list's unreliable
+                    "Selling Price" column) rate → product / stock / batch selling = insurance price (insurance =
+                    cash, user decision 12-10). Rate 0 → current V3 prices kept. Costs untouched.
   lab_rates         (client files 2026-12-10, "lab_rates_data_cash_kibra" / "-cash-kawangware") the cash lab rate of
                     each row → cash_charge of the service's price row at THAT branch only (Kibra 330 / Kawangware
                     328). Services stay global (client: a list with no suffix is for all branches). Each row names
@@ -57,8 +67,12 @@ TARGET = "eagle_prod"
 ORG = 199
 DATA = "eagle_fix_20261210.json"
 LAB_DATA = "eagle_lab_rates_20261210.json"
-STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "inpatient_unsuffix", "lab_rates",
-         "verify"]
+RATE_DATA = "eagle_item_rates_20261210.json"
+STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "inpatient_unsuffix", "stores",
+         "item_rates", "lab_rates", "verify"]
+SHARED_STORES = (511, 512)          # V3-seeded "Main" / "Pharmacy", facility_id null → listed at every branch
+HEAD_FACILITY = 196                 # EAGLE HEALTH AND CLINIC SERVICES (its own POS use 511 / 512)
+BRANCH_PHARMACY = {328: 833, 329: 832, 330: 847}   # Kawangware / Kangemi / Kibra → the branch's own pharmacy
 NO_INVENTORY = {"inpatient_suffix", "inpatient_unsuffix", "lab_rates"}   # steps that don't need the inventory read
 SUFFIX = {328: "KWG", 329: "KNG", 330: "KBR"}
 KAWANGWARE = {"store": 833, "facility": 328}
@@ -332,11 +346,150 @@ class Fix:
             if w and w[2] and f(b.get("selling_price")) != w[0]:
                 batch_ch.append((b["id"], {"selling_price": w[0]}))
         self.report["undo"]["product_prices_before"] = undo
+        self.report["undo"]["stock_prices_before"] = [
+            {"id": sid, "selling_price": self.S[sid].get("selling_price"), "insurance_price": self.S[sid].get("insurance_price")}
+            for sid, _ in stock_ch]
+        self.report["undo"]["batch_prices_before"] = [{"id": bid, "selling_price": self.B[bid].get("selling_price")}
+                                                      for bid, _ in batch_ch]
         self.report["plan"]["prices"] = {"products": len(prod_ch), "stock_rows": len(stock_ch), "batches": len(batch_ch),
                                          "listed_products": sum(1 for w in want.values() if w[2])}
         self.grouped("product_prices", "inventory", "product", prod_ch, self.fac_of_product)
         self.grouped("stock_prices", "inventory", "stock", stock_ch, self.fac_of_stock)
         self.grouped("batch_prices", "inventory", "batch", batch_ch, self.fac_of_batch)
+
+    def run_item_rates(self):
+        """the client's cashFixedRate list replaces the item list as the price source (verify then checks it too)."""
+        d = json.loads(find(DATA_DIRS, RATE_DATA).read_text(encoding="utf-8"))
+        self.sheet = {}
+        for it in d["items"]:
+            self.sheet.setdefault(key(it["name"]), {"name": it["name"], "sell": it["rate"] if it["rate"] > 0 else None,
+                                                    "cost": None})
+        names = {key(p.get("generic_name")) for p in self.products if active(p)}
+        missing = [it["name"] for it in d["items"] if it["rate"] > 0 and key(it["name"]) not in names]
+        self.report["plan"]["item_rates"] = {"file_rows": len(d["items"]), "priced": sum(1 for x in d["items"] if x["rate"] > 0),
+                                             "zero_rate_kept": sum(1 for x in d["items"] if x["rate"] <= 0),
+                                             "priced_with_no_active_product": missing}
+        log.info("item_rates: %s", self.report["plan"]["item_rates"])
+        self.run_prices()
+
+    def run_stores(self):
+        pos = [p for p in self.c.read_all("core", "pos_configs") if not p.get("deleted_at")]
+        pos_ch = [(p, BRANCH_PHARMACY[i(p["facility_id"])]) for p in pos
+                  if i(p.get("facility_id")) in BRANCH_PHARMACY and i(p.get("store_id")) in SHARED_STORES]
+        stores = {s["id"]: s for s in self.keyset("inventory", "store")}
+        self.report["undo"]["pos_store_before"] = [{"id": p["id"], "store_id": p["store_id"]} for p, _ in pos_ch]
+        self.report["undo"]["store_facility_before"] = [{"id": s, "facility_id": stores[s].get("facility_id")}
+                                                        for s in SHARED_STORES]
+        for p, tgt in pos_ch:
+            log.info("  POS %s %s (facility %s): store %s → %s %s", p["id"], p["name"], p["facility_id"], p["store_id"],
+                     tgt, stores[tgt]["name"])
+        if not self.dry_run:
+            res = Counter()
+            for p, tgt in pos_ch:
+                r = self.fc(i(p["facility_id"])).post("core", {"action": "update", "model": "pos_configs",
+                                                              "destination_tenant_id": ORG, "ids": [p["id"]],
+                                                              "data": {"store_id": tgt}}, timeout=120)
+                ok = r.ok and (r.json().get("success", True) if r.content else True)
+                res["ok" if ok else "failed"] += 1
+                if not ok:
+                    self.report["failures"].append({"kind": "pos_store", "key": p["id"], "error": f"{r.status_code} {r.text[:200]}"})
+                    raise SystemExit(f"POS {p['id']} refused: {r.status_code} {r.text[:200]}")
+            self.report["result"]["pos_store"] = dict(res)
+            self.stock = self.stock_rows()              # fresh: sales may have moved stock until the POS switched
+            self.S = {s["id"]: s for s in self.stock}
+        moves, left = [], Counter()
+        for s in self.stock:
+            if s["store_id"] not in SHARED_STORES or s["quantity"] <= 0:
+                continue
+            tgt = BRANCH_PHARMACY.get(s["facility_id"])
+            if not tgt:
+                left[f"store {s['store_id']} facility {s['facility_id']}"] += 1
+                continue
+            clash = [x for x in self.stock if x["store_id"] == tgt and x["product_id"] == s["product_id"]
+                     and x["batch_id"] == s["batch_id"]]
+            others = [x for x in self.stock if x["batch_id"] and x["batch_id"] == s["batch_id"] and x["id"] != s["id"]]
+            moves.append({"s": s, "tgt": tgt, "clash": clash[0] if clash else None, "batch_shared": bool(others),
+                          "_key": f"store_move|{s['id']}"})
+        self.report["plan"]["stores"] = {"pos_to_switch": len(pos_ch), "stock_rows_to_move": len(moves),
+                                         "units": sum(m["s"]["quantity"] for m in moves),
+                                         "by_target": dict(Counter(m["tgt"] for m in moves)),
+                                         "merged_into_existing_row": sum(1 for m in moves if m["clash"]),
+                                         "left_in_shared_store (head facility rows)": dict(left)}
+        self.report["undo"]["stock_moved"] = [{"stock_id": m["s"]["id"], "store_id": m["s"]["store_id"],
+                                               "qty": m["s"]["quantity"], "batch_id": m["s"]["batch_id"],
+                                               "merged_into": (m["clash"] or {}).get("id")} for m in moves]
+        log.info("stores: %s", self.report["plan"]["stores"])
+        if self.dry_run:
+            for m in moves[:6]:
+                log.info("  dry-run move stock %s (product %s, batch %s, qty %s) %s → %s%s", m["s"]["id"], m["s"]["product_id"],
+                         m["s"]["batch_id"], m["s"]["quantity"], m["s"]["store_id"], m["tgt"],
+                         f" (merged into {m['clash']['id']})" if m["clash"] else "")
+            return
+
+        def one(m):
+            s, tgt, fac = m["s"], m["tgt"], m["s"]["facility_id"]
+            c = self.fc(fac)
+            b = self.B.get(s["batch_id"]) if s["batch_id"] else None
+            q, src = s["quantity"], s["store_id"]
+            cost = f(s.get("average_cost")) or f((b or {}).get("cost_price")) or 0
+            upd = lambda alias, rid, data: c.post("inventory", {"action": "update", "model": alias, "destination_tenant_id": ORG,
+                                                               "ids": [rid], "data": data}, timeout=120)
+            if m["clash"]:
+                t = m["clash"]
+                r = upd("stock", t["id"], {"quantity": t["quantity"] + q, "available_quantity": t["quantity"] + q})
+                if not r.ok:
+                    return False, f"stock {t['id']}: {r.status_code} {r.text[:200]}"
+                r = upd("stock", s["id"], {"quantity": 0, "available_quantity": 0, "total_value": 0})
+                opening_in = t["quantity"]
+            else:
+                r = upd("stock", s["id"], {"store_id": tgt})
+                opening_in = 0
+            if not r.ok:
+                return False, f"stock {s['id']}: {r.status_code} {r.text[:200]}"
+            if b and i(b.get("store_id")) == src and not m["batch_shared"]:
+                r = upd("batch", b["id"], {"store_id": tgt})
+                if not r.ok:
+                    return False, f"batch {b['id']}: {r.status_code} {r.text[:200]}"
+            when = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
+            note = f"Shared seeded store {src} → branch pharmacy {tgt} (store fix, eagle_fix_to_v3 2026-12-10)"
+            for direction, frm, to, ob, cb in (("out", src, None, q, 0), ("in", None, tgt, opening_in, opening_in + q)):
+                r = c.insert("inventory", "stock_movement", {
+                    "uuid": gid("eagle_fix", "movement", f"{m['_key']}|{direction}"), "product_id": s["product_id"],
+                    "batch_id": (b or {}).get("id"), "batch_no": (b or {}).get("batch_no"), "type": "transfer",
+                    "direction": direction, "from_store_id": frm, "to_store_id": to, "quantity": q, "unit_cost": cost,
+                    "total_value": round(q * cost, 2), "opening_balance": ob, "closing_balance": cb,
+                    "idempotency_key": f"eagle_fix_to_v3:{ORG}:{m['_key']}|{direction}", "user_id": c.user_id,
+                    "done_by": c.user_id, "reason": "Transfer", "notes": note, "facility_id": fac,
+                    "created_at": when, "updated_at": when}, match_on="uuid")
+                if not r.ok:
+                    return False, f"movement {direction}: {r.status_code} {r.text[:200]}"
+            return True, None
+        res = Counter()
+        if moves:
+            ok, err = one(moves[0])
+            if not ok:
+                raise SystemExit(f"store move canary failed: {err}")
+            res["ok"] += 1
+            with ThreadPoolExecutor(min(self.workers, 4)) as ex:
+                for m, (ok, err) in zip(moves[1:], ex.map(one, moves[1:])):
+                    res["ok" if ok else "failed"] += 1
+                    if not ok:
+                        self.report["failures"].append({"kind": "store_move", "key": m["s"]["id"], "error": err})
+        self.report["result"]["store_moves"] = dict(res)
+        log.info("store moves: %s", dict(res))
+        if not self.report["failures"]:
+            done = self.update_many("inventory", "store", [s for s in SHARED_STORES if stores[s].get("facility_id") is None],
+                                    {"facility_id": HEAD_FACILITY}, "store_facility", HEAD_FACILITY)
+            self.report["result"]["store_facility"] = done
+            log.info("stores %s → facility %s", done, HEAD_FACILITY)
+        # verify: fresh POS + store rows
+        pos = [p for p in self.c.read_all("core", "pos_configs") if not p.get("deleted_at")]
+        st = {s["id"]: s for s in self.keyset("inventory", "store")}
+        self.report["verify_stores"] = {
+            "branch POS still on 511/512": sum(1 for p in pos if i(p.get("facility_id")) in BRANCH_PHARMACY
+                                               and i(p.get("store_id")) in SHARED_STORES),
+            "511/512 facility": {s: st[s].get("facility_id") for s in SHARED_STORES}}
+        log.info("stores verify: %s", self.report["verify_stores"])
 
     def run_batch_costs(self):
         b_ch, s_ch, seen = [], [], set()

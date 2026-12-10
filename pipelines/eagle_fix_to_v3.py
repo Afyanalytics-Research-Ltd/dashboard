@@ -32,6 +32,13 @@ duplicate items show in searches, and asked for a branch suffix on inpatient num
   item_rates        (client file pharmacy_item.xlsx 2026-12-10, "cashFixedRate" — replaces the item list's unreliable
                     "Selling Price" column) rate → product / stock / batch selling = insurance price (insurance =
                     cash, user decision 12-10). Rate 0 → current V3 prices kept. Costs untouched.
+  deactivate        (user 2026-12-10: only the client's own lists stay active) services: a procedure stays active if
+                    it has a price row switched on at any facility, or carries the client's migrated code (ENH-…);
+                    every other active procedure (V3 template / catalogue entries) → active 0. Drugs: an active
+                    product whose name is not on pharmacy_item.xlsx AND holds no stock anywhere → is_active 0
+                    (products not on the list that still hold stock stay active). Rows created from 2026-11-01 on
+                    (made by the client's staff after go-live) are never switched off, nor is a service used as a
+                    sub-test (template_labs) of a test that stays active. Nothing deleted; undo list.
   lab_rates         (client files 2026-12-10, "lab_rates_data_cash_kibra" / "-cash-kawangware") the cash lab rate of
                     each row → cash_charge of the service's price row at THAT branch only (Kibra 330 / Kawangware
                     328). Services stay global (client: a list with no suffix is for all branches). Each row names
@@ -69,10 +76,12 @@ DATA = "eagle_fix_20261210.json"
 LAB_DATA = "eagle_lab_rates_20261210.json"
 RATE_DATA = "eagle_item_rates_20261210.json"
 STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "inpatient_unsuffix", "stores",
-         "item_rates", "lab_rates", "verify"]
+         "item_rates", "lab_rates", "deactivate", "verify"]
 SHARED_STORES = (511, 512)          # V3-seeded "Main" / "Pharmacy", facility_id null → listed at every branch
 HEAD_FACILITY = 196                 # EAGLE HEALTH AND CLINIC SERVICES (its own POS use 511 / 512)
 BRANCH_PHARMACY = {328: 833, 329: 832, 330: 847}   # Kawangware / Kangemi / Kibra → the branch's own pharmacy
+STAFF_MADE_FROM = "2026-11-01"      # deactivate: rows created from here on were made by the client's staff after
+                                    # go-live — never switched off
 NO_INVENTORY = {"inpatient_suffix", "inpatient_unsuffix", "lab_rates"}   # steps that don't need the inventory read
 SUFFIX = {328: "KWG", 329: "KNG", 330: "KBR"}
 KAWANGWARE = {"store": 833, "facility": 328}
@@ -371,6 +380,49 @@ class Fix:
                                              "priced_with_no_active_product": missing}
         log.info("item_rates: %s", self.report["plan"]["item_rates"])
         self.run_prices()
+
+    def run_deactivate(self):
+        procs = [p for p in self.c.read_all("evaluation", "procedures", workers=4) if not p.get("deleted_at")]
+        priced = {i(x["evaluation_procedure_id"]) for x in self.c.read_all("evaluation", "procedure_prices", workers=4)
+                  if not x.get("deleted_at") and str(x.get("status")).lower() in ("1", "true")}
+        p_off = [p for p in procs if str(p.get("active")).lower() in ("1", "true")
+                 and i(p["id"]) not in priced and not str(p.get("code") or "").upper().startswith("ENH-")
+                 and str(p.get("created_at") or "")[:10] < STAFF_MADE_FROM]
+        # a sub-test (template_labs.subtest_id) of a test that stays active stays active too: results entry needs it
+        tl = [t for t in self.c.read_all("evaluation", "template_labs", workers=2) if not t.get("deleted_at")]
+        going = {i(p["id"]) for p in p_off}
+        needed = {i(t["subtest_id"]) for t in tl if t.get("subtest_id") and i(t.get("procedure_id")) not in going}
+        kept_subtests = len(going & needed)
+        p_off = [p for p in p_off if i(p["id"]) not in needed]
+        rates = json.loads(find(DATA_DIRS, RATE_DATA).read_text(encoding="utf-8"))
+        listed = {key(x["name"]) for x in rates["items"]}
+        held = {s["product_id"] for s in self.stock if s["quantity"] > 0}
+        notl = [p for p in self.products if active(p) and key(p.get("generic_name")) not in listed]
+        d_off = [p for p in notl if p["id"] not in held and str(p.get("created_at") or "")[:10] < STAFF_MADE_FROM]
+        self.report["plan"]["deactivate"] = {
+            "procedures_active": sum(1 for p in procs if str(p.get("active")).lower() in ("1", "true")),
+            "procedures_off": len(p_off), "procedures_kept_priced": len(priced),
+            "procedures_kept_as_subtest_of_active_test": kept_subtests,
+            "products_not_on_list": len(notl), "products_off_unstocked": len(d_off),
+            "products_kept_holding_stock": [f"{p['id']} {p.get('generic_name')}" for p in notl if p["id"] in held]}
+        self.report["undo"]["procedures_switched_off"] = [i(p["id"]) for p in p_off]
+        self.report["undo"]["products_switched_off_unlisted"] = [p["id"] for p in d_off]
+        log.info("deactivate: %s", self.report["plan"]["deactivate"])
+        fam = lambda c: (re.match(r"[A-Za-z]+", str(c or "")) or None) and re.match(r"[A-Za-z]+", str(c)).group(0)
+        log.info("  procedures off by code family: %s",
+                 dict(Counter(fam(p.get("code")) or "no/numeric code" for p in p_off).most_common(25)))
+        log.info("  products off: %s", [f"{p['id']} {p.get('code')} {p.get('generic_name')}" for p in d_off])
+        self.grouped("procedures_off", "evaluation", "procedures", [(i(p["id"]), {"active": 0}) for p in p_off])
+        self.grouped("products_off_unlisted", "inventory", "product", [(p["id"], {"is_active": 0}) for p in d_off],
+                     self.fac_of_product)
+        if not self.dry_run:
+            still = [p for p in self.c.read_all("evaluation", "procedures", workers=4) if not p.get("deleted_at")
+                     and str(p.get("active")).lower() in ("1", "true")]
+            self.report["verify_deactivate"] = {
+                "procedures active now": len(still),
+                "active and unpriced and not ENH-": sum(1 for p in still if i(p["id"]) not in priced
+                                                        and not str(p.get("code") or "").upper().startswith("ENH-"))}
+            log.info("deactivate verify: %s", self.report["verify_deactivate"])
 
     def run_stores(self):
         pos = [p for p in self.c.read_all("core", "pos_configs") if not p.get("deleted_at")]

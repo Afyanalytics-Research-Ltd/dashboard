@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 from ksh_operations.dashboard.notifier import send_digest, get_recipients
+from ksh_operations.dashboard.links import nav_url
 
 _LOGO = Path(__file__).parent / "ksh_logo.png"
 
@@ -116,14 +117,14 @@ html, body, [class*="css"] {
 """
 
 _NAV = [
-    ("overview",  "fa-solid fa-house",           "Home",          "/"),
+    ("overview",  "fa-solid fa-house",           "Home",          nav_url("/")),
     (None,        None,                           "Modules",       None),
-    ("opd",       "fa-solid fa-user-clock",       "OPD Flow",      "/1_OPD_Flow"),
-    ("lab",       "fa-solid fa-flask",            "LAB",           "/2_Lab_TAT"),
-    ("pharmacy",  "fa-solid fa-pills",            "Pharmacy",      "/3_Pharmacy_TAT"),
-    ("inpatient", "fa-solid fa-bed-pulse",        "Inpatient",     "/4_Inpatient"),
-    ("theatre",   "fa-solid fa-scalpel",          "Theatre",       "/5_Theatre"),
-    ("clinician", "fa-solid fa-user-doctor",      "Clinician",     "/6_Clinician"),
+    ("opd",       "fa-solid fa-user-clock",       "OPD Flow",      nav_url("/1_OPD_Flow")),
+    ("lab",       "fa-solid fa-flask",            "LAB",           nav_url("/2_Lab_TAT")),
+    ("pharmacy",  "fa-solid fa-pills",            "Pharmacy",      nav_url("/3_Pharmacy_TAT")),
+    ("inpatient", "fa-solid fa-bed-pulse",        "Inpatient",     nav_url("/4_Inpatient")),
+    ("theatre",   "fa-solid fa-scalpel",          "Theatre",       nav_url("/5_Theatre")),
+    ("clinician", "fa-solid fa-user-doctor",      "Clinician",     nav_url("/6_Clinician")),
 ]
 
 

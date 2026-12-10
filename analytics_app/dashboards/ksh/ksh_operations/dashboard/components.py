@@ -7,6 +7,8 @@ Every function returns a string; the caller does st.markdown(..., unsafe_allow_h
 
 import pandas as pd
 
+from ksh_operations.dashboard.links import nav_url
+
 # ── Brand & Status ─────────────────────────────────────────────────────────────
 
 COLORS = {
@@ -144,7 +146,7 @@ def _domain_card(domain, icon, status, urgency_label, urgency_color, story, metr
         f'{story}</div>'
         f'{mhtml}'
         f'<div style="margin-top:14px;border-top:1px solid {dc}30;padding-top:10px">'
-        f'<a href="{href}" target="_self" style="font-size:12px;color:#0F6E56;font-weight:700;'
+        f'<a href="{nav_url(href)}" target="_self" style="font-size:12px;color:#0F6E56;font-weight:700;'
         f'text-decoration:none">→ {href_label}</a>'
         f'</div>'
         f'</div>'
@@ -164,7 +166,7 @@ def _pulse_card(domain, icon, tat_value, tat_label, narrative, href, href_label,
         f'<div style="font-size:11px;color:#9BAEC8;margin-top:2px">{tat_label}</div>'
         f'<div style="font-size:13px;color:#6B8CAE;margin-top:10px;line-height:1.4">{narrative}</div>'
         f'<div style="margin-top:14px;border-top:1px solid #D6E4F080;padding-top:10px">'
-        f'<a href="{href}" target="_self" style="font-size:12px;color:#0F6E56;font-weight:700;'
+        f'<a href="{nav_url(href)}" target="_self" style="font-size:12px;color:#0F6E56;font-weight:700;'
         f'text-decoration:none">→ {href_label}</a>'
         f'</div>'
         f'</div>'
@@ -200,7 +202,7 @@ def _monitor_card(domain, icon, value_str, arrow, arrow_color, delta_str,
         f'<div style="font-size:10px;color:#9BAEC8;margin-top:4px">{period_str}</div>'
         f'<div style="font-size:11px;color:#C5D8EC;margin-top:8px">{threshold_ref}</div>'
         f'<div style="margin-top:14px;border-top:1px solid #D6E4F080;padding-top:10px">'
-        f'<a href="{href}" target="_self" style="font-size:12px;color:#0F6E56;font-weight:700;'
+        f'<a href="{nav_url(href)}" target="_self" style="font-size:12px;color:#0F6E56;font-weight:700;'
         f'text-decoration:none">→ {href_label}</a>'
         f'</div>'
         f'</div>'
@@ -220,7 +222,7 @@ def _signal_card(domain, icon, value, value_label, narrative, href, href_label, 
         f'<div style="font-size:11px;color:#9BAEC8;margin-top:2px">{value_label}</div>'
         f'<div style="font-size:13px;color:#6B8CAE;margin-top:10px;line-height:1.4">{narrative}</div>'
         f'<div style="margin-top:14px;border-top:1px solid #D6E4F080;padding-top:10px">'
-        f'<a href="{href}" target="_self" style="font-size:12px;color:#0F6E56;font-weight:700;'
+        f'<a href="{nav_url(href)}" target="_self" style="font-size:12px;color:#0F6E56;font-weight:700;'
         f'text-decoration:none">→ {href_label}</a>'
         f'</div>'
         f'</div>'

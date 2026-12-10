@@ -1,6 +1,12 @@
 """
-Databend connection for KSH V3 Operations Dashboard.
-Opens SSH tunnel automatically on first import; tunnel lives for process lifetime.
+Databend connection for KSH V3 Operations Dashboard (MySQL wire protocol).
+
+Two ways in, chosen by the environment:
+  - local development: DATABEND_SSH_HOST is set -> an SSH tunnel to the server (DATABEND_SSH_PORT/USER/KEY,
+    DATABEND_REMOTE_HOST/PORT), opened on first query and kept for the process lifetime.
+  - on the server (streamlit container): no DATABEND_SSH_HOST -> connect straight to Databend on the docker
+    network, DATABEND_MYSQL_HOST (default "databend") : DATABEND_MYSQL_PORT (default 3307).
+Login: DATABEND_USER / DATABEND_PASSWORD.
 """
 
 from __future__ import annotations
@@ -13,20 +19,31 @@ import pandas as pd
 import pymysql
 import streamlit as st
 from dotenv import load_dotenv
-from sshtunnel import SSHTunnelForwarder
 
 load_dotenv(Path(__file__).resolve().parents[4] / ".env")
 
-_tunnel = SSHTunnelForwarder(
-    (os.environ["DATABEND_SSH_HOST"], int(os.environ["DATABEND_SSH_PORT"])),
-    ssh_username=os.environ["DATABEND_SSH_USER"],
-    ssh_pkey=os.environ["DATABEND_SSH_KEY"],
-    remote_bind_address=(
-        os.environ["DATABEND_REMOTE_HOST"],
-        int(os.environ["DATABEND_REMOTE_PORT"]),
-    ),
-)
-_tunnel.start()
+
+@st.cache_resource(show_spinner=False)
+def _tunnel():
+    from sshtunnel import SSHTunnelForwarder  # only needed for local development
+
+    t = SSHTunnelForwarder(
+        (os.environ["DATABEND_SSH_HOST"], int(os.environ["DATABEND_SSH_PORT"])),
+        ssh_username=os.environ["DATABEND_SSH_USER"],
+        ssh_pkey=os.environ["DATABEND_SSH_KEY"],
+        remote_bind_address=(
+            os.environ["DATABEND_REMOTE_HOST"],
+            int(os.environ["DATABEND_REMOTE_PORT"]),
+        ),
+    )
+    t.start()
+    return t
+
+
+def _address() -> tuple[str, int]:
+    if os.environ.get("DATABEND_SSH_HOST"):
+        return "127.0.0.1", _tunnel().local_bind_port
+    return os.environ.get("DATABEND_MYSQL_HOST", "databend"), int(os.environ.get("DATABEND_MYSQL_PORT", "3307"))
 
 # Databend MySQL wire lowercases all unquoted identifiers before resolving,
 # but columns are stored UPPERCASE. Backtick-quote everything that isn't a
@@ -87,9 +104,10 @@ def _normalise(sql: str) -> str:
 
 
 def _connect() -> pymysql.Connection:
+    host, port = _address()
     return pymysql.connect(
-        host="127.0.0.1",
-        port=_tunnel.local_bind_port,
+        host=host,
+        port=port,
         user=os.environ["DATABEND_USER"],
         password=os.environ["DATABEND_PASSWORD"],
         database="REPORTING",

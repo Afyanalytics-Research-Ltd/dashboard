@@ -22,7 +22,7 @@ from pipelines_common import use_pipelines_dir
 
 log = logging.getLogger(__name__)
 
-STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "lab_rates", "verify"]
+STEPS = ["dedupe", "prices", "batch_costs", "kawangware_zero", "inpatient_suffix", "inpatient_unsuffix", "lab_rates", "verify"]
 DEFAULT_STEPS = ["lab_rates"]   # the 12-10 inventory / inpatient steps are done; lab rates (12-10 files) is the open one
 
 

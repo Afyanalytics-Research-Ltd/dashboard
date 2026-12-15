@@ -39,7 +39,7 @@ from pathlib import Path
 
 log = logging.getLogger("v3_inventory_copy")
 _HERE = Path(__file__).resolve().parent
-STEPS = ["lookups", "products", "batches", "stock", "verify"]
+STEPS = ["lookups", "products", "batches", "stock", "verify", "dedupe"]
 NS = uuid.UUID("6c2b9d0e-7a41-4f5e-9b3a-2e8d1c7f4a60")
 READ_WORKERS = 6          # target pages at once
 SOURCE_READERS = 3        # source pages at once (prod KSH: ~35 s a page; more readers overloaded it)
@@ -422,6 +422,45 @@ class Run:
         self.many("stock_zeroed (target-only rows)", zero,
                   lambda x: self.update("stock", x["_id"], {k: v for k, v in x.items() if not k.startswith("_")}))
 
+    # ── dedupe (target only, on request) ─────────────────────────────────
+    def run_dedupe(self):
+        """Duplicate product names among the target org's ACTIVE products (Mbatia, 2026-12-15, after the KSH copy —
+        prod's own 452 duplicate names came across 1:1): per name keep every copy that holds stock (none stocked →
+        the one with a code, else the oldest) and switch the rest off (is_active = 0 — the gateway can't delete).
+        Reversible: the switched-off ids are saved in the report (undo)."""
+        prods = self.read("target", "product")
+        stock = self.read("target", "stock")
+        held = Counter()
+        for x in stock:
+            held[x["product_id"]] += float(x.get("quantity") or 0)
+        act = lambda p: not p.get("deleted_at") and p.get("is_active") in (True, 1, "1")
+        groups = defaultdict(list)
+        for p in prods:
+            if act(p) and key(p.get("generic_name")):
+                groups[key(p.get("generic_name"))].append(p)
+        off, how = [], Counter()
+        for k, ps in groups.items():
+            if len(ps) < 2:
+                continue
+            keep = [p for p in ps if held[p["id"]] > 0]
+            if keep:
+                how["stocked copies kept" if len(keep) == 1 else "2+ stocked copies all kept"] += 1
+            else:
+                keep = [sorted(ps, key=lambda p: (0 if p.get("code") else 1, p["id"]))[0]]
+                how["none stocked: coded / oldest kept"] += 1
+            ids = {p["id"] for p in keep}
+            off += [p for p in ps if p["id"] not in ids]
+        self.report["plan"]["dedupe_groups"] = dict(how)
+        self.report["undo"] = {"products_switched_off": [p["id"] for p in off]}
+        self.report["detail_dedupe"] = [f"{p['id']} {p.get('code')} {p.get('generic_name')}" for p in off[:100]]
+        log.info("dedupe: %d duplicate names %s -> %d products off", sum(how.values()), dict(how), len(off))
+        self.many("dedupe_switched_off", [{"_key": p["id"], "_id": p["id"]} for p in off],
+                  lambda x: self.update("product", x["_id"], {"is_active": 0}))
+        if not self.dry_run and off:
+            f = self.snapshot_path().with_name(f"{self.target}-dedupe-undo-{time.strftime('%Y%m%d_%H%M%S')}.json")
+            f.write_text(json.dumps(self.report["undo"]))
+            log.info("undo list (ids switched off): %s", f)
+
     # ── verify ───────────────────────────────────────────────────────────
     def run_verify(self):
         """Fresh read of the target, compared with the source snapshot this run copied from (fresh_source re-reads
@@ -494,7 +533,7 @@ class Run:
 
     def load(self):
         t0 = time.time()
-        work = [s for s in self.steps if s != "verify"]
+        work = [s for s in self.steps if s not in ("verify", "dedupe")]
         if work:
             self.read_all_sides(fresh_source=self.fresh_source)
             last = max(STEPS.index(s) for s in work)
@@ -507,6 +546,8 @@ class Run:
                 self._stage("stock", self.run_stock, [])
         if "verify" in self.steps and not self.dry_run:
             self.run_verify()
+        if "dedupe" in self.steps:
+            self.run_dedupe()
         seen, uniq = set(), []
         for f in self.report["failures"]:
             k = json.dumps(f, sort_keys=True, default=str)

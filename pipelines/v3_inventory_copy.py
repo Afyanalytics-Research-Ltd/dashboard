@@ -32,6 +32,7 @@ import re
 import sys
 import threading
 import time
+import uuid
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -39,6 +40,7 @@ from pathlib import Path
 log = logging.getLogger("v3_inventory_copy")
 _HERE = Path(__file__).resolve().parent
 STEPS = ["lookups", "products", "batches", "stock", "verify"]
+NS = uuid.UUID("6c2b9d0e-7a41-4f5e-9b3a-2e8d1c7f4a60")
 READ_WORKERS = 6          # target pages at once
 SOURCE_READERS = 3        # source pages at once (prod KSH: ~35 s a page; more readers overloaded it)
 SNAPSHOT_MAX_AGE = 6 * 3600
@@ -304,9 +306,16 @@ class Run:
         return body
 
     def run_products(self):
+        """The gateway never changes deleted_at, so on the target 'deleted' is is_active = 0: a product deleted on the
+        source is set inactive on its twin; a live source product is only matched to a LIVE target row — a twin the
+        target deleted can't be brought back, so a live copy is inserted instead."""
         src = self.S["product"]
-        m = self.match(src, self.T["product"], [lambda r: key(r.get("code")), lambda r: key(r.get("generic_name"))])
-        new, upd, revive, kill = [], [], [], []
+        keys = [lambda r: key(r.get("code")), lambda r: key(r.get("generic_name"))]
+        live_t = [t for t in self.T["product"] if not t.get("deleted_at")]
+        m = self.match([s for s in src if not s.get("deleted_at")], live_t, keys)
+        m.update(self.match([s for s in src if s.get("deleted_at")], self.T["product"], keys))
+        taken = {uid(t) for t in self.T["product"] if uid(t)}
+        new, upd = [], []
         for s in src:
             t = m.get(s["id"])
             try:
@@ -314,28 +323,26 @@ class Run:
             except ValueError as e:
                 self.report["failures"].append({"kind": "product", "key": s["id"], "error": str(e)})
                 continue
+            if s.get("deleted_at"):
+                body["is_active"] = False          # deleted on the source = inactive on the target
             if not t:
                 if s.get("deleted_at"):
                     continue                     # deleted on the source and never on the target: nothing to do
-                new.append({"_key": s["id"], "uuid": s.get("uuid"), **body})
+                u = uid(s)
+                if not u or u in taken:          # the source uuid belongs to a row the target deleted
+                    u = str(uuid.uuid5(NS, f"{self.target}|product|{s['id']}"))
+                new.append({"_key": s["id"], "uuid": u, **body})
                 continue
             self.maps["product"][s["id"]] = t["id"]
             d = self.diff(body, t, list(body))
             if d:
                 upd.append({"_key": s["id"], "_id": t["id"], **d})
-            if s.get("deleted_at") and not t.get("deleted_at"):
-                kill.append({"_key": s["id"], "_id": t["id"]})
-            elif not s.get("deleted_at") and t.get("deleted_at"):
-                revive.append({"_key": s["id"], "_id": t["id"]})
         self.report["plan"]["product_matched"] = len(m)
         ids = self.many("product_new", new, lambda x: self.insert("product", {k: v for k, v in x.items()
                                                                            if not k.startswith("_")}))
         self.maps["product"].update(ids)
         self.many("product_updated", upd, lambda x: self.update("product", x["_id"], {k: v for k, v in x.items()
                                                                                    if not k.startswith("_")}))
-        self.many("product_undeleted", revive, lambda x: self.update("product", x["_id"], {"deleted_at": None}))
-        self.many("product_deleted", kill, lambda x: self.update(
-            "product", x["_id"], {"deleted_at": time.strftime("%Y-%m-%d %H:%M:%S"), "is_active": 0}))
 
     # ── batches ──────────────────────────────────────────────────────────
     def run_batches(self):
@@ -395,7 +402,7 @@ class Run:
                 t = next((c for c in tidx.get((pid, sid, tbid), []) if c["id"] not in used), None)
             if t:
                 used.add(t["id"])
-                d = self.diff(body, t, STOCK_FIELDS)
+                d = self.diff(body, t, list(body))   # links too: a stock row re-pointed to a new twin
                 if d:
                     upd.append({"_key": s["id"], "_id": t["id"], **d})
             else:

@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import re
 import sys
 import threading
@@ -38,7 +39,8 @@ from pathlib import Path
 log = logging.getLogger("v3_inventory_copy")
 _HERE = Path(__file__).resolve().parent
 STEPS = ["lookups", "products", "batches", "stock", "verify"]
-READ_WORKERS = 10
+READ_WORKERS = 6
+os.environ.setdefault("V3V3_READ_TIMEOUT", "360")   # a prod stock page can take > 2 min under load
 
 TARGETS = {
     "ksh_prod_to_migrate": {

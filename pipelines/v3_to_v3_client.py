@@ -39,6 +39,8 @@ MAX_PER_PAGE = 500                       # the gateway's validation cap
 # connections kept open per host: a model's POST workers and page readers
 # share them, so this bounds the useful concurrency of one client
 HTTP_POOL = int(os.getenv("V3V3_HTTP_POOL") or 96)
+# one page read: big tables on a busy instance (KSH stock on prod) can take > 2 min a page
+READ_TIMEOUT = int(os.getenv("V3V3_READ_TIMEOUT") or 120)
 # a platform account's grant: 60 calls a minute per instance over every org (429 "Try again in N s")
 PLATFORM_RATE = int(os.getenv("V3V3_PLATFORM_RATE") or 55)
 RATE_LIMIT_WAITS = 40
@@ -324,7 +326,7 @@ class V3Client:
         body = {"action": "read", "model": alias, "source_tenant_id": self.organization_id,
                 "per_page": min(per_page, MAX_PER_PAGE), "page": page}
         try:
-            r = self.post(service, body, timeout=120, retry_500=True, retries=8)
+            r = self.post(service, body, timeout=READ_TIMEOUT, retry_500=True, retries=8)
         except requests.RequestException as e:      # the server kept dropping us: a gateway error like any other
             raise GatewayError(f"{self.key} {service}/{alias} read p{page}: {type(e).__name__}: {e}") from e
         if not r.ok:

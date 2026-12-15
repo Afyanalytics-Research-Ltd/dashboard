@@ -39,7 +39,9 @@ from pathlib import Path
 log = logging.getLogger("v3_inventory_copy")
 _HERE = Path(__file__).resolve().parent
 STEPS = ["lookups", "products", "batches", "stock", "verify"]
-READ_WORKERS = 6
+READ_WORKERS = 6          # target pages at once
+SOURCE_READERS = 3        # source pages at once (prod KSH: ~35 s a page; more readers overloaded it)
+SNAPSHOT_MAX_AGE = 6 * 3600
 os.environ.setdefault("V3V3_READ_TIMEOUT", "360")   # a prod stock page can take > 2 min under load
 
 TARGETS = {
@@ -104,7 +106,7 @@ def uid(r):
 
 
 class Run:
-    def __init__(self, target, dry_run=False, workers=16, steps=None):
+    def __init__(self, target, dry_run=False, workers=16, steps=None, fresh_source=False):
         self.cfg = TARGETS[target]
         try:
             from pipelines_common import use_pipelines_dir
@@ -114,7 +116,7 @@ class Run:
             load_dotenv(_HERE / ".env", override=False)
             sys.path.insert(0, str(_HERE))
         from v3_to_v3_client import V3Client
-        self.target, self.dry_run, self.workers = target, dry_run, workers
+        self.target, self.dry_run, self.workers, self.fresh_source = target, dry_run, workers, fresh_source
         self.steps = [s for s in STEPS if s in (steps or STEPS)]
         self.src = V3Client(self.cfg["source"], organization_id=self.cfg["source_org"],
                             facility_id=self.cfg["source_facility"])
@@ -132,13 +134,13 @@ class Run:
         self._lock = threading.Lock()
 
     # ── reading ──────────────────────────────────────────────────────────
-    def read(self, side, alias, live_only=False):
+    def read(self, side, alias, live_only=False, workers=None):
         """Every row of the org. Pages are read READ_WORKERS at a time (one gateway page of a big table takes
         ~35 s on prod — 17k products one by one would be 20 min); read_all re-reads short pages and follows rows
         added past the last page while reading."""
         c = self.src if side == "source" else self.dst
         t0 = time.time()
-        rows = list(c.read_all("inventory", alias, workers=READ_WORKERS))
+        rows = list(c.read_all("inventory", alias, workers=workers or READ_WORKERS))
         seen, out = set(), []
         for x in rows:
             if x.get("id") in seen:
@@ -152,12 +154,35 @@ class Run:
         log.info("read %s %s: %d rows in %.0fs", side, alias, len(out), time.time() - t0)
         return out
 
-    def read_all_sides(self, names=("product_category", "unit", "store", "product", "batch", "stock")):
-        self.S, self.T = {}, {}
-        with ThreadPoolExecutor(12) as ex:
-            futs = {(side, n): ex.submit(self.read, side, n) for n in names for side in ("source", "target")}
-            for (side, n), f in futs.items():
-                (self.S if side == "source" else self.T)[n] = f.result()
+    def snapshot_path(self):
+        d = Path(os.getenv("V3INV_STATE_DIR") or "/tmp/v3_inventory_copy")
+        d.mkdir(parents=True, exist_ok=True)
+        return d / f"{self.target}-source.json"
+
+    def read_source(self, names, fresh=False):
+        """The source tables, read ONCE and kept as a snapshot: a re-run (after a failure) and verify reuse it
+        instead of loading the source again — prod's inventory gateway is slow and was overloaded (503) by
+        repeated full reads. fresh=True (DAG param) reads the source again."""
+        f = self.snapshot_path()
+        if not fresh and f.exists() and time.time() - f.stat().st_mtime < SNAPSHOT_MAX_AGE:
+            snap = json.loads(f.read_text())
+            if all(n in snap for n in names):
+                log.info("source: snapshot %s from %s (%s)", f, time.strftime("%H:%M:%S", time.gmtime(f.stat().st_mtime)),
+                         {n: len(snap[n]) for n in names})
+                return {n: snap[n] for n in names}
+        out = {}
+        for n in names:                 # one table at a time, SOURCE_READERS pages at once: light on the source
+            out[n] = self.read("source", n, workers=SOURCE_READERS)
+        f.write_text(json.dumps(out, default=str))
+        log.info("source snapshot saved: %s", f)
+        return out
+
+    def read_all_sides(self, names=("product_category", "unit", "store", "product", "batch", "stock"),
+                       fresh_source=False):
+        with ThreadPoolExecutor(len(names)) as ex:
+            tf = {n: ex.submit(self.read, "target", n) for n in names}
+            self.S = self.read_source(names, fresh=fresh_source)
+            self.T = {n: f.result() for n, f in tf.items()}
 
     # ── writing ──────────────────────────────────────────────────────────
     def _ok(self, r):
@@ -392,8 +417,9 @@ class Run:
 
     # ── verify ───────────────────────────────────────────────────────────
     def run_verify(self):
-        """Fresh read of both sides; rebuild the maps by matching only; compare everything."""
-        self.read_all_sides()
+        """Fresh read of the target, compared with the source snapshot this run copied from (fresh_source re-reads
+        the source too); rebuild the maps by matching only; compare everything."""
+        self.read_all_sides(fresh_source=self.fresh_source)
         saved = self.dry_run
         self.dry_run = True                                  # matching passes only: plan counts = what still differs
         self.report["plan"] = {}
@@ -463,7 +489,7 @@ class Run:
         t0 = time.time()
         work = [s for s in self.steps if s != "verify"]
         if work:
-            self.read_all_sides()
+            self.read_all_sides(fresh_source=self.fresh_source)
             last = max(STEPS.index(s) for s in work)
             self._stage("lookups", self.run_lookups, ["product_category", "unit", "store"])
             if last >= STEPS.index("products"):
@@ -493,9 +519,10 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--steps", nargs="*", choices=STEPS, default=STEPS)
+    ap.add_argument("--fresh-source", action="store_true", help="read the source again, not the snapshot")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    r = Run(a.target, a.dry_run, a.workers, a.steps).load()
+    r = Run(a.target, a.dry_run, a.workers, a.steps, a.fresh_source).load()
     out = _HERE / "output" / "v3_inventory_copy"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{a.target}-{time.strftime('%Y%m%d_%H%M%S')}{'-dry' if a.dry_run else ''}.json").write_text(

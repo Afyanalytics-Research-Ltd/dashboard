@@ -38,6 +38,7 @@ from pathlib import Path
 log = logging.getLogger("v3_inventory_copy")
 _HERE = Path(__file__).resolve().parent
 STEPS = ["lookups", "products", "batches", "stock", "verify"]
+READ_WORKERS = 10
 
 TARGETS = {
     "ksh_prod_to_migrate": {
@@ -130,27 +131,12 @@ class Run:
 
     # ── reading ──────────────────────────────────────────────────────────
     def read(self, side, alias, live_only=False):
-        """Every row of the org, by id cursor (no page counting — the big product / stock tables time out on
-        counts). Falls back to page reads when the instance has no cursor."""
+        """Every row of the org. Pages are read READ_WORKERS at a time (one gateway page of a big table takes
+        ~35 s on prod — 17k products one by one would be 20 min); read_all re-reads short pages and follows rows
+        added past the last page while reading."""
         c = self.src if side == "source" else self.dst
-        rows, after, t0 = [], 0, time.time()
-        while True:
-            body = {"action": "read", "model": alias, "source_tenant_id": c.organization_id, "per_page": 500,
-                    "page": 1, "after_id": after}
-            r = c.post("inventory", body, timeout=300, retry_500=True, retries=8)
-            if not r.ok:
-                raise SystemExit(f"{side} inventory/{alias} read after {after}: {r.status_code} {r.text[:200]}")
-            j = r.json()
-            meta = j.get("meta") or {}
-            batch = j.get("data") or []
-            if "next_after_id" not in meta:           # no cursor here: page through
-                rows = list(c.read_all("inventory", alias, workers=6))
-                break
-            rows.extend(batch)
-            nxt = meta.get("next_after_id")
-            if not batch or not nxt:
-                break
-            after = nxt
+        t0 = time.time()
+        rows = list(c.read_all("inventory", alias, workers=READ_WORKERS))
         seen, out = set(), []
         for x in rows:
             if x.get("id") in seen:
@@ -166,7 +152,7 @@ class Run:
 
     def read_all_sides(self, names=("product_category", "unit", "store", "product", "batch", "stock")):
         self.S, self.T = {}, {}
-        with ThreadPoolExecutor(6) as ex:
+        with ThreadPoolExecutor(12) as ex:
             futs = {(side, n): ex.submit(self.read, side, n) for n in names for side in ("source", "target")}
             for (side, n), f in futs.items():
                 (self.S if side == "source" else self.T)[n] = f.result()

@@ -39,7 +39,8 @@ def _run(steps: list[str]) -> dict:
         return {"skipped": True}
     use_pipelines_dir()
     import v3_inventory_copy as M
-    report = M.Run(p["target"], bool(p["dry_run"]), int(p["workers"]), steps).load()
+    fresh = bool(p.get("fresh_source")) and "verify" not in steps   # verify compares with what copy used
+    report = M.Run(p["target"], bool(p["dry_run"]), int(p["workers"]), steps, fresh).load()
     out = {"plan": report["plan"], "result": report["result"], "verify": report.get("verify"),
            "seconds": report.get("seconds")}
     log.info("result: %s", json.dumps(out, default=str))
@@ -64,6 +65,9 @@ def _run(steps: list[str]) -> dict:
                         description="ksh_prod_to_migrate = KSH prod org 284 → app migrate org 4."),
         "dry_run": Param(True, type="boolean", title="Dry run", description="On: read and log the plan, post nothing."),
         "steps": Param(STEPS, type="array", items={"type": "string", "enum": STEPS}, title="Steps"),
+        "fresh_source": Param(False, type="boolean", title="Read the source again",
+                               description="Off: reuse the source snapshot of the last run (< 6 h old) — the source "
+                                           "(prod) is slow to read. On: read it again (e.g. a new day's stock)."),
         "workers": Param(16, type="integer", minimum=1, maximum=48, title="Parallel V3 posts"),
     },
 )

@@ -1,0 +1,519 @@
+"""
+v3_inventory_copy.py — make one organisation's PRODUCTS and STOCK on another V3 instance match the source, through the
+model gateway on both sides. Nothing else is copied (no sales, movements history, orders, patients).
+
+First use: KSH (2026-12-15, Mbatia): prod org 284 / facility 283 → app migrate org 4 / facility 4 ("products and stock
+only"). The two instances have DIFFERENT ids for the same org, so every link is translated:
+
+  lookups   product categories, units, stores: matched by uuid, then by name (case / spacing ignored); a source row
+            with no match is created on the target with the SOURCE uuid.
+  products  matched by uuid, then code, then name. New → inserted (source uuid, translated category / unit). Matched →
+            the copied fields are set to the source values where they differ (prices, names, flags, deleted / active).
+  batches   matched by uuid, then (product, store, batch no.). New → inserted; matched → quantities set to the source's.
+  stock     matched by uuid, then (product, store, batch). New → inserted; matched → quantity / available / reserved /
+            cost / value / prices set to the source's. Target stock rows of a mirrored store that the source does NOT
+            have are set to 0 (never deleted) when zero_extra is on.
+  verify    read both sides again: every source product / batch / stock row has its twin, every compared field equal,
+            and per store the products listed and units held are the same. Any difference fails the step.
+
+Safety: the target login must belong to the configured target org / facility (checked at login), every write names that
+org (destination_tenant_id), and every row written is read back — a row outside the target facility stops the run.
+Re-running is safe: rows are matched first, so nothing is posted twice.
+
+    python v3_inventory_copy.py --target ksh_prod_to_migrate [--dry-run] [--steps lookups products batches stock verify]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import re
+import sys
+import threading
+import time
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+log = logging.getLogger("v3_inventory_copy")
+_HERE = Path(__file__).resolve().parent
+STEPS = ["lookups", "products", "batches", "stock", "verify"]
+
+TARGETS = {
+    "ksh_prod_to_migrate": {
+        "label": "KSH products + stock, prod org 284 → migrate org 4 (2026-12-15)",
+        "source": "prod284",          # Connection afya_v3_prod284 — prod, org 284 / facility 283 (developer)
+        "target": "ksh_migrate",      # Connection afya_v3_ksh_migrate — app migrate, org 4 / facility 4
+        "source_org": 284, "source_facility": 283,
+        "target_org": 4, "target_facility": 4,
+        "zero_extra": True,           # target stock rows the source doesn't have → quantity 0 (never deleted)
+    },
+}
+
+CATEGORY_FIELDS = ["name", "description", "code", "is_consumable", "is_drug", "is_optical", "cash_markup", "credit_markup"]
+UNIT_FIELDS = ["name", "symbol", "description"]
+STORE_FIELDS = ["name", "code", "type", "is_consumable", "description", "location", "can_order_from_suppliers",
+                "can_update_product_prices", "auto_save_drafts", "is_main_store", "is_active", "open_time", "close_time"]
+# every product column that holds a value, not an id of another table (those are translated or left alone)
+PRODUCT_FIELDS = ["generic_name", "code", "item_no", "description", "level_of_use", "product_group", "mah",
+                  "authorised_distributor", "strength", "formulation", "dosage_form_raw", "dispensable_amount",
+                  "instructions", "label_type", "reorder_level", "pack_size", "sold_as", "indications", "dosage",
+                  "adverse_reactions", "interactions", "contraindications", "mechanism_of_action", "pregnancy_safety",
+                  "therapeutic_class", "anatomical_main_group", "therapeutic_subgroup", "chemical_subgroup",
+                  "keml_ref_no", "keml_medicine", "keml_category", "keml_sub_section", "aware_class", "selling_price",
+                  "insurance_price", "cost_price", "trade_price", "retail_margin", "discount_price", "is_active",
+                  "requires_prescription", "track_expiry", "track_batch", "has_variants", "track_serial_numbers"]
+PRODUCT_LINKS = {"category_id": "category", "unit_id": "unit"}
+BATCH_FIELDS = ["batch_no", "expiry_date", "manufacture_date", "cost_price", "selling_price", "quantity_received",
+                "quantity_available", "status", "notes"]
+STOCK_FIELDS = ["quantity", "reserved_quantity", "available_quantity", "average_cost", "total_value", "selling_price",
+                "insurance_price", "discount_price"]
+
+
+def norm(v):
+    """Comparable form of a field value: numbers as rounded floats, booleans as 0/1, dates to the day / second,
+    blank strings as None."""
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return int(v)
+    if isinstance(v, (int, float)):
+        return round(float(v), 4)
+    s = str(v).strip()
+    if s == "":
+        return None
+    if re.fullmatch(r"-?\d+(\.\d+)?", s):
+        return round(float(s), 4)
+    if s.lower() in ("true", "false"):
+        return int(s.lower() == "true")
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}:\d{2}))?.*", s)
+    if m:
+        return m.group(1) if not m.group(2) or m.group(2) == "00:00:00" else f"{m.group(1)} {m.group(2)}"
+    return s
+
+
+def key(v):
+    return re.sub(r"[^a-z0-9]+", " ", str(v or "").lower()).strip()
+
+
+def uid(r):
+    return str(r.get("uuid") or "").strip().lower() or None
+
+
+class Run:
+    def __init__(self, target, dry_run=False, workers=16, steps=None):
+        self.cfg = TARGETS[target]
+        try:
+            from pipelines_common import use_pipelines_dir
+            use_pipelines_dir([self.cfg["source"], self.cfg["target"]])
+        except (ImportError, RuntimeError):
+            from dotenv import load_dotenv
+            load_dotenv(_HERE / ".env", override=False)
+            sys.path.insert(0, str(_HERE))
+        from v3_to_v3_client import V3Client
+        self.target, self.dry_run, self.workers = target, dry_run, workers
+        self.steps = [s for s in STEPS if s in (steps or STEPS)]
+        self.src = V3Client(self.cfg["source"], organization_id=self.cfg["source_org"],
+                            facility_id=self.cfg["source_facility"])
+        self.dst = V3Client(self.cfg["target"], organization_id=self.cfg["target_org"],
+                            facility_id=self.cfg["target_facility"])
+        for side, c, fac in (("source", self.src, "source_facility"), ("target", self.dst, "target_facility")):
+            c.token()                     # V3Client refuses an account of another organisation
+            if c.platform:
+                raise SystemExit(f"{side}: platform accounts are not allowed here — use a login of the org itself")
+            if c.facility_id != self.cfg[fac]:
+                raise SystemExit(f"{side}: login is in facility {c.facility_id}, expected {self.cfg[fac]}")
+        log.info("source %r → target %r", self.src, self.dst)
+        self.report = {"target": target, "dry_run": dry_run, "plan": {}, "result": {}, "failures": [], "verify": {}}
+        self.maps = {"category": {}, "unit": {}, "store": {}, "product": {}, "batch": {}}
+        self._lock = threading.Lock()
+
+    # ── reading ──────────────────────────────────────────────────────────
+    def read(self, side, alias, live_only=False):
+        """Every row of the org, by id cursor (no page counting — the big product / stock tables time out on
+        counts). Falls back to page reads when the instance has no cursor."""
+        c = self.src if side == "source" else self.dst
+        rows, after, t0 = [], 0, time.time()
+        while True:
+            body = {"action": "read", "model": alias, "source_tenant_id": c.organization_id, "per_page": 500,
+                    "page": 1, "after_id": after}
+            r = c.post("inventory", body, timeout=300, retry_500=True, retries=8)
+            if not r.ok:
+                raise SystemExit(f"{side} inventory/{alias} read after {after}: {r.status_code} {r.text[:200]}")
+            j = r.json()
+            meta = j.get("meta") or {}
+            batch = j.get("data") or []
+            if "next_after_id" not in meta:           # no cursor here: page through
+                rows = list(c.read_all("inventory", alias, workers=6))
+                break
+            rows.extend(batch)
+            nxt = meta.get("next_after_id")
+            if not batch or not nxt:
+                break
+            after = nxt
+        seen, out = set(), []
+        for x in rows:
+            if x.get("id") in seen:
+                continue
+            seen.add(x.get("id"))
+            if x.get("organization_id") not in (None, c.organization_id):
+                raise SystemExit(f"{side} {alias} row {x.get('id')} belongs to org {x.get('organization_id')}")
+            if live_only and x.get("deleted_at"):
+                continue
+            out.append(x)
+        log.info("read %s %s: %d rows in %.0fs", side, alias, len(out), time.time() - t0)
+        return out
+
+    def read_all_sides(self, names=("product_category", "unit", "store", "product", "batch", "stock")):
+        self.S, self.T = {}, {}
+        with ThreadPoolExecutor(6) as ex:
+            futs = {(side, n): ex.submit(self.read, side, n) for n in names for side in ("source", "target")}
+            for (side, n), f in futs.items():
+                (self.S if side == "source" else self.T)[n] = f.result()
+
+    # ── writing ──────────────────────────────────────────────────────────
+    def _ok(self, r):
+        try:
+            body = r.json() if r.content else {}
+        except ValueError:
+            body = {}
+        ok = r.ok and (body.get("success", True) if isinstance(body, dict) else True)
+        data = body.get("data") if isinstance(body, dict) else None
+        rid = data.get("id") if isinstance(data, dict) else None
+        return ok, rid, data if isinstance(data, dict) else {}, (None if ok else f"{r.status_code} {r.text[:300]}")
+
+    def insert(self, alias, data):
+        data = {k: v for k, v in data.items() if v is not None}
+        ok, rid, row, err = self._ok(self.dst.insert("inventory", alias, data, match_on=None))
+        if ok and row and row.get("facility_id") not in (None, self.cfg["target_facility"]):
+            raise SystemExit(f"STOP: {alias} {rid} was written to facility {row.get('facility_id')}, "
+                             f"expected {self.cfg['target_facility']}")
+        return ok, rid, err
+
+    def update(self, alias, rid, data):
+        ok, _, row, err = self._ok(self.dst.post("inventory", {
+            "action": "update", "model": alias, "destination_tenant_id": self.cfg["target_org"], "ids": [rid],
+            "data": data}, timeout=120))
+        return ok, rid, err
+
+    def many(self, kind, items, fn):
+        """Run fn over items in parallel; count ok / failed; return {item _key: new id}."""
+        self.report["plan"][kind] = len(items)
+        if self.dry_run or not items:
+            for x in items[:5]:
+                log.info("  dry-run %s: %s", kind, json.dumps({k: v for k, v in x.items() if not k.startswith("__")},
+                                                              default=str)[:600])
+            return {}
+        res, ids = Counter(), {}
+
+        def one(x):
+            try:
+                return (x, *fn(x))
+            except SystemExit:
+                raise
+            except Exception as e:
+                return x, False, None, f"{type(e).__name__}: {str(e)[:200]}"
+        with ThreadPoolExecutor(self.workers) as ex:
+            for n, (x, ok, rid, err) in enumerate(ex.map(one, items), 1):
+                if ok:
+                    res["ok"] += 1
+                    ids[x.get("_key")] = rid
+                else:
+                    res["failed"] += 1
+                    self.report["failures"].append({"kind": kind, "key": x.get("_key"), "error": err})
+                    log.error("%s %s: %s", kind, x.get("_key"), err)
+                if n % 500 == 0:
+                    log.info("  %s: %d / %d (%s)", kind, n, len(items), dict(res))
+        self.report["result"][kind] = dict(res)
+        log.info("%s: %s", kind, dict(res))
+        return ids
+
+    @staticmethod
+    def diff(s, t, fields):
+        return {f: s.get(f) for f in fields if f in s and norm(s.get(f)) != norm(t.get(f))}
+
+    # ── matching ─────────────────────────────────────────────────────────
+    def match(self, src_rows, tgt_rows, keys):
+        """source id → target row: by uuid, then each key function in turn (first target row wins, live first)."""
+        by_uuid = {uid(t): t for t in tgt_rows if uid(t)}
+        idx = []
+        for k in keys:
+            d = {}
+            for t in sorted(tgt_rows, key=lambda r: (bool(r.get("deleted_at")), r["id"])):
+                kv = k(t)
+                if kv:
+                    d.setdefault(kv, t)
+            idx.append(d)
+        out, used = {}, set()
+        for s in src_rows:
+            t = by_uuid.get(uid(s))
+            if not t:
+                for k, d in zip(keys, idx):
+                    kv = k(s)
+                    c = d.get(kv) if kv else None
+                    if c and c["id"] not in used:
+                        t = c
+                        break
+            if t:
+                out[s["id"]] = t
+                used.add(t["id"])
+        return out
+
+    # ── lookups ──────────────────────────────────────────────────────────
+    def run_lookups(self):
+        for kind, alias, fields, keys in (
+                ("category", "product_category", CATEGORY_FIELDS, [lambda r: key(r.get("name"))]),
+                ("unit", "unit", UNIT_FIELDS, [lambda r: key(r.get("name")), lambda r: key(r.get("symbol"))]),
+                ("store", "store", STORE_FIELDS, [lambda r: key(r.get("name")), lambda r: key(r.get("code"))])):
+            src = [r for r in self.S[alias] if not r.get("deleted_at")]
+            m = self.match(src, self.T[alias], keys)
+            self.maps[kind] = {sid: t["id"] for sid, t in m.items()}
+            new = [{"_key": s["id"], "uuid": s.get("uuid"), **{f: s.get(f) for f in fields}}
+                   for s in src if s["id"] not in m]
+            if kind == "category":   # parents first; parent link translated after
+                new.sort(key=lambda x: x["_key"])
+            self.report["plan"][f"{kind}_matched"] = len(m)
+            ids = self.many(f"{kind}_new", new, lambda x: self.insert(alias, {k: v for k, v in x.items()
+                                                                             if not k.startswith("_")}))
+            self.maps[kind].update(ids)
+            if kind == "store":
+                self.report["plan"]["store_map"] = {
+                    next(s["name"] for s in src if s["id"] == sid): tid for sid, tid in self.maps["store"].items()}
+
+    # ── products ─────────────────────────────────────────────────────────
+    def product_body(self, s):
+        body = {f: s.get(f) for f in PRODUCT_FIELDS if f in s}
+        for col, kind in PRODUCT_LINKS.items():
+            v = s.get(col)
+            body[col] = self.maps[kind].get(v) if v is not None else None
+            if v is not None and body[col] is None:
+                raise ValueError(f"{col} {v} has no twin on the target")
+        return body
+
+    def run_products(self):
+        src = self.S["product"]
+        m = self.match(src, self.T["product"], [lambda r: key(r.get("code")), lambda r: key(r.get("generic_name"))])
+        new, upd, revive, kill = [], [], [], []
+        for s in src:
+            t = m.get(s["id"])
+            try:
+                body = self.product_body(s)
+            except ValueError as e:
+                self.report["failures"].append({"kind": "product", "key": s["id"], "error": str(e)})
+                continue
+            if not t:
+                if s.get("deleted_at"):
+                    continue                     # deleted on the source and never on the target: nothing to do
+                new.append({"_key": s["id"], "uuid": s.get("uuid"), **body})
+                continue
+            self.maps["product"][s["id"]] = t["id"]
+            d = self.diff(body, t, list(body))
+            if d:
+                upd.append({"_key": s["id"], "_id": t["id"], **d})
+            if s.get("deleted_at") and not t.get("deleted_at"):
+                kill.append({"_key": s["id"], "_id": t["id"]})
+            elif not s.get("deleted_at") and t.get("deleted_at"):
+                revive.append({"_key": s["id"], "_id": t["id"]})
+        self.report["plan"]["product_matched"] = len(m)
+        ids = self.many("product_new", new, lambda x: self.insert("product", {k: v for k, v in x.items()
+                                                                           if not k.startswith("_")}))
+        self.maps["product"].update(ids)
+        self.many("product_updated", upd, lambda x: self.update("product", x["_id"], {k: v for k, v in x.items()
+                                                                                   if not k.startswith("_")}))
+        self.many("product_undeleted", revive, lambda x: self.update("product", x["_id"], {"deleted_at": None}))
+        self.many("product_deleted", kill, lambda x: self.update(
+            "product", x["_id"], {"deleted_at": time.strftime("%Y-%m-%d %H:%M:%S"), "is_active": 0}))
+
+    # ── batches ──────────────────────────────────────────────────────────
+    def run_batches(self):
+        src = [b for b in self.S["batch"] if not b.get("deleted_at")]
+        tp, ts = self.maps["product"], self.maps["store"]
+        k3 = lambda r, tr=False: ((r.get("product_id"), r.get("store_id"), key(r.get("batch_no"))) if tr else
+                                  (tp.get(r.get("product_id")), ts.get(r.get("store_id")), key(r.get("batch_no"))))
+        tidx = {k3(t, True): t for t in self.T["batch"] if not t.get("deleted_at")}
+        by_uuid = {uid(t): t for t in self.T["batch"] if uid(t)}
+        new, upd = [], []
+        for s in src:
+            if s.get("product_id") not in tp or s.get("store_id") not in ts:
+                self.report["failures"].append({"kind": "batch", "key": s["id"],
+                                                "error": f"product {s.get('product_id')} / store {s.get('store_id')} "
+                                                         "has no twin"})
+                continue
+            body = {f: s.get(f) for f in BATCH_FIELDS if f in s}
+            body.update(product_id=tp[s["product_id"]], store_id=ts[s["store_id"]])
+            t = by_uuid.get(uid(s)) or tidx.get(k3(s))
+            if t:
+                self.maps["batch"][s["id"]] = t["id"]
+                d = self.diff(body, t, list(body))
+                if d:
+                    upd.append({"_key": s["id"], "_id": t["id"], **d})
+            else:
+                new.append({"_key": s["id"], "uuid": s.get("uuid"), **body})
+        ids = self.many("batch_new", new, lambda x: self.insert("batch", {k: v for k, v in x.items()
+                                                                       if not k.startswith("_")}))
+        self.maps["batch"].update(ids)
+        self.many("batch_updated", upd, lambda x: self.update("batch", x["_id"], {k: v for k, v in x.items()
+                                                                               if not k.startswith("_")}))
+
+    # ── stock ────────────────────────────────────────────────────────────
+    def run_stock(self):
+        tp, ts, tb = self.maps["product"], self.maps["store"], self.maps["batch"]
+        src = self.S["stock"]
+        tgt = self.T["stock"]
+        by_uuid = {uid(t): t for t in tgt if uid(t)}
+        tidx = defaultdict(list)
+        for t in sorted(tgt, key=lambda r: r["id"]):
+            tidx[(t.get("product_id"), t.get("store_id"), t.get("batch_id"))].append(t)
+        used, new, upd = set(), [], []
+        for s in src:
+            pid, sid, bid = tp.get(s.get("product_id")), ts.get(s.get("store_id")), s.get("batch_id")
+            tbid = tb.get(bid) if bid else None
+            if pid is None or sid is None or (bid and tbid is None):
+                if not (s.get("quantity") or 0) and not (s.get("available_quantity") or 0) and pid is None:
+                    continue           # an empty listing of a product deleted on the source and absent on the target
+                self.report["failures"].append({"kind": "stock", "key": s["id"],
+                                                "error": f"product {s.get('product_id')}→{pid} store "
+                                                         f"{s.get('store_id')}→{sid} batch {bid}→{tbid}"})
+                continue
+            body = {f: s.get(f) for f in STOCK_FIELDS if f in s}
+            body.update(product_id=pid, store_id=sid, batch_id=tbid)
+            t = by_uuid.get(uid(s))
+            if not t or t["id"] in used:
+                t = next((c for c in tidx.get((pid, sid, tbid), []) if c["id"] not in used), None)
+            if t:
+                used.add(t["id"])
+                d = self.diff(body, t, STOCK_FIELDS)
+                if d:
+                    upd.append({"_key": s["id"], "_id": t["id"], **d})
+            else:
+                new.append({"_key": s["id"], "uuid": s.get("uuid"), **body})
+        zero = []
+        if self.cfg.get("zero_extra"):
+            mirrored = set(ts.values())
+            for t in tgt:
+                if t["id"] not in used and t.get("store_id") in mirrored and (
+                        norm(t.get("quantity")) or norm(t.get("available_quantity")) or norm(t.get("reserved_quantity"))):
+                    zero.append({"_key": f"t{t['id']}", "_id": t["id"], "quantity": 0, "available_quantity": 0,
+                                 "reserved_quantity": 0, "total_value": 0})
+        self.report["plan"]["stock_units_source"] = sum(float(s.get("quantity") or 0) for s in src)
+        self.many("stock_new", new, lambda x: self.insert("stock", {k: v for k, v in x.items() if not k.startswith("_")}))
+        self.many("stock_updated", upd, lambda x: self.update("stock", x["_id"], {k: v for k, v in x.items()
+                                                                               if not k.startswith("_")}))
+        self.many("stock_zeroed (target-only rows)", zero,
+                  lambda x: self.update("stock", x["_id"], {k: v for k, v in x.items() if not k.startswith("_")}))
+
+    # ── verify ───────────────────────────────────────────────────────────
+    def run_verify(self):
+        """Fresh read of both sides; rebuild the maps by matching only; compare everything."""
+        self.read_all_sides()
+        saved = self.dry_run
+        self.dry_run = True                                  # matching passes only: plan counts = what still differs
+        self.report["plan"] = {}
+        self.run_lookups()
+        self.run_products()
+        self.run_batches()
+        self.run_stock()
+        self.dry_run = saved
+        left = {k: v for k, v in self.report["plan"].items()
+                if isinstance(v, int) and v and not k.endswith("_matched") and k != "stock_units_source"}
+        tp, ts = self.maps["product"], self.maps["store"]
+        sname = {s["id"]: s["name"] for s in self.S["store"]}
+        per_store, bad = {}, []
+        for s_id, t_id in ts.items():
+            sp = {tp.get(x["product_id"]) for x in self.S["stock"] if x["store_id"] == s_id}
+            tpp = {x["product_id"] for x in self.T["stock"] if x["store_id"] == t_id}
+            su = round(sum(float(x.get("quantity") or 0) for x in self.S["stock"] if x["store_id"] == s_id), 2)
+            tu = round(sum(float(x.get("quantity") or 0) for x in self.T["stock"] if x["store_id"] == t_id), 2)
+            row = {"source_products": len(sp), "target_products": len(tpp), "missing_on_target": len(sp - tpp),
+                   "source_units": su, "target_units": tu}
+            per_store[sname.get(s_id, s_id)] = row
+            if sp - tpp or su != tu:
+                bad.append(sname.get(s_id, s_id))
+        sprod = [p for p in self.S["product"] if not p.get("deleted_at")]
+        tprod_live = {p["id"] for p in self.T["product"] if not p.get("deleted_at")}
+        summary = {"source_live_products": len(sprod),
+                   "twins_live_on_target": sum(1 for p in sprod if tp.get(p["id"]) in tprod_live),
+                   "source_batches": len([b for b in self.S["batch"] if not b.get("deleted_at")]),
+                   "source_stock_rows": len(self.S["stock"]),
+                   "still_differs": left, "per_store": per_store}
+        self.report["verify"] = summary
+        log.info("verify: %s", json.dumps(summary, default=str, indent=1))
+        if left or bad or summary["twins_live_on_target"] != len(sprod):
+            self.report["failures"].append({"kind": "verify", "key": "all",
+                                            "error": f"still differs: {left}; stores differ: {bad}; live product twins "
+                                                     f"{summary['twins_live_on_target']}/{len(sprod)}"})
+
+    def _stage(self, name, fn, reread):
+        """Run one stage. A stage that wasn't selected only matches (builds its id map, writes nothing). After a
+        stage that wrote, the target tables it wrote are read again and it is re-run as a match-only pass, so the
+        maps include the new ids (the gateway's insert answer isn't trusted for that alone)."""
+        saved = self.dry_run
+        if name not in self.steps:
+            self.dry_run = True
+        plan_before = dict(self.report["plan"])
+        wrote_before = sum(v.get("ok", 0) for v in self.report["result"].values() if isinstance(v, dict))
+        try:
+            fn()
+        finally:
+            self.dry_run = saved
+        if name not in self.steps:
+            self.report["plan"] = plan_before      # a match-only pass doesn't count as planned work
+            return
+        wrote = sum(v.get("ok", 0) for v in self.report["result"].values() if isinstance(v, dict)) - wrote_before
+        if not self.dry_run and wrote and reread:
+            for alias in reread:
+                self.T[alias] = self.read("target", alias)
+            self.dry_run = True
+            plan = dict(self.report["plan"])
+            try:
+                fn()
+            finally:
+                self.dry_run = saved
+                self.report["plan"] = plan
+
+    def load(self):
+        t0 = time.time()
+        work = [s for s in self.steps if s != "verify"]
+        if work:
+            self.read_all_sides()
+            last = max(STEPS.index(s) for s in work)
+            self._stage("lookups", self.run_lookups, ["product_category", "unit", "store"])
+            if last >= STEPS.index("products"):
+                self._stage("products", self.run_products, ["product"])
+            if last >= STEPS.index("batches"):
+                self._stage("batches", self.run_batches, ["batch"])
+            if last >= STEPS.index("stock"):
+                self._stage("stock", self.run_stock, [])
+        if "verify" in self.steps and not self.dry_run:
+            self.run_verify()
+        seen, uniq = set(), []
+        for f in self.report["failures"]:
+            k = json.dumps(f, sort_keys=True, default=str)
+            if k not in seen:
+                seen.add(k)
+                uniq.append(f)
+        self.report["failures"] = uniq
+        self.report["seconds"] = round(time.time() - t0)
+        log.info("plan: %s", json.dumps(self.report["plan"], default=str))
+        log.info("result: %s", json.dumps(self.report["result"], default=str))
+        return self.report
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--target", required=True, choices=list(TARGETS))
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--steps", nargs="*", choices=STEPS, default=STEPS)
+    a = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    r = Run(a.target, a.dry_run, a.workers, a.steps).load()
+    out = _HERE / "output" / "v3_inventory_copy"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{a.target}-{time.strftime('%Y%m%d_%H%M%S')}{'-dry' if a.dry_run else ''}.json").write_text(
+        json.dumps(r, indent=1, default=str))
+    sys.exit(1 if r["failures"] else 0)
+
+
+if __name__ == "__main__":
+    main()

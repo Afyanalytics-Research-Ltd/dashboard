@@ -28,7 +28,8 @@ from pipelines_common import use_pipelines_dir
 log = logging.getLogger(__name__)
 
 TARGETS = ["ksh_prod_to_migrate"]
-STEPS = ["lookups", "products", "batches", "stock", "verify"]
+STEPS = ["lookups", "products", "batches", "stock", "verify", "dedupe"]
+DEFAULT_STEPS = ["lookups", "products", "batches", "stock", "verify"]   # dedupe only when asked
 
 
 def _run(steps: list[str]) -> dict:
@@ -64,7 +65,7 @@ def _run(steps: list[str]) -> dict:
         "target": Param("ksh_prod_to_migrate", type="string", enum=TARGETS, title="Target",
                         description="ksh_prod_to_migrate = KSH prod org 284 → app migrate org 4."),
         "dry_run": Param(True, type="boolean", title="Dry run", description="On: read and log the plan, post nothing."),
-        "steps": Param(STEPS, type="array", items={"type": "string", "enum": STEPS}, title="Steps"),
+        "steps": Param(DEFAULT_STEPS, type="array", items={"type": "string", "enum": STEPS}, title="Steps"),
         "fresh_source": Param(False, type="boolean", title="Read the source again",
                                description="Off: reuse the source snapshot of the last run (< 6 h old) — the source "
                                            "(prod) is slow to read. On: read it again (e.g. a new day's stock)."),
@@ -86,7 +87,12 @@ def v3_inventory_copy():
             return {"skipped": True}
         return _run(["verify"])
 
-    copy() >> verify()
+    @task(execution_timeout=timedelta(hours=1))
+    def dedupe() -> dict:
+        """target only, when selected: duplicate active product names -> stocked copy kept, the rest is_active 0"""
+        return _run(["dedupe"])
+
+    copy() >> verify() >> dedupe()
 
 
 v3_inventory_copy()
